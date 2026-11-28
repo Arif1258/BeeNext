@@ -15,6 +15,7 @@ interface TopicsClientProps {
   initialDailyProblem?: DailyProblemData | null;
   initialTodayDate?: string;
   initialMidnightIST?: string;
+  initialHourIST?: number;
 }
 
 /**
@@ -29,28 +30,55 @@ function hashDateString(str: string): number {
 }
 
 /**
- * Returns deterministic simulated stats for the DSA Topics page based on Asia/Kolkata date.
- * - Base date: 2026-11-28 starts with 112 learners and 46 online.
- * - Every midnight IST, learner count increases by selecting 8, 9, or 13 deterministically.
- * - Online count stays randomly between 0 and total learners (approx. 30%-50% ratio).
+ * Returns the current date (YYYY-MM-DD) and hour (0-23) in Asia/Kolkata (IST).
  */
-function getSimulatedTopicStats(dateStr?: string): { online: number; learners: number } {
+function getCurrentISTDateTime(): { dateStr: string; hour: number } {
+  try {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "numeric",
+      hour12: false,
+    });
+    const parts = formatter.formatToParts(new Date());
+    let y = "", m = "", d = "", h = 12;
+    for (const p of parts) {
+      if (p.type === "year") y = p.value;
+      if (p.type === "month") m = p.value;
+      if (p.type === "day") d = p.value;
+      if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+    }
+    return { dateStr: `${y}-${m}-${d}`, hour: h };
+  } catch {
+    const istTime = new Date(Date.now() + 330 * 60 * 1000);
+    return {
+      dateStr: istTime.toISOString().slice(0, 10),
+      hour: istTime.getUTCHours(),
+    };
+  }
+}
+
+/**
+ * Returns deterministic simulated stats for the DSA Topics page based on Asia/Kolkata date and hour.
+ * - Base date: 2026-11-28 starts with 112 learners.
+ * - Every midnight IST, learner count increases by selecting 8, 9, or 13 deterministically.
+ * - Online count changes automatically every hour based on IST, fluctuating deterministically
+ *   between 0 and the current total learner count.
+ */
+function getSimulatedTopicStats(dateStr?: string, hour?: number): { online: number; learners: number } {
   const BASE_DATE_STR = "2026-11-28";
   const BASE_LEARNERS = 112;
   const options = [8, 9, 13];
 
   let targetDate = dateStr;
-  if (!targetDate) {
-    try {
-      targetDate = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).format(new Date());
-    } catch {
-      targetDate = BASE_DATE_STR;
-    }
+  let targetHour = hour;
+
+  if (!targetDate || targetHour === undefined) {
+    const current = getCurrentISTDateTime();
+    if (!targetDate) targetDate = current.dateStr;
+    if (targetHour === undefined) targetHour = current.hour;
   }
 
   let totalLearners = BASE_LEARNERS;
@@ -71,8 +99,13 @@ function getSimulatedTopicStats(dateStr?: string): { online: number; learners: n
     }
   }
 
-  const onH = hashDateString(`beenext-online-0-${targetDate}`);
-  const ratio = 0.30 + ((onH % 1000) / 1000) * 0.20;
+  // Hourly deterministic calculation based on IST date and hour
+  const hourH = hashDateString(`beenext-hourly-online-${targetDate}-${targetHour}`);
+  // Diurnal activity factor: peaks in evening (~20:00-21:00), lower late night/early morning
+  const diurnal = 0.5 * (1 + Math.cos(((targetHour - 20) * 2 * Math.PI) / 24));
+  const baseRatio = 0.20 + diurnal * 0.25;
+  const jitter = ((hourH % 1000) / 1000) * 0.15;
+  const ratio = Math.min(0.85, Math.max(0.10, baseRatio + (jitter - 0.075)));
   const online = Math.min(totalLearners, Math.max(1, Math.round(totalLearners * ratio)));
 
   return { online, learners: totalLearners };
@@ -83,14 +116,49 @@ export default function TopicsClient({
   initialDailyProblem,
   initialTodayDate,
   initialMidnightIST,
+  initialHourIST,
 }: TopicsClientProps) {
   const { user, refreshUser } = useAuth();
   const [categories] = useState<TopicItem[]>(initialCategories);
 
-  // Deterministic date-based simulated stats
-  const simulatedStats = useMemo(() => {
-    return getSimulatedTopicStats(initialTodayDate);
-  }, [initialTodayDate]);
+  // Deterministic date & hour-based simulated stats, auto-updated every hour without page refresh
+  const [simulatedStats, setSimulatedStats] = useState(() =>
+    getSimulatedTopicStats(initialTodayDate, initialHourIST)
+  );
+
+  useEffect(() => {
+    const updateStats = () => {
+      const nextStats = getSimulatedTopicStats();
+      setSimulatedStats((prev) => {
+        if (prev.online === nextStats.online && prev.learners === nextStats.learners) {
+          return prev;
+        }
+        return nextStats;
+      });
+    };
+
+    // Calculate milliseconds until next top of the hour
+    const now = new Date();
+    const msUntilNextHour =
+      (60 - now.getMinutes()) * 60 * 1000 -
+      now.getSeconds() * 1000 -
+      now.getMilliseconds();
+
+    let hourlyInterval: NodeJS.Timeout | null = null;
+    const topOfHourTimeout = setTimeout(() => {
+      updateStats();
+      hourlyInterval = setInterval(updateStats, 60 * 60 * 1000);
+    }, Math.max(1000, msUntilNextHour));
+
+    // Periodic check every 30 seconds to catch system wake/tab resumption
+    const resumeCheckInterval = setInterval(updateStats, 30 * 1000);
+
+    return () => {
+      clearTimeout(topOfHourTimeout);
+      if (hourlyInterval) clearInterval(hourlyInterval);
+      clearInterval(resumeCheckInterval);
+    };
+  }, []);
 
   // Completed problems map: { [problemId: string]: boolean }
   const [completedMap, setCompletedMap] = useState<{ [id: string]: boolean }>({});
@@ -230,7 +298,10 @@ export default function TopicsClient({
               A curated DSA Sheet with approximately 500 questions for college students and professionals to prepare and practice with YouTube videos, notes, solutions and an interactive coding playground.
             </p>
             {/* Compact User Statistics (Single horizontal line with pulsing green indicator) */}
-            <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm pt-0.5">
+            <div
+              className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm pt-0.5"
+              title="Simulated statistics"
+            >
               <span className="relative flex h-2 w-2 items-center justify-center shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />

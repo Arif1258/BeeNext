@@ -47,8 +47,24 @@ const getCachedCategories = unstable_cache(
   { revalidate: 60, tags: ["categories"] }
 );
 
+function getCurrentISTHour(): number {
+  try {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "numeric",
+      hour12: false,
+    });
+    const parts = formatter.formatToParts(new Date());
+    const hp = parts.find((p) => p.type === "hour");
+    return hp ? parseInt(hp.value, 10) % 24 : new Date(Date.now() + 330 * 60 * 1000).getUTCHours();
+  } catch {
+    return new Date(Date.now() + 330 * 60 * 1000).getUTCHours();
+  }
+}
+
 export default async function TopicsPage() {
   const todayStr = getTodayISTDateString();
+  const currentHour = getCurrentISTHour();
   const [categories, dailyProblem] = await Promise.all([
     getCachedCategories(),
     getOrCreateDailyChallenge(todayStr).catch(() => null),
@@ -60,6 +76,7 @@ export default async function TopicsPage() {
       initialDailyProblem={dailyProblem}
       initialTodayDate={todayStr}
       initialMidnightIST={getNextMidnightIST().toISOString()}
+      initialHourIST={currentHour}
     />
   );
 }
