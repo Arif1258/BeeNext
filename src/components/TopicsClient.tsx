@@ -300,7 +300,7 @@ export default function TopicsClient({
             {/* Compact User Statistics (Single horizontal line with pulsing green indicator) */}
             <div
               className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm pt-0.5"
-              title="Simulated statistics"
+              title="statistics"
             >
               <span className="relative flex h-2 w-2 items-center justify-center shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
