@@ -23,7 +23,7 @@ const getCachedCategories = unstable_cache(
         isFree: true,
         price: true,
         order: true,
-        _count: { select: { problems: true } },
+        _count: { select: { problems: { where: { isPublished: true } } } },
         problems: {
           where: { isPublished: true },
           orderBy: { order: "asc" },
@@ -36,7 +36,6 @@ const getCachedCategories = unstable_cache(
             isFree: true,
             price: true,
             leetcodeUrl: true,
-            youtubeUrl: true,
             _count: { select: { notes: true } },
           },
         },

@@ -295,7 +295,7 @@ export default function TopicsClient({
               Sheet Details
             </h2>
             <p className="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed">
-              A curated DSA Sheet with approximately 500 questions for college students and professionals to prepare and practice with YouTube videos, notes, solutions and an interactive coding playground.
+              A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with handwritten notes, optimal solutions, and an interactive coding playground.
             </p>
             {/* Compact User Statistics (Single horizontal line with pulsing green indicator) */}
             <div
@@ -402,7 +402,7 @@ export default function TopicsClient({
                 </div>
               </div>
 
-              {/* Dynamic Solved Count below circular graph (e.g. 423 / 495 Problems) matching Certificate button placement */}
+              {/* Dynamic Solved Count below circular graph (e.g. 423 / 464 Problems) matching Certificate button placement */}
               <div className="flex items-center justify-center px-1.5 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-[10.5px] sm:text-[11px] font-mono shadow-sm w-full text-center whitespace-nowrap overflow-hidden">
                 <span className="text-white font-medium">
                   <strong className="text-[#22C55E] font-bold">{completedCount}</strong>

@@ -22,9 +22,8 @@ import {
 import confetti from "canvas-confetti";
 
 const NORMAL_ACCOUNT_FEATURES = [
-  "Access to all 495 Striver DSA Sheet Problems",
-  "Curated Striver YouTube Video Walkthroughs",
-  "Interactive Monaco Code Editor (View & Type Code)",
+  "Access to all 464 DSA Sheet Coding Problems",
+  "Interactive Monaco Code Editor in 4 Languages",
   "1 Free Run & 1 Free Submit Daily on Daily Challenge",
   "Personal Progress Tracking & Problem Status",
 ];
@@ -331,7 +330,7 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
               <div className="pt-4 border-t border-brand-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex items-start gap-2.5 text-xs text-neutral-200">
                   <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Access to all 495 Striver DSA Sheet Problems</span>
+                  <span>Access to all 464 DSA Sheet Coding Problems</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-neutral-200">
                   <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -607,7 +606,7 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
                   <tr>
                     <td className="py-3.5 px-6 font-medium text-white flex items-center gap-2.5">
                       <Code2 className="h-4 w-4 text-neutral-400" />
-                      <span>All 495 Striver DSA Sheet Problems</span>
+                      <span>All 464 DSA Sheet Coding Problems</span>
                     </td>
                     <td className="py-3.5 px-6 text-center text-emerald-400">
                       <Check className="h-4 w-4 mx-auto" />
@@ -620,7 +619,7 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
                   <tr>
                     <td className="py-3.5 px-6 font-medium text-white flex items-center gap-2.5">
                       <Zap className="h-4 w-4 text-neutral-400" />
-                      <span>Striver YouTube Video Walkthroughs</span>
+                      <span>Interactive Coding Playground (4 Languages)</span>
                     </td>
                     <td className="py-3.5 px-6 text-center text-emerald-400">
                       <Check className="h-4 w-4 mx-auto" />

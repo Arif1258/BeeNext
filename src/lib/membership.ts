@@ -6,7 +6,7 @@ export const MEMBERSHIP_PLANS = {
     durationDays: 30,
     tagline: "Ideal for short-term interview preparation",
     features: [
-      "Access to all 495 Striver DSA problems",
+      "Access to all 464 DSA Sheet coding problems",
       "Interactive Monaco Coding Playground",
       "Instant code execution (Java, C++, Python, JS)",
       "Submit against hidden test cases & verdicts",

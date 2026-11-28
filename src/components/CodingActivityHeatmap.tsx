@@ -147,9 +147,9 @@ export default function CodingActivityHeatmap({
     }
     return (
       data.difficulty || {
-        easy: { solved: 0, total: 96 },
-        medium: { solved: 0, total: 290 },
-        hard: { solved: 0, total: 109 },
+        easy: { solved: 0, total: 80 },
+        medium: { solved: 0, total: 276 },
+        hard: { solved: 0, total: 108 },
       }
     );
   }, [localDifficulty, data.difficulty]);
@@ -166,7 +166,7 @@ export default function CodingActivityHeatmap({
     return (
       effectiveDifficulty.easy.total +
       effectiveDifficulty.medium.total +
-      effectiveDifficulty.hard.total || totalProblemsCount || 495
+      effectiveDifficulty.hard.total || totalProblemsCount || 464
     );
   }, [effectiveDifficulty, totalProblemsCount]);
 

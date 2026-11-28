@@ -17,24 +17,6 @@ import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
 import { isProblemConceptual } from "@/lib/problemTemplates";
 
-function getYouTubeEmbedUrl(url?: string | null): string | null {
-  if (!url) return null;
-  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
-  return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
-}
-
-// YouTube Play Icon
-const YouTubeIcon = ({ className = "h-3.5 w-3.5" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={`${className} text-red-600 flex-shrink-0`}
-    aria-hidden="true"
-  >
-    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-  </svg>
-);
-
 interface ProblemDetailClientProps {
   initialProblem: any;
   initialAccess?: {
@@ -185,28 +167,6 @@ export default function ProblemDetailClient({
           </div>
 
           <div className="flex items-center space-x-2">
-            {/* Striver's YouTube Link */}
-            {problem?.youtubeUrl ? (
-              <a
-                href={problem.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-950/40 border border-red-800/80 text-white hover:bg-red-900/50 hover:text-red-300 text-xs font-mono font-bold transition-all"
-                title="Watch Striver's YouTube Explanation"
-              >
-                <YouTubeIcon />
-                <span className="hidden sm:inline">Striver&apos;s YouTube</span>
-              </a>
-            ) : (
-              <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-900/40 border border-neutral-800 text-neutral-500 opacity-40 cursor-not-allowed text-xs font-mono font-bold select-none"
-                title="No video available"
-              >
-                <YouTubeIcon className="opacity-40 grayscale" />
-                <span className="hidden sm:inline">Striver&apos;s YouTube</span>
-              </span>
-            )}
-
             {/* LeetCode Button (Only for coding problems with leetcodeUrl) */}
             {!isConceptual && (
               problem?.leetcodeUrl ? (
@@ -268,38 +228,6 @@ export default function ProblemDetailClient({
         {/* ========================================================= */}
         {isConceptual ? (
           <div className="space-y-6">
-            {/* Video Section (if youtubeUrl present) */}
-            {getYouTubeEmbedUrl(problem?.youtubeUrl) && (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
-                    <YouTubeIcon />
-                    <span>Video Lecture &amp; Explanation</span>
-                  </h2>
-                  {problem.youtubeUrl && (
-                    <a
-                      href={problem.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono text-red-400 hover:text-red-300 inline-flex items-center gap-1"
-                    >
-                      <span>Watch on YouTube</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
-                <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-brand-border bg-black shadow-card">
-                  <iframe
-                    src={getYouTubeEmbedUrl(problem?.youtubeUrl)!}
-                    title={problem.title}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
-            )}
-
             {/* Description & Conceptual Content */}
             <div className="rounded-xl border border-brand-border bg-brand-card p-5 sm:p-6 space-y-4 shadow-card">
               <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">

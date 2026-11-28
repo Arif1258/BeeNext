@@ -38,7 +38,6 @@ const getCachedCategory = unstable_cache(
             isFree: true,
             price: true,
             leetcodeUrl: true,
-            youtubeUrl: true,
           },
         },
       },

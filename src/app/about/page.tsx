@@ -7,7 +7,6 @@ import {
   Code2,
   Terminal,
   PlayCircle,
-  Video,
   Flame,
   Activity,
   FileText,
@@ -78,7 +77,7 @@ const SOCIAL_MEDIA_CHANNELS: SocialMediaChannel[] = [
 export const metadata: Metadata = {
   title: "About BeeNext - Modern DSA Learning Platform",
   description:
-    "BeeNext is a modern Data Structures & Algorithms learning platform featuring 495 curated problems, interactive Monaco coding playground, Striver video solutions, comprehensive notes, company prep, and certification.",
+    "BeeNext is a modern Data Structures & Algorithms learning platform featuring 464 curated coding problems, interactive Monaco coding playground, optimal code solutions, comprehensive notes, company prep, and certification.",
 };
 
 export default function AboutPage() {
@@ -93,7 +92,7 @@ export default function AboutPage() {
             <span className="text-brand-red">BEENEXT</span>
           </h1>
           <p className="text-neutral-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Engineered to bridge the gap between algorithmic theory and real technical hiring rigor. Master 495 curated problems with clean code solutions, structured notes, and live execution.
+            Engineered to bridge the gap between algorithmic theory and real technical hiring rigor. Master 464 curated coding problems with clean code solutions, structured notes, and live execution.
           </p>
         </div>
 
@@ -120,7 +119,7 @@ export default function AboutPage() {
             </h3>
             BeeNext is a comprehensive Data Structures and Algorithms learning platform designed to empower computer science students, aspiring software engineers, and working professionals to build strong technical foundations and develop real-world problem-solving skills.
 
-            Our carefully structured curriculum follows Striver's renowned A to Z DSA Sheet, providing a systematic learning journey from fundamental concepts to advanced algorithms. With curated coding problems, video explanations, an interactive coding playground, detailed solutions, premium study notes, and company-specific placement preparation, BeeNext brings essential learning resources together in one place.
+            Our carefully structured curriculum follows Striver's renowned A to Z DSA Sheet, providing a systematic learning journey from fundamental concepts to advanced algorithms. With curated coding problems, an interactive coding playground, detailed solutions, premium study notes, and company-specific placement preparation, BeeNext brings essential learning resources together in one place.
 
             As BeeNext continues to grow, we plan to introduce more coding problems, our own dedicated video explanations, and comprehensive courses designed to take learners from **Zero to Hero**, covering fundamental concepts through advanced technical skills.
 
@@ -168,7 +167,7 @@ export default function AboutPage() {
                     <h4 className="font-semibold text-white text-sm">DSA Sheet &amp; Topic Problems</h4>
                   </div>
                   <p className="text-neutral-400 text-xs leading-relaxed">
-                    Practice 495 interview-relevant questions organized into 20 structured topics (from Arrays to Dynamic Programming). Each problem features Easy, Medium, or Hard difficulty tags, real-time search, and completion checkmarks.
+                    Practice 464 interview-relevant coding questions organized into 20 structured topics (from Arrays to Dynamic Programming). Each problem features Easy, Medium, or Hard difficulty tags, real-time search, and completion checkmarks.
                   </p>
                   <div className="pt-1 text-[11px] font-mono text-neutral-500">
                     <span className="text-neutral-400 font-medium">Access:</span>{" "}
@@ -194,19 +193,19 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* 3. YouTube Video Explanations */}
+                {/* 3. Comprehensive Problem Breakdowns */}
                 <div className="p-4 sm:p-5 rounded-xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition-colors space-y-2 shadow-sm">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-red-500/10 border border-red-500/20 text-[#FF0000] shrink-0">
-                      <Video className="h-3.5 w-3.5" />
+                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-400 shrink-0">
+                      <BookOpen className="h-3.5 w-3.5" />
                     </div>
-                    <h4 className="font-semibold text-white text-sm">YouTube Video Explanations</h4>
+                    <h4 className="font-semibold text-white text-sm">Comprehensive Problem Breakdowns</h4>
                   </div>
                   <p className="text-neutral-400 text-xs leading-relaxed">
-                    Watch curated video walkthroughs by Striver directly linked to each problem. Master algorithmic intuition, manual dry runs, and edge-case handling before writing code.
+                    Study detailed problem statements, input/output constraints, example test cases, and edge-case notes for every curated coding problem before writing your code.
                   </p>
                   <div className="pt-1 text-[11px] font-mono text-neutral-500">
-                    <span className="text-neutral-400 font-medium">Access:</span> Click the Video button on any problem card.
+                    <span className="text-neutral-400 font-medium">Access:</span> Click any problem row to view details or launch the playground.
                   </div>
                 </div>
 
@@ -370,7 +369,7 @@ export default function AboutPage() {
                     <h4 className="font-semibold text-white text-sm">Normal &amp; Plus Memberships</h4>
                   </div>
                   <p className="text-neutral-400 text-xs leading-relaxed">
-                    <strong className="text-neutral-300">Normal (Free)</strong> provides access to all 495 problems, Striver videos, progress tracking, and 1 daily challenge attempt. <strong className="text-neutral-300">Plus (₹79/mo or ₹599/yr)</strong> unlocks unlimited cloud code execution, Brute &amp; Optimal solutions, complete Notes libraries, and certification.
+                    <strong className="text-neutral-300">Normal (Free)</strong> provides access to all 464 coding problems, progress tracking, and 1 daily challenge attempt. <strong className="text-neutral-300">Plus (₹79/mo or ₹599/yr)</strong> unlocks unlimited cloud code execution, Brute &amp; Optimal solutions, complete Notes libraries, and certification.
                   </p>
                   <div className="pt-1 text-[11px] font-mono text-neutral-500">
                     <span className="text-neutral-400 font-medium">Access:</span>{" "}
@@ -389,7 +388,7 @@ export default function AboutPage() {
                     <h4 className="font-semibold text-white text-sm">Certificate Eligibility &amp; Download</h4>
                   </div>
                   <p className="text-neutral-400 text-xs leading-relaxed">
-                    Earn an official Certificate of Achievement by meeting two criteria: 1) Solve at least 85% of the DSA sheet (421+ problems), and 2) Hold an active Plus membership. Once eligible, enter your legal name and download your verified high-resolution PDF certificate with unique credential ID.
+                    Earn an official Certificate of Achievement by meeting two criteria: 1) Solve at least 85% of the DSA sheet (395+ problems), and 2) Hold an active Plus membership. Once eligible, enter your legal name and download your verified high-resolution PDF certificate with unique credential ID.
                   </p>
                   <div className="pt-1 text-[11px] font-mono text-neutral-500">
                     <span className="text-neutral-400 font-medium">Access:</span> Certificate button on{" "}
@@ -536,7 +535,7 @@ export default function AboutPage() {
         <div className="pt-6 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-0.5">
             <h4 className="text-sm font-bold text-white">Ready to elevate your engineering skills?</h4>
-            <p className="text-xs text-neutral-400">Jump right into the 495 problems or unlock cloud sandbox access.</p>
+            <p className="text-xs text-neutral-400">Jump right into the 464 coding problems or unlock cloud sandbox access.</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

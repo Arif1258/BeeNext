@@ -41,7 +41,11 @@ export async function POST(req: Request) {
       const [totalProblems, completedProblems] = await Promise.all([
         prisma.problem.count({ where: { isPublished: true } }),
         prisma.userProgress.count({
-          where: { userId: user.id, status: ProgressStatus.COMPLETED },
+          where: {
+            userId: user.id,
+            status: ProgressStatus.COMPLETED,
+            problem: { isPublished: true },
+          },
         }),
       ]);
 

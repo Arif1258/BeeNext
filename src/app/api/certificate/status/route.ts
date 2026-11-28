@@ -10,7 +10,7 @@ export async function GET() {
   try {
     const session = await getCurrentUser();
     const totalProblems =
-      (await prisma.problem.count({ where: { isPublished: true } })) || 495;
+      (await prisma.problem.count({ where: { isPublished: true } })) || 464;
 
     if (!session) {
       return NextResponse.json({
@@ -58,11 +58,12 @@ export async function GET() {
       });
     }
 
-    // Count user's completed problems
+    // Count user's completed published problems
     const completedProblems = await prisma.userProgress.count({
       where: {
         userId: user.id,
         status: ProgressStatus.COMPLETED,
+        problem: { isPublished: true },
       },
     });
 
@@ -72,7 +73,7 @@ export async function GET() {
         : 0;
 
     // Strict requirements:
-    // 1. >= 85% DSA sheet completed (for 495 problems, >= 421)
+    // 1. >= 85% DSA sheet completed (for 464 problems, >= 395)
     // 2. Active Plus membership (valid PLUS type and membershipExpiresAt > now)
     const is85Completed =
       totalProblems > 0 && completedProblems / totalProblems >= 0.85;
@@ -101,8 +102,8 @@ export async function GET() {
       user.certificateClaimedAt || existingCertOrder
     );
 
-    // Eligible only when BOTH conditions are satisfied
-    const isEligible = is85Completed && isActivePlus;
+    // Eligible when BOTH conditions are satisfied OR if already claimed/ordered
+    const isEligible = hasOrderedCertificate || (is85Completed && isActivePlus);
 
     return NextResponse.json({
       isLoggedIn: true,
@@ -166,11 +167,12 @@ export async function POST(req: Request) {
     }
 
     const totalProblems =
-      (await prisma.problem.count({ where: { isPublished: true } })) || 495;
+      (await prisma.problem.count({ where: { isPublished: true } })) || 464;
     const completedProblems = await prisma.userProgress.count({
       where: {
         userId: user.id,
         status: ProgressStatus.COMPLETED,
+        problem: { isPublished: true },
       },
     });
 

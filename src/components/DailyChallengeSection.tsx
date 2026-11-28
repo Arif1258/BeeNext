@@ -7,18 +7,6 @@ import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
 import { useAuth } from "@/context/AuthContext";
 import { DailyChallengeInfo, DailyProblemData } from "@/lib/dailyChallenge";
 
-// YouTube Icon
-const YouTubeIcon = ({ className = "h-3.5 w-3.5" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={`${className} text-red-600 flex-shrink-0`}
-    aria-hidden="true"
-  >
-    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-  </svg>
-);
-
 interface DailyChallengeSectionProps {
   initialProblem?: DailyProblemData | null;
   initialTodayDate?: string;
@@ -208,7 +196,7 @@ export default function DailyChallengeSection({
         </div>
       </div>
 
-      {/* Right: Retained Action Buttons (Code | Video | Brute | Optimal) */}
+      {/* Right: Retained Action Buttons (Code | Brute | Optimal) */}
       <div className="flex items-center space-x-2 sm:space-x-2.5 text-xs font-mono flex-shrink-0 self-end sm:self-center">
         {/* 1. Code Button */}
         <Link
@@ -223,31 +211,7 @@ export default function DailyChallengeSection({
 
         <span className="text-neutral-700 select-none">|</span>
 
-        {/* 2. Video Link (Striver) */}
-        {problem.youtubeUrl ? (
-          <a
-            href={problem.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:text-brand-red font-medium transition-colors inline-flex items-center gap-1.5"
-            title="Watch Striver's YouTube explanation video"
-          >
-            <YouTubeIcon />
-            <span>Video</span>
-          </a>
-        ) : (
-          <span
-            className="text-neutral-500 opacity-40 select-none inline-flex items-center gap-1.5 cursor-not-allowed font-medium"
-            title="No video available"
-          >
-            <YouTubeIcon className="h-3 w-3 opacity-40 grayscale" />
-            <span>Video</span>
-          </span>
-        )}
-
-        <span className="text-neutral-700 select-none">|</span>
-
-        {/* 3. Brute Force */}
+        {/* 2. Brute Force */}
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/brute-force`}

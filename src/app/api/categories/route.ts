@@ -12,7 +12,7 @@ export async function GET(req: Request) {
       orderBy: { order: "asc" },
       include: {
         _count: {
-          select: { problems: true },
+          select: { problems: { where: { isPublished: true } } },
         },
         ...(includeProblems
           ? {
