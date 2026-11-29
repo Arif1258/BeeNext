@@ -131,7 +131,7 @@ export default function CompanyPreparationClient() {
         title={item.title}
       >
         <MacFolderIcon isLocked={!isPlusMember} />
-        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-200 group-hover:text-white leading-tight line-clamp-2 max-w-[105px] text-center">
+        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-200 group-hover:text-white leading-tight line-clamp-3 max-w-[130px] text-center">
           {item.title}
         </span>
       </div>
@@ -195,8 +195,20 @@ export default function CompanyPreparationClient() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-              {section.items.map(renderMacFolder)}
+            <div className="space-y-4 sm:space-y-5 pt-1">
+              {/* Row 1: SP/DSE Assessment */}
+              {section.items[0] && (
+                <div className="flex items-start">
+                  {renderMacFolder(section.items[0])}
+                </div>
+              )}
+
+              {/* Row 2: SP/DSE Interview Experience 1 & SP/DSE Interview Experience 2 in the same line */}
+              {section.items.length > 1 && (
+                <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
+                  {section.items.slice(1).map(renderMacFolder)}
+                </div>
+              )}
             </div>
           </section>
         ))}

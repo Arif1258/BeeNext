@@ -75,6 +75,9 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
 
   // Company-wise Preparation
   "Infosys_SP_DSE_Assessment.pdf": "company/Infosys_SP_DSE_Assessment.pdf",
+  "Infosys_SP_DSE_Interview_Experience_1.pdf": "company/Infosys_SP_DSE_Interview_Experience_1.pdf",
+  "Infosys_SP_DSE_Interview_Experience_2.pdf": "company/Infosys_SP_DSE_Interview_Experience_2.pdf",
+  "Infosys_SP_DSE_Interview_Experience_3.pdf": "company/Infosys_SP_DSE_Interview_Experience_3.pdf",
 };
 
 /**
