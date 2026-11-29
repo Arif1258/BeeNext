@@ -560,6 +560,8 @@ export default function AdminDashboardPage() {
                   <div className="space-y-3">
                     {ordersList.slice(0, 4).map((ord) => {
                       const isPaid = ord.paymentStatus === "COMPLETED";
+                      const isFailed = ord.paymentStatus === "FAILED";
+                      const isRefunded = ord.paymentStatus === "REFUNDED";
                       return (
                         <div
                           key={ord.id}
@@ -574,10 +576,14 @@ export default function AdminDashboardPage() {
                                 className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
                                   isPaid
                                     ? "bg-emerald-500/20 text-emerald-400"
+                                    : isFailed
+                                    ? "bg-red-500/20 text-red-400"
+                                    : isRefunded
+                                    ? "bg-purple-500/20 text-purple-400"
                                     : "bg-amber-500/20 text-amber-400"
                                 }`}
                               >
-                                {isPaid ? "Paid" : ord.paymentStatus}
+                                {isPaid ? "Paid" : isFailed ? "Failed" : isRefunded ? "Refunded" : "Pending"}
                               </span>
                               <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-neutral-300 bg-neutral-900 border border-neutral-800">
                                 {ord.membershipPlan === "YEARLY" ? "Yearly" : "Monthly"}

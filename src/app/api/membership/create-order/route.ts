@@ -67,7 +67,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("Membership create-order error:", error);
     return NextResponse.json(
-      { error: "Failed to create membership order." },
+      { error: error instanceof Error ? error.message : "Failed to create membership order." },
       { status: 500 }
     );
   }

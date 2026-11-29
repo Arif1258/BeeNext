@@ -45,13 +45,6 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
   const isLifetimePlus = Boolean(user?.role === "ADMIN" || currentPlan === "LIFETIME_PLUS");
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [showSimModal, setShowSimModal] = useState(false);
-  const [pendingOrderData, setPendingOrderData] = useState<{
-    orderId: string;
-    membershipOrderId: string;
-    amount: number;
-    plan: PlanType;
-  } | null>(null);
 
   const calculateDaysLeft = () => {
     if (!user?.membershipExpiresAt) return null;
@@ -86,18 +79,8 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
       }
 
       const hasRazorpay = typeof window !== "undefined" && Boolean((window as unknown as { Razorpay?: unknown }).Razorpay);
-
-      if (data.isMock || !hasRazorpay) {
-        // Open mock simulation modal for local development & automated testing
-        setPendingOrderData({
-          orderId: data.orderId,
-          membershipOrderId: data.membershipOrderId,
-          amount: data.amount,
-          plan,
-        });
-        setShowSimModal(true);
-        setLoading(false);
-        return;
+      if (!hasRazorpay) {
+        throw new Error("Razorpay checkout is unavailable. Please reload the page and try again.");
       }
 
       // Live / Sandbox Razorpay Standard Modal
@@ -180,8 +163,6 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
       }
 
       await refreshUser();
-      setShowSimModal(false);
-      setPendingOrderData(null);
       setSuccessMessage(
         `🎉 Congratulations! Your BeeNext Plus ${plan === "MONTHLY" ? "Monthly" : "Yearly"
         } membership is now active!`
@@ -201,20 +182,6 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleSimulatePayment = async () => {
-    if (!pendingOrderData) return;
-    const simPaymentId = `pay_mock_${Date.now()}`;
-    const simSignature = `mock_sig_${Date.now()}_verified`;
-
-    await verifyPayment({
-      membershipOrderId: pendingOrderData.membershipOrderId,
-      razorpayOrderId: pendingOrderData.orderId,
-      razorpayPaymentId: simPaymentId,
-      razorpaySignature: simSignature,
-      plan: pendingOrderData.plan,
-    });
   };
 
   return (
@@ -750,65 +717,6 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
           </div>
         </div>
       </div>
-
-      {/* Test Mode Simulation Modal */}
-      {showSimModal && pendingOrderData && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse" />
-                <h3 className="text-base font-bold text-white font-mono">
-                  Razorpay Checkout Simulator
-                </h3>
-              </div>
-              <button
-                onClick={() => setShowSimModal(false)}
-                className="text-neutral-400 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-xs space-y-2 text-neutral-300">
-              <div className="flex justify-between">
-                <span className="text-neutral-400">Plan:</span>
-                <span className="font-bold text-white">{pendingOrderData.plan}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-400">Amount:</span>
-                <span className="font-bold text-white">₹{pendingOrderData.amount}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-400">Order ID:</span>
-                <span className="font-mono text-neutral-300">{pendingOrderData.orderId}</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              In test mode, clicking below verifies the payment cryptographically on the backend, creates a completed order, and activates your Plus membership.
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowSimModal(false)}
-                className="flex-1 py-2.5 rounded-xl border border-neutral-700 hover:bg-neutral-800 text-neutral-300 text-xs font-mono font-medium transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={handleSimulatePayment}
-                className="flex-1 py-2.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-all shadow-brand flex items-center justify-center gap-2"
-              >
-                {loading ? "Activating..." : "Simulate Success"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

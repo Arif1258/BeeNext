@@ -57,6 +57,7 @@ enum PurchaseStatus {
   PENDING
   COMPLETED
   FAILED
+  REFUNDED
 }
 
 enum ProgressStatus {

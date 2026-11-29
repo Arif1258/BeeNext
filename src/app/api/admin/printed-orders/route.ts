@@ -29,39 +29,53 @@ export async function GET() {
       },
     });
 
-    const formattedMembershipOrders = membershipOrders.map((m) => ({
-      id: m.id,
-      orderNumber: m.razorpayOrderId || `BN-MEM-${m.id.slice(-6).toUpperCase()}`,
-      customerName: m.user?.name || "Subscriber",
-      customerEmail: m.user?.email || "N/A",
-      membershipPlan: m.plan, // "YEARLY" | "MONTHLY"
-      productTitle: m.plan === "YEARLY" ? "BeeNext Plus (Yearly Plan)" : "BeeNext Plus (Monthly Plan)",
-      totalAmount: m.amount,
-      paymentStatus: (m.status === "COMPLETED" ? "COMPLETED" : m.status === "FAILED" ? "FAILED" : "PENDING") as "PENDING" | "COMPLETED" | "FAILED",
-      paymentMethod: m.razorpayPaymentId ? "Razorpay" : "Admin Granted",
-      razorpayOrderId: m.razorpayOrderId || null,
-      razorpayPaymentId: m.razorpayPaymentId || null,
-      isManualGrant: !m.razorpayPaymentId,
-      createdAt: m.createdAt.toISOString(),
-      user: m.user,
-    }));
+    const formattedMembershipOrders = membershipOrders.map((m) => {
+      let paymentStatus: "PENDING" | "COMPLETED" | "FAILED" | "REFUNDED" = "PENDING";
+      if (m.status === "COMPLETED") paymentStatus = "COMPLETED";
+      else if (m.status === "FAILED") paymentStatus = "FAILED";
+      else if (m.status === "REFUNDED") paymentStatus = "REFUNDED";
 
-    const formattedPrintedOrders = printedOrders.map((p) => ({
-      id: p.id,
-      orderNumber: p.orderNumber,
-      customerName: p.customerName,
-      customerEmail: p.customerEmail,
-      membershipPlan: "YEARLY",
-      productTitle: p.productTitle,
-      totalAmount: p.totalAmount,
-      paymentStatus: (p.paymentStatus === "COMPLETED" ? "COMPLETED" : p.paymentStatus === "FAILED" ? "FAILED" : "PENDING") as "PENDING" | "COMPLETED" | "FAILED",
-      paymentMethod: p.paymentMethod || "Razorpay",
-      razorpayOrderId: p.razorpayOrderId || null,
-      razorpayPaymentId: p.razorpayPaymentId || null,
-      isManualGrant: !p.razorpayPaymentId,
-      createdAt: p.createdAt.toISOString(),
-      user: p.user,
-    }));
+      return {
+        id: m.id,
+        orderNumber: m.razorpayOrderId || `BN-MEM-${m.id.slice(-6).toUpperCase()}`,
+        customerName: m.user?.name || "Subscriber",
+        customerEmail: m.user?.email || "N/A",
+        membershipPlan: m.plan, // "YEARLY" | "MONTHLY"
+        productTitle: m.plan === "YEARLY" ? "BeeNext Plus (Yearly Plan)" : "BeeNext Plus (Monthly Plan)",
+        totalAmount: m.amount,
+        paymentStatus,
+        paymentMethod: (m.razorpayOrderId || m.razorpayPaymentId) ? "Razorpay" : "Admin Granted",
+        razorpayOrderId: m.razorpayOrderId || null,
+        razorpayPaymentId: m.razorpayPaymentId || null,
+        isManualGrant: !m.razorpayOrderId && !m.razorpayPaymentId,
+        createdAt: m.createdAt.toISOString(),
+        user: m.user,
+      };
+    });
+
+    const formattedPrintedOrders = printedOrders.map((p) => {
+      let paymentStatus: "PENDING" | "COMPLETED" | "FAILED" | "REFUNDED" = "PENDING";
+      if (p.paymentStatus === "COMPLETED") paymentStatus = "COMPLETED";
+      else if (p.paymentStatus === "FAILED") paymentStatus = "FAILED";
+      else if (p.paymentStatus === "REFUNDED") paymentStatus = "REFUNDED";
+
+      return {
+        id: p.id,
+        orderNumber: p.orderNumber,
+        customerName: p.customerName,
+        customerEmail: p.customerEmail,
+        membershipPlan: "YEARLY",
+        productTitle: p.productTitle,
+        totalAmount: p.totalAmount,
+        paymentStatus,
+        paymentMethod: p.paymentMethod || "Razorpay",
+        razorpayOrderId: p.razorpayOrderId || null,
+        razorpayPaymentId: p.razorpayPaymentId || null,
+        isManualGrant: !p.razorpayOrderId && !p.razorpayPaymentId,
+        createdAt: p.createdAt.toISOString(),
+        user: p.user,
+      };
+    });
 
     const orders = [...formattedMembershipOrders, ...formattedPrintedOrders];
 

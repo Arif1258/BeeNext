@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { verifyRazorpaySignature } from "@/lib/razorpay";
+import { verifyRazorpaySignature, getRazorpayClient } from "@/lib/razorpay";
 import { calculateNewExpiry, PlanType } from "@/lib/membership";
 
 export async function POST(req: Request) {
@@ -69,10 +69,95 @@ export async function POST(req: Request) {
     if (!isValid) {
       await prisma.membershipOrder.update({
         where: { id: membershipOrder.id },
-        data: { status: "FAILED" },
+        data: { status: "FAILED", razorpayPaymentId, razorpaySignature },
       });
       return NextResponse.json(
         { error: "Invalid payment signature." },
+        { status: 400 }
+      );
+    }
+
+    // Ground-truth verification against live Razorpay API
+    const rzpClient = await getRazorpayClient();
+    if (!rzpClient) {
+      return NextResponse.json(
+        { error: "Payment gateway configuration is missing or inactive. Payment verification cannot proceed." },
+        { status: 500 }
+      );
+    }
+
+    try {
+      const payment = await rzpClient.payments.fetch(razorpayPaymentId);
+      const expectedPaise = Math.round(membershipOrder.amount * 100);
+      const actualAmount = Number(payment.amount);
+      const actualCurrency = payment.currency || "INR";
+      const actualOrderId = payment.order_id;
+      const actualStatus = payment.status;
+
+      // Fail if payment parameters don't match the order
+      if (
+        actualOrderId !== razorpayOrderId ||
+        actualAmount !== expectedPaise ||
+        actualCurrency !== (membershipOrder.currency || "INR")
+      ) {
+        console.error(
+          `Razorpay payment mismatch: order=${actualOrderId} vs ${razorpayOrderId}, status=${actualStatus}, amount=${actualAmount} vs ${expectedPaise}`
+        );
+        await prisma.membershipOrder.update({
+          where: { id: membershipOrder.id },
+          data: { status: "FAILED", razorpayPaymentId, razorpaySignature },
+        });
+        return NextResponse.json(
+          { error: "Payment verification failed: payment details mismatch." },
+          { status: 400 }
+        );
+      }
+
+      // Ensure pending or authorized payments are not incorrectly marked as failed
+      if (actualStatus === "authorized") {
+        try {
+          const captured = await rzpClient.payments.capture(
+            razorpayPaymentId,
+            expectedPaise,
+            actualCurrency
+          );
+          if (captured.status !== "captured") {
+            return NextResponse.json(
+              { error: "Payment is authorized and pending capture. Please wait a moment." },
+              { status: 202 }
+            );
+          }
+        } catch (capErr: any) {
+          console.warn("Payment capture pending:", capErr?.message || capErr);
+          return NextResponse.json(
+            { error: "Payment is authorized and being processed. Please refresh shortly." },
+            { status: 202 }
+          );
+        }
+      } else if (actualStatus === "created") {
+        return NextResponse.json(
+          { error: "Payment transaction is pending completion. Please complete the bank verification." },
+          { status: 202 }
+        );
+      } else if (actualStatus !== "captured") {
+        // Explicitly failed
+        await prisma.membershipOrder.update({
+          where: { id: membershipOrder.id },
+          data: { status: "FAILED", razorpayPaymentId, razorpaySignature },
+        });
+        return NextResponse.json(
+          { error: `Payment verification failed. Payment was not captured (status: ${actualStatus}).` },
+          { status: 400 }
+        );
+      }
+    } catch (rzpErr: any) {
+      console.error("Razorpay API fetch payment error:", rzpErr?.message || rzpErr);
+      await prisma.membershipOrder.update({
+        where: { id: membershipOrder.id },
+        data: { status: "FAILED", razorpayPaymentId, razorpaySignature },
+      });
+      return NextResponse.json(
+        { error: "Failed to verify genuine payment status with Razorpay API." },
         { status: 400 }
       );
     }
@@ -129,6 +214,19 @@ export async function POST(req: Request) {
           membershipPlan: true,
           membershipStartedAt: true,
           membershipExpiresAt: true,
+        },
+      }),
+      prisma.paymentTransaction.create({
+        data: {
+          razorpayPaymentId,
+          amount: membershipOrder.amount,
+          status: "captured_via_client_verify",
+          payload: {
+            membershipOrderId: membershipOrder.id,
+            orderId: razorpayOrderId,
+            plan: membershipOrder.plan,
+            verifiedAt: now.toISOString(),
+          },
         },
       }),
     ]);

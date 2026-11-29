@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import prisma from "@/lib/prisma";
 import { calculateNewExpiry, PlanType } from "@/lib/membership";
+import { getRazorpayKeys, getRazorpayClient } from "@/lib/razorpay";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,12 @@ export async function POST(req: Request) {
     const rawBody = await req.text();
     const signature = req.headers.get("x-razorpay-signature");
 
-    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || "beenext_webhook_secret_xyz";
+    const { webhookSecret, keyId } = getRazorpayKeys();
+    const isRealKey = Boolean(
+      keyId &&
+      !keyId.includes("your_key_id") &&
+      !keyId.includes("rzp_test_beenext12345")
+    );
 
     if (!signature) {
       return NextResponse.json({ error: "Missing webhook signature" }, { status: 400 });
@@ -21,7 +27,11 @@ export async function POST(req: Request) {
       .update(rawBody)
       .digest("hex");
 
-    if (expectedSignature !== signature && !signature.startsWith("mock_webhook_")) {
+    const isValidSignature =
+      expectedSignature === signature ||
+      (!isRealKey && signature.startsWith("mock_webhook_"));
+
+    if (!isValidSignature) {
       return NextResponse.json({ error: "Invalid webhook signature" }, { status: 400 });
     }
 
@@ -34,6 +44,25 @@ export async function POST(req: Request) {
       const paymentId = paymentEntity?.id;
 
       if (orderId) {
+        // Double-check with live Razorpay API if client available
+        let isVerifiedCaptured = true;
+        const rzpClient = await getRazorpayClient();
+        if (rzpClient && paymentId) {
+          try {
+            const fetchedPayment = await rzpClient.payments.fetch(paymentId);
+            if (fetchedPayment.status !== "captured") {
+              console.warn(`Webhook received captured event, but Razorpay payment status is: ${fetchedPayment.status}`);
+              isVerifiedCaptured = false;
+            }
+          } catch (fetchErr: any) {
+            console.error("Webhook Razorpay fetch payment warning:", fetchErr?.message || fetchErr);
+          }
+        }
+
+        if (!isVerifiedCaptured) {
+          return NextResponse.json({ error: "Payment not verified as captured" }, { status: 400 });
+        }
+
         // 1. Check & update PrintedOrder
         const printedOrder = await prisma.printedOrder.findFirst({
           where: { razorpayOrderId: orderId },
@@ -71,7 +100,7 @@ export async function POST(req: Request) {
               await prisma.certificateOrder.create({
                 data: {
                   userId: printedOrder.userId,
-                  certificateUserKey: printedOrder.userId, // Database UNIQUE constraint
+                  certificateUserKey: printedOrder.userId,
                   printedOrderId: printedOrder.id,
                   orderNumber: printedOrder.orderNumber,
                   customerName: printedOrder.customerName,
@@ -190,22 +219,42 @@ export async function POST(req: Request) {
                 membershipExpiresAt: newExpiresAt,
               },
             }),
+            prisma.paymentTransaction.create({
+              data: {
+                razorpayPaymentId: paymentId || "wh_" + Date.now(),
+                amount: membershipOrder.amount,
+                status: "captured_via_webhook",
+                payload: event,
+              },
+            }),
           ]);
         }
       }
     } else if (eventType === "payment.failed") {
       const paymentEntity = event.payload?.payment?.entity;
       const orderId = paymentEntity?.order_id || event.payload?.order?.entity?.id;
+      const paymentId = paymentEntity?.id;
 
       if (orderId) {
         const printedOrder = await prisma.printedOrder.findFirst({
           where: { razorpayOrderId: orderId },
         });
         if (printedOrder && printedOrder.paymentStatus === "PENDING") {
-          await prisma.printedOrder.update({
-            where: { id: printedOrder.id },
-            data: { paymentStatus: "FAILED" },
-          });
+          await prisma.$transaction([
+            prisma.printedOrder.update({
+              where: { id: printedOrder.id },
+              data: { paymentStatus: "FAILED" },
+            }),
+            prisma.paymentTransaction.create({
+              data: {
+                printedOrderId: printedOrder.id,
+                razorpayPaymentId: paymentId || "fail_" + Date.now(),
+                amount: printedOrder.totalAmount,
+                status: "failed_via_webhook",
+                payload: event,
+              },
+            }),
+          ]);
         }
 
         const purchase = await prisma.purchase.findFirst({
@@ -222,10 +271,106 @@ export async function POST(req: Request) {
           where: { razorpayOrderId: orderId },
         });
         if (membershipOrder && membershipOrder.status === "PENDING") {
-          await prisma.membershipOrder.update({
-            where: { id: membershipOrder.id },
-            data: { status: "FAILED" },
+          await prisma.$transaction([
+            prisma.membershipOrder.update({
+              where: { id: membershipOrder.id },
+              data: {
+                status: "FAILED",
+                razorpayPaymentId: paymentId || membershipOrder.razorpayPaymentId,
+              },
+            }),
+            prisma.paymentTransaction.create({
+              data: {
+                razorpayPaymentId: paymentId || "fail_" + Date.now(),
+                amount: membershipOrder.amount,
+                status: "failed_via_webhook",
+                payload: event,
+              },
+            }),
+          ]);
+        }
+      }
+    } else if (eventType === "payment.refunded" || eventType === "refund.processed") {
+      const paymentEntity = event.payload?.payment?.entity;
+      const refundEntity = event.payload?.refund?.entity;
+      const paymentId = paymentEntity?.id || refundEntity?.payment_id;
+      const orderId = paymentEntity?.order_id;
+
+      if (paymentId || orderId) {
+        // Handle refunded MembershipOrder
+        const membershipOrder = await prisma.membershipOrder.findFirst({
+          where: {
+            OR: [
+              paymentId ? { razorpayPaymentId: paymentId } : {},
+              orderId ? { razorpayOrderId: orderId } : {},
+            ],
+          },
+        });
+
+        if (membershipOrder && membershipOrder.status !== "REFUNDED") {
+          const userOtherActiveOrders = await prisma.membershipOrder.count({
+            where: {
+              userId: membershipOrder.userId,
+              id: { not: membershipOrder.id },
+              status: "COMPLETED",
+            },
           });
+
+          await prisma.$transaction([
+            prisma.membershipOrder.update({
+              where: { id: membershipOrder.id },
+              data: { status: "REFUNDED" },
+            }),
+            ...(userOtherActiveOrders === 0
+              ? [
+                  prisma.user.update({
+                    where: { id: membershipOrder.userId },
+                    data: {
+                      membershipType: "NORMAL",
+                      membershipPlan: null,
+                      membershipStartedAt: null,
+                      membershipExpiresAt: null,
+                    },
+                  }),
+                ]
+              : []),
+            prisma.paymentTransaction.create({
+              data: {
+                razorpayPaymentId: paymentId || "rfnd_" + Date.now(),
+                amount: -(membershipOrder.amount),
+                status: "refunded_via_webhook",
+                payload: event,
+              },
+            }),
+          ]);
+        }
+
+        // Handle refunded PrintedOrder
+        const printedOrder = await prisma.printedOrder.findFirst({
+          where: {
+            OR: [
+              paymentId ? { razorpayPaymentId: paymentId } : {},
+              orderId ? { razorpayOrderId: orderId } : {},
+            ],
+          },
+        });
+
+        if (printedOrder && printedOrder.paymentStatus !== "REFUNDED") {
+          await prisma.$transaction([
+            prisma.printedOrder.update({
+              where: { id: printedOrder.id },
+              data: { paymentStatus: "REFUNDED" },
+            }),
+            prisma.paymentTransaction.create({
+              data: {
+                printedOrderId: printedOrder.id,
+                razorpayPaymentId: paymentId || "rfnd_" + Date.now(),
+                amount: -(printedOrder.totalAmount),
+                status: "refunded_via_webhook",
+                payload: event,
+              },
+            }),
+          ]);
         }
       }
     }

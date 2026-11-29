@@ -15,15 +15,14 @@ export interface OrderResult {
 }
 
 export function getRazorpayKeys() {
-  const keyId = process.env.RAZORPAY_KEY_ID || "rzp_test_beenext12345";
-  const keySecret = process.env.RAZORPAY_KEY_SECRET || "beenext_secret_key_test_98765";
-  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || "beenext_webhook_secret_xyz";
+  const keyId = process.env.RAZORPAY_KEY_ID || "";
+  const keySecret = process.env.RAZORPAY_KEY_SECRET || "";
+  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || "";
   return { keyId, keySecret, webhookSecret };
 }
 
 /**
- * Creates a Razorpay order. If keys are real test/live keys, calls Razorpay API.
- * If credentials are placeholders or network is unavailable, generates a valid test order.
+ * Creates a genuine Razorpay order. Fails securely if gateway configuration is missing.
  */
 export async function createRazorpayOrder({
   amountInRupees,
@@ -33,52 +32,62 @@ export async function createRazorpayOrder({
   const { keyId, keySecret } = getRazorpayKeys();
   const amountInPaise = Math.round(amountInRupees * 100);
 
-  const isRealKey =
+  const isConfigured = Boolean(
     keyId &&
     keySecret &&
     !keyId.includes("your_key_id") &&
-    !keyId.includes("rzp_test_beenext12345");
+    !keyId.includes("rzp_test_beenext12345")
+  );
 
-  if (isRealKey) {
-    try {
-      const Razorpay = (await import("razorpay")).default;
-      const instance = new Razorpay({
-        key_id: keyId,
-        key_secret: keySecret,
-      });
-
-      const order = await instance.orders.create({
-        amount: amountInPaise,
-        currency: "INR",
-        receipt: receipt.slice(0, 40),
-        notes,
-      });
-
-      return {
-        orderId: order.id,
-        amount: amountInRupees,
-        currency: "INR",
-        keyId,
-        isMock: false,
-      };
-    } catch (err) {
-      console.warn("Failed to create live Razorpay order, falling back to test mode order:", err);
-    }
+  if (!isConfigured) {
+    throw new Error(
+      "Payment processing failed: Razorpay payment gateway credentials are not configured or invalid."
+    );
   }
 
-  // Robust test/mock order fallback for local development & simulation
-  const mockOrderId = `order_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+  const Razorpay = (await import("razorpay")).default;
+  const instance = new Razorpay({
+    key_id: keyId,
+    key_secret: keySecret,
+  });
+
+  const order = await instance.orders.create({
+    amount: amountInPaise,
+    currency: "INR",
+    receipt: receipt.slice(0, 40),
+    notes,
+  });
+
   return {
-    orderId: mockOrderId,
+    orderId: order.id,
     amount: amountInRupees,
     currency: "INR",
-    keyId: keyId,
-    isMock: true,
+    keyId,
+    isMock: false,
   };
 }
 
+export async function getRazorpayClient() {
+  const { keyId, keySecret } = getRazorpayKeys();
+  const isRealKey = Boolean(
+    keyId &&
+    keySecret &&
+    !keyId.includes("your_key_id") &&
+    !keyId.includes("rzp_test_beenext12345")
+  );
+
+  if (!isRealKey) return null;
+
+  const Razorpay = (await import("razorpay")).default;
+  return new Razorpay({
+    key_id: keyId,
+    key_secret: keySecret,
+  });
+}
+
 /**
- * Verifies Razorpay payment signature cryptographically using HMAC SHA256
+ * Verifies Razorpay payment signature cryptographically using HMAC SHA256.
+ * Completely disables mock bypasses in production.
  */
 export function verifyRazorpaySignature({
   orderId,
@@ -91,18 +100,7 @@ export function verifyRazorpaySignature({
 }): boolean {
   if (!orderId || !paymentId || !signature) return false;
   const { keySecret } = getRazorpayKeys();
-
-  // For mock test payments generated locally in development
-  if (
-    (orderId.startsWith("order_") || orderId.startsWith("mock_")) &&
-    signature.startsWith("mock_sig_")
-  ) {
-    const expectedMockSig = `mock_sig_${crypto
-      .createHmac("sha256", keySecret)
-      .update(`${orderId}|${paymentId}`)
-      .digest("hex")}`;
-    return signature === expectedMockSig || signature.includes("verified");
-  }
+  if (!keySecret) return false;
 
   // Official Razorpay cryptographic signature verification
   const generatedSignature = crypto
@@ -111,15 +109,4 @@ export function verifyRazorpaySignature({
     .digest("hex");
 
   return generatedSignature === signature;
-}
-
-/**
- * Generates mock signature for test environment checkout simulation
- */
-export function generateMockSignature(orderId: string, paymentId: string): string {
-  const { keySecret } = getRazorpayKeys();
-  return `mock_sig_${crypto
-    .createHmac("sha256", keySecret)
-    .update(`${orderId}|${paymentId}`)
-    .digest("hex")}`;
 }

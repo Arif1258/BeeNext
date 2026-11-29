@@ -87,27 +87,53 @@ export async function GET() {
         },
       }),
 
-      // Total Membership Revenue
+      // Total Membership Revenue (excludes test/mock simulated payments)
       prisma.membershipOrder.aggregate({
-        where: { status: "COMPLETED" },
+        where: {
+          status: "COMPLETED",
+          NOT: [
+            { razorpayPaymentId: { contains: "test" } },
+            { razorpayPaymentId: { contains: "mock" } },
+          ],
+        },
         _sum: { amount: true },
       }),
 
       // Monthly Membership Revenue
       prisma.membershipOrder.aggregate({
-        where: { status: "COMPLETED", plan: "MONTHLY" },
+        where: {
+          status: "COMPLETED",
+          plan: "MONTHLY",
+          NOT: [
+            { razorpayPaymentId: { contains: "test" } },
+            { razorpayPaymentId: { contains: "mock" } },
+          ],
+        },
         _sum: { amount: true },
       }),
 
       // Yearly Membership Revenue
       prisma.membershipOrder.aggregate({
-        where: { status: "COMPLETED", plan: "YEARLY" },
+        where: {
+          status: "COMPLETED",
+          plan: "YEARLY",
+          NOT: [
+            { razorpayPaymentId: { contains: "test" } },
+            { razorpayPaymentId: { contains: "mock" } },
+          ],
+        },
         _sum: { amount: true },
       }),
 
       // Recent Membership Transactions
       prisma.membershipOrder.findMany({
-        where: { status: "COMPLETED" },
+        where: {
+          status: "COMPLETED",
+          NOT: [
+            { razorpayPaymentId: { contains: "test" } },
+            { razorpayPaymentId: { contains: "mock" } },
+          ],
+        },
         take: 8,
         orderBy: { createdAt: "desc" },
         include: {
