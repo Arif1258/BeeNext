@@ -21,10 +21,22 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
     description: "Infosys campus and off-campus recruitment rounds.",
     items: [
       {
-        id: "infosys-sp-dse-assessment",
-        title: "SP/DSE Assessment",
+        id: "infosys-sp-dse-assessment-1",
+        title: "SP/DSE Assessment 1",
         description: "Specialist Programmer and Digital Specialist Engineer assessment patterns and coding tracks.",
         pdfFile: "Infosys_SP_DSE_Assessment.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-2",
+        title: "SP/DSE Assessment 2",
+        description: "Coding assessment questions on subarray differences, subset score maximization, and subsequence DP.",
+        pdfFile: "Infosys_SP_DSE_Assessment_2.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-3",
+        title: "SP/DSE Assessment 3",
+        description: "Coding assessment questions on range LCM divisors, tree string matching, sequence profits, and binary path matching.",
+        pdfFile: "Infosys_SP_DSE_Assessment_3.pdf",
       },
       {
         id: "infosys-sp-dse-interview-1",
@@ -43,6 +55,18 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         title: "SP/DSE Interview Experience 3",
         description: "Wingspan live coding, DSA, DBMS & SQL, and JavaScript & React questions from Infosys SP/DSE interview.",
         pdfFile: "Infosys_SP_DSE_Interview_Experience_3.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-4",
+        title: "SP/DSE Interview Experience 4",
+        description: "Wingspan live coding, DSA, React & REST theory, and SQL salary queries from Infosys SP/DSE interview.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_4.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-5",
+        title: "SP/DSE Interview Experience 5",
+        description: "Wingspan live coding, DSA, SQL analytics, Cloud, AI, and JavaScript concurrency from Infosys SP/DSE interview.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_5.pdf",
       },
     ],
   },

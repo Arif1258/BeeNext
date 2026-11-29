@@ -196,17 +196,17 @@ export default function CompanyPreparationClient() {
             </div>
 
             <div className="space-y-4 sm:space-y-5 pt-1">
-              {/* Row 1: SP/DSE Assessment */}
-              {section.items[0] && (
-                <div className="flex items-start">
-                  {renderMacFolder(section.items[0])}
+              {/* Row 1: SP/DSE Assessment 1, 2 & 3 in the same row */}
+              {section.items.length > 0 && (
+                <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
+                  {section.items.slice(0, 3).map(renderMacFolder)}
                 </div>
               )}
 
-              {/* Row 2: SP/DSE Interview Experience 1 & SP/DSE Interview Experience 2 in the same line */}
-              {section.items.length > 1 && (
+              {/* Row 2: SP/DSE Interview Experiences 1, 2, 3, 4 & 5 in the same row */}
+              {section.items.length > 3 && (
                 <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
-                  {section.items.slice(1).map(renderMacFolder)}
+                  {section.items.slice(3).map(renderMacFolder)}
                 </div>
               )}
             </div>
