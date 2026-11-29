@@ -295,7 +295,7 @@ export default function TopicsClient({
               Sheet Details
             </h2>
             <p className="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed">
-              A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with handwritten notes, optimal solutions, and an interactive coding playground.
+              A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
             </p>
             {/* Compact User Statistics (Single horizontal line with pulsing green indicator) */}
             <div
