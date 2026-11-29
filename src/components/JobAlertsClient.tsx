@@ -250,47 +250,49 @@ export default function JobAlertsClient() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="flex flex-col gap-3 sm:gap-3.5">
             {filteredJobs.map((job) => {
               const isApplying = applyingJobId === job.id;
 
               return (
                 <div
                   key={job.id}
-                  className="rounded-xl border border-brand-border bg-brand-card/90 hover:border-neutral-700 transition p-3.5 sm:p-4 flex flex-col justify-between gap-3 shadow-sm group"
+                  className="w-full rounded-xl border border-brand-border bg-brand-card/90 hover:border-neutral-700 transition p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm group"
                 >
-                  {/* Job Details (Company Name, Position, Location, Batch) */}
-                  <div className="space-y-1.5">
-                    {/* 1. Company Name */}
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-red block truncate">
+                  {/* Job Details: Company Name, Position, Location & Eligible Batch */}
+                  <div className="space-y-1 sm:space-y-1.5 min-w-0 flex-1">
+                    {/* 1. Company Name in larger, bold font */}
+                    <h2 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight leading-snug truncate group-hover:text-brand-red transition-colors">
                       {job.companyName}
-                    </span>
+                    </h2>
 
-                    {/* 2. Job Position */}
-                    <h3 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug truncate group-hover:text-brand-red transition-colors">
+                    {/* 2. Job Position below company name */}
+                    <div className="text-xs sm:text-sm font-semibold text-neutral-300 truncate">
                       {job.role}
-                    </h3>
+                    </div>
 
-                    {/* 3. Location & 4. Eligible Batch */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-neutral-300 pt-1">
-                      <span className="flex items-center gap-1.5 truncate">
+                    {/* 3. Location & Eligible Batch neatly arranged with icons */}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-mono text-neutral-400 pt-1">
+                      <span className="inline-flex items-center gap-1.5 text-neutral-300">
                         <MapPin className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span className="truncate">{job.location}</span>
+                        <span>{job.location}</span>
                       </span>
-                      <span className="flex items-center gap-1.5 truncate">
+                      <span className="inline-flex items-center gap-1.5 text-neutral-300">
                         <GraduationCap className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span className="truncate">Batch: {job.batches}</span>
+                        <span>
+                          Batch: <strong className="text-white font-medium">{job.batches}</strong>
+                        </span>
                       </span>
                     </div>
                   </div>
 
-                  {/* 5. Apply Now Button (Green) */}
-                  <div className="pt-2 border-t border-brand-border/60 flex items-center justify-end">
+                  {/* Apply Now Button: Deep green (#15803D), white text, aligned to right on desktop */}
+                  <div className="flex items-center justify-end sm:shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-brand-border/40">
                     <button
                       type="button"
                       onClick={() => handleApplyClick(job)}
                       disabled={isApplying}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#22C55E] hover:bg-emerald-600 active:scale-95 text-white text-xs font-bold font-mono tracking-wider uppercase transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] active:scale-95 text-white text-xs font-bold font-mono tracking-wider uppercase transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {isApplying ? (
                         <>
