@@ -72,6 +72,9 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
 
   // System Design
   "System_Design.pdf": "System_Design/System_Design.pdf",
+
+  // Company-wise Preparation
+  "Infosys_SP_DSE_Assessment.pdf": "company/Infosys_SP_DSE_Assessment.pdf",
 };
 
 /**

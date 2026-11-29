@@ -369,7 +369,7 @@ export default function CompanyPreparationClient() {
               <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>TCS &amp; Infosys Technical Tracks</span>
+                  <span>Infosys SP/DSE Technical Tracks</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
