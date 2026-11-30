@@ -179,7 +179,7 @@ export default function CompanyPreparationClient() {
             )}
           </div>
           <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-            Curated company-specific interview preparation, technical tracks, and question patterns. Plus members can access all company modules.
+            Prepare with real questions asked in company assessments and interviews. Plus members get access to all company modules.
           </p>
         </div>
 
