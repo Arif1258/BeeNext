@@ -39,6 +39,36 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         pdfFile: "Infosys_SP_DSE_Assessment_3.pdf",
       },
       {
+        id: "infosys-sp-dse-assessment-4",
+        title: "SP/DSE Assessment 4",
+        description: "Coding assessment questions on chair stacking, advertising slot optimization, songbird duet DP, and lily pad frog games.",
+        pdfFile: "Infosys_SP_DSE_Assessment_4.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-5",
+        title: "SP/DSE Assessment 5",
+        description: "Coding assessment questions on nurse shift rotation, strip cutting budget, maximum free coffees, and monomino grid tiling.",
+        pdfFile: "Infosys_SP_DSE_Assessment_5.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-6",
+        title: "SP/DSE Assessment 6",
+        description: "Coding assessment questions on hanging clothes on a rope, hallway tiling, hedge trimming, and minimum cost snowplow path.",
+        pdfFile: "Infosys_SP_DSE_Assessment_6.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-7",
+        title: "SP/DSE Assessment 7",
+        description: "Coding assessment questions on pastry buying rush, reactor strain stabilization, cake packing, and song partitioning.",
+        pdfFile: "Infosys_SP_DSE_Assessment_7.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-8",
+        title: "SP/DSE Assessment 8",
+        description: "Coding assessment questions on serving coffee in a circular queue, student wait time, freelancer rest days, and secure locker codes.",
+        pdfFile: "Infosys_SP_DSE_Assessment_8.pdf",
+      },
+      {
         id: "infosys-sp-dse-interview-1",
         title: "SP/DSE Interview Experience 1",
         description: "Live coding, DSA, SQL, Project, OOP, and System Design questions from Infosys SP/DSE interview.",
