@@ -144,7 +144,7 @@ export default function CompanyPreparationClient() {
         {/* Top Security & Copyright Warning Banner (yellow theme matching Notes) */}
         <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/80 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-yellow-400 shadow-sm">
           <p className="leading-relaxed md:whitespace-nowrap">
-            ⚠ Copying, downloading, or taking screenshots of any notes may result in account suspension and permanent access restriction from BeeNext.
+            ⚠ Sharing notes with others may result in account suspension and permanent access restriction from BeeNext.
           </p>
         </div>
 
