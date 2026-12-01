@@ -98,6 +98,12 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         description: "Wingspan live coding, DSA, SQL analytics, Cloud, AI, and JavaScript concurrency from Infosys SP/DSE interview.",
         pdfFile: "Infosys_SP_DSE_Interview_Experience_5.pdf",
       },
+      {
+        id: "infosys-sp-dse-interview-6",
+        title: "SP/DSE Interview Experience 6",
+        description: "DSA round, SQL analytics, Core Java, DBMS, Computer Fundamentals, Generative AI, and Project Discussion.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_6.pdf",
+      },
     ],
   },
 ];

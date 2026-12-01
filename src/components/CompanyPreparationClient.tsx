@@ -203,7 +203,7 @@ export default function CompanyPreparationClient() {
                 </div>
               )}
 
-              {/* Row 2: SP/DSE Interview Experiences 1, 2, 3, 4 & 5 in the same row */}
+              {/* Row 2: SP/DSE Interview Experiences 1, 2, 3, 4, 5 & 6 in the same row */}
               {section.items.length > 8 && (
                 <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
                   {section.items.slice(8).map(renderMacFolder)}

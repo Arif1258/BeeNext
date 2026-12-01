@@ -87,6 +87,7 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "Infosys_SP_DSE_Interview_Experience_3.pdf": "company/Infosys_SP_DSE_Interview_Experience_3.pdf",
   "Infosys_SP_DSE_Interview_Experience_4.pdf": "company/Infosys_SP_DSE_Interview_Experience_4.pdf",
   "Infosys_SP_DSE_Interview_Experience_5.pdf": "company/Infosys_SP_DSE_Interview_Experience_5.pdf",
+  "Infosys_SP_DSE_Interview_Experience_6.pdf": "company/Infosys_SP_DSE_Interview_Experience_6.pdf",
 };
 
 /**
