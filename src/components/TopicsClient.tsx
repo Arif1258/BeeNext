@@ -287,10 +287,7 @@ export default function TopicsClient({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4 sm:pb-5">
           {/* Left: DSA Sheet Title, Description & Inline Statistics */}
           <div className="space-y-1.5 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-neutral-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
-              <span>Structured DSA Curriculum</span>
-            </div>
+
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
               BEE<span className="text-brand-red">NEXT</span> – HERO TO INFINITY DSA SHEET
             </h1>
