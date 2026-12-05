@@ -22,11 +22,19 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-const NORMAL_ACCOUNT_FEATURES = [
+const NORMAL_INCLUDED_FEATURES = [
   "Access to all 464 DSA Sheet Coding Problems",
-  "Interactive Monaco Code Editor in 4 Languages",
+  "Interactive Monaco Code Editor (4 Languages)",
   "1 Free Run & 1 Free Submit Daily on Daily Challenge",
-  "Personal Progress Tracking & Problem Status",
+  "Personal Progress Tracking & Activity Heatmap",
+  "Browse Verified Job Alerts & Openings",
+];
+
+const NORMAL_UNAVAILABLE_FEATURES = [
+  "Unrestricted Cloud Execution & Submissions",
+  "Brute Force & Optimal Written Solutions",
+  "Protected PDF Study Notes & Company Prep",
+  "Job Alert Application Links & Certificate",
 ];
 
 interface MembershipClientProps {
@@ -186,19 +194,21 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
   };
 
   return (
-    <div className="min-h-screen bg-brand-black text-white py-12 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-6xl space-y-12">
+    <div className="min-h-screen bg-brand-black text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-10">
         {/* Active Plus Status Alert */}
         {(isPlusMember || isLifetimePlus) && (
-          <div className="rounded-2xl border border-brand-red/50 bg-brand-red/10 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="rounded-2xl border border-brand-red/40 bg-brand-red/[0.07] px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
               <div className="h-10 w-10 rounded-xl bg-brand-red text-white flex items-center justify-center shrink-0">
                 <Sparkles className="h-5 w-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-base">Active Plus Membership</span>
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-brand-red text-white">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-bold text-white text-sm sm:text-base">
+                    Active Plus Membership
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-brand-red text-white">
                     {isLifetimePlus ? "Lifetime Plus" : (user?.membershipPlan || "ACTIVE")}
                   </span>
                 </div>
@@ -225,13 +235,14 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
                 </p>
               </div>
             </div>
+
             {isLifetimePlus ? (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold shrink-0">
                 <Check className="h-4 w-4" />
                 <span>Complimentary Lifetime Access</span>
               </div>
             ) : (
-              <div className="text-xs text-neutral-400 font-mono">
+              <div className="text-xs text-neutral-400 font-mono shrink-0">
                 Renewing now extends your expiration date automatically.
               </div>
             )}
@@ -239,22 +250,25 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
         )}
 
         {/* Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Choose Your <span className="text-brand-red">BEENEXT</span> Plan
-          </h1>
-          <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
-            Access problems and videos for free. Upgrade to BeeNext Plus and unlock your full learning potential.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Choose Your <span className="text-brand-red">BEENEXT</span> Plan
+            </h1>
+            <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+              Browse all 464 DSA problems and Job Alerts for free. Upgrade to BeeNext Plus to unlock unrestricted execution, code solutions, study notes, company prep, and official job apply links.
+            </p>
+          </div>
         </div>
 
         {/* Success Alert */}
         {successMessage && (
-          <div className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 p-4 text-emerald-300 text-sm flex items-center justify-between">
+          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-300 text-sm flex items-center justify-between gap-3">
             <span>{successMessage}</span>
             <button
+              type="button"
               onClick={() => setSuccessMessage(null)}
-              className="text-neutral-400 hover:text-white text-xs underline font-mono"
+              className="text-neutral-400 hover:text-white text-xs underline font-mono shrink-0"
             >
               Dismiss
             </button>
@@ -269,434 +283,467 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
           </div>
         )}
 
-        {/* Plan Boxes Container */}
-        <div className="space-y-6 sm:space-y-8 max-w-4xl mx-auto">
-          {/* Lifetime Plus Plan Box (For Administrator Account) */}
-          {isLifetimePlus && (
-            <div className="rounded-2xl border-2 border-green-500 bg-brand-card p-6 sm:p-8 transition-all relative overflow-hidden ring-2 ring-green-500/30 shadow-lg">
-              <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl shadow">
-                Administrator Privileges • Lifetime Access
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
-                <div>
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h3 className="text-xl font-bold text-white">Lifetime Plus</h3>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-green-500 text-neutral-950 shadow-sm">
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
-                      CURRENT PLAN
-                    </span>
-                  </div>
-                  <p className="text-xs text-neutral-400 font-mono">Complimentary Lifetime Access — All Features Unlocked</p>
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">Lifetime</span>
-                  <span className="text-neutral-400 text-sm font-mono">/ no expiration</span>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-brand-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Access to all 464 DSA Sheet Coding Problems</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Interactive Monaco Coding Playground with Cloud Execution</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Hidden Test Cases &amp; Official Submission Verdicts</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Full Access to Brute Force &amp; Optimal Solutions</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Full Access to all 5 groups of Premium PDF Notes &amp; Company Prep</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Permanent Lifetime Validity (No renewal or expiration required)</span>
-                </div>
-              </div>
-
-              <div className="pt-5 mt-4 border-t border-brand-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-400 font-mono">
-                <div className="flex items-center gap-2 text-emerald-400">
-                  <Shield className="h-4 w-4 shrink-0" />
-                  <span>Your administrator account is permanently authorized for all Plus capabilities.</span>
-                </div>
-                <div>
-                  Validity: <strong className="text-white">Lifetime</strong>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* First Box: Normal Account (First row, full width, yellow outline) */}
-          <div className="rounded-2xl border-2 border-yellow-500 bg-brand-card p-6 sm:p-8 transition-all">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
+        {/* Lifetime Plus Banner Card (For Administrator Account) */}
+        {isLifetimePlus && (
+          <div className="rounded-2xl border border-emerald-500/40 bg-brand-card/90 p-6 sm:p-7 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h3 className="text-xl font-bold text-white">Normal Account</h3>
+                  <h2 className="text-xl font-bold text-white">Lifetime Plus</h2>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
+                    <Check className="h-3 w-3 stroke-[3]" />
+                    <span>Current Plan</span>
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-400 font-mono mt-1">
+                  Administrator Privileges &bull; Complimentary Lifetime Access
+                </p>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl sm:text-3xl font-extrabold text-white">Lifetime</span>
+                <span className="text-neutral-400 text-xs font-mono">/ no expiration</span>
+              </div>
+            </div>
+
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-neutral-200">
+              <div className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>All 464 DSA Problems &amp; Solutions</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Unlimited Playground Runs &amp; Submits</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>All Study Notes &amp; Company Prep</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Direct Job Alert Application Links</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>DSA Completion Certificate Access</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Permanent Non-Expiring Access</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Three Aligned Plans Grid: Normal, Monthly Plus, Yearly Plus */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+          {/* Card 1: Normal Account */}
+          <div
+            className={`rounded-2xl border bg-brand-card/75 p-6 flex flex-col justify-between transition-all duration-150 ${
+              currentPlan === "NORMAL"
+                ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                : "border-white/[0.08] hover:border-white/[0.16]"
+            }`}
+          >
+            <div className="space-y-5">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-bold text-white">Normal Account</h2>
                   {currentPlan === "NORMAL" && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-yellow-400 text-black shadow-sm">
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
-                      CURRENT PLAN
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-white/[0.1] border border-white/[0.2] text-white">
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                      <span>Current Plan</span>
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-neutral-400 font-mono">Standard Free Access</p>
               </div>
-              <div className="flex items-baseline gap-1">
+
+              <div className="flex items-baseline gap-1.5 pb-4 border-b border-white/[0.07]">
                 <span className="text-3xl sm:text-4xl font-extrabold text-white">₹0</span>
-                <span className="text-neutral-400 text-sm font-mono">/ free forever</span>
+                <span className="text-neutral-400 text-xs font-mono">/ free forever</span>
+              </div>
+
+              <div className="space-y-2.5">
+                {NORMAL_INCLUDED_FEATURES.map((feature, i) => (
+                  <div key={`inc-${i}`} className="flex items-start gap-2.5 text-xs text-neutral-200">
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+                {NORMAL_UNAVAILABLE_FEATURES.map((feature, i) => (
+                  <div key={`exc-${i}`} className="flex items-start gap-2.5 text-xs text-neutral-500">
+                    <X className="h-4 w-4 text-neutral-600 shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-brand-border/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {NORMAL_ACCOUNT_FEATURES.map((feature, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-300">
-                  <Check className="h-4 w-4 text-yellow-400 shrink-0 mt-0.5" />
-                  <span>{feature}</span>
-                </div>
-              ))}
+            <div className="pt-6 mt-6 border-t border-white/[0.06]">
+              <div className="w-full py-2.5 px-4 rounded-xl border border-white/[0.08] bg-neutral-950/70 text-neutral-400 font-mono font-medium text-xs text-center select-none">
+                {currentPlan === "NORMAL"
+                  ? "Your Current Plan"
+                  : isPlusMember
+                  ? "Base Free Tier"
+                  : "Free for All Accounts"}
+              </div>
             </div>
           </div>
 
-          {/* Second & Third Boxes: Monthly Plus & Yearly Plus (Side by side on desktop, stacked on mobile, green outline) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-            {/* Second Box: Monthly Plus (Left, green outline) */}
-            <div
-              onClick={() => {
-                if (!isLifetimePlus) setSelectedPlan("MONTHLY");
-              }}
-              className={`rounded-2xl border-2 border-green-500 bg-brand-card p-6 sm:p-8 flex flex-col justify-between ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
-                } transition-all ${selectedPlan === "MONTHLY" && !isLifetimePlus
-                  ? "ring-2 ring-green-500/30 shadow-lg"
-                  : "hover:border-green-400"
-                }`}
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      <h3 className="text-xl font-bold text-white">Monthly Plan</h3>
-                      {currentPlan === "MONTHLY" && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-green-500 text-neutral-950 shadow-sm">
-                          <Check className="h-3.5 w-3.5 stroke-[3]" />
-                          CURRENT PLAN
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-neutral-400 font-mono">30 Days Full Access</p>
+          {/* Card 2: Monthly Plan */}
+          <div
+            onClick={() => {
+              if (!isLifetimePlus) setSelectedPlan("MONTHLY");
+            }}
+            className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] ${
+              isLifetimePlus ? "cursor-default" : "cursor-pointer"
+            } ${
+              currentPlan === "MONTHLY" || (selectedPlan === "MONTHLY" && !isLifetimePlus)
+                ? "border-brand-red/60"
+                : "border-white/[0.1] hover:border-white/[0.22]"
+            }`}
+          >
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-lg font-bold text-white">Monthly Plan</h2>
+                    {currentPlan === "MONTHLY" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
+                        <Check className="h-3 w-3 stroke-[2.5]" />
+                        <span>Current Plan</span>
+                      </span>
+                    )}
                   </div>
-                  {!isLifetimePlus && (
-                    <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center">
-                      {selectedPlan === "MONTHLY" && <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />}
-                    </div>
-                  )}
+                  <p className="text-xs text-neutral-400 font-mono">30 Days Full Plus Access</p>
                 </div>
 
-                <div className="pt-2 flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-white">₹79</span>
-                  <span className="text-neutral-400 text-sm font-mono">/ month</span>
-                </div>
-
-                <p className="text-xs text-neutral-400">
-                  {MEMBERSHIP_PLANS.MONTHLY.tagline}
-                </p>
-
-                <div className="pt-4 border-t border-brand-border/60 space-y-2.5">
-                  {MEMBERSHIP_PLANS.MONTHLY.features.map((feature, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-300">
-                      <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
+                {!isLifetimePlus && (
+                  <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
+                    {selectedPlan === "MONTHLY" && (
+                      <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+                    )}
+                  </div>
+                )}
               </div>
 
-              <div className="pt-6">
-                {isLifetimePlus ? (
-                  <div className="w-full py-3 px-4 rounded-xl bg-neutral-900 border border-brand-border/60 text-neutral-400 font-mono font-medium text-xs sm:text-sm text-center flex items-center justify-center gap-2 select-none">
-                    <Check className="h-4 w-4 text-emerald-400" />
-                    <span>Included in Lifetime Plus</span>
+              <div className="space-y-1 pb-4 border-b border-white/[0.07]">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹79</span>
+                  <span className="text-neutral-400 text-xs font-mono">/ month</span>
+                </div>
+                <p className="text-xs text-neutral-400">{MEMBERSHIP_PLANS.MONTHLY.tagline}</p>
+              </div>
+
+              <div className="space-y-2.5">
+                {MEMBERSHIP_PLANS.MONTHLY.features.map((feature, i) => (
+                  <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-200">
+                    <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                    <span>{feature}</span>
                   </div>
-                ) : (
-                  <button
-                    disabled={loading}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCheckout("MONTHLY");
-                    }}
-                    className="w-full py-3 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-brand-border text-white font-mono font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
-                  >
-                    {loading && selectedPlan === "MONTHLY" ? (
-                      <span>Processing...</span>
-                    ) : (
-                      <>
-                        <span>
-                          {isPlusMember
-                            ? currentPlan === "MONTHLY"
-                              ? "Extend for ₹79"
-                              : "Switch to Monthly (₹79)"
-                            : "Get Monthly Access"}
-                        </span>
-                        <ArrowRight className="h-4 w-4 text-brand-red" />
-                      </>
-                    )}
-                  </button>
-                )}
+                ))}
+                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
+                  <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                  <span>Direct Job Alert application links &amp; Company Prep</span>
+                </div>
               </div>
             </div>
 
-            {/* Third Box: Yearly Plus (Right, green outline) */}
-            <div
-              onClick={() => {
-                if (!isLifetimePlus) setSelectedPlan("YEARLY");
-              }}
-              className={`rounded-2xl border-2 border-green-500 bg-brand-card p-6 sm:p-8 flex flex-col justify-between ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
-                } transition-all relative overflow-hidden ${selectedPlan === "YEARLY" && !isLifetimePlus
-                  ? "ring-2 ring-green-500/30 shadow-lg"
-                  : "hover:border-green-400"
-                }`}
-            >
-              <div className="absolute top-0 right-0 bg-brand-red text-white text-[10px] font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl shadow">
-                Best Value • Save 37%
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap pr-16 sm:pr-0">
-                      <h3 className="text-xl font-bold text-white">Yearly Plan</h3>
-                      <Sparkles className="h-4 w-4 text-brand-red shrink-0" />
-                      {currentPlan === "YEARLY" && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-green-500 text-neutral-950 shadow-sm">
-                          <Check className="h-3.5 w-3.5 stroke-[3]" />
-                          CURRENT PLAN
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-neutral-400 font-mono">365 Days Full Access</p>
-                  </div>
-                  {!isLifetimePlus && (
-                    <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center">
-                      {selectedPlan === "YEARLY" && <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />}
-                    </div>
+            <div className="pt-6 mt-6 border-t border-white/[0.06]">
+              {isLifetimePlus ? (
+                <div className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 border border-white/[0.08] text-neutral-400 font-mono font-medium text-xs text-center flex items-center justify-center gap-2 select-none">
+                  <Check className="h-4 w-4 text-emerald-400" />
+                  <span>Included in Lifetime Plus</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCheckout("MONTHLY");
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/[0.15] hover:border-brand-red/70 text-white font-mono font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {loading && selectedPlan === "MONTHLY" ? (
+                    <span>Processing...</span>
+                  ) : (
+                    <>
+                      <span>
+                        {isPlusMember
+                          ? currentPlan === "MONTHLY"
+                            ? "Extend for ₹79"
+                            : "Switch to Monthly (₹79)"
+                          : "Get Monthly Access"}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-brand-red" />
+                    </>
                   )}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Card 3: Yearly Plan (Featured) */}
+          <div
+            onClick={() => {
+              if (!isLifetimePlus) setSelectedPlan("YEARLY");
+            }}
+            className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] ${
+              isLifetimePlus ? "cursor-default" : "cursor-pointer"
+            } ${
+              currentPlan === "YEARLY" || (selectedPlan === "YEARLY" && !isLifetimePlus)
+                ? "border-brand-red shadow-brand"
+                : "border-brand-red/45 hover:border-brand-red"
+            }`}
+          >
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-lg font-bold text-white flex items-center gap-1.5">
+                      <span>Yearly Plan</span>
+                      <Sparkles className="h-4 w-4 text-brand-red shrink-0" />
+                    </h2>
+                    <span className="px-2 py-0.5 rounded-md bg-brand-red text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                      Best Value • Save 37%
+                    </span>
+                    {currentPlan === "YEARLY" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
+                        <Check className="h-3 w-3 stroke-[2.5]" />
+                        <span>Current Plan</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-neutral-400 font-mono">365 Days Full Plus Access</p>
                 </div>
 
-                <div className="pt-2 flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold text-white">₹599</span>
-                  <span className="text-neutral-400 text-sm font-mono">/ year</span>
-                  <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+                {!isLifetimePlus && (
+                  <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
+                    {selectedPlan === "YEARLY" && (
+                      <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-1 pb-4 border-b border-white/[0.07]">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹599</span>
+                  <span className="text-neutral-400 text-xs font-mono">/ year</span>
+                  <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
                     ≈ ₹50 / month
                   </span>
                 </div>
+                <p className="text-xs text-neutral-300">{MEMBERSHIP_PLANS.YEARLY.tagline}</p>
+              </div>
 
-                <p className="text-xs text-neutral-300">
-                  {MEMBERSHIP_PLANS.YEARLY.tagline}
-                </p>
-
-                <div className="pt-4 border-t border-brand-border/60 space-y-2.5">
-                  {MEMBERSHIP_PLANS.YEARLY.features.map((feature, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-200">
-                      <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
+              <div className="space-y-2.5">
+                {MEMBERSHIP_PLANS.YEARLY.features.map((feature, i) => (
+                  <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-200">
+                    <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
+                  <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                  <span>Full Company-wise Preparation &amp; SQL Notes</span>
+                </div>
+                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
+                  <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
+                  <span>Direct Job Alert application links &amp; Certificate</span>
                 </div>
               </div>
+            </div>
 
-              <div className="pt-6">
-                {isLifetimePlus ? (
-                  <div className="w-full py-3 px-4 rounded-xl bg-brand-card border border-brand-border/60 text-neutral-400 font-mono font-medium text-xs sm:text-sm text-center flex items-center justify-center gap-2 select-none">
-                    <Check className="h-4 w-4 text-emerald-400" />
-                    <span>Included in Lifetime Plus</span>
-                  </div>
-                ) : (
-                  <button
-                    disabled={loading}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCheckout("YEARLY");
-                    }}
-                    className="w-full py-3 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono font-bold text-xs sm:text-sm transition-all shadow-brand flex items-center justify-center gap-2"
-                  >
-                    {loading && selectedPlan === "YEARLY" ? (
-                      <span>Processing...</span>
-                    ) : (
-                      <>
-                        <span>
-                          {isPlusMember
-                            ? currentPlan === "YEARLY"
-                              ? "Extend for ₹599 (Yearly)"
-                              : "Upgrade to Plus Yearly"
-                            : "Upgrade to Plus Yearly"}
-                        </span>
-                        <ArrowRight className="h-4 w-4" />
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
+            <div className="pt-6 mt-6 border-t border-white/[0.06]">
+              {isLifetimePlus ? (
+                <div className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 border border-white/[0.08] text-neutral-400 font-mono font-medium text-xs text-center flex items-center justify-center gap-2 select-none">
+                  <Check className="h-4 w-4 text-emerald-400" />
+                  <span>Included in Lifetime Plus</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCheckout("YEARLY");
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono font-bold text-xs sm:text-sm transition-all shadow-brand flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {loading && selectedPlan === "YEARLY" ? (
+                    <span>Processing...</span>
+                  ) : (
+                    <>
+                      <span>
+                        {isPlusMember
+                          ? currentPlan === "YEARLY"
+                            ? "Extend for ₹599 (Yearly)"
+                            : "Upgrade to Plus Yearly"
+                          : "Upgrade to Plus Yearly"}
+                      </span>
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </div>
         </div>
 
         {/* Feature Comparison Table */}
-        <div className="space-y-4 pt-6">
-          <div className="text-center space-y-1">
-            <h2 className="text-2xl font-bold text-white tracking-tight">
-              Compare Normal vs. Plus
-            </h2>
-            <p className="text-xs text-neutral-400">
-              Clear breakdown of features and capabilities across each tier.
-            </p>
+        <div className="space-y-4 pt-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Compare Normal vs. Plus
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-400 mt-0.5">
+                Clear breakdown of features and capabilities across each tier.
+              </p>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-brand-border bg-brand-card overflow-hidden shadow-card">
+          <div className="rounded-2xl border border-white/[0.08] bg-brand-card/75 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-brand-border bg-neutral-900/60 font-mono text-neutral-400">
-                    <th className="py-4 px-6 font-semibold">Features &amp; Capabilities</th>
-                    <th className="py-4 px-6 font-semibold text-center w-36">Normal (Free)</th>
-                    <th className="py-4 px-6 font-semibold text-center w-40 text-emerald-400">
+                  <tr className="border-b border-white/[0.08] bg-neutral-950/70 font-mono text-neutral-400">
+                    <th className="py-3.5 px-5 sm:px-6 font-semibold">Features &amp; Capabilities</th>
+                    <th className="py-3.5 px-4 sm:px-6 font-semibold text-center w-36 sm:w-44">Normal (Free)</th>
+                    <th className="py-3.5 px-4 sm:px-6 font-semibold text-center w-36 sm:w-44 text-emerald-400">
                       Plus (Paid)
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-brand-border/60">
+                <tbody className="divide-y divide-white/[0.06]">
                   <tr>
-                    <td className="py-3.5 px-6 font-medium text-white flex items-center gap-2.5">
-                      <Code2 className="h-4 w-4 text-neutral-400" />
+                    <td className="py-3.5 px-5 sm:px-6 font-medium text-white flex items-center gap-2.5">
+                      <Code2 className="h-4 w-4 text-neutral-400 shrink-0" />
                       <span>All 464 DSA Sheet Coding Problems</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
                   <tr>
-                    <td className="py-3.5 px-6 font-medium text-white flex items-center gap-2.5">
-                      <Zap className="h-4 w-4 text-neutral-400" />
+                    <td className="py-3.5 px-5 sm:px-6 font-medium text-white flex items-center gap-2.5">
+                      <Zap className="h-4 w-4 text-neutral-400 shrink-0" />
                       <span>Interactive Coding Playground (4 Languages)</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
                   <tr>
-                    <td className="py-3.5 px-6 font-medium text-white flex items-center gap-2.5">
-                      <Clock className="h-4 w-4 text-neutral-400" />
+                    <td className="py-3.5 px-5 sm:px-6 font-medium text-white flex items-center gap-2.5">
+                      <Clock className="h-4 w-4 text-neutral-400 shrink-0" />
                       <span>Interactive Monaco Code Editor</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-300">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-300">
                       <span>View &amp; Type Code</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <span>Full Access</span>
                     </td>
                   </tr>
 
-                  <tr className="bg-amber-500/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <Flame className="h-4 w-4 text-amber-500" />
+                  <tr className="bg-white/[0.02]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Flame className="h-4 w-4 text-amber-500 shrink-0" />
                       <span>Daily Challenge (1 Free Run &amp; 1 Submit Daily)</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-amber-400 font-medium">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-amber-400 font-medium">
                       <span>1 Run + 1 Submit / Day</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <span>Unlimited Runs &amp; Submits</span>
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <Zap className="h-4 w-4 text-brand-red" />
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Zap className="h-4 w-4 text-brand-red shrink-0" />
                       <span>Unrestricted Cloud Execution (All 464 Problems)</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-500">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <Code2 className="h-4 w-4 text-brand-red" />
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Code2 className="h-4 w-4 text-brand-red shrink-0" />
                       <span>Hidden Test Suite Submissions &amp; Verdicts (All Problems)</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-500">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <BookOpen className="h-4 w-4 text-brand-red" />
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <BookOpen className="h-4 w-4 text-brand-red shrink-0" />
                       <span>Brute Force &amp; Optimal Written Code</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-500">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <BookOpen className="h-4 w-4 text-brand-red" />
-                      <span>5 Premium PDF Notes Libraries</span>
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <BookOpen className="h-4 w-4 text-brand-red shrink-0" />
+                      <span>Protected PDF Study Notes &amp; Company Preparation</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-500">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <Briefcase className="h-4 w-4 text-brand-red" />
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Briefcase className="h-4 w-4 text-brand-red shrink-0" />
                       <span>Job Alerts &amp; Official Application Links</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-300">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-300">
                       <span>View Listings Only</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <span>Full Apply Access</span>
                     </td>
                   </tr>
 
-                  <tr className="bg-brand-red/5">
-                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <Award className="h-4 w-4 text-brand-red" />
+                  <tr className="bg-brand-red/[0.04]">
+                    <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Award className="h-4 w-4 text-brand-red shrink-0" />
                       <span>DSA Completion Certificate Eligibility (≥85%)</span>
                     </td>
-                    <td className="py-3.5 px-6 text-center text-neutral-500">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />
                     </td>
-                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                    <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
                     </td>
                   </tr>
@@ -707,22 +754,22 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
         </div>
 
         {/* Security & Guarantee Notes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 text-xs text-neutral-400">
-          <div className="p-4 rounded-xl bg-neutral-900 border border-brand-border flex items-start gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs text-neutral-400">
+          <div className="p-4 rounded-xl bg-neutral-950/70 border border-white/[0.08] flex items-start gap-3">
             <Shield className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
             <div>
               <strong className="text-white block font-mono">Secure Payment</strong>
               <span>Encrypted checkout processed through Razorpay Standard.</span>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-neutral-900 border border-brand-border flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-neutral-950/70 border border-white/[0.08] flex items-start gap-3">
             <Calendar className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
             <div>
               <strong className="text-white block font-mono">Extend Anytime</strong>
               <span>Renewing while active extends directly from your current expiry.</span>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-neutral-900 border border-brand-border flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-neutral-950/70 border border-white/[0.08] flex items-start gap-3">
             <Award className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
             <div>
               <strong className="text-white block font-mono">No Certificate Fee</strong>

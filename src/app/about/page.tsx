@@ -54,7 +54,7 @@ const SECTIONS: SectionItem[] = [
   {
     title: "About BeeNext",
     description:
-      "BeeNext is a technical interview preparation platform for computer science students and software engineers. Our core DSA curriculum follows Striver's renowned A to Z DSA Sheet, bringing curated coding problems, live code execution, protected study notes, company-wise preparation, and verified job alerts together in one focused workspace.",
+      "BeeNext is a technical interview preparation and career development platform for computer science students and software engineers. We bring together 464 curated DSA problems, live code execution, protected study notes, company-wise preparation, and verified job alerts in one focused workspace.",
   },
   {
     title: "DSA Sheet",

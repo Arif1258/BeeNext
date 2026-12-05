@@ -4,24 +4,36 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { isUserActivePlus } from "@/lib/membership";
 import NavbarStreak from "@/components/NavbarStreak";
 import {
   BookOpen,
   FileText,
   Briefcase,
+  ListChecks,
   Sparkles,
   Info,
   User,
+  UserPlus,
   LogOut,
   LogIn,
   Menu,
   X,
   Shield,
   Award,
+  ChevronDown,
 } from "lucide-react";
 
+function getInitials(name?: string | null): string {
+  if (!name) return "U";
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, loading: authLoading, logout, refreshUser } = useAuth();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
@@ -29,22 +41,42 @@ export default function Navbar() {
 
   const isPlusActive = Boolean(
     user &&
-    (user.role === "ADMIN" ||
-      (user.isActivePlus ??
-        (user.membershipType === "PLUS" &&
-          (!user.membershipExpiresAt || new Date(user.membershipExpiresAt).getTime() > Date.now()))))
+      !authLoading &&
+      (user.role === "ADMIN" ||
+        ((user.isActivePlus === undefined || user.isActivePlus) &&
+          isUserActivePlus(user)))
   );
 
-  // Close dropdown on click outside
+  // Automatically refresh auth state if a finite Plus membership expires during an active session
+  useEffect(() => {
+    if (!user?.membershipExpiresAt || user.role === "ADMIN") return;
+    const msRemaining = new Date(user.membershipExpiresAt).getTime() - Date.now();
+    if (msRemaining > 0 && msRemaining < 86_400_000) {
+      const timer = setTimeout(() => {
+        refreshUser();
+      }, msRemaining + 500);
+      return () => clearTimeout(timer);
+    }
+  }, [user?.membershipExpiresAt, user?.role, refreshUser]);
+
+  // Close dropdown on click outside or Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setProfileDropdownOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setProfileDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -75,6 +107,9 @@ export default function Navbar() {
     if (path === "/job-alerts") {
       return pathname === "/job-alerts" || pathname?.startsWith("/job-alerts/");
     }
+    if (path === "/quiz") {
+      return pathname === "/quiz" || pathname?.startsWith("/quiz/");
+    }
     if (path === "/about") {
       return pathname === "/about";
     }
@@ -90,303 +125,281 @@ export default function Navbar() {
     await logout();
   };
 
+  const navItems = [
+    { href: "/topics", label: "DSA Topics", icon: BookOpen },
+    { href: "/notes", label: "Notes", icon: FileText },
+    { href: "/job-alerts", label: "Job Alerts", icon: Briefcase },
+    { href: "/quiz", label: "Quiz", icon: ListChecks },
+    { href: "/membership", label: "Membership", icon: Sparkles },
+    { href: "/about", label: "About", icon: Info },
+  ];
+
   return (
-    <>
-      <header className="fixed top-0 left-0 right-0 z-40 w-full border-b border-brand-border bg-brand-black/95 backdrop-blur-md">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between">
-            {/* Left Side: Brand Logo + Primary Navigation */}
-            <div className="flex items-center space-x-6 lg:space-x-8">
-              {/* Brand Logo - Redirects to /topics */}
-              <Link href="/topics" className="flex items-center space-x-3 group flex-shrink-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-red text-white font-mono font-bold shadow-brand group-hover:scale-105 transition-transform">
-                B&gt;
-              </div>
-              <div className="flex flex-col justify-center items-start">
-                <span className="text-xl font-extrabold tracking-tight text-white flex items-center leading-none">
-                  <span>BEE<span className="text-brand-red">NEXT</span></span>
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-red animate-pulse ml-1" />
-                </span>
-                <span className="text-[10px] uppercase tracking-widest text-brand-muted font-mono leading-none mt-1">
-                  DSA Sheet
-                </span>
-              </div>
-            </Link>
+    <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-brand-black/80 backdrop-blur-xl supports-[backdrop-filter]:bg-brand-black/75">
+      <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
+        {/* Left: Brand Logo + Primary Navigation */}
+        <div className="flex items-center gap-4 lg:gap-7 min-w-0">
+          <Link
+            href="/topics"
+            className="flex items-center gap-2.5 group shrink-0 focus:outline-none"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-white font-mono text-xs font-bold shadow-brand transition-transform duration-150 group-hover:scale-105">
+              B&gt;
+            </div>
+            <div className="flex flex-col justify-center">
+              <span className="text-lg font-extrabold tracking-tight text-white leading-none">
+                BEE<span className="text-brand-red">NEXT</span>
+              </span>
+              <span className="text-[9.5px] uppercase tracking-[0.16em] text-neutral-400 font-mono leading-none mt-1">
+                DSA Sheet
+              </span>
+            </div>
+          </Link>
 
-            {/* Left Navigation: 1. DSA Topics, 2. Notes, 3. Membership, 4. About */}
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-              {/* 1. DSA Topics */}
-              <Link
-                href="/topics"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive("/topics")
-                  ? "text-brand-red bg-brand-redMuted font-semibold"
-                  : "text-brand-muted hover:text-white hover:bg-brand-card"
+          {/* Desktop & Tablet Primary Navigation */}
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5" aria-label="Primary">
+            {navItems.map(({ href, label, icon: Icon }) => {
+              const active = isActive(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`group flex items-center gap-1.5 px-2 lg:px-3 py-1.5 rounded-lg text-xs lg:text-[13px] xl:text-sm font-medium transition-all duration-150 whitespace-nowrap ${
+                    active
+                      ? "bg-white/[0.09] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                      : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
                   }`}
-              >
-                <BookOpen className="h-4 w-4" />
-                <span>DSA Topics</span>
-              </Link>
+                >
+                  <Icon
+                    className={`h-3.5 w-3.5 shrink-0 transition-colors duration-150 ${
+                      active ? "text-brand-red" : "text-neutral-500 group-hover:text-neutral-300"
+                    }`}
+                  />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
-              {/* 2. Notes */}
-              <Link
-                href="/notes"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive("/notes")
-                  ? "text-brand-red bg-brand-redMuted font-semibold"
-                  : "text-brand-muted hover:text-white hover:bg-brand-card"
-                  }`}
-              >
-                <FileText className="h-4 w-4" />
-                <span>Notes</span>
-              </Link>
+        {/* Right: Streak, Premium Membership CTA / Badge, Profile Dropdown, Mobile Menu */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <NavbarStreak />
 
-              {/* 3. Job Alerts */}
-              <Link
-                href="/job-alerts"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive("/job-alerts")
-                  ? "text-brand-red bg-brand-redMuted font-semibold"
-                  : "text-brand-muted hover:text-white hover:bg-brand-card"
-                  }`}
-              >
-                <Briefcase className="h-4 w-4" />
-                <span>Job Alerts</span>
-              </Link>
-
-              {/* 4. Membership */}
+          {/* Membership Badge (logged-in users only, hidden while auth is loading) */}
+          {!authLoading && user && (
+            isPlusActive ? (
               <Link
                 href="/membership"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive("/membership")
-                  ? "text-brand-red bg-brand-redMuted font-semibold"
-                  : "text-brand-muted hover:text-white hover:bg-brand-card"
-                  }`}
+                title="BeeNext Plus Member"
+                className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-mono font-semibold tracking-wide transition-all duration-150 border bg-gradient-to-b from-neutral-800/90 to-neutral-950 border-brand-red/45 text-white hover:border-brand-red hover:shadow-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none"
               >
-                <Sparkles className="h-4 w-4" />
-                <span>Membership</span>
+                <Sparkles className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                <span>Plus</span>
               </Link>
-
-              {/* 4. About */}
+            ) : (
               <Link
-                href="/about"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${isActive("/about")
-                  ? "text-brand-red bg-brand-redMuted font-semibold"
-                  : "text-brand-muted hover:text-white hover:bg-brand-card"
-                  }`}
+                href="/membership"
+                title="Normal Member"
+                className="inline-flex items-center h-8 sm:h-9 px-2.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium tracking-wide border border-white/[0.08] bg-white/[0.04] text-neutral-300 hover:text-white hover:border-white/[0.16] transition-colors duration-150 select-none"
               >
-                <Info className="h-4 w-4" />
-                <span>About</span>
+                <span>Normal</span>
               </Link>
-            </nav>
-          </div>
+            )
+          )}
 
-          {/* Far Right: Profile / User Icon & Account Type */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* LeetCode-inspired Flame Streak Icon immediately before profile logo */}
-            <NavbarStreak />
+          {/* Profile Avatar + Dropdown Menu */}
+          <div ref={dropdownRef} className="relative flex items-center">
+            <button
+              type="button"
+              onClick={() => setProfileDropdownOpen((prev) => !prev)}
+              className={`flex items-center gap-1.5 h-8 sm:h-9 rounded-full border transition-all duration-150 focus:outline-none ${
+                user ? "pl-1 pr-2" : "w-8 sm:w-9 justify-center"
+              } ${
+                profileDropdownOpen || isActive("/profile")
+                  ? "bg-neutral-800 border-brand-red/60 text-white ring-2 ring-brand-red/20"
+                  : "bg-neutral-900/90 border-white/[0.1] hover:border-white/[0.22] text-neutral-300 hover:text-white"
+              }`}
+              title={user ? `Account (${user.name})` : "Account / Login"}
+              aria-label="Profile and Account Menu"
+              aria-expanded={profileDropdownOpen}
+            >
+              {user ? (
+                <>
+                  <span
+                    className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full text-[11px] font-mono font-bold tracking-tight ${
+                      isPlusActive
+                        ? "bg-brand-red/20 text-brand-red border border-brand-red/35"
+                        : "bg-neutral-800 text-white border border-white/[0.08]"
+                    }`}
+                  >
+                    {getInitials(user.name)}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 ${
+                      profileDropdownOpen ? "rotate-180 text-white" : ""
+                    }`}
+                  />
+                </>
+              ) : (
+                <User className="h-4 w-4" />
+              )}
+            </button>
 
-            {/* Profile Avatar / Logo with Dropdown */}
-            <div ref={dropdownRef} className="relative flex items-center">
-              <button
-                type="button"
-                onClick={() => setProfileDropdownOpen((prev) => !prev)}
-                className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition-all focus:outline-none ${profileDropdownOpen || isActive("/profile")
-                  ? "bg-brand-card border-brand-red text-white shadow-sm ring-1 ring-brand-red/30"
-                  : "bg-neutral-900 border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white"
-                  }`}
-                title={user ? `Account (${user.name})` : "Account / Login"}
-                aria-label="Profile and Account Menu"
-                aria-expanded={profileDropdownOpen}
-              >
-                <User className="h-4 w-4 sm:h-5 sm:w-5" />
-              </button>
-
-              {/* Compact Dropdown Menu directly below avatar button */}
-              {profileDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-48 sm:w-52 rounded-xl border border-brand-border bg-brand-card p-1.5 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 font-mono text-xs">
-                  {user ? (
-                    <>
-                      {/* User Info Header */}
-                      <div className="px-3 py-2 border-b border-brand-border/60 mb-1">
-                        <span className="text-white font-bold block truncate font-sans text-xs">
+            {profileDropdownOpen && (
+              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-white/[0.1] bg-brand-card/95 backdrop-blur-xl p-1.5 shadow-2xl z-50 text-xs">
+                {user ? (
+                  <>
+                    {/* User Summary Header */}
+                    <div className="px-2.5 py-2 mb-1 border-b border-white/[0.07]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-white font-semibold truncate text-[13px]">
                           {user.name}
                         </span>
-                        <span className="text-neutral-400 text-[10px] block truncate">
-                          {user.email}
+                        <span
+                          className={`shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-mono font-semibold tracking-wide ${
+                            isPlusActive
+                              ? "bg-brand-red/15 text-brand-red border border-brand-red/30"
+                              : "bg-white/[0.06] text-neutral-400 border border-white/[0.08]"
+                          }`}
+                        >
+                          {isPlusActive ? "Plus" : "Normal"}
                         </span>
                       </div>
+                      <span className="text-neutral-400 font-mono text-[11px] block truncate mt-0.5">
+                        {user.email}
+                      </span>
+                    </div>
 
-                      {/* 1. My Profile */}
+                    <div className="space-y-0.5">
                       <Link
                         href="/profile"
                         onClick={() => setProfileDropdownOpen(false)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${isActive("/profile")
-                          ? "bg-brand-redMuted text-brand-red font-semibold"
-                          : "text-neutral-200 hover:text-white hover:bg-neutral-900"
-                          }`}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors duration-150 ${
+                          isActive("/profile")
+                            ? "bg-white/[0.09] text-white font-medium"
+                            : "text-neutral-300 hover:text-white hover:bg-white/[0.05]"
+                        }`}
                       >
-                        <User className="h-3.5 w-3.5 text-brand-red" />
+                        <User className="h-3.5 w-3.5 text-brand-red shrink-0" />
                         <span>My Profile</span>
                       </Link>
 
-                      {/* 2. Certificate */}
                       <Link
                         href="/certificate"
                         onClick={() => setProfileDropdownOpen(false)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${isActive("/certificate")
-                          ? "bg-brand-redMuted text-brand-red font-semibold"
-                          : "text-neutral-200 hover:text-white hover:bg-neutral-900"
-                          }`}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors duration-150 ${
+                          isActive("/certificate")
+                            ? "bg-white/[0.09] text-white font-medium"
+                            : "text-neutral-300 hover:text-white hover:bg-white/[0.05]"
+                        }`}
                       >
-                        <Award className="h-3.5 w-3.5 text-brand-red" />
+                        <Award className="h-3.5 w-3.5 text-brand-red shrink-0" />
                         <span>Certificate</span>
                       </Link>
 
-                      {/* Admin Dashboard (if admin) */}
                       {user.role === "ADMIN" && (
                         <Link
                           href="/admin"
                           onClick={() => setProfileDropdownOpen(false)}
-                          className="flex items-center gap-2 px-3 py-2 rounded-lg text-brand-red hover:bg-neutral-900 transition-colors"
+                          className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors duration-150 ${
+                            isActive("/admin")
+                              ? "bg-brand-red/15 text-brand-red font-medium"
+                              : "text-brand-red hover:bg-brand-red/10"
+                          }`}
                         >
-                          <Shield className="h-3.5 w-3.5" />
+                          <Shield className="h-3.5 w-3.5 shrink-0" />
                           <span>Admin Dashboard</span>
                         </Link>
                       )}
+                    </div>
 
-                      {/* Logout */}
+                    <div className="mt-1 pt-1 border-t border-white/[0.07]">
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-neutral-300 hover:text-brand-red hover:bg-neutral-900 transition-colors text-left"
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-neutral-300 hover:text-brand-red hover:bg-brand-red/10 transition-colors duration-150 text-left"
                       >
-                        <LogOut className="h-3.5 w-3.5" />
+                        <LogOut className="h-3.5 w-3.5 shrink-0" />
                         <span>Logout</span>
                       </button>
-                    </>
-                  ) : (
-                    <>
-                      {/* 1. Login */}
-                      <Link
-                        href="/login"
-                        onClick={() => setProfileDropdownOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-white hover:bg-neutral-900 transition-colors"
-                      >
-                        <LogIn className="h-3.5 w-3.5 text-brand-red" />
-                        <span className="font-bold">Login</span>
-                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-0.5">
+                    <div className="px-2.5 py-1.5 mb-1 border-b border-white/[0.07]">
+                      <span className="text-[11px] font-mono text-neutral-400">
+                        Account Access
+                      </span>
+                    </div>
+                    <Link
+                      href="/login"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-white font-medium hover:bg-white/[0.06] transition-colors duration-150"
+                    >
+                      <LogIn className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                      <span>Login</span>
+                    </Link>
 
-                      {/* 2. Register */}
-                      <Link
-                        href="/register"
-                        onClick={() => setProfileDropdownOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-900 transition-colors"
-                      >
-                        <span>Create Account</span>
-                      </Link>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Account Type Badge (NORMAL / PLUS) immediately AFTER profile avatar/logo */}
-            {user && (
-              <span
-                className={`inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase border transition-colors select-none ${
-                  isPlusActive
-                    ? "bg-emerald-950/40 border-emerald-500/50 text-emerald-400 shadow-sm shadow-emerald-950/50"
-                    : "bg-neutral-900 border-neutral-700/60 text-neutral-300"
-                }`}
-                title={isPlusActive ? "BeeNext Plus Member" : "Normal Member"}
-              >
-                {isPlusActive ? "PLUS" : "NORMAL"}
-              </span>
+                    <Link
+                      href="/register"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
+                    >
+                      <UserPlus className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                      <span>Create Account</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
             )}
+          </div>
 
-            {/* Mobile Menu Hamburger Toggle */}
-            <div className="flex md:hidden items-center">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-md text-brand-muted hover:text-white hover:bg-brand-card focus:outline-none"
-                aria-label="Toggle navigation menu"
-              >
-                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </button>
-            </div>
+          {/* Mobile Menu Toggle */}
+          <div className="flex md:hidden items-center">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-neutral-900/80 text-neutral-300 hover:text-white hover:border-white/[0.2] transition-colors focus:outline-none"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
       </div>
 
-        {/* Mobile Drawer (Topics, Notes, Membership, About) */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-brand-border bg-brand-black px-4 pt-3 pb-6 space-y-2">
-            {/* 1. DSA Topics */}
-            <Link
-              href="/topics"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium ${isActive("/topics")
-                ? "bg-brand-redMuted text-brand-red font-semibold"
-                : "text-brand-muted hover:text-white hover:bg-brand-card"
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          className="md:hidden border-t border-white/[0.08] bg-brand-black/95 backdrop-blur-xl px-4 py-3 space-y-1"
+          aria-label="Mobile Navigation"
+        >
+          {navItems.map(({ href, label, icon: Icon }) => {
+            const active = isActive(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                  active
+                    ? "bg-white/[0.09] text-white font-semibold"
+                    : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
                 }`}
-            >
-              <BookOpen className="h-4 w-4" />
-              <span>DSA Topics</span>
-            </Link>
-
-            {/* 2. Notes */}
-            <Link
-              href="/notes"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium ${isActive("/notes")
-                ? "bg-brand-redMuted text-brand-red font-semibold"
-                : "text-brand-muted hover:text-white hover:bg-brand-card"
-                }`}
-            >
-              <FileText className="h-4 w-4" />
-              <span>Notes</span>
-            </Link>
-
-            {/* 3. Job Alerts */}
-            <Link
-              href="/job-alerts"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium ${isActive("/job-alerts")
-                ? "bg-brand-redMuted text-brand-red font-semibold"
-                : "text-brand-muted hover:text-white hover:bg-brand-card"
-                }`}
-            >
-              <Briefcase className="h-4 w-4" />
-              <span>Job Alerts</span>
-            </Link>
-
-            {/* 4. Membership */}
-            <Link
-              href="/membership"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium ${isActive("/membership")
-                ? "bg-brand-redMuted text-brand-red font-semibold"
-                : "text-brand-muted hover:text-white hover:bg-brand-card"
-                }`}
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>Membership</span>
-            </Link>
-
-            {/* 4. About */}
-            <Link
-              href="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium ${isActive("/about")
-                ? "bg-brand-redMuted text-brand-red font-semibold"
-                : "text-brand-muted hover:text-white hover:bg-brand-card"
-                }`}
-            >
-              <Info className="h-4 w-4" />
-              <span>About</span>
-            </Link>
-          </div>
-        )}
-      </header>
-      {/* Fixed Navbar Spacer so page content is never hidden behind the fixed navbar */}
-      <div className="h-16 w-full shrink-0" aria-hidden="true" />
-    </>
+              >
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${
+                    active ? "text-brand-red" : "text-neutral-500"
+                  }`}
+                />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+    </header>
   );
 }

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { Award } from "lucide-react";
 import confetti from "canvas-confetti";
 import VerticalTopicAccordion, { TopicItem } from "@/components/VerticalTopicAccordion";
 import DailyChallengeSection from "@/components/DailyChallengeSection";
@@ -282,22 +281,23 @@ export default function TopicsClient({
   }, []);
 
   return (
-    <div className="min-h-screen bg-brand-black text-white pt-3 sm:pt-5 pb-8 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-7xl space-y-3 sm:space-y-3.5">
-        {/* Clean Page Header (Title + Subtitle + Description + Certificate Option + Circular Progress Graph) */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-brand-border pb-3 sm:pb-3.5">
-          {/* Left: DSA Sheet Details */}
-          <div className="space-y-1 sm:space-y-1.5 max-w-xl lg:max-w-2xl flex-1">
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight sm:whitespace-nowrap text-white">
+    <div className="min-h-screen bg-brand-black text-white pt-4 sm:pt-6 pb-12 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-4 sm:space-y-5">
+        {/* Clean Page Header (Title + Sheet Details + Inline Statistics + Certificate CTA) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4 sm:pb-5">
+          {/* Left: DSA Sheet Title, Description & Inline Statistics */}
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-neutral-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />
+              <span>Structured DSA Curriculum</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
               BEE<span className="text-brand-red">NEXT</span> – HERO TO INFINITY DSA SHEET
             </h1>
-            <h2 className="text-xs sm:text-sm font-bold text-white tracking-tight">
-              Sheet Details
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed max-w-2xl">
               A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
             </p>
-            {/* Compact User Statistics (Single horizontal line with pulsing green indicator) */}
+            {/* Original Compact User Statistics (Single horizontal line with pulsing green indicator) */}
             <div
               className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm pt-0.5"
               title="statistics"
@@ -315,20 +315,16 @@ export default function TopicsClient({
               <span className="text-neutral-300 font-normal whitespace-nowrap">
                 {simulatedStats.learners} learners
               </span>
-
             </div>
           </div>
 
-          {/* Right Group: Certificate Section + Circular Performance Graph */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 self-start md:self-center">
-            {/* Left Stack: Certificate Icon Box + Certificate Button directly below */}
-            <div className="flex flex-col items-stretch gap-1.5 shrink-0 w-24 sm:w-28">
-              {/* Certificate Upper Box: Maximum Proportional Necktie Icon in Emerald Green (#22C55E) */}
-              <div
-                data-testid="certificate-box"
-                className="flex items-center justify-center rounded-xl bg-neutral-900 border border-neutral-800 shadow-card p-2 sm:p-2.5 h-24 sm:h-28 w-full shrink-0 text-center"
-              >
-                {/* Professional Necktie Icon scaled up to occupy maximum available area while maintaining proportions */}
+          {/* Right: Compact Certificate Card */}
+          <div
+            data-testid="certificate-box"
+            className="flex items-center justify-between gap-3.5 rounded-xl border border-white/[0.08] bg-brand-card/75 hover:border-emerald-500/35 transition-colors px-4 py-3 shrink-0 lg:min-w-[300px]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/25 shrink-0">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -336,84 +332,39 @@ export default function TopicsClient({
                   strokeWidth="1.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="w-full h-full max-h-[68px] sm:max-h-[80px] text-[#22C55E] transition-transform duration-200 hover:scale-105"
+                  className="w-6 h-6 text-[#22C55E]"
                   aria-hidden="true"
                 >
-                  {/* Left Collar Lapel pointing down */}
                   <path d="M6 3.5 L7.5 7.5 L9.5 6" />
                   <path d="M6 3.5 H9.5" />
-                  {/* Right Collar Lapel pointing down */}
                   <path d="M18 3.5 L16.5 7.5 L14.5 6" />
                   <path d="M18 3.5 H14.5" />
-                  {/* Tie Knot */}
                   <polygon points="9.5,3.5 14.5,3.5 13.5,7.5 10.5,7.5" fill="currentColor" fillOpacity="0.3" />
-                  {/* Tie Blade with center crease */}
                   <polygon points="10.5,7.5 13.5,7.5 16,16.5 12,21.5 8,16.5" fill="currentColor" fillOpacity="0.18" />
                   <line x1="12" y1="9.5" x2="12" y2="18" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.6" />
                 </svg>
               </div>
-
-              {/* Certificate Button moved outside and directly below the icon box in Emerald Green */}
-              <Link
-                href="/certificate"
-                className="flex items-center justify-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#22C55E]/15 hover:bg-[#22C55E] text-white border border-[#22C55E]/40 hover:border-[#22C55E] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed text-[11px] font-mono font-bold transition-all shadow-sm w-full text-center"
-                title="BeeNext Physical Certificate Requirements"
-              >
-                <span>Certificate</span>
-              </Link>
-            </div>
-
-            {/* Right Stack: Circular Performance Graph (Same width as Certificate box) & Solved Problems Count below */}
-            <div className="flex flex-col items-stretch gap-1.5 shrink-0 w-24 sm:w-28">
-              {/* Circular Progress Graph Upper Box: Identical width and height to Certificate icon box */}
-              <div
-                className="relative flex items-center justify-center w-full h-24 sm:h-28 rounded-xl bg-neutral-900 border border-neutral-800 shadow-card p-2 sm:p-2.5 shrink-0"
-                title={`Overall Completion: ${progressPercentage}% (${completedCount}/${totalProblemsCount} problems)`}
-              >
-                <svg
-                  className="w-16 h-16 sm:w-20 sm:h-20 transform -rotate-90"
-                  viewBox="0 0 36 36"
-                  aria-label={`Overall problem completion progress: ${progressPercentage}%`}
-                >
-                  {/* Subtle neutral background for remaining portion */}
-                  <path
-                    className="text-neutral-800"
-                    strokeWidth="3.2"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                  {/* Single Emerald Green (#22C55E) progress indicator */}
-                  <path
-                    className="text-[#22C55E] transition-all duration-300 ease-out"
-                    strokeDasharray={`${Math.min(100, Math.max(0, progressPercentage))}, 100`}
-                    strokeLinecap="round"
-                    strokeWidth="3.2"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                </svg>
-                {/* Overall percentage inside circle in Emerald Green */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="font-mono text-base sm:text-lg font-black text-[#22C55E]">
-                    {progressPercentage}%
-                  </span>
-                </div>
-              </div>
-
-              {/* Dynamic Solved Count below circular graph (e.g. 423 / 464 Problems) matching Certificate button placement */}
-              <div className="flex items-center justify-center px-1.5 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-[10.5px] sm:text-[11px] font-mono shadow-sm w-full text-center whitespace-nowrap overflow-hidden">
-                <span className="text-white font-medium">
-                  <strong className="text-[#22C55E] font-bold">{completedCount}</strong>
-                  <span className="text-neutral-400"> / {totalProblemsCount}</span>
-                </span>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-semibold text-white truncate">
+                  DSA Certificate
+                </p>
+                <p className="text-[11px] text-neutral-400 truncate">
+                  Track eligibility &amp; claim
+                </p>
               </div>
             </div>
+
+            <Link
+              href="/certificate"
+              className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold transition-colors shrink-0"
+              title="BeeNext Physical Certificate Requirements"
+            >
+              Certificate
+            </Link>
           </div>
         </div>
 
-        {/* LeetCode-Style Coding Activity Heatmap & Difficulty Performance Graph */}
+        {/* Coding Activity Heatmap & Difficulty Performance Graph */}
         <CodingActivityHeatmap
           completedCount={completedCount}
           totalProblemsCount={totalProblemsCount}
@@ -423,14 +374,14 @@ export default function TopicsClient({
           completedMap={completedMap}
         />
 
-        {/* Daily Challenge Section (Immediately Above Beginner Problems) */}
+        {/* Daily Challenge Section */}
         <DailyChallengeSection
           initialProblem={initialDailyProblem}
           initialTodayDate={initialTodayDate}
           initialMidnightIST={initialMidnightIST}
         />
 
-        {/* Vertical Topic Accordion Layout (ONE Topic Per Row) */}
+        {/* DSA Topics & Problem List */}
         {categories.length > 0 ? (
           <VerticalTopicAccordion
             topics={categories}
@@ -440,7 +391,7 @@ export default function TopicsClient({
             onToggleProgress={handleToggleProgress}
           />
         ) : (
-          <div className="p-8 text-center bg-brand-card rounded-xl border border-brand-border text-neutral-400 font-mono text-sm">
+          <div className="p-8 text-center bg-brand-card/75 rounded-2xl border border-white/[0.08] text-neutral-400 font-mono text-sm">
             No topics available.
           </div>
         )}

@@ -97,6 +97,27 @@ const SQL_INTERVIEW_NOTES: NoteItem[] = [
   },
 ];
 
+interface NoteSectionConfig {
+  num: number;
+  title: string;
+  rows: NoteItem[][];
+}
+
+const NOTE_SECTIONS: NoteSectionConfig[] = [
+  { num: 1, title: "Section 1: DSA Topic Notes", rows: [DSA_TOPICS_NOTES] },
+  { num: 2, title: "Section 2: CS Fundamentals", rows: [CS_FUNDAMENTALS_NOTES] },
+  { num: 3, title: "Section 3: Programming Languages", rows: [PROGRAMMING_LANG_NOTES] },
+  { num: 4, title: "Section 4: Frontend Development", rows: [FRONTEND_DEV_NOTES] },
+  { num: 5, title: "Section 5: Backend Development", rows: [BACKEND_DEV_NOTES] },
+  { num: 6, title: "Section 6: Database", rows: [DATABASE_NOTES] },
+  { num: 7, title: "Section 7: DevOps", rows: [DEVOPS_NOTES] },
+  {
+    num: 8,
+    title: "Section 8: Version Control",
+    rows: [VERSION_CONTROL_NOTES, SQL_INTERVIEW_NOTES],
+  },
+];
+
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG
 const MacFolderIcon = ({
   isLocked = false,
@@ -210,212 +231,121 @@ export default function NotesClient() {
 
   const renderMacFolder = (note: NoteItem) => {
     return (
-      <div
+      <button
+        type="button"
         key={note.id}
         onClick={() => handleOpenNote(note)}
-        className="group flex flex-col items-center justify-start p-2 rounded-xl hover:bg-neutral-800/40 cursor-pointer transition-colors select-none text-center"
+        className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={note.title}
       >
         <MacFolderIcon isLocked={!isPlusMember} isNew={note.isNew} />
-        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-200 group-hover:text-white leading-tight line-clamp-2 max-w-[105px] text-center">
+        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-2 max-w-[108px] text-center transition-colors">
           {note.title}
         </span>
-      </div>
+      </button>
     );
   };
 
   return (
-    <div className="min-h-screen bg-brand-black text-white py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-7xl space-y-8 sm:space-y-10">
+    <div className="min-h-screen bg-brand-black text-white py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-7">
         {/* Top Security & Copyright Warning Banner */}
-        <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/80 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-yellow-400 shadow-sm">
-          <p className="leading-relaxed md:whitespace-nowrap">
+        <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/60 px-4 py-2 text-center text-xs sm:text-[13px] font-medium text-yellow-400">
+          <p className="leading-relaxed">
             ⚠ Sharing notes with others may result in account suspension and permanent access restriction from BeeNext.
           </p>
         </div>
 
         {/* Header Hero */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                BEENEXT <span className="text-brand-red">NOTES</span>
-              </h1>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2">
-                <span
-                  className="animate-slide-right-arrow inline-flex items-center text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.4)] select-none pointer-events-none"
-                  aria-hidden="true"
-                  title="Prepare for company interviews"
-                >
-                  <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.5]" />
-                </span>
-
-                <Link
-                  href="/company-preparation"
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-mono font-bold shadow-sm transition-all group"
-                >
-                  <Briefcase className="h-4 w-4 text-white group-hover:scale-110 transition-transform" />
-                  <span>Prepare for Companies</span>
-                </Link>
-              </div>
-
-              {!isPlusMember && (
-                <Link
-                  href="/membership"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-mono font-bold shadow-brand transition-all"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Upgrade to Plus</span>
-                </Link>
-              )}
-            </div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              BEENEXT <span className="text-brand-red">NOTES</span>
+            </h1>
+            <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+              Curated technical study guides across DSA, core CS fundamentals, programming, databases, DevOps, and SQL interviews. Plus members can view all documents.
+            </p>
           </div>
-          <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-            Plus members can only access and view all documents.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2">
+              <span
+                className="animate-slide-right-arrow inline-flex items-center text-emerald-400 select-none pointer-events-none"
+                aria-hidden="true"
+                title="Prepare for company interviews"
+              >
+                <ArrowRight className="h-4 w-4 stroke-[2.5]" />
+              </span>
+
+              <Link
+                href="/company-preparation"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-mono font-bold shadow-sm transition-all group"
+              >
+                <Briefcase className="h-4 w-4 text-white group-hover:scale-105 transition-transform" />
+                <span>Prepare for Companies</span>
+              </Link>
+            </div>
+
+            {!isPlusMember && (
+              <Link
+                href="/membership"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-mono font-bold shadow-brand transition-all"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Upgrade to Plus</span>
+              </Link>
+            )}
+          </div>
         </div>
 
-        {/* SECTION 1: DSA TOPIC NOTES */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              1
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 1: DSA Topic Notes
-            </h2>
-          </div>
+        {/* Organized Notes Sections */}
+        <div className="space-y-5">
+          {NOTE_SECTIONS.map((section) => {
+            const totalItems = section.rows.reduce((sum, row) => sum + row.length, 0);
+            return (
+              <section
+                key={section.num}
+                className="rounded-2xl border border-white/[0.07] bg-brand-card/65 p-4 sm:p-5 lg:p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-red text-white font-mono font-bold text-xs shrink-0">
+                      {section.num}
+                    </span>
+                    <h2 className="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight truncate">
+                      {section.title}
+                    </h2>
+                  </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {DSA_TOPICS_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
+                  <span className="shrink-0 px-2 py-0.5 rounded-md border border-white/[0.08] bg-white/[0.03] text-[11px] font-mono text-neutral-400">
+                    {totalItems} {totalItems === 1 ? "Document" : "Documents"}
+                  </span>
+                </div>
 
-        {/* SECTION 2: CS FUNDAMENTALS */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              2
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 2: CS Fundamentals
-            </h2>
-          </div>
+                <div className="space-y-5">
+                  {section.rows.map((row, rowIdx) => (
+                    <div
+                      key={rowIdx}
+                      className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-x-2 sm:gap-x-3 gap-y-4"
+                    >
+                      {row.map(renderMacFolder)}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {CS_FUNDAMENTALS_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 3: PROGRAMMING LANGUAGES */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              3
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 3: Programming Languages
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {PROGRAMMING_LANG_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 4: FRONTEND DEVELOPMENT */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              4
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 4: Frontend Development
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {FRONTEND_DEV_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 5: BACKEND DEVELOPMENT */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              5
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 5: Backend Development
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {BACKEND_DEV_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 6: DATABASE */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              6
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 6: Database
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {DATABASE_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 7: DEVOPS */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              7
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 7: DevOps
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {DEVOPS_NOTES.map(renderMacFolder)}
-          </div>
-        </section>
-
-        {/* SECTION 8: VERSION CONTROL */}
-        <section className="space-y-4 pt-4">
-          <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-              8
-            </span>
-            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-              Section 8: Version Control
-            </h2>
-          </div>
-
-          <div className="space-y-6 sm:space-y-8 pt-1">
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8">
-              {VERSION_CONTROL_NOTES.map(renderMacFolder)}
-            </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8">
-              {SQL_INTERVIEW_NOTES.map(renderMacFolder)}
-            </div>
-          </div>
-        </section>
-
-        {/* COMING SOON & FEEDBACK FOOTER MESSAGE */}
-        <div className="pt-6 sm:pt-8 pb-4 border-t border-neutral-800/80">
-          <div className="max-w-2xl mx-auto rounded-2xl border border-emerald-600/30 bg-emerald-950/80 p-4 sm:p-5 text-center shadow-sm">
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Stay tuned! More companies, interview experiences, and placement preparation tracks are coming soon. Our notes are regularly updated to reflect the latest hiring patterns, interview trends, and recruitment requirements. Have any specific company requests or suggestions? Feel free to share them with us at our Support Email.
+        {/* Bottom Info Notice */}
+        <div className="pt-2 pb-4">
+          <div className="rounded-xl border border-white/[0.07] bg-neutral-950/70 px-4 py-3.5 text-center">
+            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+              Study guides are regularly updated to reflect current interview standards. Looking for company-specific assessments and interview experiences? Visit{" "}
+              <Link href="/company-preparation" className="text-brand-red hover:underline font-medium">
+                Company Preparation
+              </Link>
+              .
             </p>
           </div>
         </div>

@@ -322,25 +322,32 @@ export default function CodingActivityHeatmap({
     <div
       data-testid="coding-activity-heatmap"
       data-loaded={!loading}
-      className="w-full rounded-xl border border-brand-border bg-brand-card p-2.5 sm:p-3 space-y-2.5 shadow-sm relative overflow-hidden"
+      className="w-full rounded-2xl border border-white/[0.08] bg-brand-card/75 p-4 sm:p-5 space-y-4 relative overflow-hidden"
     >
       {/* Top Header: Title + Active Days / Max Streak Metrics */}
-      <div className="flex items-center justify-between gap-2 border-b border-brand-border/60 pb-1.5">
-        <div className="flex items-center gap-1.5">
-          <Calendar className="h-4 w-4 text-emerald-400 shrink-0" />
-          <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight">
-            Coding Activity
-          </h3>
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.08] pb-3">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+            <Calendar className="h-3.5 w-3.5" />
+          </span>
+          <div className="flex items-baseline gap-2">
+            <h3 className="text-sm font-semibold text-white tracking-tight">
+              Coding Activity
+            </h3>
+            <span className="hidden sm:inline text-xs text-neutral-500">
+              53-week submission history
+            </span>
+          </div>
         </div>
 
-        {/* LeetCode Activity Metrics */}
+        {/* Activity Metrics */}
         <div className="flex items-center gap-2 text-xs font-mono">
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-black/60 border border-white/[0.08] text-[11px] text-neutral-300 tabular-nums">
             <span className="text-neutral-500">Active Days:</span>
             <span className="text-emerald-400 font-bold">{data.totalActiveDays}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-black/60 border border-white/[0.08] text-[11px] text-neutral-300 tabular-nums">
             <span className="text-neutral-500">Max Streak:</span>
             <span className="text-amber-400 font-bold">
               {data.maxStreak} {data.maxStreak === 1 ? "day" : "days"}
@@ -349,12 +356,12 @@ export default function CodingActivityHeatmap({
         </div>
       </div>
 
-      {/* Main Content: Left-Aligned Heatmap + Shifted Partition Line + Right Difficulty Performance Graph */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-5 pt-0.5">
-        {/* Left: Heatmap Grid Area (Aligned to left, width ~765px) */}
+      {/* Main Content: Left Heatmap Grid + Partition Line + Right Difficulty Breakdown */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+        {/* Left: Heatmap Grid Area */}
         <div
           ref={gridScrollRef}
-          className="w-full lg:w-auto shrink-0 overflow-x-auto scrollbar-thin scrollbar-thumb-neutral-800 scrollbar-track-transparent pb-0.5"
+          className="w-full xl:w-auto shrink-0 overflow-x-auto scrollbar-thin scrollbar-thumb-neutral-800 scrollbar-track-transparent pb-1"
         >
           <div className="inline-block min-w-max select-none">
             {/* Month Labels: Placed with exact 14px step (11px cell + 3px gap) */}
@@ -374,7 +381,6 @@ export default function CodingActivityHeatmap({
 
             {/* Heatmap Matrix: Day Labels (left) + 53 Week Columns */}
             <div className="flex items-start gap-1">
-              {/* Day of Week Labels: Exactly 7 slots of 11px + 3px gap for pixel-perfect vertical alignment */}
               <div className="flex flex-col gap-[3px] pr-1.5 text-[9px] font-mono text-neutral-500 leading-none">
                 {DAY_LABELS.map((dayLabel, i) => (
                   <div key={i} className="h-[11px] flex items-center justify-end w-5">
@@ -383,7 +389,6 @@ export default function CodingActivityHeatmap({
                 ))}
               </div>
 
-              {/* Weeks Columns: 11px x 11px cells, 3px gap, rounded-[2px] */}
               <div className="flex items-center gap-[3px]">
                 {weeks.map((week, wIdx) => (
                   <div key={wIdx} className="flex flex-col gap-[3px]">
@@ -407,26 +412,26 @@ export default function CodingActivityHeatmap({
           </div>
         </div>
 
-        {/* Vertical Partition Line: Positioned right after heatmap, giving more space to the difficulty graph */}
-        <div className="hidden lg:block w-[1px] bg-neutral-800/90 self-stretch my-0.5 shrink-0" />
+        {/* Vertical Partition Line on Desktop */}
+        <div className="hidden xl:block w-px bg-white/[0.08] self-stretch my-1 shrink-0" />
 
-        {/* Horizontal Divider on Mobile/Tablet */}
-        <div className="block lg:hidden w-full h-[1px] bg-neutral-800/60 my-0.5" />
+        {/* Horizontal Divider on Mobile/Tablet/Small Laptop */}
+        <div className="block xl:hidden w-full h-px bg-white/[0.08]" />
 
-        {/* Right: Difficulty-Wise Performance Graph (Expands to efficiently utilize the remaining width) */}
+        {/* Right: Difficulty-Wise Performance Graph */}
         <div
           data-testid="difficulty-performance-graph"
-          className="w-full lg:flex-1 flex items-center justify-center lg:justify-start gap-5 sm:gap-6 lg:gap-8 px-2 sm:px-3 py-1"
+          className="w-full xl:flex-1 flex items-center justify-center xl:justify-start gap-5 sm:gap-7 px-1 sm:px-2 py-1"
         >
-          {/* Circular Progress Gauge: Enlarged to ~104px (w-26 h-26) to harmoniously balance heatmap height */}
-          <div className="relative w-24 h-24 sm:w-26 sm:h-26 shrink-0 flex items-center justify-center">
+          {/* Circular Progress Gauge */}
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
               {/* Background Track */}
               <circle
                 cx="50"
                 cy="50"
                 r={radius}
-                stroke="#282828"
+                stroke="#262626"
                 strokeWidth="7"
                 fill="transparent"
               />
@@ -474,24 +479,24 @@ export default function CodingActivityHeatmap({
               )}
             </svg>
 
-            {/* Overall Solved Count in Center of Circle: Prominent & Crisp */}
+            {/* Overall Solved Count in Center of Circle */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="font-mono text-xl sm:text-2xl font-extrabold text-white leading-none tracking-tight">
+              <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-white leading-none tracking-tight">
                 {effectiveTotalSolved}
               </span>
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mt-1">
+              <span className="font-mono text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-1">
                 Solved
               </span>
             </div>
           </div>
 
-          {/* Difficulty Breakdown (Easy, Medium, Hard): Well-proportioned labels, counts and progress bars */}
-          <div className="flex-1 flex flex-col justify-center gap-2 sm:gap-2.5 max-w-[280px] sm:max-w-[320px]">
-            {/* Easy: Green #22C55E */}
-            <div className="space-y-1">
+          {/* Difficulty Breakdown (Easy, Medium, Hard) */}
+          <div className="flex-1 flex flex-col justify-center gap-2.5 max-w-[320px] xl:max-w-none">
+            {/* Easy */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
                 <span className="font-semibold text-[#22C55E]">Easy</span>
-                <span className="text-neutral-300">
+                <span className="text-neutral-300 tabular-nums">
                   <strong className="text-white font-bold">{effectiveDifficulty.easy.solved}</strong>
                   <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.easy.total}</span>
                 </span>
@@ -510,11 +515,11 @@ export default function CodingActivityHeatmap({
               </div>
             </div>
 
-            {/* Medium: Yellow #EAB308 */}
-            <div className="space-y-1">
+            {/* Medium */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
                 <span className="font-semibold text-[#EAB308]">Medium</span>
-                <span className="text-neutral-300">
+                <span className="text-neutral-300 tabular-nums">
                   <strong className="text-white font-bold">{effectiveDifficulty.medium.solved}</strong>
                   <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.medium.total}</span>
                 </span>
@@ -533,11 +538,11 @@ export default function CodingActivityHeatmap({
               </div>
             </div>
 
-            {/* Hard: Red #EF4444 */}
-            <div className="space-y-1">
+            {/* Hard */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
                 <span className="font-semibold text-[#EF4444]">Hard</span>
-                <span className="text-neutral-300">
+                <span className="text-neutral-300 tabular-nums">
                   <strong className="text-white font-bold">{effectiveDifficulty.hard.solved}</strong>
                   <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.hard.total}</span>
                 </span>
@@ -563,7 +568,7 @@ export default function CodingActivityHeatmap({
       {tooltip && tooltip.visible && (
         <div
           role="tooltip"
-          className="fixed z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full px-2.5 py-1 rounded-md bg-neutral-900/95 border border-neutral-700/80 shadow-xl text-center whitespace-nowrap backdrop-blur-sm"
+          className="fixed z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full px-2.5 py-1.5 rounded-lg bg-neutral-900/95 border border-white/[0.12] shadow-xl text-center whitespace-nowrap backdrop-blur-sm"
           style={{
             left: `${tooltip.x}px`,
             top: `${tooltip.y}px`,

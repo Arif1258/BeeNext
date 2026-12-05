@@ -6,7 +6,6 @@ import { useAuth } from "@/context/AuthContext";
 import {
   Lock,
   Sparkles,
-  BookOpen,
   Briefcase,
   X,
   ShieldCheck,
@@ -15,6 +14,9 @@ import {
   ArrowLeft,
   Maximize2,
   Minimize2,
+  Code2,
+  MessageSquareText,
+  FolderOpen,
 } from "lucide-react";
 import ProtectedPdfViewer from "@/components/ProtectedPdfViewer";
 import {
@@ -22,7 +24,7 @@ import {
   CompanyPreparationItem,
 } from "@/data/companyPreparationData";
 
-// Authentic macOS Finder Style Subtle Dull Red Folder SVG (exact match to Notes)
+// Authentic macOS Finder Style Subtle Dull Red Folder SVG (matching Notes)
 const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
     <svg
@@ -68,6 +70,78 @@ const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
     )}
   </div>
 );
+
+// Scalable Company Logo component (clean uniform emblem beside the company heading)
+function CompanyLogoBadge({ companyId, companyName }: { companyId: string; companyName: string }) {
+  const monogram =
+    companyId === "infosys"
+      ? "IN"
+      : companyName
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0]?.toUpperCase() || "")
+          .join("");
+
+  return (
+    <div
+      className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.1] bg-neutral-950 font-mono font-extrabold text-sm tracking-tight text-white shrink-0"
+      aria-hidden="true"
+    >
+      <span>{monogram}</span>
+      <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-brand-red" />
+    </div>
+  );
+}
+
+// Categorize each company's preparation items cleanly while preserving exact ordering
+function groupCompanyItems(items: CompanyPreparationItem[]) {
+  const assessments = items.filter((item) =>
+    item.id.toLowerCase().includes("assessment") || item.title.toLowerCase().includes("assessment")
+  );
+  const interviews = items.filter(
+    (item) =>
+      !assessments.includes(item) &&
+      (item.id.toLowerCase().includes("interview") || item.title.toLowerCase().includes("interview"))
+  );
+  const materials = items.filter(
+    (item) => !assessments.includes(item) && !interviews.includes(item)
+  );
+
+  const groups: Array<{
+    key: string;
+    label: string;
+    icon: React.ReactNode;
+    items: CompanyPreparationItem[];
+  }> = [];
+
+  if (assessments.length > 0) {
+    groups.push({
+      key: "assessments",
+      label: "Coding Assessments",
+      icon: <Code2 className="h-3.5 w-3.5 text-brand-red shrink-0" />,
+      items: assessments,
+    });
+  }
+  if (interviews.length > 0) {
+    groups.push({
+      key: "interviews",
+      label: "Interview Experiences",
+      icon: <MessageSquareText className="h-3.5 w-3.5 text-brand-red shrink-0" />,
+      items: interviews,
+    });
+  }
+  if (materials.length > 0) {
+    groups.push({
+      key: "materials",
+      label: "Preparation Materials",
+      icon: <FolderOpen className="h-3.5 w-3.5 text-brand-red shrink-0" />,
+      items: materials,
+    });
+  }
+
+  return groups;
+}
 
 export default function CompanyPreparationClient() {
   const { user, isPlusMember } = useAuth();
@@ -124,32 +198,33 @@ export default function CompanyPreparationClient() {
 
   const renderMacFolder = (item: CompanyPreparationItem) => {
     return (
-      <div
+      <button
+        type="button"
         key={item.id}
         onClick={() => handleOpenFolder(item)}
-        className="group flex flex-col items-center justify-start p-2 rounded-xl hover:bg-neutral-800/40 cursor-pointer transition-colors select-none text-center"
+        className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={item.title}
       >
         <MacFolderIcon isLocked={!isPlusMember} />
-        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-200 group-hover:text-white leading-tight line-clamp-3 max-w-[130px] text-center">
+        <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-3 max-w-[125px] text-center transition-colors">
           {item.title}
         </span>
-      </div>
+      </button>
     );
   };
 
   return (
-    <div className="min-h-screen bg-brand-black text-white py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-7xl space-y-8 sm:space-y-10">
-        {/* Top Security & Copyright Warning Banner (yellow theme matching Notes) */}
-        <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/80 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-yellow-400 shadow-sm">
-          <p className="leading-relaxed md:whitespace-nowrap">
+    <div className="min-h-screen bg-brand-black text-white py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-7">
+        {/* Top Security & Copyright Warning Banner */}
+        <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/60 px-4 py-2 text-center text-xs sm:text-[13px] font-medium text-yellow-400">
+          <p className="leading-relaxed">
             ⚠ Sharing notes with others may result in account suspension and permanent access restriction from BeeNext.
           </p>
         </div>
 
         {/* Back to Notes Navigation Link */}
-        <div className="flex items-center">
+        <div className="flex items-center justify-between gap-3">
           <Link
             href="/notes"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-neutral-400 hover:text-white transition-colors group"
@@ -157,67 +232,122 @@ export default function CompanyPreparationClient() {
             <ArrowLeft className="h-4 w-4 text-brand-red group-hover:-translate-x-1 transition-transform" />
             <span>Back to Notes</span>
           </Link>
+
+          {/* Scalable Quick Jump Pills when multiple companies exist */}
+          {COMPANY_PREPARATION_SECTIONS.length > 1 && (
+            <div className="hidden sm:flex items-center gap-2 flex-wrap">
+              {COMPANY_PREPARATION_SECTIONS.map((sec) => (
+                <a
+                  key={sec.id}
+                  href={`#company-${sec.id}`}
+                  className="px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-950 hover:border-brand-red/50 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                >
+                  {sec.companyName}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Header Hero */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                Company <span className="text-brand-red">Preparation</span>
-              </h1>
-            </div>
-
-            {!isPlusMember && (
-              <Link
-                href="/membership"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-mono font-bold shadow-brand transition-all"
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Upgrade to Plus</span>
-              </Link>
-            )}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Company <span className="text-brand-red">Preparation</span>
+            </h1>
+            <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+              Prepare with real coding assessments, interview experiences, and placement materials organized by company. Plus members get access to all modules.
+            </p>
           </div>
-          <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-            Prepare with real questions asked in company assessments and interviews. Plus members get access to all company modules.
-          </p>
+
+          {!isPlusMember && (
+            <Link
+              href="/membership"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs sm:text-sm font-mono font-bold shadow-brand transition-all self-start sm:self-auto shrink-0"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Upgrade to Plus</span>
+            </Link>
+          )}
         </div>
 
-        {/* DYNAMIC COMPANY SECTIONS */}
-        {COMPANY_PREPARATION_SECTIONS.map((section) => (
-          <section key={section.id} className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 border-b border-neutral-800 pb-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded bg-brand-red text-white font-mono font-bold text-[11px]">
-                {section.order}
-              </span>
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                {section.companyName}
-              </h2>
-            </div>
+        {/* SCALABLE COMPANY CARDS */}
+        <div className="space-y-6">
+          {COMPANY_PREPARATION_SECTIONS.map((section) => {
+            const groups = groupCompanyItems(section.items);
+            return (
+              <section
+                id={`company-${section.id}`}
+                key={section.id}
+                className="rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
+              >
+                {/* Company Card Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <CompanyLogoBadge
+                      companyId={section.id}
+                      companyName={section.companyName}
+                    />
+                    <div className="min-w-0">
+                      <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
+                        {section.companyName}
+                      </h2>
+                      {section.description && (
+                        <p className="text-xs text-neutral-400 mt-0.5 truncate">
+                          {section.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-            <div className="space-y-4 sm:space-y-5 pt-1">
-              {/* Row 1: SP/DSE Assessment 1, 2, 3, 4, 5, 6, 7 & 8 in the same row */}
-              {section.items.length > 0 && (
-                <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
-                  {section.items.slice(0, 8).map(renderMacFolder)}
+                  {/* Summary Counts per Category */}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {groups.map((grp) => (
+                      <span
+                        key={grp.key}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-900/90 text-[11px] font-mono text-neutral-300"
+                      >
+                        {grp.icon}
+                        <span>
+                          {grp.items.length} {grp.label}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              )}
 
-              {/* Row 2: SP/DSE Interview Experiences 1, 2, 3, 4, 5 & 6 in the same row */}
-              {section.items.length > 8 && (
-                <div className="flex flex-wrap items-start gap-x-5 sm:gap-x-8 gap-y-4">
-                  {section.items.slice(8).map(renderMacFolder)}
+                {/* Organized Category Subsections */}
+                <div className="p-5 sm:p-6 divide-y divide-white/[0.06] space-y-6">
+                  {groups.map((grp, idx) => (
+                    <div key={grp.key} className={idx > 0 ? "pt-6 space-y-3.5" : "space-y-3.5"}>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          {grp.icon}
+                          <h3 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-200">
+                            {grp.label}
+                          </h3>
+                        </div>
+                        <span className="text-[11px] font-mono text-neutral-500">
+                          {grp.items.length} {grp.items.length === 1 ? "Track" : "Tracks"}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-3 gap-y-4">
+                        {grp.items.map(renderMacFolder)}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              )}
-            </div>
-          </section>
-        ))}
+              </section>
+            );
+          })}
+        </div>
 
-        {/* COMING SOON & FEEDBACK FOOTER MESSAGE */}
-        <div className="pt-6 sm:pt-8 pb-4 border-t border-neutral-800/80">
-          <div className="max-w-2xl mx-auto rounded-2xl border border-emerald-600/30 bg-emerald-950/80 p-4 sm:p-5 text-center shadow-sm">
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Stay tuned! More companies, interview experiences, and placement preparation tracks are coming soon. Our notes are regularly updated to reflect the latest hiring patterns, interview trends, and recruitment requirements. Have any specific company requests or suggestions? Feel free to share them with us at our Support Email.
+        {/* Minimal Coming Soon Notice */}
+        <div className="pt-2 pb-4">
+          <div className="rounded-xl border border-white/[0.07] bg-neutral-950/70 px-4 py-3.5 text-center">
+            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+              More companies, assessment tracks, and interview experiences are added regularly. Have a specific company request? Reach out at our support email.
             </p>
           </div>
         </div>

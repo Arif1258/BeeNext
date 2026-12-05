@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Flame, CheckCircle2, Clock, Code2 } from "lucide-react";
+import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
 import { useAuth } from "@/context/AuthContext";
 import { DailyChallengeInfo, DailyProblemData } from "@/lib/dailyChallenge";
@@ -121,9 +122,9 @@ export default function DailyChallengeSection({
 
   if (loading || !data?.problem) {
     return (
-      <div className="rounded-xl border border-brand-border/60 bg-brand-card/50 p-4 animate-pulse">
-        <div className="h-4 w-40 bg-neutral-800 rounded mb-3" />
-        <div className="h-6 w-3/4 bg-neutral-800 rounded" />
+      <div className="rounded-2xl border border-white/[0.08] bg-brand-card/75 px-4 sm:px-5 py-3.5 animate-pulse">
+        <div className="h-4 w-40 bg-neutral-800 rounded mb-2" />
+        <div className="h-5 w-2/3 bg-neutral-800 rounded" />
       </div>
     );
   }
@@ -137,57 +138,50 @@ export default function DailyChallengeSection({
   return (
     <div
       data-testid="daily-challenge-section"
-      className={`w-full rounded-xl border transition-colors duration-300 bg-gradient-to-r from-neutral-900/90 via-neutral-900/70 to-neutral-900/90 px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-md relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-2.5 ${isCompleted
-          ? "border-emerald-500/60 shadow-[0_0_15px_rgba(16,185,129,0.12)]"
-          : "border-amber-500/40"
-        }`}
+      className={`w-full rounded-2xl border transition-colors px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
+        isCompleted
+          ? "border-emerald-500/35 bg-emerald-500/[0.03]"
+          : "border-white/[0.08] bg-brand-card/75 hover:border-white/[0.15]"
+      }`}
     >
-      {/* Subtle background ambient glow */}
-      <div
-        className={`absolute -right-10 -top-10 w-44 h-44 rounded-full blur-3xl pointer-events-none transition-colors duration-300 ${isCompleted ? "bg-emerald-500/10" : "bg-amber-500/5"
-          }`}
-      />
-
-      {/* Left Group: Flame Badge + Countdown Timer + Problem Title + Solved/Not Solved Status */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-        {/* Daily Challenge Badge */}
-        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-400 font-mono text-[10px] sm:text-[10.5px] font-extrabold tracking-wide uppercase shrink-0 leading-none">
-          <Flame className="h-3 w-3 text-orange-500 fill-orange-500 animate-pulse" />
+      {/* Left Group: Daily Challenge Pill + Problem Title + Difficulty + Status + Countdown */}
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider uppercase shrink-0 leading-none">
+          <Flame className="h-3 w-3 text-amber-400" />
           <span>Daily Challenge</span>
         </div>
 
-
-
-        {/* Problem Title */}
         <Link
           href={`/problem/${problem.slug}/code`}
           onClick={() => handleBeforeNavigate(problem.category?.id)}
-          className={`text-xs sm:text-sm font-bold transition-colors truncate max-w-[200px] sm:max-w-xs md:max-w-sm ${isCompleted
+          className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors truncate max-w-[240px] sm:max-w-md ${
+            isCompleted
               ? "text-neutral-400 line-through decoration-neutral-600 hover:text-white"
-              : "text-white hover:text-amber-400"
-            }`}
+              : "text-white hover:text-brand-red"
+          }`}
           title={`Solve today's challenge: ${problem.title}`}
         >
           {problem.title}
         </Link>
 
-        {/* In place of the topic name: Solved in green or Not Solved in grey */}
+        <DifficultyBadge difficulty={problem.difficulty} size="xs" />
+
         {isCompleted ? (
-          <span className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-mono font-bold text-[#22C55E] bg-emerald-950/60 border border-emerald-500/40 shrink-0 leading-none">
-            <CheckCircle2 className="h-2.5 w-2.5" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 shrink-0 leading-none">
+            <CheckCircle2 className="h-3 w-3" />
             <span>Solved</span>
           </span>
         ) : (
-          <span className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-mono font-medium text-neutral-400 bg-neutral-800/80 border border-neutral-700/60 shrink-0 leading-none">
-            <span>Not Solved</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-mono font-medium text-neutral-400 bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">
+            Not Solved
           </span>
         )}
-        {/* Retained Midnight IST Countdown Timer */}
+
         <div
-          className="flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-[10px] sm:text-[10.5px] font-mono text-neutral-300 shrink-0 leading-none"
+          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-black/60 border border-white/[0.08] text-[10.5px] font-mono tabular-nums text-neutral-300 shrink-0 leading-none"
           title="Refreshes automatically at midnight IST (Asia/Kolkata)"
         >
-          <Clock className="h-2.5 w-2.5 text-neutral-400" />
+          <Clock className="h-3 w-3 text-neutral-400" />
           <span>
             {String(timeLeft.hours).padStart(2, "0")}h:
             {String(timeLeft.minutes).padStart(2, "0")}m:
@@ -196,27 +190,23 @@ export default function DailyChallengeSection({
         </div>
       </div>
 
-      {/* Right: Retained Action Buttons (Code | Brute | Optimal) */}
-      <div className="flex items-center space-x-2 sm:space-x-2.5 text-xs font-mono flex-shrink-0 self-end sm:self-center">
-        {/* 1. Code Button */}
+      {/* Right: Action Buttons (Code | Brute | Optimal) */}
+      <div className="flex items-center gap-2 text-xs font-mono shrink-0 self-start lg:self-center">
         <Link
           href={`/problem/${problem.slug}/code`}
           onClick={() => handleBeforeNavigate(problem.category?.id)}
-          className="text-white hover:text-amber-400 font-bold transition-colors inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-800/90 hover:bg-neutral-800 border border-neutral-700/80 shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors"
           title="Open dedicated Coding Playground for today's Daily Challenge"
         >
-          <Code2 className="h-3.5 w-3.5 text-amber-400" />
+          <Code2 className="h-3.5 w-3.5" />
           <span>Code</span>
         </Link>
 
-        <span className="text-neutral-700 select-none">|</span>
-
-        {/* 2. Brute Force */}
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/brute-force`}
             onClick={() => handleBeforeNavigate(problem.category?.id)}
-            className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
+            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Brute Force solution"
           >
             Brute
@@ -225,21 +215,18 @@ export default function DailyChallengeSection({
           <button
             type="button"
             onClick={() => setUpgradeModal({ isOpen: true, type: "Brute Force" })}
-            className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
+            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Brute Force solution (Plus required)"
           >
             Brute
           </button>
         )}
 
-        <span className="text-neutral-700 select-none">|</span>
-
-        {/* 4. Optimal Solution */}
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/optimal`}
             onClick={() => handleBeforeNavigate(problem.category?.id)}
-            className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
+            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Optimal solution"
           >
             Optimal
@@ -248,7 +235,7 @@ export default function DailyChallengeSection({
           <button
             type="button"
             onClick={() => setUpgradeModal({ isOpen: true, type: "Optimal" })}
-            className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
+            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Optimal solution (Plus required)"
           >
             Optimal

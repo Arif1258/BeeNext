@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ChevronDown,
+  Bookmark,
   Check,
-  ExternalLink,
+  ChevronDown,
   Code2,
+  ExternalLink,
 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import { useAuth } from "@/context/AuthContext";
@@ -333,31 +334,38 @@ export default function VerticalTopicAccordion({
     return ownsFullBundle || ownedCategoryIds.has(catId);
   };
 
+  const bookmarkedIds = React.useMemo(() => {
+    const set = new Set<string>();
+    if (Array.isArray(user?.bookmarks)) {
+      user.bookmarks.forEach((b: { problemId?: string }) => {
+        if (b?.problemId) set.add(b.problemId);
+      });
+    }
+    return set;
+  }, [user?.bookmarks]);
+
   return (
-    <div className="w-full space-y-2">
+    <div className="w-full space-y-2.5">
       {topics.map((topic, index) => {
         const isExpanded = forceExpandAll || Boolean(expandedTopicIds[topic.id]);
         const topicOrder = String(topic.order || index + 1).padStart(2, "0");
-        const isTopicFree =
-          topic.isFree || topic.slug === "sorting" || topic.slug === "sorting-techniques";
-        const hasTopicAccess =
-          isTopicFree || (hasCategoryAccess ? hasCategoryAccess(topic.id, topic.isFree) : false);
         const problems = topic.problems || [];
         const totalProblems = problems.length || topic._count?.problems || 0;
-
-        // Calculate completed count for this topic
         const completedCount = problems.filter((p) => activeCompletedMap[p.id]).length;
+        const topicProgress =
+          totalProblems > 0 ? Math.round((completedCount / totalProblems) * 100) : 0;
+        const isTopicComplete = totalProblems > 0 && completedCount === totalProblems;
 
         return (
           <div
             key={topic.id}
-            className={`w-full rounded-xl border transition-all duration-150 overflow-hidden ${
+            className={`w-full rounded-2xl border transition-colors duration-150 overflow-hidden ${
               isExpanded
-                ? "bg-brand-card border-neutral-700 shadow-md"
-                : "bg-brand-card/80 hover:bg-brand-card border-brand-border"
+                ? "bg-brand-card border-white/[0.14]"
+                : "bg-brand-card/75 hover:bg-brand-card border-white/[0.08] hover:border-white/[0.12]"
             }`}
           >
-            {/* 1. TOPIC HEADER ROW: Title only, no extra paragraphs, subtitles, badges, or counts */}
+            {/* Topic Header Row */}
             <div
               role="button"
               tabIndex={0}
@@ -368,15 +376,22 @@ export default function VerticalTopicAccordion({
                   toggleTopic(topic.id);
                 }
               }}
-              className="w-full p-3.5 sm:p-4 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer select-none"
+              aria-expanded={isExpanded}
+              className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-brand-red/60 transition-colors cursor-pointer select-none"
             >
-              {/* Left: Number + Title Only */}
-              <div className="flex items-center space-x-3 min-w-0 pr-4">
-                <span className="font-mono text-xs text-neutral-400 font-bold w-6 text-center">
-                  {topicOrder}.
+              {/* Left: Number Badge + Topic Title */}
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border font-mono text-xs font-bold shrink-0 tabular-nums transition-colors ${
+                    isTopicComplete
+                      ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-400"
+                      : "bg-white/[0.04] border-white/[0.08] text-neutral-400"
+                  }`}
+                >
+                  {topicOrder}
                 </span>
                 <h3
-                  className={`text-sm sm:text-base font-bold tracking-tight truncate ${
+                  className={`text-sm sm:text-[15px] font-semibold tracking-tight truncate ${
                     isExpanded ? "text-white" : "text-neutral-200"
                   }`}
                 >
@@ -384,8 +399,33 @@ export default function VerticalTopicAccordion({
                 </h3>
               </div>
 
-              {/* Right: Chevron */}
-              <div className="flex items-center space-x-2 sm:space-x-2.5 flex-shrink-0">
+              {/* Right: Topic Progress Counter + Mini Progress Bar + Chevron */}
+              <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                {totalProblems > 0 && (
+                  <div className="flex items-center gap-2.5">
+                    <div className="hidden sm:block w-24 md:w-32 h-1.5 rounded-full bg-neutral-800/90 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 ${
+                          isTopicComplete ? "bg-emerald-400" : "bg-emerald-500"
+                        }`}
+                        style={{ width: `${topicProgress}%` }}
+                      />
+                    </div>
+                    <span
+                      className={`text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-md border ${
+                        isTopicComplete
+                          ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-400 font-semibold"
+                          : "bg-brand-black/50 border-white/[0.08] text-neutral-400"
+                      }`}
+                    >
+                      <strong className={completedCount > 0 ? "text-white" : "text-neutral-300"}>
+                        {completedCount}
+                      </strong>
+                      /{totalProblems}
+                    </span>
+                  </div>
+                )}
+
                 <ChevronDown
                   className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
                     isExpanded ? "rotate-180 text-white" : ""
@@ -394,163 +434,173 @@ export default function VerticalTopicAccordion({
               </div>
             </div>
 
-            {/* 2. EXPANDED PROBLEM ROWS: Clean, single horizontal line per problem; empty topics appear clean and empty */}
-            {isExpanded && (
-              <div className="border-t border-brand-border bg-brand-black px-2 sm:px-4 py-1 divide-y divide-brand-border/40">
-                {problems.length === 0 ? (
-                  <div className="py-4" />
-                ) : (
-                  problems.map((problem, pIdx) => {
-                    const problemNumber = String(problem.order || pIdx + 1).padStart(2, "0");
-                    const isCompleted = Boolean(activeCompletedMap[problem.id]);
+                {/* Expanded Problem Rows */}
+                {isExpanded && (
+                  <div className="border-t border-white/[0.08] bg-brand-black/60 divide-y divide-white/[0.06]">
+                    {problems.length === 0 ? (
+                      <div className="py-4 px-4 text-xs font-mono text-neutral-500">
+                        No problems in this topic yet.
+                      </div>
+                    ) : (
+                      problems.map((problem, pIdx) => {
+                        const problemNumber = String(problem.order || pIdx + 1).padStart(2, "0");
+                        const isCompleted = Boolean(activeCompletedMap[problem.id]);
+                        const isConceptual = isProblemConceptual(problem.slug);
+                        const isBookmarked = bookmarkedIds.has(problem.id);
 
-                    return (
-                      <div
-                        key={problem.id}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 px-2 hover:bg-neutral-900/60 rounded-md transition-colors gap-2"
-                      >
-                        {/* Left: Checkbox + Problem Name + Difficulty */}
-                        <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
-                          {/* 1. Completion Checkbox */}
-                          <button
-                            type="button"
-                            onClick={() => handleToggle(problem.id)}
-                            className={`h-4 w-4 rounded flex items-center justify-center border transition-all flex-shrink-0 ${
+                        return (
+                          <div
+                            key={problem.id}
+                            className={`flex flex-col md:flex-row md:items-center justify-between px-4 py-2.5 transition-colors gap-2.5 border-l-2 ${
                               isCompleted
-                                ? "bg-emerald-500 border-emerald-500 text-white shadow-sm"
-                                : "bg-transparent border-neutral-600 hover:border-brand-red text-transparent"
+                                ? "border-l-emerald-500 bg-emerald-500/[0.04] hover:bg-emerald-500/[0.08]"
+                                : "border-l-transparent hover:bg-white/[0.03]"
                             }`}
-                            title={isCompleted ? "Completed (Click to unmark)" : "Mark as completed"}
                           >
-                            <Check className="h-3 w-3 stroke-[3]" />
-                          </button>
+                            {/* Left: Checkbox + Order + Title + Difficulty + Bookmark Badge */}
+                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                              <button
+                                type="button"
+                                onClick={() => handleToggle(problem.id)}
+                                className={`h-4 w-4 rounded flex items-center justify-center border transition-colors shrink-0 ${
+                                  isCompleted
+                                    ? "bg-emerald-500 border-emerald-500 text-white"
+                                    : "bg-transparent border-neutral-600 hover:border-brand-red text-transparent"
+                                }`}
+                                title={
+                                  isCompleted ? "Completed (Click to unmark)" : "Mark as completed"
+                                }
+                                aria-label={
+                                  isCompleted
+                                    ? `Mark ${problem.title} as incomplete`
+                                    : `Mark ${problem.title} as completed`
+                                }
+                              >
+                                <Check className="h-3 w-3 stroke-[3]" />
+                              </button>
 
-                          {/* Problem Title Link - Navigates to Overview for conceptual topics, or Coding Playground for coding problems */}
-                          {(() => {
-                            const isConceptual = isProblemConceptual(problem.slug);
-                            return (
                               <Link
-                                href={isConceptual ? `/problem/${problem.slug}` : `/problem/${problem.slug}/code`}
+                                href={
+                                  isConceptual
+                                    ? `/problem/${problem.slug}`
+                                    : `/problem/${problem.slug}/code`
+                                }
                                 onClick={() => handleBeforeNavigate(topic.id)}
                                 className={`text-xs sm:text-sm font-medium transition-colors truncate ${
                                   isCompleted
-                                    ? "text-neutral-500 line-through decoration-neutral-600 hover:text-neutral-300"
+                                    ? "text-neutral-400 hover:text-white"
                                     : "text-neutral-100 hover:text-brand-red"
                                 }`}
-                                title={isConceptual ? `View ${problem.title}` : `Open Coding Playground for ${problem.title}`}
+                                title={
+                                  isConceptual
+                                    ? `View ${problem.title}`
+                                    : `Open Coding Playground for ${problem.title}`
+                                }
                               >
-                                <span className="font-mono text-neutral-500 mr-2">
+                                <span className="font-mono text-xs text-neutral-500 tabular-nums mr-2">
                                   {problemNumber}.
                                 </span>
                                 <span>{problem.title}</span>
                               </Link>
-                            );
-                          })()}
 
-                          {/* Difficulty Label directly after the title */}
-                          <DifficultyBadge difficulty={problem.difficulty} />
-                        </div>
+                              <DifficultyBadge difficulty={problem.difficulty} size="xs" />
 
-                        {/* Right: Code | LeetCode | Brute | Optimal */}
-                        <div className="flex flex-wrap items-center space-x-2 sm:space-x-3 text-xs font-mono flex-shrink-0 pl-6 sm:pl-0">
-                          {/* 1. Code (Dedicated Problem Coding Playground - only for non-conceptual coding problems) */}
-                          {!isProblemConceptual(problem.slug) && (
-                            <>
-                              <Link
-                                href={`/problem/${problem.slug}/code`}
-                                onClick={() => handleBeforeNavigate(topic.id)}
-                                className="text-neutral-300 hover:text-brand-red font-medium transition-colors inline-flex items-center gap-1.5"
-                                title="Open dedicated Coding Playground for this problem"
-                              >
-                                <Code2 className="h-3.5 w-3.5 text-brand-red" />
-                                <span>Code</span>
-                              </Link>
+                              {isBookmarked && (
+                                <Bookmark
+                                  className="h-3.5 w-3.5 text-amber-400 fill-amber-400 shrink-0"
+                                  aria-label="Bookmarked problem"
+                                />
+                              )}
+                            </div>
 
-                              <span className="text-neutral-700 select-none">|</span>
-                            </>
-                          )}
+                            {/* Right: Action Buttons (Code | LeetCode | Brute | Optimal) */}
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono shrink-0 pl-7 md:pl-0">
+                              {!isConceptual && (
+                                <Link
+                                  href={`/problem/${problem.slug}/code`}
+                                  onClick={() => handleBeforeNavigate(topic.id)}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-red/10 hover:bg-brand-red border border-brand-red/30 hover:border-brand-red text-brand-red hover:text-white font-semibold transition-colors"
+                                  title="Open dedicated Coding Playground for this problem"
+                                >
+                                  <Code2 className="h-3 w-3" />
+                                  <span>Code</span>
+                                </Link>
+                              )}
 
-                          {/* 2. LeetCode */}
-                          {problem.leetcodeUrl ? (
-                            <a
-                              href={problem.leetcodeUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-amber-500 hover:text-amber-400 font-semibold transition-colors inline-flex items-center gap-0.5"
-                              title="Open problem on LeetCode"
-                            >
-                              <span>LeetCode</span>
-                              <ExternalLink className="h-2.5 w-2.5 opacity-80" />
-                            </a>
-                          ) : (
-                            <span
-                              className="text-neutral-500 opacity-40 select-none inline-flex items-center gap-0.5 cursor-not-allowed font-semibold"
-                              title="No LeetCode problem available"
-                            >
-                              <span>LeetCode</span>
-                              <ExternalLink className="h-2.5 w-2.5 opacity-40 grayscale" />
-                            </span>
-                          )}
+                              {problem.leetcodeUrl ? (
+                                <a
+                                  href={problem.leetcodeUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-400 font-medium transition-colors"
+                                  title="Open problem on LeetCode"
+                                >
+                                  <span>LeetCode</span>
+                                  <ExternalLink className="h-2.5 w-2.5 opacity-80" />
+                                </a>
+                              ) : (
+                                <span
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-neutral-600 cursor-not-allowed select-none font-medium"
+                                  title="No LeetCode problem available"
+                                >
+                                  <span>LeetCode</span>
+                                  <ExternalLink className="h-2.5 w-2.5 opacity-40" />
+                                </span>
+                              )}
 
-                          <span className="text-neutral-700 select-none">|</span>
+                              {isPlusMember ? (
+                                <Link
+                                  href={`/problem/${problem.slug}/brute-force`}
+                                  onClick={() => handleBeforeNavigate(topic.id)}
+                                  className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
+                                  title="Open Brute Force solution"
+                                >
+                                  Brute
+                                </Link>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setUpgradeModal({ isOpen: true, type: "Brute Force" })
+                                  }
+                                  className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
+                                  title="Brute Force solution (Plus required)"
+                                >
+                                  Brute
+                                </button>
+                              )}
 
-                          {/* 4. Brute */}
-                          {isPlusMember ? (
-                            <Link
-                              href={`/problem/${problem.slug}/brute-force`}
-                              onClick={() => handleBeforeNavigate(topic.id)}
-                              className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
-                              title="Open Brute Force solution"
-                            >
-                              Brute
-                            </Link>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setUpgradeModal({ isOpen: true, type: "Brute Force" })
-                              }
-                              className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
-                              title="Brute Force solution (Plus required)"
-                            >
-                              Brute
-                            </button>
-                          )}
-
-                          <span className="text-neutral-700 select-none">|</span>
-
-                          {/* 5. Optimal */}
-                          {isPlusMember ? (
-                            <Link
-                              href={`/problem/${problem.slug}/optimal`}
-                              onClick={() => handleBeforeNavigate(topic.id)}
-                              className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
-                              title="Open Optimal solution"
-                            >
-                              Optimal
-                            </Link>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setUpgradeModal({ isOpen: true, type: "Optimal" })
-                              }
-                              className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
-                              title="Optimal solution (Plus required)"
-                            >
-                              Optimal
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })
+                              {isPlusMember ? (
+                                <Link
+                                  href={`/problem/${problem.slug}/optimal`}
+                                  onClick={() => handleBeforeNavigate(topic.id)}
+                                  className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
+                                  title="Open Optimal solution"
+                                >
+                                  Optimal
+                                </Link>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setUpgradeModal({ isOpen: true, type: "Optimal" })
+                                  }
+                                  className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
+                                  title="Optimal solution (Plus required)"
+                                >
+                                  Optimal
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        );
-      })}
+            );
+          })}
 
       {/* Solution Upgrade Modal for Normal Users */}
       <SolutionUpgradeModal

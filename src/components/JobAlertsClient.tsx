@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import {
   Briefcase,
-  Search,
   MapPin,
   GraduationCap,
   ExternalLink,
@@ -17,14 +16,34 @@ import {
   RefreshCw,
   CheckCircle2,
   ArrowRight,
+  Calendar,
+  Sparkles,
 } from "lucide-react";
 
 export interface PublicJob {
   id: string;
   companyName: string;
+  companyLogo?: string | null;
   role: string;
+  jobType?: string | null;
   batches: string;
+  qualifications?: string | null;
+  experience?: string | null;
   location: string;
+  description?: string | null;
+  deadline?: string | null;
+  createdAt?: string | null;
+}
+
+function formatDeadline(deadline?: string | null): string | null {
+  if (!deadline) return null;
+  const d = new Date(deadline);
+  if (isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export default function JobAlertsClient() {
@@ -33,9 +52,6 @@ export default function JobAlertsClient() {
   const [jobs, setJobs] = useState<PublicJob[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Search filter
-  const [searchQuery, setSearchQuery] = useState("");
 
   // Login Required & Upgrade Required Modal state
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -69,21 +85,6 @@ export default function JobAlertsClient() {
     fetchJobs();
   }, []);
 
-  // Filtered job list
-  const filteredJobs = useMemo(() => {
-    return jobs.filter((job) => {
-      const q = searchQuery.toLowerCase().trim();
-      if (!q) return true;
-
-      return (
-        job.role.toLowerCase().includes(q) ||
-        job.companyName.toLowerCase().includes(q) ||
-        job.location.toLowerCase().includes(q) ||
-        job.batches.toLowerCase().includes(q)
-      );
-    });
-  }, [jobs, searchQuery]);
-
   // Handle Apply Now click
   const handleApplyClick = async (job: PublicJob) => {
     setApplyError(null);
@@ -110,14 +111,12 @@ export default function JobAlertsClient() {
       const data = await res.json();
 
       if (res.status === 401 || data.requiresAuth) {
-        // Server enforced login gate
         setTargetJobForModal(job);
         setShowLoginModal(true);
         return;
       }
 
       if (res.status === 403 || data.requiresUpgrade || data.code === "PLUS_REQUIRED") {
-        // Server enforced active Plus membership gate (covers Normal & expired Plus members)
         setTargetJobForModal(job);
         setShowUpgradeModal(true);
         return;
@@ -129,7 +128,6 @@ export default function JobAlertsClient() {
       }
 
       if (data.applyUrl) {
-        // Securely open in a new tab without exposing origin or referrer leaks
         window.open(data.applyUrl, "_blank", "noopener,noreferrer");
       } else {
         setApplyError("Application link is currently unavailable.");
@@ -144,41 +142,50 @@ export default function JobAlertsClient() {
 
   return (
     <div className="min-h-screen bg-brand-black text-white py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-5xl space-y-5">
-        {/* ========================================================= */}
-        {/* COMPACT HERO HEADER                                       */}
-        {/* ========================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border/80 pb-4">
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
-              <Briefcase className="h-6 w-6 text-brand-red shrink-0" />
-              <span>
-                Job <span className="text-brand-red">Alerts</span>
-              </span>
+      <div className="mx-auto w-full max-w-[1440px] space-y-5">
+        {/* Hero Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Job <span className="text-brand-red">Alerts</span>
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-400">
-              Verified software engineering opportunities and off-campus recruitment drives.
+            <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+              Verified software engineering openings, internships, and off-campus drives. Browse all listings freely; Plus members unlock official application links.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-brand-border self-start sm:self-auto shrink-0">
-            <span className="text-xs font-mono text-neutral-400">Openings:</span>
-            <span className="text-xs font-mono font-bold text-emerald-400">
-              {jobs.length} Active
-            </span>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-950 border border-white/[0.08]">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="text-xs font-mono text-neutral-400">Openings:</span>
+              <span className="text-xs font-mono font-bold text-white">
+                {jobs.length} Active
+              </span>
+            </div>
+
+            {!authLoading && user && !isPlusMember && (
+              <Link
+                href="/membership"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold shadow-brand transition-colors"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Upgrade to Apply</span>
+              </Link>
+            )}
           </div>
         </div>
 
         {/* Global Toast for Apply Error */}
         {applyError && (
-          <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-red-500/30 bg-red-950/40 text-red-200 text-xs animate-in fade-in">
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-brand-red/40 bg-brand-red/10 text-red-200 text-xs sm:text-sm">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-brand-red shrink-0" />
               <span>{applyError}</span>
             </div>
             <button
+              type="button"
               onClick={() => setApplyError(null)}
-              className="text-neutral-400 hover:text-white"
+              className="text-neutral-400 hover:text-white transition-colors"
               aria-label="Dismiss error"
             >
               <X className="h-4 w-4" />
@@ -186,146 +193,120 @@ export default function JobAlertsClient() {
           </div>
         )}
 
-        {/* ========================================================= */}
-        {/* SEARCH BAR                                                */}
-        {/* ========================================================= */}
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by company, position, location, batch..."
-              className="w-full pl-10 pr-9 py-2 bg-neutral-900 border border-brand-border rounded-lg text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/40 transition-colors"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white"
-                aria-label="Clear search"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="px-3 py-2 text-xs font-mono text-neutral-400 hover:text-white shrink-0"
-            >
-              Reset
-            </button>
-          )}
-        </div>
-
-        {/* Results summary bar */}
-        <div className="text-xs font-mono text-neutral-400 px-0.5">
-          Showing <strong className="text-white">{filteredJobs.length}</strong> of{" "}
-          {jobs.length} opportunities
-        </div>
-
-        {/* ========================================================= */}
-        {/* SIMPLIFIED JOB CARDS GRID                                 */}
-        {/* ========================================================= */}
+        {/* Job Cards Grid */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-16 space-y-3">
+          <div className="flex flex-col items-center justify-center py-20 space-y-3 rounded-2xl border border-white/[0.07] bg-brand-card/40">
             <Loader2 className="h-7 w-7 text-brand-red animate-spin" />
             <p className="text-xs font-mono text-neutral-400">Loading opportunities...</p>
           </div>
         ) : error ? (
-          <div className="text-center py-12 space-y-3 rounded-xl border border-red-500/30 bg-red-950/20 p-6">
+          <div className="text-center py-14 space-y-3 rounded-2xl border border-brand-red/30 bg-brand-red/5 p-6">
             <AlertCircle className="h-8 w-8 text-brand-red mx-auto" />
             <h3 className="text-base font-bold text-white">Failed to Load Opportunities</h3>
-            <p className="text-xs text-neutral-400 max-w-md mx-auto">{error}</p>
+            <p className="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto">{error}</p>
             <button
+              type="button"
               onClick={fetchJobs}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold font-mono rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold font-mono rounded-xl transition-colors"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Try Again</span>
             </button>
           </div>
-        ) : filteredJobs.length === 0 ? (
-          <div className="text-center py-12 space-y-3 rounded-xl border border-brand-border bg-brand-card/50 p-6">
+        ) : jobs.length === 0 ? (
+          <div className="text-center py-14 space-y-3 rounded-2xl border border-white/[0.08] bg-brand-card/50 p-6">
             <Briefcase className="h-10 w-10 text-neutral-600 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Matching Opportunities</h3>
-            <p className="text-xs text-neutral-400 max-w-sm mx-auto">
-              {jobs.length === 0
-                ? "There are currently no active job alerts posted."
-                : "No job postings matched your current search."}
+            <h3 className="text-base font-bold text-white">No Active Opportunities</h3>
+            <p className="text-xs sm:text-sm text-neutral-400 max-w-sm mx-auto">
+              There are currently no active job alerts posted.
             </p>
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 border border-brand-border hover:border-neutral-700 text-white text-xs font-mono rounded-lg transition-colors"
-              >
-                <span>Clear Search</span>
-              </button>
-            )}
           </div>
         ) : (
-          <div className="flex flex-col gap-3 sm:gap-3.5">
-            {filteredJobs.map((job) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+            {jobs.map((job) => {
               const isApplying = applyingJobId === job.id;
+              const deadlineLabel = formatDeadline(job.deadline);
 
               return (
-                <div
+                <article
                   key={job.id}
-                  className="w-full rounded-xl border border-brand-border bg-brand-card/90 hover:border-neutral-700 transition p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm group"
+                  className="flex flex-col justify-between h-full rounded-xl border border-white/[0.08] bg-brand-card/75 hover:border-white/[0.16] transition-colors duration-150 p-4 sm:p-5 space-y-3.5 group"
                 >
-                  {/* Job Details: Company Name, Position, Location & Eligible Batch */}
-                  <div className="space-y-1 sm:space-y-1.5 min-w-0 flex-1">
-                    {/* 1. Company Name in larger, bold font */}
-                    <h2 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight leading-snug truncate group-hover:text-brand-red transition-colors">
-                      {job.companyName}
-                    </h2>
-
-                    {/* 2. Job Position below company name */}
-                    <div className="text-xs sm:text-sm font-semibold text-neutral-300 truncate">
-                      {job.role}
+                  {/* Top: Company Name + Job Title */}
+                  <div className="space-y-3">
+                    <div className="min-w-0 space-y-1">
+                      <span className="text-xs font-mono font-semibold text-neutral-400 block truncate">
+                        {job.companyName}
+                      </span>
+                      <h2 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug line-clamp-2 group-hover:text-brand-red transition-colors">
+                        {job.role}
+                      </h2>
                     </div>
 
-                    {/* 3. Location & Eligible Batch neatly arranged with icons */}
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-mono text-neutral-400 pt-1">
-                      <span className="inline-flex items-center gap-1.5 text-neutral-300">
-                        <MapPin className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span>{job.location}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-neutral-300">
-                        <GraduationCap className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span>
+                    {/* Optional short description */}
+                    {job.description && (
+                      <p className="text-xs text-neutral-400 leading-relaxed line-clamp-2">
+                        {job.description}
+                      </p>
+                    )}
+
+                    {/* Organized Details */}
+                    <div className="space-y-2 pt-2 border-t border-white/[0.06] text-xs font-mono">
+                      <div className="flex items-center gap-2 text-neutral-300">
+                        <MapPin className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                        <span className="truncate">{job.location}</span>
+                      </div>
+
+                      <div className="flex items-center gap-2 text-neutral-300">
+                        <GraduationCap className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                        <span className="truncate">
                           Batch: <strong className="text-white font-medium">{job.batches}</strong>
                         </span>
-                      </span>
+                      </div>
+
+                      {(job.qualifications || job.experience) && (
+                        <div className="flex items-center gap-2 text-neutral-300">
+                          <Briefcase className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                          <span className="truncate">
+                            {[job.experience, job.qualifications].filter(Boolean).join(" • ")}
+                          </span>
+                        </div>
+                      )}
+
+                      {deadlineLabel && (
+                        <div className="flex items-center gap-2 text-neutral-400">
+                          <Calendar className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                          <span>Apply by {deadlineLabel}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Apply Now Button: Deep green (#15803D), white text, aligned to right on desktop */}
-                  <div className="flex items-center justify-end sm:shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-brand-border/40">
+                  {/* Card Footer: Compact Apply Now Button */}
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end">
                     <button
                       type="button"
                       onClick={() => handleApplyClick(job)}
                       disabled={isApplying}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] active:scale-95 text-white text-xs font-bold font-mono tracking-wider uppercase transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-[11px] font-mono font-semibold tracking-wide transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {isApplying ? (
                         <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          <Loader2 className="h-3 w-3 animate-spin" />
                           <span>Connecting...</span>
                         </>
                       ) : (
                         <>
+                          {!authLoading && user && !isPlusMember && (
+                            <Lock className="h-3 w-3 opacity-90" />
+                          )}
                           <span>Apply Now</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <ExternalLink className="h-3 w-3" />
                         </>
                       )}
                     </button>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
@@ -337,7 +318,6 @@ export default function JobAlertsClient() {
         {showLoginModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-150">
             <div className="relative w-full max-w-md rounded-2xl border border-brand-border bg-brand-card p-6 shadow-2xl space-y-4">
-              {/* Close Button */}
               <button
                 type="button"
                 onClick={() => {
@@ -350,7 +330,6 @@ export default function JobAlertsClient() {
                 <X className="h-5 w-5" />
               </button>
 
-              {/* Icon & Heading */}
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red/15 border border-brand-red/30 text-brand-red shrink-0">
                   <Lock className="h-5 w-5" />
@@ -365,7 +344,6 @@ export default function JobAlertsClient() {
                 </div>
               </div>
 
-              {/* Message */}
               <div className="rounded-xl border border-brand-border/60 bg-neutral-900/80 p-3.5 space-y-1.5 text-xs">
                 <p className="text-neutral-200 font-semibold text-sm">
                   Please log in to apply for this job.
@@ -381,7 +359,6 @@ export default function JobAlertsClient() {
                 </p>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex items-center justify-end gap-2.5 pt-1">
                 <button
                   type="button"
