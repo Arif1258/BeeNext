@@ -40,7 +40,7 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
 export const metadata: Metadata = {
   title: "About BeeNext - DSA & Interview Preparation Platform",
   description:
-    "Learn about BeeNext: 464 curated DSA problems, interactive coding playground, daily challenges, study notes, company-wise preparation, job alerts, membership, and certification.",
+    "Learn about BeeNext: 464 curated DSA problems, interactive coding playground, daily challenges, daily theoretical learning, study notes, company-wise preparation, job alerts, membership, and certification.",
 };
 
 interface SectionItem {
@@ -54,61 +54,68 @@ const SECTIONS: SectionItem[] = [
   {
     title: "About BeeNext",
     description:
-      "BeeNext is a technical interview preparation and career development platform for computer science students and software engineers. We bring together 464 curated DSA problems, live code execution, protected study notes, company-wise preparation, and verified job alerts in one focused workspace.",
+      "BeeNext is a structured technical interview preparation and career readiness platform designed for computer science students, fresh graduates, and working software engineers. Rather than scattering resources across disconnected websites, BeeNext brings together a 464-problem DSA Sheet, an interactive multi-language coding playground, daily coding and theoretical learning habits, protected study notes, company-specific preparation tracks, and curated job alerts in one focused workspace. Every section is organized around consistent daily practice, measurable progress tracking, and clear topic-by-topic mastery. Whether you are building foundational problem-solving skills from scratch or preparing for campus placements and off-campus interviews, the platform gives you a practical roadmap from core fundamentals to final rounds.",
   },
   {
     title: "DSA Sheet",
     description:
-      "Practice 464 curated coding problems organized across 20 structured topics from Arrays to Dynamic Programming, with difficulty tags, progress tracking, an activity heatmap, and detailed problem statements. All 464 problems are free to browse and study, while full Brute Force and Optimal code solutions with complexity breakdowns are unlocked with BeeNext Plus.",
+      "The BeeNext DSA Sheet organizes 464 curated coding problems across 20 progressive topics—ranging from arrays, sorting, strings, and linked lists to trees, graphs, tries, and dynamic programming—so you always know what to study next. Each problem includes difficulty tags (Easy, Medium, and Hard), personal completion tracking, problem bookmarks, external LeetCode links where available, and a 53-week coding activity heatmap alongside a difficulty performance breakdown. Your solved progress is saved automatically to your account, allowing you to resume seamlessly across sessions and focus on weak areas. All 464 problems in the sheet are free for every learner to browse and solve, while full Brute Force and Optimal reference solutions with complexity breakdowns are unlocked with BeeNext Plus.",
     href: "/topics",
     linkLabel: "Explore DSA Sheet",
   },
   {
     title: "Coding Playground",
     description:
-      "Write, test, and submit solutions directly in the browser using the interactive Monaco code editor across C++, Java, Python, and JavaScript. Run evaluates code against sample or custom inputs, while Submit validates your solution against hidden test suites. Unrestricted runs and submissions across all 464 problems require an active BeeNext Plus membership.",
+      "Solve DSA problems directly inside your browser using the interactive Monaco code editor with support for C++, Java, Python, and JavaScript, removing the friction of local compiler setup. Use the Run action to test your logic quickly against sample cases or custom inputs, inspect execution output and runtime diagnostics, and refine edge-case handling. When you are confident in your implementation, use Submit to validate your solution against hidden evaluation test suites and record accepted progress automatically. Logged-in Normal accounts can practice with daily free executions on the Daily Challenge, while active BeeNext Plus members receive unrestricted cloud code runs and submissions across all 464 problems.",
   },
   {
     title: "Daily Challenge",
     description:
-      "A single non-repeating problem is highlighted every day (resetting at midnight IST) to help build consistent problem-solving habits and maintain your daily streak. Logged-in Normal accounts receive 1 free Run and 1 free Submit per day on the Daily Challenge, whereas Plus members enjoy unlimited daily attempts.",
+      "A dedicated Daily Challenge is highlighted every day above the DSA Sheet and refreshes automatically at midnight IST so all learners practice the same featured problem together. Completing the daily challenge updates your live Daily Streak counter and longest-streak record on the navbar and activity heatmap, helping you build steady problem-solving consistency over time. Logged-in Normal users receive 1 free Run and 1 free Submit per day on that day's featured Daily Challenge, making it easy to participate without a paid plan. Active BeeNext Plus members receive unlimited runs and submissions on every Daily Challenge alongside full access to Brute Force and Optimal walkthroughs.",
     href: "/topics",
     linkLabel: "View Today's Challenge",
   },
   {
     title: "Study Notes",
     description:
-      "Access protected PDF notes across 8 core tracks—DSA topics, CS Fundamentals (DBMS, OS, Computer Networks, OOPs), Programming Languages (C, C++, Java, Python), Frontend & Backend Development, Databases, DevOps, Version Control (Git & GitHub), and SQL Interview Questions. Study Notes are available exclusively to active BeeNext Plus members.",
+      "Access a well-structured library of protected PDF study notes tailored for technical interviews, university coursework, and rapid pre-interview revision. The collection spans core tracks including Data Structures & Algorithms, CS Fundamentals (Operating Systems, Computer Networks, DBMS, and OOPs), Programming Languages (C, C++, Java, and Python), Frontend and Backend Development, Databases, DevOps, Git & GitHub, and dedicated SQL Interview Questions. Each folder opens in a clean built-in PDF viewer so you can revise concepts smoothly without downloading or juggling scattered files. Full access to all protected Study Notes folders is included exclusively with an active BeeNext Plus membership.",
     href: "/notes",
     linkLabel: "Browse Study Notes",
   },
   {
     title: "Company-wise Preparation",
     description:
-      "Prepare specifically for technical hiring tracks with curated Infosys SP/DSE coding assessments (1–8) and real interview experiences (1–6), with additional company tracks added regularly. Access is included exclusively with BeeNext Plus.",
+      "Prepare specifically for upcoming hiring drives with dedicated company preparation tracks organized cleanly by company logo, assessment rounds, and interview materials. Currently, the section features curated Infosys Specialist Programmer (SP) and Digital Specialist Engineer (DSE) coding assessments (Sets 1–8) along with real candidate interview experiences (Sets 1–6) to help you understand question patterns, difficulty expectations, and round structures. The layout is designed to scale cleanly as additional company-specific preparation tracks and assessment archives are introduced over time. Full access to all company preparation assessments and interview experience documents is unlocked exclusively for active BeeNext Plus members.",
     href: "/company-preparation",
     linkLabel: "Open Company Preparation",
   },
   {
     title: "Job Alerts",
     description:
-      "Browse verified software engineering openings, internships, and off-campus drives with real-time search and batch eligibility details. All visitors and Normal members can view job listings and details; accessing official application links requires signing in with an active BeeNext Plus membership.",
+      "Stay informed about relevant software engineering openings, internships, and off-campus hiring drives without sifting through unverified listings. Every job card clearly presents the company name, role title, location, required qualifications, experience level, eligible graduation batches, and application deadlines in a clean, compact layout. All visitors and Normal members can freely browse the Job Alerts board to review open positions and check whether they meet the posted eligibility criteria. Signed-in BeeNext Plus members can click Apply Now directly on listings to proceed to verified application portals.",
     href: "/job-alerts",
     linkLabel: "Browse Job Alerts",
   },
   {
     title: "Membership",
     description:
-      "Normal (Free) accounts include access to all 464 DSA problems, progress tracking, browsing Job Alerts, and 1 free Run plus 1 free Submit per day on the Daily Challenge. BeeNext Plus (Monthly ₹79 or Yearly ₹599) unlocks unrestricted cloud code execution and submissions, Brute Force and Optimal code solutions, all Study Notes, Company-wise Preparation, Job Alert application links, and Certificate eligibility.",
+      "BeeNext offers both a free Normal tier and affordable Plus plans so every student can begin learning immediately and upgrade when ready. Normal (Free) accounts include full access to browse all 464 DSA problems, personal progress tracking, the activity heatmap, browsing Job Alerts, Daily Learning, and 1 free Run plus 1 free Submit each day on the Daily Challenge. Upgrading to BeeNext Plus—available as a Monthly plan (₹79 for 30 days) or Yearly plan (₹599 for 365 days, saving 37%)—unlocks unrestricted cloud code execution and hidden test submissions, complete Brute Force and Optimal solutions, all protected PDF Study Notes, Company-wise Preparation materials, Job Alert application links, and Certificate eligibility.",
     href: "/membership",
     linkLabel: "Compare Plans",
   },
   {
     title: "Certificate",
     description:
-      "Earn a downloadable, high-resolution PDF Certificate of Achievement with a unique credential ID once you complete at least 85% of the DSA Sheet (395+ problems) and hold an active BeeNext Plus membership.",
+      "Earn an official, downloadable high-resolution PDF Certificate of Achievement from BeeNext to showcase your consistency and completion of the DSA curriculum. To qualify, students must hold an active BeeNext Plus membership and solve at least 85% of the DSA Sheet (395 or more problems), ensuring the credential reflects genuine hands-on problem-solving effort. Each issued certificate features a unique verification credential ID along with your name and completion details so employers and recruiters can verify your achievement cleanly. You can monitor your live completion percentage and claim status directly from the Certificate page at any time.",
     href: "/certificate",
     linkLabel: "Check Certificate Status",
+  },
+  {
+    title: "Learn",
+    description:
+      "Daily Learning complements your coding practice by strengthening core computer science and full-stack theoretical fundamentals one day at a time. Every day at midnight IST, the page presents one focused technical interview question with a clear, structured answer covering Operating Systems, Computer Networks, Object-Oriented Programming (OOPs), DBMS, Databases, JavaScript, React.js, Node.js, and Express.js. All students receive the same daily concept without timers, MCQs, or distractions, making it easy to build steady theoretical fluency in a few minutes each day. Clicking the Mark as Read button records today's completion, displays Marked as Read, and increases your cumulative Learning Score by +1 across sessions.",
+    href: "/learn",
+    linkLabel: "Open Daily Learning",
   },
 ];
 
@@ -164,7 +171,7 @@ export default function AboutPage() {
               Support &amp; Official Channels
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
-              For platform support, membership questions, or technical help, contact our support team or follow BeeNext&apos;s official social channels.
+              If you need assistance with your BeeNext account, Plus membership orders, certificate eligibility, or technical feedback while using the platform, reach out directly to our customer support team by email. We review inquiries carefully to resolve access issues, payment verifications, and platform questions as promptly as possible. You can also follow BeeNext on our official YouTube and LinkedIn channels for platform updates, study guidance, and newly added preparation resources.
             </p>
 
             <div className="space-y-3 pt-1">

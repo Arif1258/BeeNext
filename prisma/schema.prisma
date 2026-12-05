@@ -105,9 +105,9 @@ model User {
   longestStreak     Int            @default(0)
   lastStreakDate    String?
   learningScore     Int            @default(0)
+  lastLearnDate     String?
   dailyStreaks      UserDailyStreak[]
   dailyChallengeAttempts DailyChallengeAttempt[]
-  dailyLearningReads UserDailyLearningRead[]
 
   @@map("users")
 }
@@ -554,30 +554,4 @@ model JobListing {
   @@index([jobType])
   @@index([createdAt])
   @@map("job_listings")
-}
-
-model DailyLearningSelection {
-  id         String   @id @default(cuid())
-  date       String   @unique // "YYYY-MM-DD" in Asia/Kolkata timezone
-  questionId String
-  subject    String
-  createdAt  DateTime @default(now())
-
-  @@index([date])
-  @@index([questionId])
-  @@map("daily_learning_selections")
-}
-
-model UserDailyLearningRead {
-  id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date       String   // "YYYY-MM-DD" in Asia/Kolkata timezone
-  questionId String
-  readAt     DateTime @default(now())
-
-  @@unique([userId, date])
-  @@index([userId])
-  @@index([date])
-  @@map("user_daily_learning_reads")
 }
