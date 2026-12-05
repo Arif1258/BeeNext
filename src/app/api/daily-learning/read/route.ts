@@ -15,7 +15,11 @@ export async function POST(req: Request) {
     }
 
     const result = await markDailyLearningAsRead(user.id);
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      },
+    });
   } catch (error) {
     console.error("POST /api/daily-learning/read error:", error);
     return NextResponse.json(

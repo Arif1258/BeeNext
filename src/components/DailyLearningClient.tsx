@@ -17,6 +17,10 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   const [authNotice, setAuthNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    setData(initialData);
+  }, [initialData]);
+
   const fetchLatestDailyLearning = useCallback(async () => {
     try {
       const res = await fetch("/api/daily-learning", { cache: "no-store" });
@@ -37,21 +41,42 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   }, [user?.id, authLoading, fetchLatestDailyLearning]);
 
   // Automatically roll over to the new question right after midnight IST
+  // and re-check if the browser tab wakes up past midnight IST
   useEffect(() => {
     if (!data.midnightIST) return;
-    const msUntilMidnight = new Date(data.midnightIST).getTime() - Date.now();
-    if (msUntilMidnight <= 0) {
-      fetchLatestDailyLearning();
-      return;
-    }
 
-    const delay = Math.min(msUntilMidnight + 1000, 86_400_000);
+    const getClientISTDate = () =>
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === "hidden") return;
+      if (getClientISTDate() !== data.todayDate || Date.now() >= new Date(data.midnightIST).getTime()) {
+        fetchLatestDailyLearning();
+      }
+    };
+
+    window.addEventListener("focus", handleVisibilityOrFocus);
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+
+    const msUntilMidnight = new Date(data.midnightIST).getTime() - Date.now();
+    const delay =
+      msUntilMidnight <= 0 ? 2000 : Math.min(msUntilMidnight + 1000, 86_400_000);
+
     const timer = setTimeout(() => {
       fetchLatestDailyLearning();
     }, delay);
 
-    return () => clearTimeout(timer);
-  }, [data.midnightIST, fetchLatestDailyLearning]);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+    };
+  }, [data.midnightIST, data.todayDate, fetchLatestDailyLearning]);
 
   const handleMarkAsRead = async () => {
     if (data.isReadToday || submitting) return;

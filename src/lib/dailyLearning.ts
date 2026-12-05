@@ -28,9 +28,26 @@ const SUBJECT_ORDER: LearningSubject[] = [
   "Express.js",
 ];
 
+// Epoch day for 2026-12-05 so cycles align cleanly from launch day forward
+const CYCLE_ANCHOR_DAY = Math.floor(Date.UTC(2026, 11, 5) / 86_400_000);
+
 function hashStringToInt(str: string): number {
   const hash = crypto.createHash("sha256").update(str).digest("hex");
   return parseInt(hash.slice(0, 8), 16);
+}
+
+function shuffleSubjectQuestions(
+  subject: LearningSubject,
+  cycleIndex: number
+): DailyLearningQuestion[] {
+  const items = DAILY_LEARNING_BANK.filter((q) => q.subject === subject);
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = hashStringToInt(`beenext-learn-${cycleIndex}-${subject}-${i}`) % (i + 1);
+    const tmp = items[i];
+    items[i] = items[j];
+    items[j] = tmp;
+  }
+  return items;
 }
 
 /**
@@ -40,28 +57,24 @@ function hashStringToInt(str: string): number {
  */
 function buildBalancedCycleDeck(cycleIndex: number): DailyLearningQuestion[] {
   const subjectBuckets = SUBJECT_ORDER.map((subject) => {
-    const items = DAILY_LEARNING_BANK.filter((q) => q.subject === subject);
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = hashStringToInt(`beenext-learn-${cycleIndex}-${subject}-${i}`) % (i + 1);
-      const tmp = items[i];
-      items[i] = items[j];
-      items[j] = tmp;
+    const items = shuffleSubjectQuestions(subject, cycleIndex);
+    // Avoid repeating the previous cycle's final question immediately at the start of the next cycle
+    if (items.length > 1) {
+      const prevItems = shuffleSubjectQuestions(subject, cycleIndex - 1);
+      if (items[0].id === prevItems[prevItems.length - 1]?.id) {
+        const tmp = items[0];
+        items[0] = items[1];
+        items[1] = tmp;
+      }
     }
     return items;
   });
 
-  // Deterministic rotation of starting subject order per cycle
-  const subjectOffset = hashStringToInt(`beenext-learn-subjects-${cycleIndex}`) % SUBJECT_ORDER.length;
-  const rotatedBuckets = [
-    ...subjectBuckets.slice(subjectOffset),
-    ...subjectBuckets.slice(0, subjectOffset),
-  ];
-
   const deck: DailyLearningQuestion[] = [];
-  const maxPerSubject = Math.max(...rotatedBuckets.map((b) => b.length));
+  const maxPerSubject = Math.max(...subjectBuckets.map((b) => b.length));
 
   for (let round = 0; round < maxPerSubject; round++) {
-    for (const bucket of rotatedBuckets) {
+    for (const bucket of subjectBuckets) {
       if (round < bucket.length) {
         deck.push(bucket[round]);
       }
@@ -80,7 +93,7 @@ function buildBalancedCycleDeck(cycleIndex: number): DailyLearningQuestion[] {
 export function getDailyLearningQuestion(dateStr?: string): DailyLearningQuestion {
   const todayStr = dateStr || getTodayISTDateString();
   const [year, month, day] = todayStr.split("-").map(Number);
-  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
+  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000) - CYCLE_ANCHOR_DAY;
   const bankSize = DAILY_LEARNING_BANK.length;
   const cycleIndex = Math.floor(dayNumber / bankSize);
   const posInCycle = ((dayNumber % bankSize) + bankSize) % bankSize;
