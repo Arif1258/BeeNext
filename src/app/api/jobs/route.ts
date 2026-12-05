@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     const listings = await getPublicJobListings({ search, type });
 
     // Sanitize response: do not expose raw applyUrl directly on public list
-    // to enforce server-side login gate on application
+    // to enforce server-side login and BeeNext Plus membership gate on application
     const sanitized = listings.map((job) => ({
       id: job.id,
       companyName: job.companyName,

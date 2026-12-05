@@ -16,6 +16,7 @@ import {
   Award,
   Code2,
   BookOpen,
+  Briefcase,
   Calendar,
   Flame,
 } from "lucide-react";
@@ -671,6 +672,19 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
                     </td>
                     <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
                       <Check className="h-4 w-4 mx-auto" />
+                    </td>
+                  </tr>
+
+                  <tr className="bg-brand-red/5">
+                    <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
+                      <Briefcase className="h-4 w-4 text-brand-red" />
+                      <span>Job Alerts &amp; Official Application Links</span>
+                    </td>
+                    <td className="py-3.5 px-6 text-center text-neutral-300">
+                      <span>View Listings Only</span>
+                    </td>
+                    <td className="py-3.5 px-6 text-center text-emerald-400 font-bold">
+                      <span>Full Apply Access</span>
                     </td>
                   </tr>
 

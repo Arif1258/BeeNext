@@ -15,6 +15,8 @@ import {
   AlertCircle,
   Loader2,
   RefreshCw,
+  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 
 export interface PublicJob {
@@ -26,7 +28,7 @@ export interface PublicJob {
 }
 
 export default function JobAlertsClient() {
-  const { user } = useAuth();
+  const { user, loading: authLoading, isPlusMember } = useAuth();
 
   const [jobs, setJobs] = useState<PublicJob[]>([]);
   const [loading, setLoading] = useState(true);
@@ -35,8 +37,9 @@ export default function JobAlertsClient() {
   // Search filter
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Login Required Modal state
+  // Login Required & Upgrade Required Modal state
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [targetJobForModal, setTargetJobForModal] = useState<PublicJob | null>(null);
 
   // Applying state per job
@@ -85,14 +88,22 @@ export default function JobAlertsClient() {
   const handleApplyClick = async (job: PublicJob) => {
     setApplyError(null);
 
-    // 1. Client-side quick check: if logged out, display modal immediately
-    if (!user) {
-      setTargetJobForModal(job);
-      setShowLoginModal(true);
-      return;
+    // 1. Client-side quick checks once auth state is resolved
+    if (!authLoading) {
+      if (!user) {
+        setTargetJobForModal(job);
+        setShowLoginModal(true);
+        return;
+      }
+
+      if (!isPlusMember) {
+        setTargetJobForModal(job);
+        setShowUpgradeModal(true);
+        return;
+      }
     }
 
-    // 2. Logged-in user: Call server endpoint to verify authorization and fetch official URL
+    // 2. Call server endpoint to verify authentication, active Plus membership, and fetch official URL
     setApplyingJobId(job.id);
     try {
       const res = await fetch(`/api/jobs/${job.id}/apply`);
@@ -102,6 +113,13 @@ export default function JobAlertsClient() {
         // Server enforced login gate
         setTargetJobForModal(job);
         setShowLoginModal(true);
+        return;
+      }
+
+      if (res.status === 403 || data.requiresUpgrade || data.code === "PLUS_REQUIRED") {
+        // Server enforced active Plus membership gate (covers Normal & expired Plus members)
+        setTargetJobForModal(job);
+        setShowUpgradeModal(true);
         return;
       }
 
@@ -359,7 +377,7 @@ export default function JobAlertsClient() {
                   </p>
                 )}
                 <p className="text-neutral-400 leading-relaxed pt-1">
-                  Both Normal and Plus members can apply for all job alerts for free. Log in to continue directly to the official careers portal.
+                  Log in to verify your BeeNext account and access direct application links to official company careers portals with BeeNext Plus.
                 </p>
               </div>
 
@@ -381,6 +399,97 @@ export default function JobAlertsClient() {
                 >
                   <LogIn className="h-4 w-4" />
                   <span>Login to Apply</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ========================================================= */}
+        {/* UPGRADE TO PLUS MODAL POPUP FOR NORMAL / EXPIRED MEMBERS  */}
+        {/* ========================================================= */}
+        {showUpgradeModal && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => {
+              setShowUpgradeModal(false);
+              setTargetJobForModal(null);
+            }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative text-left"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  setTargetJobForModal(null);
+                }}
+                className="absolute top-4 right-4 rounded-lg p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-3 pr-8">
+                <div className="h-10 w-10 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white tracking-tight">
+                    Plus Membership Required
+                  </h3>
+                  {targetJobForModal && (
+                    <p className="text-xs text-brand-red font-mono font-medium truncate max-w-[260px]">
+                      {targetJobForModal.role} &bull; {targetJobForModal.companyName}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Direct official job application links are available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
+              </p>
+
+              <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                  <span>Unrestricted Job Alert Application Links</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                  <span>Company-wise Preparation &amp; Premium PDF Notes</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                  <span>Full Access to Cloud Execution &amp; Solutions</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowUpgradeModal(false);
+                    setTargetJobForModal(null);
+                  }}
+                  className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-mono font-medium transition-colors text-center"
+                >
+                  Close
+                </button>
+                <Link
+                  href="/membership"
+                  onClick={() => {
+                    setShowUpgradeModal(false);
+                    setTargetJobForModal(null);
+                  }}
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-all shadow-brand flex items-center justify-center gap-1.5 text-center"
+                >
+                  <span>Upgrade to Plus</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>

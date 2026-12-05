@@ -21,6 +21,7 @@ interface NoteItem {
   id: string;
   title: string;
   pdfFile?: string;
+  isNew?: boolean;
 }
 
 const DSA_TOPICS_NOTES: NoteItem[] = [
@@ -87,8 +88,23 @@ const VERSION_CONTROL_NOTES: NoteItem[] = [
   { id: "git-github", title: "Git & GitHub", pdfFile: "Git_and_GitHub.pdf" },
 ];
 
+const SQL_INTERVIEW_NOTES: NoteItem[] = [
+  {
+    id: "sql-interview-questions",
+    title: "SQL Interview Questions",
+    pdfFile: "SQL_Interview_Questions.pdf",
+    isNew: true,
+  },
+];
+
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG
-const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
+const MacFolderIcon = ({
+  isLocked = false,
+  isNew = false,
+}: {
+  isLocked?: boolean;
+  isNew?: boolean;
+}) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
     <svg
       viewBox="0 0 100 82"
@@ -126,6 +142,11 @@ const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
         </linearGradient>
       </defs>
     </svg>
+    {isNew && (
+      <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
+        NEW
+      </span>
+    )}
     {isLocked && (
       <span className="absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-400">
         <Lock className="h-2.5 w-2.5 text-neutral-300" />
@@ -195,7 +216,7 @@ export default function NotesClient() {
         className="group flex flex-col items-center justify-start p-2 rounded-xl hover:bg-neutral-800/40 cursor-pointer transition-colors select-none text-center"
         title={note.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember} />
+        <MacFolderIcon isLocked={!isPlusMember} isNew={note.isNew} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-200 group-hover:text-white leading-tight line-clamp-2 max-w-[105px] text-center">
           {note.title}
         </span>
@@ -380,8 +401,13 @@ export default function NotesClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8 pt-1">
-            {VERSION_CONTROL_NOTES.map(renderMacFolder)}
+          <div className="space-y-6 sm:space-y-8 pt-1">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8">
+              {VERSION_CONTROL_NOTES.map(renderMacFolder)}
+            </div>
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-4 gap-y-6 sm:gap-y-8">
+              {SQL_INTERVIEW_NOTES.map(renderMacFolder)}
+            </div>
           </div>
         </section>
 

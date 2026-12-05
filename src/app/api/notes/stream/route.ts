@@ -69,6 +69,7 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
 
   // Section 8: Version Control
   "Git_and_GitHub.pdf": "Git_and_GitHub/Git_and_GitHub.pdf",
+  "SQL_Interview_Questions.pdf": "SQL_Interview_Questions/SQL_Interview_Questions.pdf",
 
   // System Design
   "System_Design.pdf": "System_Design/System_Design.pdf",
