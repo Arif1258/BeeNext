@@ -10,7 +10,7 @@ import {
   BookOpen,
   FileText,
   Briefcase,
-  ListChecks,
+  Lightbulb,
   Sparkles,
   Info,
   User,
@@ -107,8 +107,8 @@ export default function Navbar() {
     if (path === "/job-alerts") {
       return pathname === "/job-alerts" || pathname?.startsWith("/job-alerts/");
     }
-    if (path === "/quiz") {
-      return pathname === "/quiz" || pathname?.startsWith("/quiz/");
+    if (path === "/learn") {
+      return pathname === "/learn" || pathname?.startsWith("/learn/");
     }
     if (path === "/about") {
       return pathname === "/about";
@@ -127,9 +127,9 @@ export default function Navbar() {
 
   const navItems = [
     { href: "/topics", label: "DSA Topics", icon: BookOpen },
+    { href: "/learn", label: "Learn", icon: Lightbulb },
     { href: "/notes", label: "Notes", icon: FileText },
     { href: "/job-alerts", label: "Job Alerts", icon: Briefcase },
-    { href: "/quiz", label: "Quiz", icon: ListChecks },
     { href: "/membership", label: "Membership", icon: Sparkles },
     { href: "/about", label: "About", icon: Info },
   ];

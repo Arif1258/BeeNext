@@ -334,9 +334,7 @@ export default function CodingActivityHeatmap({
             <h3 className="text-sm font-semibold text-white tracking-tight">
               Coding Activity
             </h3>
-            <span className="hidden sm:inline text-xs text-neutral-500">
-              53-week submission history
-            </span>
+
           </div>
         </div>
 
@@ -505,11 +503,10 @@ export default function CodingActivityHeatmap({
                 <div
                   className="h-full bg-[#22C55E] rounded-full transition-all duration-300"
                   style={{
-                    width: `${
-                      effectiveDifficulty.easy.total > 0
+                    width: `${effectiveDifficulty.easy.total > 0
                         ? Math.min(100, (effectiveDifficulty.easy.solved / effectiveDifficulty.easy.total) * 100)
                         : 0
-                    }%`,
+                      }%`,
                   }}
                 />
               </div>
@@ -528,11 +525,10 @@ export default function CodingActivityHeatmap({
                 <div
                   className="h-full bg-[#EAB308] rounded-full transition-all duration-300"
                   style={{
-                    width: `${
-                      effectiveDifficulty.medium.total > 0
+                    width: `${effectiveDifficulty.medium.total > 0
                         ? Math.min(100, (effectiveDifficulty.medium.solved / effectiveDifficulty.medium.total) * 100)
                         : 0
-                    }%`,
+                      }%`,
                   }}
                 />
               </div>
@@ -551,11 +547,10 @@ export default function CodingActivityHeatmap({
                 <div
                   className="h-full bg-[#EF4444] rounded-full transition-all duration-300"
                   style={{
-                    width: `${
-                      effectiveDifficulty.hard.total > 0
+                    width: `${effectiveDifficulty.hard.total > 0
                         ? Math.min(100, (effectiveDifficulty.hard.solved / effectiveDifficulty.hard.total) * 100)
                         : 0
-                    }%`,
+                      }%`,
                   }}
                 />
               </div>
