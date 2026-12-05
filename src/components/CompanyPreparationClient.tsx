@@ -17,6 +17,9 @@ import {
   Code2,
   MessageSquareText,
   FolderOpen,
+  Calculator,
+  Brain,
+  BookOpenText,
 } from "lucide-react";
 import ProtectedPdfViewer from "@/components/ProtectedPdfViewer";
 import {
@@ -25,7 +28,13 @@ import {
 } from "@/data/companyPreparationData";
 
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG (matching Notes)
-const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
+const MacFolderIcon = ({
+  isLocked = false,
+  isNew = false,
+}: {
+  isLocked?: boolean;
+  isNew?: boolean;
+}) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
     <svg
       viewBox="0 0 100 82"
@@ -63,6 +72,11 @@ const MacFolderIcon = ({ isLocked = false }: { isLocked?: boolean }) => (
         </linearGradient>
       </defs>
     </svg>
+    {isNew && (
+      <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
+        NEW
+      </span>
+    )}
     {isLocked && (
       <span className="absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-400">
         <Lock className="h-2.5 w-2.5 text-neutral-300" />
@@ -76,12 +90,14 @@ function CompanyLogoBadge({ companyId, companyName }: { companyId: string; compa
   const monogram =
     companyId === "infosys"
       ? "IN"
-      : companyName
-          .split(/\s+/)
-          .filter(Boolean)
-          .slice(0, 2)
-          .map((w) => w[0]?.toUpperCase() || "")
-          .join("");
+      : companyId.startsWith("tcs")
+        ? "TCS"
+        : companyName
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((w) => w[0]?.toUpperCase() || "")
+            .join("");
 
   return (
     <div
@@ -96,6 +112,46 @@ function CompanyLogoBadge({ companyId, companyName }: { companyId: string; compa
 
 // Categorize each company's preparation items cleanly while preserving exact ordering
 function groupCompanyItems(items: CompanyPreparationItem[]) {
+  const hasExplicitGroups = items.some((item) => Boolean(item.group));
+
+  if (hasExplicitGroups) {
+    const groups: Array<{
+      key: string;
+      label: string;
+      icon: React.ReactNode;
+      items: CompanyPreparationItem[];
+    }> = [];
+    const byLabel = new Map<string, CompanyPreparationItem[]>();
+
+    for (const item of items) {
+      const label = item.group || "Preparation Materials";
+      if (!byLabel.has(label)) byLabel.set(label, []);
+      byLabel.get(label)!.push(item);
+    }
+
+    for (const [label, grpItems] of Array.from(byLabel.entries())) {
+      const lower = label.toLowerCase();
+      const icon = lower.includes("quantitative") ? (
+        <Calculator className="h-3.5 w-3.5 text-brand-red shrink-0" />
+      ) : lower.includes("logical") ? (
+        <Brain className="h-3.5 w-3.5 text-brand-red shrink-0" />
+      ) : lower.includes("verbal") ? (
+        <BookOpenText className="h-3.5 w-3.5 text-brand-red shrink-0" />
+      ) : lower.includes("interview") ? (
+        <MessageSquareText className="h-3.5 w-3.5 text-brand-red shrink-0" />
+      ) : (
+        <FolderOpen className="h-3.5 w-3.5 text-brand-red shrink-0" />
+      );
+      groups.push({
+        key: lower.replace(/[^a-z0-9]+/g, "-"),
+        label,
+        icon,
+        items: grpItems,
+      });
+    }
+    return groups;
+  }
+
   const assessments = items.filter((item) =>
     item.id.toLowerCase().includes("assessment") || item.title.toLowerCase().includes("assessment")
   );
@@ -205,7 +261,7 @@ export default function CompanyPreparationClient() {
         className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={item.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember} />
+        <MacFolderIcon isLocked={!isPlusMember} isNew={item.isNew} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-3 max-w-[125px] text-center transition-colors">
           {item.title}
         </span>
@@ -282,54 +338,25 @@ export default function CompanyPreparationClient() {
                 className="rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
               >
                 {/* Company Card Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <CompanyLogoBadge
-                      companyId={section.id}
-                      companyName={section.companyName}
-                    />
-                    <div className="min-w-0">
-                      <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
-                        {section.companyName}
-                      </h2>
-                      {section.description && (
-                        <p className="text-xs text-neutral-400 mt-0.5 truncate">
-                          {section.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Summary Counts per Category */}
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {groups.map((grp) => (
-                      <span
-                        key={grp.key}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-900/90 text-[11px] font-mono text-neutral-300"
-                      >
-                        {grp.icon}
-                        <span>
-                          {grp.items.length} {grp.label}
-                        </span>
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
+                  <CompanyLogoBadge
+                    companyId={section.id}
+                    companyName={section.companyName}
+                  />
+                  <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
+                    {section.companyName}
+                  </h2>
                 </div>
 
                 {/* Organized Category Subsections */}
                 <div className="p-5 sm:p-6 divide-y divide-white/[0.06] space-y-6">
                   {groups.map((grp, idx) => (
                     <div key={grp.key} className={idx > 0 ? "pt-6 space-y-3.5" : "space-y-3.5"}>
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          {grp.icon}
-                          <h3 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-200">
-                            {grp.label}
-                          </h3>
-                        </div>
-                        <span className="text-[11px] font-mono text-neutral-500">
-                          {grp.items.length} {grp.items.length === 1 ? "Track" : "Tracks"}
-                        </span>
+                      <div className="flex items-center gap-2">
+                        {grp.icon}
+                        <h3 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-200">
+                          {grp.label}
+                        </h3>
                       </div>
 
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-3 gap-y-4">
@@ -341,15 +368,6 @@ export default function CompanyPreparationClient() {
               </section>
             );
           })}
-        </div>
-
-        {/* Minimal Coming Soon Notice */}
-        <div className="pt-2 pb-4">
-          <div className="rounded-xl border border-white/[0.07] bg-neutral-950/70 px-4 py-3.5 text-center">
-            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
-              More companies, assessment tracks, and interview experiences are added regularly. Have a specific company request? Reach out at our support email.
-            </p>
-          </div>
         </div>
 
         {/* Protected Modal / Embedded Viewer for Plus Members */}

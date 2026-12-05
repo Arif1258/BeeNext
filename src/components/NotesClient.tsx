@@ -300,26 +300,18 @@ export default function NotesClient() {
 
         {/* Organized Notes Sections */}
         <div className="space-y-5">
-          {NOTE_SECTIONS.map((section) => {
-            const totalItems = section.rows.reduce((sum, row) => sum + row.length, 0);
-            return (
+          {NOTE_SECTIONS.map((section) => (
               <section
                 key={section.num}
                 className="rounded-2xl border border-white/[0.07] bg-brand-card/65 p-4 sm:p-5 lg:p-6 space-y-4"
               >
-                <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-red text-white font-mono font-bold text-xs shrink-0">
-                      {section.num}
-                    </span>
-                    <h2 className="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight truncate">
-                      {section.title}
-                    </h2>
-                  </div>
-
-                  <span className="shrink-0 px-2 py-0.5 rounded-md border border-white/[0.08] bg-white/[0.03] text-[11px] font-mono text-neutral-400">
-                    {totalItems} {totalItems === 1 ? "Document" : "Documents"}
+                <div className="flex items-center gap-2.5 border-b border-white/[0.06] pb-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-red text-white font-mono font-bold text-xs shrink-0">
+                    {section.num}
                   </span>
+                  <h2 className="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight truncate">
+                    {section.title}
+                  </h2>
                 </div>
 
                 <div className="space-y-5">
@@ -333,21 +325,7 @@ export default function NotesClient() {
                   ))}
                 </div>
               </section>
-            );
-          })}
-        </div>
-
-        {/* Bottom Info Notice */}
-        <div className="pt-2 pb-4">
-          <div className="rounded-xl border border-white/[0.07] bg-neutral-950/70 px-4 py-3.5 text-center">
-            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
-              Study guides are regularly updated to reflect current interview standards. Looking for company-specific assessments and interview experiences? Visit{" "}
-              <Link href="/company-preparation" className="text-brand-red hover:underline font-medium">
-                Company Preparation
-              </Link>
-              .
-            </p>
-          </div>
+          ))}
         </div>
       </div>
 
