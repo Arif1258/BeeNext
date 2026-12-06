@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import JavaCodeBlock from "@/components/JavaCodeBlock";
-import confetti from "canvas-confetti";
 import {
   ExternalLink,
   ChevronLeft,
@@ -120,12 +119,16 @@ export default function ProblemDetailClient({
         body: JSON.stringify({ problemId: problem.id, status: newStatus }),
       });
       if (newStatus === "COMPLETED") {
-        confetti({
-          particleCount: 50,
-          spread: 60,
-          origin: { y: 0.7 },
-          colors: ["#E52532", "#FFFFFF"],
-        });
+        import("canvas-confetti")
+          .then((mod) => {
+            mod.default({
+              particleCount: 50,
+              spread: 60,
+              origin: { y: 0.7 },
+              colors: ["#E52532", "#FFFFFF"],
+            });
+          })
+          .catch(() => {});
       }
       await refreshUser();
     } catch (err) {

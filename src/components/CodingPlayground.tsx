@@ -7,8 +7,11 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { LANGUAGE_CONFIG, SupportedLanguage } from "@/lib/judge0";
 import { getProblemTemplateForLanguage } from "@/lib/problemTemplates";
-import { triggerBombBlastCelebration } from "@/lib/celebration";
-import DailyChallengeCelebrationModal from "@/components/DailyChallengeCelebrationModal";
+
+const DailyChallengeCelebrationModal = dynamic(
+  () => import("@/components/DailyChallengeCelebrationModal"),
+  { ssr: false }
+);
 import {
   Play,
   Send,
@@ -351,7 +354,9 @@ export default function CodingPlayground({
             longestStreak: data.dailyChallenge.longestStreak,
           });
           setShowCelebrationModal(true);
-          triggerBombBlastCelebration();
+          import("@/lib/celebration")
+            .then((mod) => mod.triggerBombBlastCelebration())
+            .catch(() => {});
           if (typeof window !== "undefined") {
             window.dispatchEvent(
               new CustomEvent("beenext_daily_challenge_completed", {
@@ -856,12 +861,14 @@ export default function CodingPlayground({
       )}
 
       {/* Daily Challenge First-Time Completion Celebration Modal */}
-      <DailyChallengeCelebrationModal
-        isOpen={showCelebrationModal}
-        onClose={() => setShowCelebrationModal(false)}
-        currentStreak={celebrationData.currentStreak}
-        longestStreak={celebrationData.longestStreak}
-      />
+      {showCelebrationModal && (
+        <DailyChallengeCelebrationModal
+          isOpen={showCelebrationModal}
+          onClose={() => setShowCelebrationModal(false)}
+          currentStreak={celebrationData.currentStreak}
+          longestStreak={celebrationData.longestStreak}
+        />
+      )}
     </div>
   );
 }

@@ -10,8 +10,7 @@ export const prisma =
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+// Persist singleton across both dev HMR and warm production serverless invocations
+globalForPrisma.prisma = prisma;
 
 export default prisma;

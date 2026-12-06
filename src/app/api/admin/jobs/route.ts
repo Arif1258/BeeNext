@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import {
   getAdminJobListings,
@@ -70,6 +71,8 @@ export async function POST(req: Request) {
       deadline: body.deadline,
       isPublished: body.isPublished ?? true,
     });
+
+    revalidateTag("jobs");
 
     return NextResponse.json({
       success: true,

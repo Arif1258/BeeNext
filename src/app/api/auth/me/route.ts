@@ -3,25 +3,31 @@ import { cookies } from "next/headers";
 import { verifyToken } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
-import { calculateEffectiveStreak, getUserStreakSafe } from "@/lib/dailyChallenge";
+import { calculateEffectiveStreak } from "@/lib/dailyChallenge";
 
 export const dynamic = "force-dynamic";
 
 const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "beenext_token";
+
+const PRIVATE_NO_CACHE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+  Pragma: "no-cache",
+};
 
 export async function GET() {
   try {
     const cookieStore = cookies();
     const token = cookieStore.get(COOKIE_NAME)?.value;
     if (!token) {
-      return NextResponse.json({ user: null });
+      return NextResponse.json({ user: null }, { headers: PRIVATE_NO_CACHE_HEADERS });
     }
 
     const session = verifyToken(token);
     if (!session?.id) {
-      return NextResponse.json({ user: null });
+      return NextResponse.json({ user: null }, { headers: PRIVATE_NO_CACHE_HEADERS });
     }
 
+    // Single parallelized user payload query (eliminates sequential second streak query)
     const user = await prisma.user.findUnique({
       where: { id: session.id },
       select: {
@@ -36,6 +42,9 @@ export async function GET() {
         membershipPlan: true,
         membershipStartedAt: true,
         membershipExpiresAt: true,
+        currentStreak: true,
+        longestStreak: true,
+        lastStreakDate: true,
         membershipOrders: {
           where: { status: "COMPLETED" },
           orderBy: { createdAt: "desc" },
@@ -53,34 +62,17 @@ export async function GET() {
             amount: true,
             status: true,
             createdAt: true,
-            category: {
-              select: {
-                id: true,
-                title: true,
-                slug: true,
-                pdfUrl: true,
-              },
-            },
           },
         },
         bookmarks: { select: { problemId: true } },
         progress: { select: { problemId: true, status: true } },
-        printedOrders: {
-          orderBy: { createdAt: "desc" },
-          select: {
-            id: true,
-            orderNumber: true,
-            productTitle: true,
-            totalAmount: true,
-            orderStatus: true,
-            paymentStatus: true,
-            createdAt: true,
-          },
-        },
       },
     });
 
-    const effectivePlan = user?.role === "ADMIN" ? "LIFETIME_PLUS" : (user?.membershipPlan || user?.membershipOrders?.[0]?.plan || null);
+    const effectivePlan =
+      user?.role === "ADMIN"
+        ? "LIFETIME_PLUS"
+        : user?.membershipPlan || user?.membershipOrders?.[0]?.plan || null;
     const isActivePlus = isUserActivePlus(user);
     const currentPlan = user
       ? determineUserCurrentPlan({
@@ -89,31 +81,32 @@ export async function GET() {
         })
       : null;
 
-    let streakInfo = { currentStreak: 0, longestStreak: 0, isCompletedToday: false };
-    if (user?.id) {
-      try {
-        const rawStreak = await getUserStreakSafe(user.id);
-        streakInfo = calculateEffectiveStreak(rawStreak);
-      } catch (streakErr) {
-        console.warn("Streak calculation warning (non-blocking):", streakErr);
-      }
-    }
+    const streakInfo = user
+      ? calculateEffectiveStreak({
+          currentStreak: user.currentStreak,
+          longestStreak: user.longestStreak,
+          lastStreakDate: user.lastStreakDate,
+        })
+      : { currentStreak: 0, longestStreak: 0, isCompletedToday: false };
 
-    return NextResponse.json({
-      user: user
-        ? {
-            ...user,
-            membershipPlan: effectivePlan,
-            isActivePlus,
-            currentPlan,
-            currentStreak: streakInfo.currentStreak,
-            longestStreak: streakInfo.longestStreak,
-            isDailyChallengeCompletedToday: streakInfo.isCompletedToday,
-          }
-        : null,
-    });
+    return NextResponse.json(
+      {
+        user: user
+          ? {
+              ...user,
+              membershipPlan: effectivePlan,
+              isActivePlus,
+              currentPlan,
+              currentStreak: streakInfo.currentStreak,
+              longestStreak: streakInfo.longestStreak,
+              isDailyChallengeCompletedToday: streakInfo.isCompletedToday,
+            }
+          : null,
+      },
+      { headers: PRIVATE_NO_CACHE_HEADERS }
+    );
   } catch (err) {
     console.error("Auth me error:", err);
-    return NextResponse.json({ user: null });
+    return NextResponse.json({ user: null }, { headers: PRIVATE_NO_CACHE_HEADERS });
   }
 }

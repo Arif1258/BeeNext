@@ -1,7 +1,29 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import prisma from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { verifyToken } from "@/lib/auth";
 import { unstable_cache } from "next/cache";
+
+const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || "beenext_token";
+
+function extractSessionUserId(req: Request): string | null {
+  let token: string | undefined;
+  const cookieHeader = req.headers.get("cookie");
+  if (cookieHeader) {
+    const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${COOKIE_NAME}=([^;]+)`));
+    if (match) token = match[1];
+  }
+  if (!token) {
+    try {
+      token = cookies().get(COOKIE_NAME)?.value;
+    } catch {
+      // ignore outside request scope
+    }
+  }
+  if (!token) return null;
+  const decoded = verifyToken(token);
+  return decoded?.id || null;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -64,9 +86,9 @@ function calculateMaxStreak(dates: string[]): number {
 
 export async function GET(req: Request) {
   try {
-    const session = await getCurrentUser(req);
+    const userId = extractSessionUserId(req);
 
-    if (!session?.id) {
+    if (!userId) {
       const allProblems = await getCachedPublishedProblems();
       const difficulty = {
         easy: { solved: 0, total: 0 },
@@ -78,33 +100,93 @@ export async function GET(req: Request) {
         if (difficulty[diffKey]) difficulty[diffKey].total++;
       }
 
-      return NextResponse.json({
-        isAuthenticated: false,
-        activity: {},
-        totalActiveDays: 0,
-        maxStreak: 0,
-        totalSolved: 0,
-        difficulty,
-      });
+      return NextResponse.json(
+        {
+          isAuthenticated: false,
+          activity: {},
+          totalActiveDays: 0,
+          maxStreak: 0,
+          totalSolved: 0,
+          difficulty,
+        },
+        {
+          headers: {
+            "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+          },
+        }
+      );
     }
-
-    const userId = session.id;
 
     // Daily map: dateStr ("YYYY-MM-DD") -> Set of distinct problemIds solved on that day
     const dailyMap: { [date: string]: Set<string> } = {};
 
-    // 1. Fetch all ACCEPTED CodeSubmissions for this user
-    const acceptedSubmissions = await prisma.codeSubmission.findMany({
-      where: {
-        userId,
-        status: "ACCEPTED",
-        problemId: { not: null },
-      },
-      select: {
-        problemId: true,
-        createdAt: true,
-      },
-    });
+    // Run all queries in parallel instead of 4 sequential Neon DB roundtrips
+    const [
+      userExists,
+      acceptedSubmissions,
+      completedProgress,
+      dailyStreaks,
+      allProblems,
+    ] = await Promise.all([
+      prisma.user.findUnique({ where: { id: userId }, select: { id: true } }),
+      prisma.codeSubmission.findMany({
+        where: {
+          userId,
+          status: "ACCEPTED",
+          problemId: { not: null },
+        },
+        select: {
+          problemId: true,
+          createdAt: true,
+        },
+      }),
+      prisma.userProgress.findMany({
+        where: {
+          userId,
+          status: "COMPLETED",
+        },
+        select: {
+          problemId: true,
+          completedAt: true,
+          updatedAt: true,
+        },
+      }),
+      prisma.userDailyStreak.findMany({
+        where: { userId },
+        select: {
+          problemId: true,
+          date: true,
+        },
+      }),
+      getCachedPublishedProblems(),
+    ]);
+
+    if (!userExists) {
+      const difficulty = {
+        easy: { solved: 0, total: 0 },
+        medium: { solved: 0, total: 0 },
+        hard: { solved: 0, total: 0 },
+      };
+      for (const p of allProblems) {
+        const diffKey = p.difficulty.toLowerCase() as "easy" | "medium" | "hard";
+        if (difficulty[diffKey]) difficulty[diffKey].total++;
+      }
+      return NextResponse.json(
+        {
+          isAuthenticated: false,
+          activity: {},
+          totalActiveDays: 0,
+          maxStreak: 0,
+          totalSolved: 0,
+          difficulty,
+        },
+        {
+          headers: {
+            "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+          },
+        }
+      );
+    }
 
     for (const sub of acceptedSubmissions) {
       if (sub.problemId && sub.createdAt) {
@@ -114,19 +196,6 @@ export async function GET(req: Request) {
       }
     }
 
-    // 2. Fetch all COMPLETED UserProgress records for this user
-    const completedProgress = await prisma.userProgress.findMany({
-      where: {
-        userId,
-        status: "COMPLETED",
-      },
-      select: {
-        problemId: true,
-        completedAt: true,
-        updatedAt: true,
-      },
-    });
-
     for (const prog of completedProgress) {
       const date = prog.completedAt || prog.updatedAt;
       if (prog.problemId && date) {
@@ -135,15 +204,6 @@ export async function GET(req: Request) {
         dailyMap[dateStr].add(prog.problemId);
       }
     }
-
-    // 3. Fetch all UserDailyStreak entries (Daily Challenge completions)
-    const dailyStreaks = await prisma.userDailyStreak.findMany({
-      where: { userId },
-      select: {
-        problemId: true,
-        date: true,
-      },
-    });
 
     for (const streak of dailyStreaks) {
       if (streak.problemId && streak.date) {
@@ -175,9 +235,7 @@ export async function GET(req: Request) {
     const maxStreak = calculateMaxStreak(activeDates);
     const totalSolved = allUniqueProblems.size;
 
-    // 4. Fetch all published problems (cached) to compute exact difficulty breakdown
-    const allProblems = await getCachedPublishedProblems();
-
+    // 4. Difficulty breakdown using cached published problems fetched in parallel above
     const difficulty = {
       easy: { solved: 0, total: 0 },
       medium: { solved: 0, total: 0 },
@@ -194,14 +252,21 @@ export async function GET(req: Request) {
       }
     }
 
-    return NextResponse.json({
-      isAuthenticated: true,
-      activity,
-      totalActiveDays,
-      maxStreak,
-      totalSolved,
-      difficulty,
-    });
+    return NextResponse.json(
+      {
+        isAuthenticated: true,
+        activity,
+        totalActiveDays,
+        maxStreak,
+        totalSolved,
+        difficulty,
+      },
+      {
+        headers: {
+          "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("GET /api/user/activity error:", err);
     return NextResponse.json(

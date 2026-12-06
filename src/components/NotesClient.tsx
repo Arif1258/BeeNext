@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useAuth } from "@/context/AuthContext";
 import {
   Lock,
@@ -15,7 +16,15 @@ import {
   Maximize2,
   Minimize2,
 } from "lucide-react";
-import ProtectedPdfViewer from "@/components/ProtectedPdfViewer";
+
+const ProtectedPdfViewer = dynamic(() => import("@/components/ProtectedPdfViewer"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-96 w-full items-center justify-center bg-neutral-900 text-xs font-mono text-neutral-400">
+      Loading secure PDF viewer...
+    </div>
+  ),
+});
 
 interface NoteItem {
   id: string;

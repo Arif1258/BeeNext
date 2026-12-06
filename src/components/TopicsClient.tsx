@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import confetti from "canvas-confetti";
 import VerticalTopicAccordion, { TopicItem } from "@/components/VerticalTopicAccordion";
 import DailyChallengeSection from "@/components/DailyChallengeSection";
 import CodingActivityHeatmap from "@/components/CodingActivityHeatmap";
@@ -186,12 +185,16 @@ export default function TopicsClient({
     setCompletedMap((prev) => ({ ...prev, [problemId]: isNowCompleted }));
 
     if (isNowCompleted) {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ["#E52532", "#FFFFFF"],
-      });
+      import("canvas-confetti")
+        .then((mod) => {
+          mod.default({
+            particleCount: 50,
+            spread: 60,
+            origin: { y: 0.7 },
+            colors: ["#E52532", "#FFFFFF"],
+          });
+        })
+        .catch(() => {});
     }
 
     if (user) {

@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
 
 export type JobType = "FULL_TIME" | "INTERNSHIP" | "OFF_CAMPUS";
 
@@ -104,6 +105,18 @@ export async function getPublicJobListings({
     updatedAt: r.updatedAt.toISOString(),
   }));
 }
+
+/**
+ * Cached unfiltered public job listings (sanitized at API/page boundary).
+ * Invalidated immediately via revalidateTag("jobs") when admins modify jobs.
+ */
+export const getCachedPublicJobListings = unstable_cache(
+  async () => {
+    return getPublicJobListings({});
+  },
+  ["public-job-listings"],
+  { revalidate: 60, tags: ["jobs"] }
+);
 
 /**
  * Retrieves all job listings for admin dashboard directly from Neon PostgreSQL.

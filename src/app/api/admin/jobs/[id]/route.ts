@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import {
   getJobById,
@@ -77,6 +78,8 @@ export async function PUT(
       return NextResponse.json({ error: "Job posting not found." }, { status: 404 });
     }
 
+    revalidateTag("jobs");
+
     return NextResponse.json({
       success: true,
       job: updated,
@@ -121,6 +124,8 @@ export async function PATCH(
       return NextResponse.json({ error: "Job posting not found." }, { status: 404 });
     }
 
+    revalidateTag("jobs");
+
     return NextResponse.json({
       success: true,
       job: updated,
@@ -153,6 +158,8 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Job posting not found or already deleted." }, { status: 404 });
     }
+
+    revalidateTag("jobs");
 
     return NextResponse.json({
       success: true,

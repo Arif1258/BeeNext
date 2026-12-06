@@ -1,6 +1,39 @@
 import prisma from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
 import { isProblemConceptual } from "@/lib/problemTemplates";
 import crypto from "crypto";
+
+const getCachedDailyChallengeRecord = unstable_cache(
+  async (date: string) => {
+    const existing = await prisma.dailyChallenge.findUnique({
+      where: { date },
+      include: {
+        problem: {
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            difficulty: true,
+            order: true,
+            leetcodeUrl: true,
+            youtubeUrl: true,
+            isFree: true,
+            category: {
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+              },
+            },
+          },
+        },
+      },
+    });
+    return existing?.problem ? (existing.problem as DailyProblemData) : null;
+  },
+  ["daily-challenge-by-date"],
+  { revalidate: 300, tags: ["daily-challenge"] }
+);
 
 export interface DailyProblemData {
   id: string;
@@ -124,35 +157,12 @@ export async function getOrCreateDailyChallenge(dateStr?: string): Promise<Daily
     return problemData;
   };
 
-  // 1. Try to find an existing DailyChallenge record in the database
+  // 1. Try to find an existing DailyChallenge record via cross-invocation cache
   try {
-    const existing = await prisma.dailyChallenge.findUnique({
-      where: { date: todayStr },
-      include: {
-        problem: {
-          select: {
-            id: true,
-            title: true,
-            slug: true,
-            difficulty: true,
-            order: true,
-            leetcodeUrl: true,
-            youtubeUrl: true,
-            isFree: true,
-            category: {
-              select: {
-                id: true,
-                title: true,
-                slug: true,
-              },
-            },
-          },
-        },
-      },
-    });
+    const existingProblem = await getCachedDailyChallengeRecord(todayStr);
 
-    if (existing?.problem) {
-      return cacheResult(existing.problem as DailyProblemData);
+    if (existingProblem) {
+      return cacheResult(existingProblem);
     }
   } catch (err: any) {
     // If table doesn't exist yet (e.g. before migration), log and fall back to deterministic selection

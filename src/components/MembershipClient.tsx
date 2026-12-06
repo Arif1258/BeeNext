@@ -20,7 +20,6 @@ import {
   Calendar,
   Flame,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 
 const NORMAL_INCLUDED_FEATURES = [
   "Access to all 464 DSA Sheet Coding Problems",
@@ -178,6 +177,7 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
       );
 
       try {
+        const { default: confetti } = await import("canvas-confetti");
         confetti({
           particleCount: 90,
           spread: 70,

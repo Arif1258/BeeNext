@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { Check, CheckCircle2, Award, ChevronDown } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -17,6 +17,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   const [authNotice, setAuthNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rulesExpanded, setRulesExpanded] = useState(false);
+  const hasSkippedInitialSyncRef = useRef(false);
 
   useEffect(() => {
     setData(initialData);
@@ -34,12 +35,19 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
     }
   }, []);
 
-  // Sync learning score and read state cleanly whenever auth session changes
+  // Sync learning score and read state only when auth session changes post-SSR
   useEffect(() => {
     if (authLoading) return;
     setAuthNotice(false);
+    if (!hasSkippedInitialSyncRef.current) {
+      hasSkippedInitialSyncRef.current = true;
+      // SSR already fetched with this session state; avoid redundant mount DB call
+      if (Boolean(user) === initialData.isAuthenticated) {
+        return;
+      }
+    }
     fetchLatestDailyLearning();
-  }, [user?.id, authLoading, fetchLatestDailyLearning]);
+  }, [user?.id, authLoading, initialData.isAuthenticated, fetchLatestDailyLearning]);
 
   // Automatically roll over to the new question right after midnight IST
   // and re-check if the browser tab wakes up past midnight IST

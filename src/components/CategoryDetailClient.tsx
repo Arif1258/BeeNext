@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
-import confetti from "canvas-confetti";
 import { isProblemConceptual } from "@/lib/problemTemplates";
 
 // LeetCode Icon
@@ -83,12 +82,16 @@ export default function CategoryDetailClient({
     setCompletedMap((prev) => ({ ...prev, [problemId]: isNowCompleted }));
 
     if (isNowCompleted) {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ["#E52532", "#FFFFFF"],
-      });
+      import("canvas-confetti")
+        .then((mod) => {
+          mod.default({
+            particleCount: 50,
+            spread: 60,
+            origin: { y: 0.7 },
+            colors: ["#E52532", "#FFFFFF"],
+          });
+        })
+        .catch(() => {});
     }
 
     if (user) {

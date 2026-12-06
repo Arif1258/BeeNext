@@ -63,7 +63,10 @@ export default function DailyChallengeSection({
   };
 
   useEffect(() => {
-    fetchDailyChallenge();
+    // Skip redundant mount API call when SSR already supplied today's challenge
+    if (!initialProblem) {
+      fetchDailyChallenge();
+    }
 
     const handleCompleted = () => {
       setData((prev) => (prev ? { ...prev, isCompletedToday: true } : prev));
@@ -74,7 +77,7 @@ export default function DailyChallengeSection({
     return () => {
       window.removeEventListener("beenext_daily_challenge_completed", handleCompleted);
     };
-  }, []);
+  }, [initialProblem]);
 
   // Countdown timer to midnight IST
   useEffect(() => {
@@ -132,7 +135,9 @@ export default function DailyChallengeSection({
   const problem = data.problem;
   const isCompleted = Boolean(
     data.isCompletedToday ||
-    (user?.progress && user.progress.some((p: any) => p.problemId === problem.id && p.status === "COMPLETED"))
+      user?.isDailyChallengeCompletedToday ||
+      (user?.progress &&
+        user.progress.some((p: any) => p.problemId === problem.id && p.status === "COMPLETED"))
   );
 
   return (

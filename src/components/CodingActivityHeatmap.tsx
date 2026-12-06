@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Calendar } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { TopicItem } from "@/components/VerticalTopicAccordion";
 
 interface DifficultyStats {
@@ -55,6 +56,7 @@ export default function CodingActivityHeatmap({
   categories,
   completedMap,
 }: CodingActivityHeatmapProps) {
+  const { loading: authLoading } = useAuth();
   const [data, setData] = useState<ActivityData>({
     isAuthenticated: false,
     activity: {},
@@ -64,6 +66,7 @@ export default function CodingActivityHeatmap({
   });
   const [loading, setLoading] = useState(true);
   const [hoveredDiff, setHoveredDiff] = useState<"easy" | "medium" | "hard" | null>(null);
+  const lastFetchedUserIdRef = useRef<string | null | undefined>(undefined);
 
   // Tooltip state
   const [tooltip, setTooltip] = useState<{
@@ -93,7 +96,18 @@ export default function CodingActivityHeatmap({
   };
 
   useEffect(() => {
-    fetchActivity();
+    if (authLoading) return;
+
+    const currentUserId = user?.id ?? null;
+
+    // Anonymous visitors already get exact difficulty totals from SSR categories props
+    if (!currentUserId && categories && categories.length > 0) {
+      lastFetchedUserIdRef.current = null;
+      setLoading(false);
+    } else if (lastFetchedUserIdRef.current !== currentUserId) {
+      lastFetchedUserIdRef.current = currentUserId;
+      fetchActivity();
+    }
 
     const handleChallengeCompleted = () => {
       fetchActivity();
@@ -103,7 +117,7 @@ export default function CodingActivityHeatmap({
     return () => {
       window.removeEventListener("beenext_daily_challenge_completed", handleChallengeCompleted);
     };
-  }, [user?.id]);
+  }, [user?.id, authLoading, categories]);
 
   // Today in IST
   const todayISTStr = useMemo(() => {

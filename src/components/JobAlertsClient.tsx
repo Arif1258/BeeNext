@@ -46,11 +46,15 @@ function formatDeadline(deadline?: string | null): string | null {
   });
 }
 
-export default function JobAlertsClient() {
+interface JobAlertsClientProps {
+  initialJobs?: PublicJob[];
+}
+
+export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
   const { user, loading: authLoading, isPlusMember } = useAuth();
 
-  const [jobs, setJobs] = useState<PublicJob[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [jobs, setJobs] = useState<PublicJob[]>(initialJobs ?? []);
+  const [loading, setLoading] = useState(initialJobs === undefined);
   const [error, setError] = useState<string | null>(null);
 
   // Login Required & Upgrade Required Modal state
@@ -82,8 +86,9 @@ export default function JobAlertsClient() {
   };
 
   useEffect(() => {
+    if (initialJobs !== undefined) return;
     fetchJobs();
-  }, []);
+  }, [initialJobs]);
 
   // Handle Apply Now click
   const handleApplyClick = async (job: PublicJob) => {
