@@ -63,6 +63,7 @@ export default function CodingActivityHeatmap({
     totalSolved: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [hoveredDiff, setHoveredDiff] = useState<"easy" | "medium" | "hard" | null>(null);
 
   // Tooltip state
   const [tooltip, setTooltip] = useState<{
@@ -419,142 +420,154 @@ export default function CodingActivityHeatmap({
         {/* Right: Difficulty-Wise Performance Graph */}
         <div
           data-testid="difficulty-performance-graph"
-          className="w-full xl:flex-1 flex items-center justify-center xl:justify-start gap-5 sm:gap-7 px-1 sm:px-2 py-1"
+          className="w-full xl:flex-1 flex flex-col sm:flex-row items-center justify-center xl:justify-start gap-6 sm:gap-7 px-1 sm:px-2 py-1"
         >
-          {/* Circular Progress Gauge */}
-          <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
-            <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
-              {/* Background Track */}
+          {/* Minimalist Donut Gauge */}
+          <div className="relative w-24 h-24 sm:w-[104px] sm:h-[104px] shrink-0 flex items-center justify-center">
+            <svg
+              className="w-full h-full -rotate-90 transform"
+              viewBox="0 0 100 100"
+              aria-label="Difficulty completion breakdown"
+            >
+              {/* Clean Matte Track */}
               <circle
                 cx="50"
                 cy="50"
                 r={radius}
-                stroke="#262626"
-                strokeWidth="7"
+                stroke="rgba(255, 255, 255, 0.07)"
+                strokeWidth="6"
                 fill="transparent"
               />
-              {/* Easy Arc (Green #22C55E) */}
-              {easyStrokeLength > 0 && (
-                <circle
-                  cx="50"
-                  cy="50"
-                  r={radius}
-                  stroke="#22C55E"
-                  strokeWidth="7"
-                  strokeDasharray={`${easyStrokeLength} ${circumference}`}
-                  strokeDashoffset="0"
-                  fill="transparent"
-                  className="transition-all duration-500 ease-out"
-                />
-              )}
-              {/* Medium Arc (Yellow #EAB308) */}
-              {mediumStrokeLength > 0 && (
-                <circle
-                  cx="50"
-                  cy="50"
-                  r={radius}
-                  stroke="#EAB308"
-                  strokeWidth="7"
-                  strokeDasharray={`${mediumStrokeLength} ${circumference}`}
-                  strokeDashoffset={-easyStrokeLength}
-                  fill="transparent"
-                  className="transition-all duration-500 ease-out"
-                />
-              )}
-              {/* Hard Arc (Red #EF4444) */}
-              {hardStrokeLength > 0 && (
-                <circle
-                  cx="50"
-                  cy="50"
-                  r={radius}
-                  stroke="#EF4444"
-                  strokeWidth="7"
-                  strokeDasharray={`${hardStrokeLength} ${circumference}`}
-                  strokeDashoffset={-(easyStrokeLength + mediumStrokeLength)}
-                  fill="transparent"
-                  className="transition-all duration-500 ease-out"
-                />
+              {/* Refined Muted Segments */}
+              {[
+                {
+                  key: "easy" as const,
+                  stroke: "#2E9E6E",
+                  len: easyStrokeLength,
+                  offset: 0,
+                },
+                {
+                  key: "medium" as const,
+                  stroke: "#D99B26",
+                  len: mediumStrokeLength,
+                  offset: -easyStrokeLength,
+                },
+                {
+                  key: "hard" as const,
+                  stroke: "#DC3E42",
+                  len: hardStrokeLength,
+                  offset: -(easyStrokeLength + mediumStrokeLength),
+                },
+              ].map(
+                (arc) =>
+                  arc.len > 0 && (
+                    <circle
+                      key={arc.key}
+                      cx="50"
+                      cy="50"
+                      r={radius}
+                      stroke={arc.stroke}
+                      strokeWidth="6"
+                      strokeDasharray={`${arc.len} ${circumference}`}
+                      strokeDashoffset={arc.offset}
+                      fill="transparent"
+                      onMouseEnter={() => setHoveredDiff(arc.key)}
+                      onMouseLeave={() => setHoveredDiff(null)}
+                      className={`transition-opacity duration-200 cursor-pointer ${
+                        hoveredDiff && hoveredDiff !== arc.key ? "opacity-30" : "opacity-100"
+                      }`}
+                    />
+                  )
               )}
             </svg>
 
-            {/* Overall Solved Count in Center of Circle */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-white leading-none tracking-tight">
-                {effectiveTotalSolved}
+            {/* Clean Typographic Center Metric */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
+              <span className="font-sans text-xl sm:text-[22px] font-bold tabular-nums text-white leading-none tracking-tight">
+                {hoveredDiff ? effectiveDifficulty[hoveredDiff].solved : effectiveTotalSolved}
               </span>
-              <span className="font-mono text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-1">
-                Solved
+              <span className="font-mono text-[10px] font-medium text-neutral-400 mt-1 tabular-nums">
+                {hoveredDiff
+                  ? `${hoveredDiff} / ${effectiveDifficulty[hoveredDiff].total}`
+                  : `of ${effectiveTotalProblems}`}
               </span>
             </div>
           </div>
 
-          {/* Difficulty Breakdown (Easy, Medium, Hard) */}
-          <div className="flex-1 flex flex-col justify-center gap-2.5 max-w-[320px] xl:max-w-none">
-            {/* Easy */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
-                <span className="font-semibold text-[#22C55E]">Easy</span>
-                <span className="text-neutral-300 tabular-nums">
-                  <strong className="text-white font-bold">{effectiveDifficulty.easy.solved}</strong>
-                  <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.easy.total}</span>
-                </span>
-              </div>
-              <div className="w-full h-1.5 bg-neutral-800/90 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[#22C55E] rounded-full transition-all duration-300"
-                  style={{
-                    width: `${effectiveDifficulty.easy.total > 0
-                        ? Math.min(100, (effectiveDifficulty.easy.solved / effectiveDifficulty.easy.total) * 100)
-                        : 0
-                      }%`,
-                  }}
-                />
-              </div>
-            </div>
+          {/* Clean Analytics Breakdown Rows */}
+          <div className="w-full flex-1 flex flex-col justify-center gap-2 max-w-[340px] xl:max-w-none">
+            {(
+              [
+                {
+                  key: "easy" as const,
+                  label: "Easy",
+                  stats: effectiveDifficulty.easy,
+                  colorHex: "#2E9E6E",
+                },
+                {
+                  key: "medium" as const,
+                  label: "Medium",
+                  stats: effectiveDifficulty.medium,
+                  colorHex: "#D99B26",
+                },
+                {
+                  key: "hard" as const,
+                  label: "Hard",
+                  stats: effectiveDifficulty.hard,
+                  colorHex: "#DC3E42",
+                },
+              ] as const
+            ).map((tier) => {
+              const pct =
+                tier.stats.total > 0
+                  ? Math.min(100, (tier.stats.solved / tier.stats.total) * 100)
+                  : 0;
+              const isActive = hoveredDiff === tier.key;
 
-            {/* Medium */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
-                <span className="font-semibold text-[#EAB308]">Medium</span>
-                <span className="text-neutral-300 tabular-nums">
-                  <strong className="text-white font-bold">{effectiveDifficulty.medium.solved}</strong>
-                  <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.medium.total}</span>
-                </span>
-              </div>
-              <div className="w-full h-1.5 bg-neutral-800/90 rounded-full overflow-hidden">
+              return (
                 <div
-                  className="h-full bg-[#EAB308] rounded-full transition-all duration-300"
-                  style={{
-                    width: `${effectiveDifficulty.medium.total > 0
-                        ? Math.min(100, (effectiveDifficulty.medium.solved / effectiveDifficulty.medium.total) * 100)
-                        : 0
-                      }%`,
-                  }}
-                />
-              </div>
-            </div>
+                  key={tier.key}
+                  onMouseEnter={() => setHoveredDiff(tier.key)}
+                  onMouseLeave={() => setHoveredDiff(null)}
+                  className={`rounded-lg px-2.5 py-1.5 -mx-2.5 transition-colors duration-150 ${
+                    isActive ? "bg-white/[0.04]" : "hover:bg-white/[0.03]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3 text-xs leading-none mb-1.5">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: tier.colorHex }}
+                        aria-hidden="true"
+                      />
+                      <span className="font-medium text-neutral-300">
+                        {tier.label}
+                      </span>
+                    </div>
 
-            {/* Hard */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs sm:text-sm font-mono leading-none">
-                <span className="font-semibold text-[#EF4444]">Hard</span>
-                <span className="text-neutral-300 tabular-nums">
-                  <strong className="text-white font-bold">{effectiveDifficulty.hard.solved}</strong>
-                  <span className="text-neutral-500 font-normal"> / {effectiveDifficulty.hard.total}</span>
-                </span>
-              </div>
-              <div className="w-full h-1.5 bg-neutral-800/90 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[#EF4444] rounded-full transition-all duration-300"
-                  style={{
-                    width: `${effectiveDifficulty.hard.total > 0
-                        ? Math.min(100, (effectiveDifficulty.hard.solved / effectiveDifficulty.hard.total) * 100)
-                        : 0
-                      }%`,
-                  }}
-                />
-              </div>
-            </div>
+                    <div className="flex items-center gap-3 font-mono tabular-nums">
+                      <span className="text-[11.5px] text-neutral-400">
+                        <span className="text-white font-semibold">{tier.stats.solved}</span>
+                        <span className="text-neutral-500"> / {tier.stats.total}</span>
+                      </span>
+                      <span className="text-[11px] text-neutral-500 w-8 text-right">
+                        {Math.round(pct)}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="w-full h-1 bg-white/[0.07] rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-[width] duration-300 ease-out"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: tier.colorHex,
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

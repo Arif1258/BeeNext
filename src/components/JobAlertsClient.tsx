@@ -235,12 +235,12 @@ export default function JobAlertsClient() {
                   {/* Top: Company Name + Job Title */}
                   <div className="space-y-3">
                     <div className="min-w-0 space-y-1">
-                      <span className="text-xs font-mono font-semibold text-neutral-400 block truncate">
+                      <h2 className="text-[18px] sm:text-[20px] font-bold text-white tracking-tight leading-snug line-clamp-2 group-hover:text-brand-red transition-colors">
                         {job.companyName}
-                      </span>
-                      <h2 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug line-clamp-2 group-hover:text-brand-red transition-colors">
-                        {job.role}
                       </h2>
+                      <p className="text-[13px] sm:text-[14px] font-medium text-neutral-300 leading-snug line-clamp-2">
+                        {job.role}
+                      </p>
                     </div>
 
                     {/* Optional short description */}

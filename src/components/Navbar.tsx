@@ -136,7 +136,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-brand-black/80 backdrop-blur-xl supports-[backdrop-filter]:bg-brand-black/75">
-      <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between gap-3">
         {/* Left: Brand Logo + Primary Navigation */}
         <div className="flex items-center gap-4 lg:gap-7 min-w-0">
           <Link
@@ -367,6 +368,7 @@ export default function Navbar() {
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
+        </div>
         </div>
       </div>
 
