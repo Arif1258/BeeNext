@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Check, CheckCircle2 } from "lucide-react";
+import { Check, CheckCircle2, Award, ChevronDown } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import type { DailyLearningPayload } from "@/lib/dailyLearning";
 
@@ -16,6 +16,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   const [submitting, setSubmitting] = useState(false);
   const [authNotice, setAuthNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [rulesExpanded, setRulesExpanded] = useState(false);
 
   useEffect(() => {
     setData(initialData);
@@ -243,6 +244,102 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
             )}
           </div>
         </article>
+
+        {/* Compact Collapsible Learning Rules & Rewards Box (Bottom-Right Aligned) */}
+        <div className="flex justify-end">
+          <section
+            aria-labelledby="learning-rules-heading"
+            className={`rounded-xl border border-white/[0.08] bg-brand-card/80 overflow-hidden transition-[width] duration-300 ease-in-out max-w-full ${
+              rulesExpanded ? "w-full sm:w-[460px]" : "w-fit"
+            }`}
+          >
+            <button
+              type="button"
+              id="learning-rules-heading"
+              aria-expanded={rulesExpanded}
+              aria-controls="learning-rules-content"
+              onClick={() => setRulesExpanded((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2.5 px-3.5 py-2 text-left hover:bg-white/[0.03] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-red/60 cursor-pointer"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Award className="h-3.5 w-3.5 text-brand-red shrink-0" aria-hidden="true" />
+                <h2 className="text-xs sm:text-[13px] font-bold tracking-tight text-white truncate">
+                  Learning <span className="text-brand-red">Rules &amp; Rewards</span>
+                </h2>
+              </div>
+
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 transition-transform duration-300 ease-in-out ${
+                  rulesExpanded ? "rotate-180 text-brand-red" : "rotate-0 text-neutral-400"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              id="learning-rules-content"
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                rulesExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden min-h-0">
+                <div className="border-t border-white/[0.08] px-3.5 pt-3 pb-3.5 space-y-3">
+                  <div className="inline-flex items-center gap-1.5 rounded-md border border-brand-red/40 bg-brand-red/10 px-2.5 py-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                    <span className="text-[11px] font-mono font-bold tracking-wide text-white">
+                      <span className="text-brand-red">365</span> Points = Exclusive BeeNext Goodies
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>One new theoretical question with its answer is published every day at 12:00 AM IST.</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>Read and understand the question to improve your technical knowledge.</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>
+                        Click the <strong className="font-semibold text-white">Mark as Read</strong> button after completing your daily learning.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>Your Learning Score increases by 1 for every daily question marked as read.</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>You can earn a maximum of one point per day.</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>At the end of December 31 every year, the Learning Score resets to 0 for the new year.</span>
+                    </li>
+                    <li className="flex items-start gap-2 rounded-lg border border-brand-red/30 bg-brand-red/10 px-2.5 py-2 text-xs text-white leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>
+                        Students who achieve a Learning Score of{" "}
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-brand-red text-white font-mono font-bold text-[11px]">
+                          365
+                        </span>{" "}
+                        unlock the opportunity to claim exclusive BeeNext goodies.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
+                      <span>
+                        Eligible students will receive an <strong className="font-semibold text-white">Order Goodies</strong> option, allowing them to claim BeeNext goodies delivered to their provided address.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
