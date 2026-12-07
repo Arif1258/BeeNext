@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { verifyToken } from "@/lib/auth";
 import prisma from "@/lib/prisma";
-import { determineUserCurrentPlan, CurrentMembershipPlan } from "@/lib/membership";
+import { determineUserCurrentPlan, CurrentMembershipPlan, getDeterministicMembershipsCount } from "@/lib/membership";
 import MembershipClient from "@/components/MembershipClient";
 
 export const metadata: Metadata = {
@@ -54,5 +54,12 @@ export default async function MembershipPage() {
     console.error("Error determining server-side membership plan:", error);
   }
 
-  return <MembershipClient initialCurrentPlan={initialCurrentPlan} />;
+  const initialTotalMemberships = getDeterministicMembershipsCount();
+
+  return (
+    <MembershipClient
+      initialCurrentPlan={initialCurrentPlan}
+      initialTotalMemberships={initialTotalMemberships}
+    />
+  );
 }

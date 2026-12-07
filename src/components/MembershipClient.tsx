@@ -1,9 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { MEMBERSHIP_PLANS, PlanType, CurrentMembershipPlan, determineUserCurrentPlan } from "@/lib/membership";
+import {
+  MEMBERSHIP_PLANS,
+  PlanType,
+  CurrentMembershipPlan,
+  determineUserCurrentPlan,
+  getDeterministicMembershipsCount,
+} from "@/lib/membership";
 import {
   Check,
   X,
@@ -19,6 +25,7 @@ import {
   Briefcase,
   Calendar,
   Flame,
+  Users,
 } from "lucide-react";
 
 const NORMAL_INCLUDED_FEATURES = [
@@ -38,13 +45,30 @@ const NORMAL_UNAVAILABLE_FEATURES = [
 
 interface MembershipClientProps {
   initialCurrentPlan?: CurrentMembershipPlan | null;
+  initialTotalMemberships?: number;
 }
 
-export default function MembershipClient({ initialCurrentPlan = null }: MembershipClientProps) {
+export default function MembershipClient({
+  initialCurrentPlan = null,
+  initialTotalMemberships,
+}: MembershipClientProps) {
   const router = useRouter();
   const { user, loading: authLoading, isPlusMember, refreshUser } = useAuth();
   const [selectedPlan, setSelectedPlan] = useState<PlanType>("YEARLY");
   const [loading, setLoading] = useState(false);
+  const [totalMembershipsTaken, setTotalMembershipsTaken] = useState<number>(
+    () => initialTotalMemberships ?? getDeterministicMembershipsCount()
+  );
+
+  // Keep daily membership count synced at midnight IST without reloads
+  useEffect(() => {
+    const syncCount = () => {
+      setTotalMembershipsTaken(getDeterministicMembershipsCount());
+    };
+    syncCount();
+    const interval = setInterval(syncCount, 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   // Determine current plan using server-side prop or live auth user
   const currentPlan: CurrentMembershipPlan | null = authLoading
@@ -195,59 +219,72 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
 
   return (
     <div className="min-h-screen bg-brand-black text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto w-full max-w-[1440px] space-y-10">
-        {/* Active Plus Status Alert */}
-        {(isPlusMember || isLifetimePlus) && (
-          <div className="rounded-2xl border border-brand-red/40 bg-brand-red/[0.07] px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="h-10 w-10 rounded-xl bg-brand-red text-white flex items-center justify-center shrink-0">
-                <Sparkles className="h-5 w-5" />
+      <div className="mx-auto w-full max-w-[1440px] space-y-8 sm:space-y-10">
+        {/* Top Section: Compact Green Membership Status (Left) & Total Membership Taken Card (Right) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          {/* Left: Compact Current Membership Status */}
+          <div className="inline-flex items-center gap-2.5 self-start rounded-xl border border-emerald-600/30 dark:border-emerald-500/35 bg-emerald-50 dark:bg-emerald-500/[0.08] px-3.5 py-2 text-left">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 shrink-0">
+              {isPlusMember || isLifetimePlus ? (
+                <Shield className="h-3.5 w-3.5" />
+              ) : (
+                <Check className="h-3.5 w-3.5" />
+              )}
+            </span>
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs sm:text-[13px] font-bold text-emerald-950 dark:text-white leading-tight">
+                  {isPlusMember || isLifetimePlus
+                    ? "Active Plus Membership"
+                    : "Current Plan: Normal"}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono font-bold tracking-wide uppercase leading-none">
+                  {isLifetimePlus
+                    ? "Lifetime Plus"
+                    : isPlusMember
+                      ? currentPlan === "MONTHLY"
+                        ? "Monthly"
+                        : "Yearly"
+                      : "Free"}
+                </span>
               </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-white text-sm sm:text-base">
-                    Active Plus Membership
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-brand-red text-white">
-                    {isLifetimePlus ? "Lifetime Plus" : (user?.membershipPlan || "ACTIVE")}
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-300">
-                  {isLifetimePlus ? (
-                    <>
-                      Membership Validity: <strong className="text-white">Lifetime</strong> (No expiration date or renewal requirement).
-                    </>
-                  ) : user?.membershipExpiresAt ? (
-                    <>
-                      Valid until{" "}
-                      <strong className="text-white">
-                        {new Date(user.membershipExpiresAt).toLocaleDateString("en-IN", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </strong>{" "}
-                      ({daysLeft !== null ? `${daysLeft} days remaining` : ""}).
-                    </>
-                  ) : (
-                    "Lifetime access active."
-                  )}
-                </p>
+              <p className="text-[11px] font-mono text-emerald-800/80 dark:text-emerald-200/80 leading-tight">
+                {isLifetimePlus
+                  ? "Complimentary Lifetime Access • No expiration"
+                  : isPlusMember
+                    ? user?.membershipExpiresAt
+                      ? `Valid until ${new Date(user.membershipExpiresAt).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}${daysLeft !== null ? ` (${daysLeft} days left)` : ""}`
+                      : "Active Plus access enabled"
+                    : "Free access • Upgrade anytime for full Plus benefits"}
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Compact Total Membership Taken Card */}
+          <div
+            data-testid="total-membership-taken-card"
+            className="inline-flex items-center gap-3 self-start sm:self-auto rounded-xl border border-neutral-200 dark:border-white/[0.08] bg-white dark:bg-brand-card/85 px-4 py-2.5 shadow-sm"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red/10 border border-brand-red/25 text-brand-red shrink-0">
+              <Users className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10.5px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 leading-tight">
+                Total Membership Taken
+              </span>
+              <div className="flex items-baseline gap-1.5 mt-0.5">
+                <span className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-neutral-900 dark:text-white leading-none">
+                  {totalMembershipsTaken}
+                </span>
+
               </div>
             </div>
-
-            {isLifetimePlus ? (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold shrink-0">
-                <Check className="h-4 w-4" />
-                <span>Complimentary Lifetime Access</span>
-              </div>
-            ) : (
-              <div className="text-xs text-neutral-400 font-mono shrink-0">
-                Renewing now extends your expiration date automatically.
-              </div>
-            )}
           </div>
-        )}
+        </div>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
@@ -338,11 +375,10 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
           {/* Card 1: Normal Account */}
           <div
-            className={`rounded-2xl border bg-brand-card/75 p-6 flex flex-col justify-between transition-all duration-150 ${
-              currentPlan === "NORMAL"
+            className={`rounded-2xl border bg-brand-card/75 p-6 flex flex-col justify-between transition-all duration-150 ${currentPlan === "NORMAL"
                 ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                 : "border-white/[0.08] hover:border-white/[0.16]"
-            }`}
+              }`}
           >
             <div className="space-y-5">
               <div className="space-y-1.5">
@@ -384,8 +420,8 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
                 {currentPlan === "NORMAL"
                   ? "Your Current Plan"
                   : isPlusMember
-                  ? "Base Free Tier"
-                  : "Free for All Accounts"}
+                    ? "Base Free Tier"
+                    : "Free for All Accounts"}
               </div>
             </div>
           </div>
@@ -395,13 +431,11 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
             onClick={() => {
               if (!isLifetimePlus) setSelectedPlan("MONTHLY");
             }}
-            className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] ${
-              isLifetimePlus ? "cursor-default" : "cursor-pointer"
-            } ${
-              currentPlan === "MONTHLY" || (selectedPlan === "MONTHLY" && !isLifetimePlus)
+            className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
+              } ${currentPlan === "MONTHLY" || (selectedPlan === "MONTHLY" && !isLifetimePlus)
                 ? "border-brand-red/60"
                 : "border-white/[0.1] hover:border-white/[0.22]"
-            }`}
+              }`}
           >
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-2">
@@ -489,13 +523,11 @@ export default function MembershipClient({ initialCurrentPlan = null }: Membersh
             onClick={() => {
               if (!isLifetimePlus) setSelectedPlan("YEARLY");
             }}
-            className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] ${
-              isLifetimePlus ? "cursor-default" : "cursor-pointer"
-            } ${
-              currentPlan === "YEARLY" || (selectedPlan === "YEARLY" && !isLifetimePlus)
+            className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
+              } ${currentPlan === "YEARLY" || (selectedPlan === "YEARLY" && !isLifetimePlus)
                 ? "border-brand-red shadow-brand"
                 : "border-brand-red/45 hover:border-brand-red"
-            }`}
+              }`}
           >
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-2">
