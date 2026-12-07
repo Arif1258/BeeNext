@@ -2,11 +2,16 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Flame, CheckCircle2, Clock, Code2 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
 import { useAuth } from "@/context/AuthContext";
 import { DailyChallengeInfo, DailyProblemData } from "@/lib/dailyChallenge";
+import {
+  scheduleSelectivePrefetch,
+  cancelSelectivePrefetch,
+} from "@/lib/selectivePrefetch";
 
 interface DailyChallengeSectionProps {
   initialProblem?: DailyProblemData | null;
@@ -19,7 +24,9 @@ export default function DailyChallengeSection({
   initialTodayDate,
   initialMidnightIST,
 }: DailyChallengeSectionProps) {
+  const router = useRouter();
   const { user, isPlusMember } = useAuth();
+  const [navigatingCode, setNavigatingCode] = useState(false);
   const [data, setData] = useState<DailyChallengeInfo | null>(
     initialProblem
       ? {
@@ -164,11 +171,19 @@ export default function DailyChallengeSection({
         <Link
           href={`/problem/${problem.slug}/code`}
           prefetch={false}
-          onClick={() => handleBeforeNavigate(problem.category?.id)}
+          onMouseEnter={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`)}
+          onMouseLeave={() => cancelSelectivePrefetch(`/problem/${problem.slug}/code`)}
+          onFocus={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`, true)}
+          onClick={() => {
+            setNavigatingCode(true);
+            handleBeforeNavigate(problem.category?.id);
+          }}
           className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors truncate max-w-[240px] sm:max-w-md ${
-            isCompleted
-              ? "text-neutral-400 line-through decoration-neutral-600 hover:text-white"
-              : "text-white hover:text-brand-red"
+            navigatingCode
+              ? "text-brand-red animate-pulse"
+              : isCompleted
+                ? "text-neutral-400 line-through decoration-neutral-600 hover:text-white"
+                : "text-white hover:text-brand-red"
           }`}
           title={`Solve today's challenge: ${problem.title}`}
         >
@@ -206,18 +221,35 @@ export default function DailyChallengeSection({
         <Link
           href={`/problem/${problem.slug}/code`}
           prefetch={false}
-          onClick={() => handleBeforeNavigate(problem.category?.id)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors"
+          onMouseEnter={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`)}
+          onMouseLeave={() => cancelSelectivePrefetch(`/problem/${problem.slug}/code`)}
+          onFocus={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`, true)}
+          onClick={() => {
+            setNavigatingCode(true);
+            handleBeforeNavigate(problem.category?.id);
+          }}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors ${
+            navigatingCode ? "animate-pulse" : ""
+          }`}
           title="Open dedicated Coding Playground for today's Daily Challenge"
         >
           <Code2 className="h-3.5 w-3.5" />
-          <span>Code</span>
+          <span>{navigatingCode ? "Opening..." : "Code"}</span>
         </Link>
 
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/brute-force`}
             prefetch={false}
+            onMouseEnter={() =>
+              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`)
+            }
+            onMouseLeave={() =>
+              cancelSelectivePrefetch(`/problem/${problem.slug}/brute-force`)
+            }
+            onFocus={() =>
+              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`, true)
+            }
             onClick={() => handleBeforeNavigate(problem.category?.id)}
             className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Brute Force solution"
@@ -239,6 +271,15 @@ export default function DailyChallengeSection({
           <Link
             href={`/problem/${problem.slug}/optimal`}
             prefetch={false}
+            onMouseEnter={() =>
+              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`)
+            }
+            onMouseLeave={() =>
+              cancelSelectivePrefetch(`/problem/${problem.slug}/optimal`)
+            }
+            onFocus={() =>
+              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`, true)
+            }
             onClick={() => handleBeforeNavigate(problem.category?.id)}
             className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Optimal solution"

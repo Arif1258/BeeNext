@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Bookmark,
   Check,
@@ -12,7 +13,11 @@ import {
 import DifficultyBadge from "@/components/DifficultyBadge";
 import { useAuth } from "@/context/AuthContext";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
-import { isProblemConceptual } from "@/lib/problemTemplates";
+import { isProblemConceptual } from "@/lib/conceptualSlugs";
+import {
+  scheduleSelectivePrefetch,
+  cancelSelectivePrefetch,
+} from "@/lib/selectivePrefetch";
 
 export interface ProblemItem {
   id: string;
@@ -68,7 +73,9 @@ export default function VerticalTopicAccordion({
   onToggleProgress: propToggleProgress,
   forceExpandAll = false,
 }: VerticalTopicAccordionProps) {
+  const router = useRouter();
   const { isPlusMember } = useAuth();
+  const [navigatingProblemId, setNavigatingProblemId] = useState<string | null>(null);
   const [upgradeModal, setUpgradeModal] = useState<{
     isOpen: boolean;
     type: "Brute Force" | "Optimal";
@@ -467,30 +474,42 @@ export default function VerticalTopicAccordion({
                                 <Check className="h-3 w-3 stroke-[3]" />
                               </button>
 
-                              <Link
-                                href={
-                                  isConceptual
-                                    ? `/problem/${problem.slug}`
-                                    : `/problem/${problem.slug}/code`
-                                }
-                                prefetch={false}
-                                onClick={() => handleBeforeNavigate(topic.id)}
-                                className={`text-xs sm:text-sm font-medium transition-colors truncate ${
-                                  isCompleted
-                                    ? "text-neutral-400 hover:text-white"
-                                    : "text-neutral-100 hover:text-brand-red"
-                                }`}
-                                title={
-                                  isConceptual
-                                    ? `View ${problem.title}`
-                                    : `Open Coding Playground for ${problem.title}`
-                                }
-                              >
-                                <span className="font-mono text-xs text-neutral-500 tabular-nums mr-2">
-                                  {problemNumber}.
-                                </span>
-                                <span>{problem.title}</span>
-                              </Link>
+                              {(() => {
+                                const targetHref = isConceptual
+                                  ? `/problem/${problem.slug}`
+                                  : `/problem/${problem.slug}/code`;
+                                const isNavigating = navigatingProblemId === problem.id;
+                                return (
+                                  <Link
+                                    href={targetHref}
+                                    prefetch={false}
+                                    onMouseEnter={() => scheduleSelectivePrefetch(router, targetHref)}
+                                    onMouseLeave={() => cancelSelectivePrefetch(targetHref)}
+                                    onFocus={() => scheduleSelectivePrefetch(router, targetHref, true)}
+                                    onClick={() => {
+                                      setNavigatingProblemId(problem.id);
+                                      handleBeforeNavigate(topic.id);
+                                    }}
+                                    className={`text-xs sm:text-sm font-medium transition-colors truncate ${
+                                      isNavigating
+                                        ? "text-brand-red animate-pulse"
+                                        : isCompleted
+                                          ? "text-neutral-400 hover:text-white"
+                                          : "text-neutral-100 hover:text-brand-red"
+                                    }`}
+                                    title={
+                                      isConceptual
+                                        ? `View ${problem.title}`
+                                        : `Open Coding Playground for ${problem.title}`
+                                    }
+                                  >
+                                    <span className="font-mono text-xs text-neutral-500 tabular-nums mr-2">
+                                      {problemNumber}.
+                                    </span>
+                                    <span>{problem.title}</span>
+                                  </Link>
+                                );
+                              })()}
 
                               <DifficultyBadge difficulty={problem.difficulty} size="xs" />
 
@@ -508,12 +527,28 @@ export default function VerticalTopicAccordion({
                                 <Link
                                   href={`/problem/${problem.slug}/code`}
                                   prefetch={false}
-                                  onClick={() => handleBeforeNavigate(topic.id)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-red/10 hover:bg-brand-red border border-brand-red/30 hover:border-brand-red text-brand-red hover:text-white font-semibold transition-colors"
+                                  onMouseEnter={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`)
+                                  }
+                                  onMouseLeave={() =>
+                                    cancelSelectivePrefetch(`/problem/${problem.slug}/code`)
+                                  }
+                                  onFocus={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`, true)
+                                  }
+                                  onClick={() => {
+                                    setNavigatingProblemId(problem.id);
+                                    handleBeforeNavigate(topic.id);
+                                  }}
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-semibold transition-colors ${
+                                    navigatingProblemId === problem.id
+                                      ? "bg-brand-red border-brand-red text-white animate-pulse"
+                                      : "bg-brand-red/10 hover:bg-brand-red border-brand-red/30 hover:border-brand-red text-brand-red hover:text-white"
+                                  }`}
                                   title="Open dedicated Coding Playground for this problem"
                                 >
                                   <Code2 className="h-3 w-3" />
-                                  <span>Code</span>
+                                  <span>{navigatingProblemId === problem.id ? "Opening..." : "Code"}</span>
                                 </Link>
                               )}
 
@@ -542,6 +577,15 @@ export default function VerticalTopicAccordion({
                                 <Link
                                   href={`/problem/${problem.slug}/brute-force`}
                                   prefetch={false}
+                                  onMouseEnter={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`)
+                                  }
+                                  onMouseLeave={() =>
+                                    cancelSelectivePrefetch(`/problem/${problem.slug}/brute-force`)
+                                  }
+                                  onFocus={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`, true)
+                                  }
                                   onClick={() => handleBeforeNavigate(topic.id)}
                                   className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
                                   title="Open Brute Force solution"
@@ -565,6 +609,15 @@ export default function VerticalTopicAccordion({
                                 <Link
                                   href={`/problem/${problem.slug}/optimal`}
                                   prefetch={false}
+                                  onMouseEnter={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`)
+                                  }
+                                  onMouseLeave={() =>
+                                    cancelSelectivePrefetch(`/problem/${problem.slug}/optimal`)
+                                  }
+                                  onFocus={() =>
+                                    scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`, true)
+                                  }
                                   onClick={() => handleBeforeNavigate(topic.id)}
                                   className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
                                   title="Open Optimal solution"

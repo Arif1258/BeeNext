@@ -4,7 +4,11 @@ import { getProblemWithAccess } from "@/lib/problem";
 import ProblemDetailClient from "@/components/ProblemDetailClient";
 import { isProblemConceptual } from "@/lib/problemTemplates";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 interface OptimalPageProps {
   params: {

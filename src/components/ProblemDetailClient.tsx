@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
-import { isProblemConceptual } from "@/lib/problemTemplates";
+import { isProblemConceptual } from "@/lib/conceptualSlugs";
 
 interface ProblemDetailClientProps {
   initialProblem: any;

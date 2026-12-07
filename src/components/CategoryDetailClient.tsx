@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import {
   ChevronLeft,
@@ -11,7 +12,11 @@ import {
 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
-import { isProblemConceptual } from "@/lib/problemTemplates";
+import { isProblemConceptual } from "@/lib/conceptualSlugs";
+import {
+  scheduleSelectivePrefetch,
+  cancelSelectivePrefetch,
+} from "@/lib/selectivePrefetch";
 
 interface CategoryDetailClientProps {
   initialCategory: any;
@@ -22,7 +27,9 @@ export default function CategoryDetailClient({
   initialCategory,
   initialProblems,
 }: CategoryDetailClientProps) {
+  const router = useRouter();
   const { user, isPlusMember, hasCategoryAccess, refreshUser } = useAuth();
+  const [navigatingProblemId, setNavigatingProblemId] = useState<string | null>(null);
   const [category] = useState<any>(initialCategory);
   const [problems] = useState<any[]>(initialProblems);
   const [upgradeModal, setUpgradeModal] = useState<{
@@ -182,14 +189,25 @@ export default function CategoryDetailClient({
                       {/* Problem Title Link - Navigates to Overview for conceptual topics, or Coding Playground for coding problems */}
                       {(() => {
                         const isConceptual = isProblemConceptual(prob.slug);
+                        const targetHref = isConceptual ? `/problem/${prob.slug}` : `/problem/${prob.slug}/code`;
+                        const isNavigating = navigatingProblemId === prob.id;
                         return (
                           <Link
-                            href={isConceptual ? `/problem/${prob.slug}` : `/problem/${prob.slug}/code`}
-                            onClick={handleBeforeNavigate}
+                            href={targetHref}
+                            prefetch={false}
+                            onMouseEnter={() => scheduleSelectivePrefetch(router, targetHref)}
+                            onMouseLeave={() => cancelSelectivePrefetch(targetHref)}
+                            onFocus={() => scheduleSelectivePrefetch(router, targetHref, true)}
+                            onClick={() => {
+                              setNavigatingProblemId(prob.id);
+                              handleBeforeNavigate();
+                            }}
                             className={`text-xs sm:text-sm font-medium transition-colors truncate ${
-                              isCompleted
-                                ? "text-neutral-500 line-through decoration-neutral-600 hover:text-neutral-300"
-                                : "text-neutral-100 hover:text-brand-red"
+                              isNavigating
+                                ? "text-brand-red animate-pulse"
+                                : isCompleted
+                                  ? "text-neutral-500 line-through decoration-neutral-600 hover:text-neutral-300"
+                                  : "text-neutral-100 hover:text-brand-red"
                             }`}
                             title={isConceptual ? `View ${prob.title}` : `Open Coding Playground for ${prob.title}`}
                           >
@@ -212,12 +230,29 @@ export default function CategoryDetailClient({
                         <>
                           <Link
                             href={`/problem/${prob.slug}/code`}
-                            onClick={handleBeforeNavigate}
-                            className="text-neutral-300 hover:text-brand-red font-medium transition-colors inline-flex items-center gap-1.5"
+                            prefetch={false}
+                            onMouseEnter={() =>
+                              scheduleSelectivePrefetch(router, `/problem/${prob.slug}/code`)
+                            }
+                            onMouseLeave={() =>
+                              cancelSelectivePrefetch(`/problem/${prob.slug}/code`)
+                            }
+                            onFocus={() =>
+                              scheduleSelectivePrefetch(router, `/problem/${prob.slug}/code`, true)
+                            }
+                            onClick={() => {
+                              setNavigatingProblemId(prob.id);
+                              handleBeforeNavigate();
+                            }}
+                            className={`font-medium transition-colors inline-flex items-center gap-1.5 ${
+                              navigatingProblemId === prob.id
+                                ? "text-brand-red animate-pulse"
+                                : "text-neutral-300 hover:text-brand-red"
+                            }`}
                             title="Open dedicated Coding Playground for this problem"
                           >
                             <Code2 className="h-3.5 w-3.5 text-brand-red" />
-                            <span>Code</span>
+                            <span>{navigatingProblemId === prob.id ? "Opening..." : "Code"}</span>
                           </Link>
 
                           <span className="text-neutral-700 select-none">|</span>
@@ -252,6 +287,16 @@ export default function CategoryDetailClient({
                       {isPlusMember ? (
                         <Link
                           href={`/problem/${prob.slug}/brute-force`}
+                          prefetch={false}
+                          onMouseEnter={() =>
+                            scheduleSelectivePrefetch(router, `/problem/${prob.slug}/brute-force`)
+                          }
+                          onMouseLeave={() =>
+                            cancelSelectivePrefetch(`/problem/${prob.slug}/brute-force`)
+                          }
+                          onFocus={() =>
+                            scheduleSelectivePrefetch(router, `/problem/${prob.slug}/brute-force`, true)
+                          }
                           onClick={handleBeforeNavigate}
                           className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
                           title="Open Brute Force solution"
@@ -277,6 +322,16 @@ export default function CategoryDetailClient({
                       {isPlusMember ? (
                         <Link
                           href={`/problem/${prob.slug}/optimal`}
+                          prefetch={false}
+                          onMouseEnter={() =>
+                            scheduleSelectivePrefetch(router, `/problem/${prob.slug}/optimal`)
+                          }
+                          onMouseLeave={() =>
+                            cancelSelectivePrefetch(`/problem/${prob.slug}/optimal`)
+                          }
+                          onFocus={() =>
+                            scheduleSelectivePrefetch(router, `/problem/${prob.slug}/optimal`, true)
+                          }
                           onClick={handleBeforeNavigate}
                           className="text-neutral-300 hover:text-white hover:underline transition-colors font-medium"
                           title="Open Optimal solution"

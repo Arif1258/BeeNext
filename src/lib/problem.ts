@@ -28,8 +28,45 @@ const getCachedProblemBySlug = unstable_cache(
     return problem;
   },
   ["public-problem-by-slug"],
-  { revalidate: 300, tags: ["problems"] }
+  { revalidate: 3600, tags: ["problems"] }
 );
+
+const getCachedProblemForCodePage = unstable_cache(
+  async (slug: string) => {
+    const problem = await prisma.problem.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        difficulty: true,
+        isPublished: true,
+        description: true,
+        inputFormat: true,
+        outputFormat: true,
+        constraints: true,
+        examples: true,
+        category: {
+          select: {
+            id: true,
+            title: true,
+          },
+        },
+      },
+    });
+
+    if (!problem || !problem.isPublished) {
+      return null;
+    }
+    return problem;
+  },
+  ["public-problem-code-page-by-slug"],
+  { revalidate: 3600, tags: ["problems"] }
+);
+
+export const getProblemForCodePage = cache(async (slug: string) => {
+  return getCachedProblemForCodePage(slug);
+});
 
 // React.cache deduplicates generateMetadata() and page render within the same request
 export const getProblemWithAccess = cache(

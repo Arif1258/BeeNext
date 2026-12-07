@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { LANGUAGE_CONFIG, SupportedLanguage } from "@/lib/judge0";
-import { getProblemTemplateForLanguage } from "@/lib/problemTemplates";
 
 const DailyChallengeCelebrationModal = dynamic(
   () => import("@/components/DailyChallengeCelebrationModal"),
@@ -72,6 +71,7 @@ interface CodingPlaygroundProps {
   problemTitle?: string;
   problemSlug?: string;
   initialCode?: string;
+  initialTemplates?: Partial<Record<SupportedLanguage, string>>;
   initialLanguage?: SupportedLanguage;
   onSuccess?: () => void;
 }
@@ -81,18 +81,17 @@ export default function CodingPlayground({
   problemTitle,
   problemSlug,
   initialCode,
+  initialTemplates,
   initialLanguage = "java",
   onSuccess,
 }: CodingPlaygroundProps) {
   const router = useRouter();
-  const { user, isPlusMember } = useAuth();
+  const { user, loading: authLoading, isPlusMember } = useAuth();
+  const allowanceFetchKeyRef = useRef<string | null>(null);
 
   const getTemplateFor = (lang: SupportedLanguage) => {
     if (initialCode && lang === initialLanguage) return initialCode;
-    if (problemSlug) {
-      const t = getProblemTemplateForLanguage(problemSlug, lang);
-      if (t) return t;
-    }
+    if (initialTemplates?.[lang]) return initialTemplates[lang]!;
     return LANGUAGE_CONFIG[lang]?.defaultCode || "";
   };
 
@@ -120,13 +119,24 @@ export default function CodingPlayground({
     }
   }, [problemSlug]);
 
+  const userId = user?.id;
+
   useEffect(() => {
     let isMounted = true;
     const fetchAllowance = async () => {
-      if (!user) {
+      if (authLoading) return;
+      if (!userId || isPlusMember) {
+        allowanceFetchKeyRef.current = null;
         setDailyAllowance(null);
         return;
       }
+
+      const fetchKey = `${userId}:${problemId || "scratch"}`;
+      if (allowanceFetchKeyRef.current === fetchKey) {
+        return;
+      }
+      allowanceFetchKeyRef.current = fetchKey;
+
       try {
         const url = problemId
           ? `/api/daily-challenge?problemId=${encodeURIComponent(problemId)}`
@@ -148,7 +158,7 @@ export default function CodingPlayground({
     return () => {
       isMounted = false;
     };
-  }, [user, problemId]);
+  }, [authLoading, userId, isPlusMember, problemId]);
 
   const [running, setRunning] = useState(false);
   const [submitting, setSubmitting] = useState(false);

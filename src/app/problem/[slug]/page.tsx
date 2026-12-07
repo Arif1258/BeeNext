@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import { getProblemWithAccess } from "@/lib/problem";
 import ProblemDetailClient from "@/components/ProblemDetailClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 interface ProblemPageProps {
   params: {

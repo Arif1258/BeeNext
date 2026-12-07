@@ -6,12 +6,17 @@ import { ChevronLeft } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
 import CodingPlayground from "@/components/CodingPlayground";
 import { useAuth } from "@/context/AuthContext";
+import type { SupportedLanguage } from "@/lib/judge0";
 
 interface ProblemCodeClientProps {
   problem: any;
+  initialTemplates?: Partial<Record<SupportedLanguage, string>>;
 }
 
-export default function ProblemCodeClient({ problem }: ProblemCodeClientProps) {
+export default function ProblemCodeClient({
+  problem,
+  initialTemplates,
+}: ProblemCodeClientProps) {
   const { refreshUser } = useAuth();
 
   // Keep the problem's parent topic open in the DSA Topics accordion when navigating through problems
@@ -190,6 +195,7 @@ export default function ProblemCodeClient({ problem }: ProblemCodeClientProps) {
               problemId={problem?.id}
               problemTitle={problem?.title}
               problemSlug={problem?.slug}
+              initialTemplates={initialTemplates}
               onSuccess={refreshUser}
             />
           </div>
