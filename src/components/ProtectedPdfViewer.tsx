@@ -429,9 +429,8 @@ export default function ProtectedPdfViewer({
         {/* Canvas & Subtle Personalized Diagonal Watermark Container */}
         {!errorMessage && (
           <div
-            className={`relative transition-all shadow-2xl rounded-sm overflow-hidden bg-white ${
-              loading ? "opacity-0" : "opacity-100"
-            }`}
+            className={`relative transition-all shadow-2xl rounded-sm overflow-hidden bg-white ${loading ? "opacity-0" : "opacity-100"
+              }`}
             style={{
               boxShadow: "0 10px 40px -10px rgba(0, 0, 0, 0.7)",
             }}
@@ -453,14 +452,11 @@ export default function ProtectedPdfViewer({
               >
                 {Array.from({ length: 15 }).map((_, i) => (
                   <div key={i} className="text-center font-mono leading-tight whitespace-nowrap">
-                    <div className="text-xs sm:text-sm font-black text-neutral-950 tracking-wider">
-                      BEENEXT PLUS
-                    </div>
                     <div className="text-[10px] sm:text-[11px] font-bold text-neutral-900 truncate max-w-[200px]">
                       {userEmail || "Licensed Member"}
                     </div>
                     <div className="text-[8px] sm:text-[9px] font-semibold text-neutral-700 uppercase tracking-widest">
-                      DO NOT DISTRIBUTE
+                      DO NOT DISTRIBUTE - BEENEXT
                     </div>
                   </div>
                 ))}
