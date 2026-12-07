@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Explore curated software engineering jobs, internships, and off-campus recruitment drives. Apply directly through official verified company portals.",
 };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function JobAlertsPage() {
   let initialJobs: PublicJob[] | undefined = undefined;

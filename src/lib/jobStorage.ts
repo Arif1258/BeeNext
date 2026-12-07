@@ -115,7 +115,7 @@ export const getCachedPublicJobListings = unstable_cache(
     return getPublicJobListings({});
   },
   ["public-job-listings"],
-  { revalidate: 60, tags: ["jobs"] }
+  { revalidate: 300, tags: ["jobs"] }
 );
 
 /**

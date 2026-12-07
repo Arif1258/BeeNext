@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import {
   getJobById,
@@ -79,6 +79,7 @@ export async function PUT(
     }
 
     revalidateTag("jobs");
+    revalidatePath("/job-alerts");
 
     return NextResponse.json({
       success: true,
@@ -125,6 +126,7 @@ export async function PATCH(
     }
 
     revalidateTag("jobs");
+    revalidatePath("/job-alerts");
 
     return NextResponse.json({
       success: true,
@@ -160,6 +162,7 @@ export async function DELETE(
     }
 
     revalidateTag("jobs");
+    revalidatePath("/job-alerts");
 
     return NextResponse.json({
       success: true,

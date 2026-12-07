@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 // Static/ISR shell enables instant Next.js Link prefetching in Navbar;
 // live user plan status resolves cleanly from AuthContext without blocking navigation.
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default function MembershipPage() {
   const initialTotalMemberships = getDeterministicMembershipsCount();

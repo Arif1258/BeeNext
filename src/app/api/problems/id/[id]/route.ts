@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { Difficulty, ApproachType } from "@prisma/client";
@@ -155,6 +156,10 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
       },
     });
 
+    revalidateTag("categories");
+    revalidateTag("problems");
+    revalidatePath("/topics");
+
     return NextResponse.json({ problem: fullProblem });
   } catch (err: unknown) {
     console.error("Update problem error:", err);
@@ -171,6 +176,10 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
 
     const { id } = params;
     await prisma.problem.delete({ where: { id } });
+
+    revalidateTag("categories");
+    revalidateTag("problems");
+    revalidatePath("/topics");
 
     return NextResponse.json({ message: "Problem deleted successfully" });
   } catch (err: unknown) {

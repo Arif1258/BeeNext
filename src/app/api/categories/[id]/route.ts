@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -24,6 +25,9 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
       },
     });
 
+    revalidateTag("categories");
+    revalidatePath("/topics");
+
     return NextResponse.json({ category: updated });
   } catch (err: unknown) {
     console.error("Update category error:", err);
@@ -47,6 +51,9 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
     }
 
     await prisma.category.delete({ where: { id } });
+
+    revalidateTag("categories");
+    revalidatePath("/topics");
 
     return NextResponse.json({ message: "Category deleted successfully" });
   } catch (err: unknown) {

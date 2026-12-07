@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Flame, CheckCircle2, Clock, Code2 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
@@ -47,6 +47,8 @@ export default function DailyChallengeSection({
     type: "Brute Force" | "Optimal";
   }>({ isOpen: false, type: "Brute Force" });
 
+  const hasRolledOverRef = useRef(false);
+
   // Fetch Daily Challenge info from API
   const fetchDailyChallenge = async () => {
     try {
@@ -79,7 +81,7 @@ export default function DailyChallengeSection({
     };
   }, [initialProblem]);
 
-  // Countdown timer to midnight IST
+  // Countdown timer to midnight IST & rollover sync if ISR crossed midnight IST
   useEffect(() => {
     if (!data?.midnightIST) return;
 
@@ -90,11 +92,14 @@ export default function DailyChallengeSection({
       const diff = Math.max(0, targetTime - now);
 
       if (diff <= 0) {
-        // Midnight IST passed! Re-fetch new daily challenge!
-        fetchDailyChallenge();
+        if (!hasRolledOverRef.current) {
+          hasRolledOverRef.current = true;
+          fetchDailyChallenge();
+        }
         return;
       }
 
+      hasRolledOverRef.current = false;
       const hours = Math.floor(diff / (1000 * 60 * 60));
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((diff % (1000 * 60)) / 1000);
@@ -158,6 +163,7 @@ export default function DailyChallengeSection({
 
         <Link
           href={`/problem/${problem.slug}/code`}
+          prefetch={false}
           onClick={() => handleBeforeNavigate(problem.category?.id)}
           className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors truncate max-w-[240px] sm:max-w-md ${
             isCompleted
@@ -199,6 +205,7 @@ export default function DailyChallengeSection({
       <div className="flex items-center gap-2 text-xs font-mono shrink-0 self-start lg:self-center">
         <Link
           href={`/problem/${problem.slug}/code`}
+          prefetch={false}
           onClick={() => handleBeforeNavigate(problem.category?.id)}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors"
           title="Open dedicated Coding Playground for today's Daily Challenge"
@@ -210,6 +217,7 @@ export default function DailyChallengeSection({
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/brute-force`}
+            prefetch={false}
             onClick={() => handleBeforeNavigate(problem.category?.id)}
             className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Brute Force solution"
@@ -230,6 +238,7 @@ export default function DailyChallengeSection({
         {isPlusMember ? (
           <Link
             href={`/problem/${problem.slug}/optimal`}
+            prefetch={false}
             onClick={() => handleBeforeNavigate(problem.category?.id)}
             className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
             title="Open Optimal solution"

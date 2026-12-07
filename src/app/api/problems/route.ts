@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { Difficulty, ApproachType } from "@prisma/client";
@@ -225,6 +226,10 @@ export async function POST(req: Request) {
         codes: true,
       },
     });
+
+    revalidateTag("categories");
+    revalidateTag("problems");
+    revalidatePath("/topics");
 
     return NextResponse.json({ problem: fullProblem }, { status: 201 });
   } catch (err: unknown) {

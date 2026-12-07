@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -94,6 +95,9 @@ export async function POST(req: Request) {
         order: Number(order) || 0,
       },
     });
+
+    revalidateTag("categories");
+    revalidatePath("/topics");
 
     return NextResponse.json({ category }, { status: 201 });
   } catch (err: unknown) {

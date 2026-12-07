@@ -473,6 +473,7 @@ export default function VerticalTopicAccordion({
                                     ? `/problem/${problem.slug}`
                                     : `/problem/${problem.slug}/code`
                                 }
+                                prefetch={false}
                                 onClick={() => handleBeforeNavigate(topic.id)}
                                 className={`text-xs sm:text-sm font-medium transition-colors truncate ${
                                   isCompleted
@@ -506,6 +507,7 @@ export default function VerticalTopicAccordion({
                               {!isConceptual && (
                                 <Link
                                   href={`/problem/${problem.slug}/code`}
+                                  prefetch={false}
                                   onClick={() => handleBeforeNavigate(topic.id)}
                                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-red/10 hover:bg-brand-red border border-brand-red/30 hover:border-brand-red text-brand-red hover:text-white font-semibold transition-colors"
                                   title="Open dedicated Coding Playground for this problem"
@@ -539,6 +541,7 @@ export default function VerticalTopicAccordion({
                               {isPlusMember ? (
                                 <Link
                                   href={`/problem/${problem.slug}/brute-force`}
+                                  prefetch={false}
                                   onClick={() => handleBeforeNavigate(topic.id)}
                                   className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
                                   title="Open Brute Force solution"
@@ -561,6 +564,7 @@ export default function VerticalTopicAccordion({
                               {isPlusMember ? (
                                 <Link
                                   href={`/problem/${problem.slug}/optimal`}
+                                  prefetch={false}
                                   onClick={() => handleBeforeNavigate(topic.id)}
                                   className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
                                   title="Open Optimal solution"

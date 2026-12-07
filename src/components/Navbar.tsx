@@ -37,6 +37,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isPlusActive = Boolean(
@@ -84,7 +85,14 @@ export default function Navbar() {
   useEffect(() => {
     setProfileDropdownOpen(false);
     setMobileMenuOpen(false);
+    setPendingHref(null);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!pendingHref) return;
+    const timeout = setTimeout(() => setPendingHref(null), 4000);
+    return () => clearTimeout(timeout);
+  }, [pendingHref]);
 
   const isActive = (path: string) => {
     if (path === "/topics") {
@@ -142,6 +150,10 @@ export default function Navbar() {
         <div className="flex items-center gap-4 lg:gap-7 min-w-0">
           <Link
             href="/topics"
+            prefetch={true}
+            onClick={() => {
+              if (pathname !== "/topics") setPendingHref("/topics");
+            }}
             className="flex items-center gap-2.5 group shrink-0 focus:outline-none"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-white font-mono text-xs font-bold shadow-brand transition-transform duration-150 group-hover:scale-105">
@@ -161,19 +173,30 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5" aria-label="Primary">
             {navItems.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
+              const isNavigating = pendingHref === href && !active;
               return (
                 <Link
                   key={href}
                   href={href}
+                  prefetch={true}
+                  onClick={() => {
+                    if (pathname !== href) setPendingHref(href);
+                  }}
                   className={`group flex items-center gap-1.5 px-2 lg:px-3 py-1.5 rounded-lg text-xs lg:text-[13px] xl:text-sm font-medium transition-all duration-150 whitespace-nowrap ${
                     active
                       ? "bg-white/[0.09] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                      : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
+                      : isNavigating
+                        ? "bg-white/[0.07] text-white"
+                        : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
                   }`}
                 >
                   <Icon
                     className={`h-3.5 w-3.5 shrink-0 transition-colors duration-150 ${
-                      active ? "text-brand-red" : "text-neutral-500 group-hover:text-neutral-300"
+                      active
+                        ? "text-brand-red"
+                        : isNavigating
+                          ? "text-brand-red animate-pulse"
+                          : "text-neutral-500 group-hover:text-neutral-300"
                     }`}
                   />
                   <span>{label}</span>
@@ -380,20 +403,31 @@ export default function Navbar() {
         >
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = isActive(href);
+            const isNavigating = pendingHref === href && !active;
             return (
               <Link
                 key={href}
                 href={href}
-                onClick={() => setMobileMenuOpen(false)}
+                prefetch={true}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (pathname !== href) setPendingHref(href);
+                }}
                 className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
                   active
                     ? "bg-white/[0.09] text-white font-semibold"
-                    : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
+                    : isNavigating
+                      ? "bg-white/[0.07] text-white"
+                      : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
-                    active ? "text-brand-red" : "text-neutral-500"
+                    active
+                      ? "text-brand-red"
+                      : isNavigating
+                        ? "text-brand-red animate-pulse"
+                        : "text-neutral-500"
                   }`}
                 />
                 <span>{label}</span>

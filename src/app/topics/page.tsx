@@ -8,42 +8,78 @@ import {
   getNextMidnightIST,
 } from "@/lib/dailyChallenge";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const getCachedCategories = unstable_cache(
   async () => {
-    return prisma.category.findMany({
-      where: { isPublished: true },
-      orderBy: { order: "asc" },
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        description: true,
-        isFree: true,
-        price: true,
-        order: true,
-        _count: { select: { problems: { where: { isPublished: true } } } },
-        problems: {
-          where: { isPublished: true },
-          orderBy: { order: "asc" },
-          select: {
-            id: true,
-            title: true,
-            slug: true,
-            difficulty: true,
-            order: true,
-            isFree: true,
-            price: true,
-            leetcodeUrl: true,
-            _count: { select: { notes: true } },
-          },
+    const [categories, problems, noteCounts] = await Promise.all([
+      prisma.category.findMany({
+        where: { isPublished: true },
+        orderBy: { order: "asc" },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          description: true,
+          isFree: true,
+          price: true,
+          order: true,
         },
-      },
+      }),
+      prisma.problem.findMany({
+        where: { isPublished: true },
+        orderBy: { order: "asc" },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          difficulty: true,
+          order: true,
+          isFree: true,
+          price: true,
+          leetcodeUrl: true,
+          categoryId: true,
+        },
+      }),
+      prisma.handwrittenNote.groupBy({
+        by: ["problemId"],
+        _count: { _all: true },
+      }),
+    ]);
+
+    const notesCountMap = new Map<string, number>();
+    for (const row of noteCounts) {
+      notesCountMap.set(row.problemId, row._count._all);
+    }
+
+    const problemsByCategory = new Map<string, any[]>();
+    for (const p of problems) {
+      const list = problemsByCategory.get(p.categoryId) || [];
+      list.push({
+        id: p.id,
+        title: p.title,
+        slug: p.slug,
+        difficulty: p.difficulty,
+        order: p.order,
+        isFree: p.isFree,
+        price: p.price,
+        leetcodeUrl: p.leetcodeUrl,
+        _count: { notes: notesCountMap.get(p.id) ?? 0 },
+      });
+      problemsByCategory.set(p.categoryId, list);
+    }
+
+    return categories.map((cat) => {
+      const catProblems = problemsByCategory.get(cat.id) || [];
+      return {
+        ...cat,
+        _count: { problems: catProblems.length },
+        problems: catProblems,
+      };
     });
   },
   ["dsa-topics-categories-lean"],
-  { revalidate: 60, tags: ["categories"] }
+  { revalidate: 3600, tags: ["categories", "problems"] }
 );
 
 function getCurrentISTHour(): number {

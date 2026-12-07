@@ -69,6 +69,11 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
       }
     };
 
+    // Immediately sync if ISR page crossed midnight IST before hydration
+    if (getClientISTDate() !== data.todayDate) {
+      fetchLatestDailyLearning();
+    }
+
     window.addEventListener("focus", handleVisibilityOrFocus);
     document.addEventListener("visibilitychange", handleVisibilityOrFocus);
 
@@ -152,6 +157,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   };
 
   const { question, isReadToday, learningScore } = data;
+  const isSyncingPersonalState = Boolean(user?.id) && !data.isAuthenticated;
 
   return (
     <div className="min-h-screen bg-brand-black text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
@@ -175,7 +181,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
               Learning Score
             </span>
             <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-white">
-              {learningScore}
+              {isSyncingPersonalState ? "…" : learningScore}
             </span>
           </div>
         </div>
@@ -239,7 +245,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
                 <button
                   type="button"
                   onClick={handleMarkAsRead}
-                  disabled={submitting}
+                  disabled={submitting || isSyncingPersonalState}
                   data-testid="mark-as-read-btn"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >

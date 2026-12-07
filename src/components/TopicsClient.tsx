@@ -135,6 +135,9 @@ export default function TopicsClient({
       });
     };
 
+    // Sync immediately on mount in case SSR/ISR cached an earlier IST hour
+    updateStats();
+
     // Calculate milliseconds until next top of the hour
     const now = new Date();
     const msUntilNextHour =
