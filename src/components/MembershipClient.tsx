@@ -74,6 +74,7 @@ export default function MembershipClient({
   const currentPlan: CurrentMembershipPlan | null = authLoading
     ? (initialCurrentPlan ?? (user ? determineUserCurrentPlan(user) : null))
     : (user ? (user.currentPlan ?? determineUserCurrentPlan(user)) : null);
+  const isCheckingStatus = authLoading && !user && !initialCurrentPlan;
   const isLifetimePlus = Boolean(user?.role === "ADMIN" || currentPlan === "LIFETIME_PLUS");
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -234,32 +235,38 @@ export default function MembershipClient({
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-xs sm:text-[13px] font-bold text-emerald-950 dark:text-white leading-tight">
-                  {isPlusMember || isLifetimePlus
-                    ? "Active Plus Membership"
-                    : "Current Plan: Normal"}
+                  {isCheckingStatus
+                    ? "Checking Membership..."
+                    : isPlusMember || isLifetimePlus
+                      ? "Active Plus Membership"
+                      : "Current Plan: Normal"}
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono font-bold tracking-wide uppercase leading-none">
-                  {isLifetimePlus
-                    ? "Lifetime Plus"
-                    : isPlusMember
-                      ? currentPlan === "MONTHLY"
-                        ? "Monthly"
-                        : "Yearly"
-                      : "Free"}
-                </span>
+                {!isCheckingStatus && (
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-mono font-bold tracking-wide uppercase leading-none">
+                    {isLifetimePlus
+                      ? "Lifetime Plus"
+                      : isPlusMember
+                        ? currentPlan === "MONTHLY"
+                          ? "Monthly"
+                          : "Yearly"
+                        : "Free"}
+                  </span>
+                )}
               </div>
               <p className="text-[11px] font-mono text-emerald-800/80 dark:text-emerald-200/80 leading-tight">
-                {isLifetimePlus
-                  ? "Complimentary Lifetime Access • No expiration"
-                  : isPlusMember
-                    ? user?.membershipExpiresAt
-                      ? `Valid until ${new Date(user.membershipExpiresAt).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}${daysLeft !== null ? ` (${daysLeft} days left)` : ""}`
-                      : "Active Plus access enabled"
-                    : "Free access • Upgrade anytime for full Plus benefits"}
+                {isCheckingStatus
+                  ? "Syncing your current plan status..."
+                  : isLifetimePlus
+                    ? "Complimentary Lifetime Access • No expiration"
+                    : isPlusMember
+                      ? user?.membershipExpiresAt
+                        ? `Valid until ${new Date(user.membershipExpiresAt).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}${daysLeft !== null ? ` (${daysLeft} days left)` : ""}`
+                        : "Active Plus access enabled"
+                      : "Free access • Upgrade anytime for full Plus benefits"}
               </p>
             </div>
           </div>
