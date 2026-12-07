@@ -500,4 +500,30 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
       },
     ],
   },
+  {
+    id: "ibm",
+    companyName: "IBM",
+    order: 3,
+    description: "IBM campus recruitment assessments and interview experiences.",
+    items: [
+      {
+        id: "ibm-ase-experience-1",
+        title: "Associate System Engineer Experience 1",
+        description:
+          "Online & on-campus coding rounds, AI writing and verbal assessments, and Technical/HR interview for IBM Associate System Engineer (2027 Campus Drive).",
+        pdfFile: "IBM_Associate_System_Engineer_Experience_1.pdf",
+        group: "Interview Experiences",
+        isNew: true,
+      },
+      {
+        id: "ibm-ase-experience-2",
+        title: "Associate System Engineer Experience 2",
+        description:
+          "IBM Consulting 2027 campus drive (Nov 2026) across HackerRank coding/debugging, Knockri behavioural, SHL communication, Technical Interview, and LOI outcome.",
+        pdfFile: "IBM_Associate_System_Engineer_Experience_2.pdf",
+        group: "Interview Experiences",
+        isNew: true,
+      },
+    ],
+  },
 ];

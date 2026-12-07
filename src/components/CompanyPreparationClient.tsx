@@ -101,12 +101,14 @@ function CompanyLogoBadge({ companyId, companyName }: { companyId: string; compa
       ? "IN"
       : companyId.startsWith("tcs")
         ? "TCS"
-        : companyName
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((w) => w[0]?.toUpperCase() || "")
-            .join("");
+        : companyId === "ibm"
+          ? "IBM"
+          : companyName
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((w) => w[0]?.toUpperCase() || "")
+              .join("");
 
   return (
     <div

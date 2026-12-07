@@ -162,6 +162,10 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "TCS_NQT_Interview_Experience_1_Ninja.pdf": "tcs-nqt/TCS_NQT_Interview_Experience_1_Ninja.pdf",
   "TCS_NQT_Interview_Experience_2_Digital.pdf": "tcs-nqt/TCS_NQT_Interview_Experience_2_Digital.pdf",
   "TCS_NQT_Interview_Experience_3_Prime.pdf": "tcs-nqt/TCS_NQT_Interview_Experience_3_Prime.pdf",
+
+  // Company-wise Preparation: IBM
+  "IBM_Associate_System_Engineer_Experience_1.pdf": "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+  "IBM_Associate_System_Engineer_Experience_2.pdf": "ibm/IBM_Associate_System_Engineer_Experience_2.pdf",
 };
 
 /**
