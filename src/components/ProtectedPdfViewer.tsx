@@ -456,7 +456,7 @@ export default function ProtectedPdfViewer({
                       {userEmail || "Licensed Member"}
                     </div>
                     <div className="text-[8px] sm:text-[9px] font-semibold text-neutral-700 uppercase tracking-widest">
-                      DO NOT DISTRIBUTE - BEENEXT
+                      BEENEXT
                     </div>
                   </div>
                 ))}
