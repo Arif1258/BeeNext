@@ -115,13 +115,34 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
         return;
       }
 
-      const result: { isReadToday: boolean; learningScore: number } = await res.json();
+      const result: {
+        isReadToday: boolean;
+        learningScore: number;
+        awarded?: boolean;
+      } = await res.json();
+      const scoreIncreased = Boolean(
+        result.awarded || result.learningScore > data.learningScore
+      );
+
       setData((prev) => ({
         ...prev,
         isReadToday: result.isReadToday,
         learningScore: result.learningScore,
         isAuthenticated: true,
       }));
+
+      if (scoreIncreased) {
+        import("canvas-confetti")
+          .then((mod) => {
+            mod.default({
+              particleCount: 50,
+              spread: 60,
+              origin: { y: 0.7 },
+              colors: ["#E52532", "#FFFFFF"],
+            });
+          })
+          .catch(() => {});
+      }
     } catch (err) {
       console.error("Error marking daily learning as read:", err);
       setError("Network error while saving progress. Please try again.");
