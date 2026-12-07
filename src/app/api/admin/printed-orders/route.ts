@@ -1,35 +1,64 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
-    const user = await getCurrentUser();
-    if (!user || user.role !== "ADMIN") {
+    const session = getTokenSession(req);
+    if (!session || session.role !== "ADMIN") {
       return NextResponse.json({ error: "Unauthorized. Admin privileges required." }, { status: 403 });
     }
 
-    const membershipOrders = await prisma.membershipOrder.findMany({
-      orderBy: { createdAt: "desc" },
-      include: {
-        user: {
-          select: { id: true, name: true, email: true },
+    const [dbUser, membershipOrders, printedOrders, users] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: session.id },
+        select: { role: true },
+      }),
+      prisma.membershipOrder.findMany({
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          userId: true,
+          plan: true,
+          amount: true,
+          status: true,
+          razorpayOrderId: true,
+          razorpayPaymentId: true,
+          createdAt: true,
         },
-      },
-    });
+      }),
+      prisma.printedOrder.findMany({
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          userId: true,
+          orderNumber: true,
+          customerName: true,
+          customerEmail: true,
+          productTitle: true,
+          totalAmount: true,
+          paymentStatus: true,
+          paymentMethod: true,
+          razorpayOrderId: true,
+          razorpayPaymentId: true,
+          createdAt: true,
+        },
+      }),
+      prisma.user.findMany({
+        select: { id: true, name: true, email: true },
+      }),
+    ]);
 
-    const printedOrders = await prisma.printedOrder.findMany({
-      orderBy: { createdAt: "desc" },
-      include: {
-        user: {
-          select: { id: true, name: true, email: true },
-        },
-      },
-    });
+    if (!dbUser || dbUser.role !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized. Admin privileges required." }, { status: 403 });
+    }
+
+    const userMap = new Map(users.map((u) => [u.id, u]));
 
     const formattedMembershipOrders = membershipOrders.map((m) => {
+      const mUser = m.userId ? userMap.get(m.userId) ?? null : null;
       let paymentStatus: "PENDING" | "COMPLETED" | "FAILED" | "REFUNDED" = "PENDING";
       if (m.status === "COMPLETED") paymentStatus = "COMPLETED";
       else if (m.status === "FAILED") paymentStatus = "FAILED";
@@ -38,8 +67,8 @@ export async function GET() {
       return {
         id: m.id,
         orderNumber: m.razorpayOrderId || `BN-MEM-${m.id.slice(-6).toUpperCase()}`,
-        customerName: m.user?.name || "Subscriber",
-        customerEmail: m.user?.email || "N/A",
+        customerName: mUser?.name || "Subscriber",
+        customerEmail: mUser?.email || "N/A",
         membershipPlan: m.plan, // "YEARLY" | "MONTHLY"
         productTitle: m.plan === "YEARLY" ? "BeeNext Plus (Yearly Plan)" : "BeeNext Plus (Monthly Plan)",
         totalAmount: m.amount,
@@ -49,11 +78,12 @@ export async function GET() {
         razorpayPaymentId: m.razorpayPaymentId || null,
         isManualGrant: !m.razorpayOrderId && !m.razorpayPaymentId,
         createdAt: m.createdAt.toISOString(),
-        user: m.user,
+        user: mUser,
       };
     });
 
     const formattedPrintedOrders = printedOrders.map((p) => {
+      const pUser = p.userId ? userMap.get(p.userId) ?? null : null;
       let paymentStatus: "PENDING" | "COMPLETED" | "FAILED" | "REFUNDED" = "PENDING";
       if (p.paymentStatus === "COMPLETED") paymentStatus = "COMPLETED";
       else if (p.paymentStatus === "FAILED") paymentStatus = "FAILED";
@@ -73,13 +103,16 @@ export async function GET() {
         razorpayPaymentId: p.razorpayPaymentId || null,
         isManualGrant: !p.razorpayOrderId && !p.razorpayPaymentId,
         createdAt: p.createdAt.toISOString(),
-        user: p.user,
+        user: pUser,
       };
     });
 
     const orders = [...formattedMembershipOrders, ...formattedPrintedOrders];
 
-    return NextResponse.json({ orders });
+    return NextResponse.json(
+      { orders },
+      { headers: { "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0" } }
+    );
   } catch (err) {
     console.error("Admin fetch printed orders error:", err);
     return NextResponse.json({ error: "Failed to fetch printed orders" }, { status: 500 });

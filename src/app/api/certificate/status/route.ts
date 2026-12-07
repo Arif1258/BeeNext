@@ -1,71 +1,95 @@
 import { NextResponse } from "next/server";
+import { unstable_cache } from "next/cache";
 import prisma from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, getTokenSession } from "@/lib/auth";
 import { isUserActivePlus } from "@/lib/membership";
 import { ProgressStatus } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 
+const PRIVATE_NO_CACHE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+};
+
+const getCachedPublishedProblemCount = unstable_cache(
+  async () => (await prisma.problem.count({ where: { isPublished: true } })) || 464,
+  ["certificate-published-problem-count"],
+  { revalidate: 300, tags: ["problems"] }
+);
+
 export async function GET() {
   try {
-    const session = await getCurrentUser();
-    const totalProblems =
-      (await prisma.problem.count({ where: { isPublished: true } })) || 464;
+    const session = getTokenSession();
 
     if (!session) {
-      return NextResponse.json({
-        isLoggedIn: false,
-        user: null,
-        totalProblems,
-        completedProblems: 0,
-        completionPercentage: 0,
-        is85Completed: false,
-        isActivePlus: false,
-        certificateClaimedAt: null,
-        hasOrderedCertificate: false,
-        certificateOrder: null,
-        isEligible: false,
-      });
+      const totalProblems = await getCachedPublishedProblemCount();
+      return NextResponse.json(
+        {
+          isLoggedIn: false,
+          user: null,
+          totalProblems,
+          completedProblems: 0,
+          completionPercentage: 0,
+          is85Completed: false,
+          isActivePlus: false,
+          certificateClaimedAt: null,
+          hasOrderedCertificate: false,
+          certificateOrder: null,
+          isEligible: false,
+        },
+        { headers: PRIVATE_NO_CACHE_HEADERS }
+      );
     }
 
-    const user = await prisma.user.findUnique({
-      where: { id: session.id },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        membershipType: true,
-        membershipExpiresAt: true,
-        dsaQualifiedAt: true,
-        certificateClaimedAt: true,
-      },
-    });
+    const [totalProblems, user, completedProblems, existingCertOrder] = await Promise.all([
+      getCachedPublishedProblemCount(),
+      prisma.user.findUnique({
+        where: { id: session.id },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          membershipType: true,
+          membershipExpiresAt: true,
+          dsaQualifiedAt: true,
+          certificateClaimedAt: true,
+        },
+      }),
+      prisma.userProgress.count({
+        where: {
+          userId: session.id,
+          status: ProgressStatus.COMPLETED,
+          problem: { isPublished: true },
+        },
+      }),
+      prisma.certificateOrder.findFirst({
+        where: {
+          userId: session.id,
+          status: "CONFIRMED",
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
 
     if (!user) {
-      return NextResponse.json({
-        isLoggedIn: false,
-        user: null,
-        totalProblems,
-        completedProblems: 0,
-        completionPercentage: 0,
-        is85Completed: false,
-        isActivePlus: false,
-        certificateClaimedAt: null,
-        hasOrderedCertificate: false,
-        certificateOrder: null,
-        isEligible: false,
-      });
+      return NextResponse.json(
+        {
+          isLoggedIn: false,
+          user: null,
+          totalProblems,
+          completedProblems: 0,
+          completionPercentage: 0,
+          is85Completed: false,
+          isActivePlus: false,
+          certificateClaimedAt: null,
+          hasOrderedCertificate: false,
+          certificateOrder: null,
+          isEligible: false,
+        },
+        { headers: PRIVATE_NO_CACHE_HEADERS }
+      );
     }
-
-    // Count user's completed published problems
-    const completedProblems = await prisma.userProgress.count({
-      where: {
-        userId: user.id,
-        status: ProgressStatus.COMPLETED,
-        problem: { isPublished: true },
-      },
-    });
 
     const completionPercentage =
       totalProblems > 0
@@ -89,15 +113,6 @@ export async function GET() {
       });
     }
 
-    // Check existing certificate order
-    const existingCertOrder = await prisma.certificateOrder.findFirst({
-      where: {
-        userId: user.id,
-        status: "CONFIRMED",
-      },
-      orderBy: { createdAt: "desc" },
-    });
-
     const hasOrderedCertificate = Boolean(
       user.certificateClaimedAt || existingCertOrder
     );
@@ -105,34 +120,37 @@ export async function GET() {
     // Eligible when BOTH conditions are satisfied OR if already claimed/ordered
     const isEligible = hasOrderedCertificate || (is85Completed && isActivePlus);
 
-    return NextResponse.json({
-      isLoggedIn: true,
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
+    return NextResponse.json(
+      {
+        isLoggedIn: true,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+        totalProblems,
+        completedProblems,
+        completionPercentage,
+        is85Completed,
+        isActivePlus,
+        dsaQualifiedAt,
+        certificateClaimedAt: user.certificateClaimedAt,
+        hasOrderedCertificate,
+        certificateOrder: existingCertOrder
+          ? {
+              id: existingCertOrder.id,
+              orderNumber: existingCertOrder.orderNumber,
+              deliveryStatus: existingCertOrder.deliveryStatus,
+              trackingNumber: existingCertOrder.trackingNumber,
+              carrier: existingCertOrder.carrier,
+              isReplacement: existingCertOrder.isReplacement,
+              createdAt: existingCertOrder.createdAt,
+            }
+          : null,
+        isEligible,
       },
-      totalProblems,
-      completedProblems,
-      completionPercentage,
-      is85Completed,
-      isActivePlus,
-      dsaQualifiedAt,
-      certificateClaimedAt: user.certificateClaimedAt,
-      hasOrderedCertificate,
-      certificateOrder: existingCertOrder
-        ? {
-            id: existingCertOrder.id,
-            orderNumber: existingCertOrder.orderNumber,
-            deliveryStatus: existingCertOrder.deliveryStatus,
-            trackingNumber: existingCertOrder.trackingNumber,
-            carrier: existingCertOrder.carrier,
-            isReplacement: existingCertOrder.isReplacement,
-            createdAt: existingCertOrder.createdAt,
-          }
-        : null,
-      isEligible,
-    });
+      { headers: PRIVATE_NO_CACHE_HEADERS }
+    );
   } catch (err) {
     console.error("Certificate status API error:", err);
     return NextResponse.json(

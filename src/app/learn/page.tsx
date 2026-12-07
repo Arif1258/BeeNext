@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import { getDailyLearningForUser } from "@/lib/dailyLearning";
 import DailyLearningClient from "@/components/DailyLearningClient";
 
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function LearnPage() {
-  const user = await getCurrentUser();
-  const initialData = await getDailyLearningForUser(user?.id);
+  const session = getTokenSession();
+  const initialData = await getDailyLearningForUser(session?.id);
 
   return <DailyLearningClient initialData={initialData} />;
 }

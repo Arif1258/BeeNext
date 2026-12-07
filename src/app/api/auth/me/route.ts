@@ -27,52 +27,60 @@ export async function GET() {
       return NextResponse.json({ user: null }, { headers: PRIVATE_NO_CACHE_HEADERS });
     }
 
-    // Single parallelized user payload query (eliminates sequential second streak query)
-    const user = await prisma.user.findUnique({
-      where: { id: session.id },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        avatar: true,
-        dsaQualifiedAt: true,
-        certificateClaimedAt: true,
-        membershipType: true,
-        membershipPlan: true,
-        membershipStartedAt: true,
-        membershipExpiresAt: true,
-        currentStreak: true,
-        longestStreak: true,
-        lastStreakDate: true,
-        membershipOrders: {
-          where: { status: "COMPLETED" },
-          orderBy: { createdAt: "desc" },
-          take: 1,
-          select: { plan: true },
+    // Run user row and related collections in parallel instead of sequential Prisma nested queries
+    const [user, latestMembershipOrder, purchases, bookmarks, progress] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: session.id },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          avatar: true,
+          dsaQualifiedAt: true,
+          certificateClaimedAt: true,
+          membershipType: true,
+          membershipPlan: true,
+          membershipStartedAt: true,
+          membershipExpiresAt: true,
+          currentStreak: true,
+          longestStreak: true,
+          lastStreakDate: true,
+          createdAt: true,
         },
-        createdAt: true,
-        purchases: {
-          where: { status: "COMPLETED" },
-          select: {
-            id: true,
-            purchaseType: true,
-            categoryId: true,
-            problemId: true,
-            amount: true,
-            status: true,
-            createdAt: true,
-          },
+      }),
+      prisma.membershipOrder.findFirst({
+        where: { userId: session.id, status: "COMPLETED" },
+        orderBy: { createdAt: "desc" },
+        select: { plan: true },
+      }),
+      prisma.purchase.findMany({
+        where: { userId: session.id, status: "COMPLETED" },
+        select: {
+          id: true,
+          purchaseType: true,
+          categoryId: true,
+          problemId: true,
+          amount: true,
+          status: true,
+          createdAt: true,
         },
-        bookmarks: { select: { problemId: true } },
-        progress: { select: { problemId: true, status: true } },
-      },
-    });
+      }),
+      prisma.bookmark.findMany({
+        where: { userId: session.id },
+        select: { problemId: true },
+      }),
+      prisma.userProgress.findMany({
+        where: { userId: session.id },
+        select: { problemId: true, status: true },
+      }),
+    ]);
 
+    const membershipOrders = latestMembershipOrder ? [latestMembershipOrder] : [];
     const effectivePlan =
       user?.role === "ADMIN"
         ? "LIFETIME_PLUS"
-        : user?.membershipPlan || user?.membershipOrders?.[0]?.plan || null;
+        : user?.membershipPlan || membershipOrders[0]?.plan || null;
     const isActivePlus = isUserActivePlus(user);
     const currentPlan = user
       ? determineUserCurrentPlan({
@@ -94,6 +102,10 @@ export async function GET() {
         user: user
           ? {
               ...user,
+              membershipOrders,
+              purchases,
+              bookmarks,
+              progress,
               membershipPlan: effectivePlan,
               isActivePlus,
               currentPlan,

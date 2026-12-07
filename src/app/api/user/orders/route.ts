@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
-    const session = await getCurrentUser();
+    const session = getTokenSession(req);
     if (!session) {
       return NextResponse.json(
         { error: "Authentication required to view orders." },
@@ -14,43 +14,59 @@ export async function GET() {
       );
     }
 
-    // Securely fetch only the currently logged in user's orders
-    const orders = await prisma.printedOrder.findMany({
-      where: {
-        OR: [
-          { userId: session.id },
-          { customerEmail: session.email.toLowerCase() },
-        ],
-      },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        orderNumber: true,
-        productTitle: true,
-        quantity: true,
-        unitPrice: true,
-        totalAmount: true,
-        currency: true,
-        paymentStatus: true,
-        orderStatus: true,
-        customerName: true,
-        customerEmail: true,
-        customerPhone: true,
-        addressLine1: true,
-        addressLine2: true,
-        city: true,
-        state: true,
-        postalCode: true,
-        country: true,
-        language: true,
-        items: true,
-        trackingNumber: true,
-        carrier: true,
-        createdAt: true,
-      },
-    });
+    // Verify user existence and fetch orders in a single parallel roundtrip
+    const [dbUser, orders] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: session.id },
+        select: { id: true, email: true },
+      }),
+      prisma.printedOrder.findMany({
+        where: {
+          OR: [
+            { userId: session.id },
+            { customerEmail: session.email.toLowerCase() },
+          ],
+        },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          orderNumber: true,
+          productTitle: true,
+          quantity: true,
+          unitPrice: true,
+          totalAmount: true,
+          currency: true,
+          paymentStatus: true,
+          orderStatus: true,
+          customerName: true,
+          customerEmail: true,
+          customerPhone: true,
+          addressLine1: true,
+          addressLine2: true,
+          city: true,
+          state: true,
+          postalCode: true,
+          country: true,
+          language: true,
+          items: true,
+          trackingNumber: true,
+          carrier: true,
+          createdAt: true,
+        },
+      }),
+    ]);
 
-    return NextResponse.json({ orders });
+    if (!dbUser) {
+      return NextResponse.json(
+        { error: "Authentication required to view orders." },
+        { status: 401 }
+      );
+    }
+
+    return NextResponse.json(
+      { orders },
+      { headers: { "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0" } }
+    );
   } catch (err) {
     console.error("Fetch user orders error:", err);
     return NextResponse.json(

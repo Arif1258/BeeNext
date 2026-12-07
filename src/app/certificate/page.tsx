@@ -2,20 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   Lock,
   ArrowRight,
   Award,
   Sparkles,
-  ShieldCheck,
-  Calendar,
   AlertCircle,
   Download,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import confetti from "canvas-confetti";
 
 interface CertificateStatusData {
   isLoggedIn: boolean;
@@ -40,9 +36,7 @@ interface CertificateStatusData {
 }
 
 export default function CertificatePage() {
-  const router = useRouter();
-  const { user } = useAuth();
-  const [loading, setLoading] = useState(true);
+  const { user, loading: authLoading } = useAuth();
   const [downloading, setDownloading] = useState(false);
   const [claimError, setClaimError] = useState<string | null>(null);
   const [claimSuccess, setClaimSuccess] = useState<string | null>(null);
@@ -70,14 +64,13 @@ export default function CertificatePage() {
       }
     } catch (e) {
       console.error("Failed to fetch certificate status", e);
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
+    if (authLoading) return;
     fetchStatus();
-  }, [user]);
+  }, [authLoading, user?.id]);
 
   const {
     completedProblems,
@@ -85,8 +78,6 @@ export default function CertificatePage() {
     completionPercentage,
     is85Completed,
     isActivePlus,
-    hasOrderedCertificate,
-    isEligible,
   } = data;
 
   const handleDownload = async () => {
@@ -112,13 +103,15 @@ export default function CertificatePage() {
       document.body.removeChild(a);
 
       setClaimSuccess("🎉 Your official certificate PDF has been generated and downloaded!");
-      try {
-        confetti({
-          particleCount: 120,
-          spread: 80,
-          origin: { y: 0.6 },
-        });
-      } catch { }
+      import("canvas-confetti")
+        .then((mod) => {
+          mod.default({
+            particleCount: 120,
+            spread: 80,
+            origin: { y: 0.6 },
+          });
+        })
+        .catch(() => {});
       await fetchStatus();
     } catch (err: unknown) {
       setClaimError(err instanceof Error ? err.message : "Error downloading certificate.");

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -15,7 +16,6 @@ import {
   ExternalLink,
   Loader2,
   Package,
-  Truck,
   Search,
   Filter,
   X,
@@ -23,19 +23,18 @@ import {
   RefreshCw,
   Clock,
   Mail,
-  Phone,
-  MapPin,
   ArrowRight,
   LogOut,
   Copy,
   Check,
-  Award,
   Sparkles,
   CreditCard,
-  Zap,
   Briefcase,
 } from "lucide-react";
-import AdminJobAlertsTab from "@/components/AdminJobAlertsTab";
+
+const AdminJobAlertsTab = dynamic(() => import("@/components/AdminJobAlertsTab"), {
+  ssr: false,
+});
 
 type TabKey = "OVERVIEW" | "USERS" | "ORDERS" | "JOB_ALERTS";
 
@@ -156,15 +155,17 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const userId = user?.id;
+  const userRole = user?.role;
+
   useEffect(() => {
-    if (!authLoading && (!user || user.role !== "ADMIN")) {
+    if (authLoading) return;
+    if (!userId || userRole !== "ADMIN") {
       router.push("/login");
       return;
     }
-    if (user?.role === "ADMIN") {
-      loadDashboardData();
-    }
-  }, [user, authLoading, router]);
+    loadDashboardData();
+  }, [authLoading, userId, userRole, router]);
 
   const handleRefresh = async () => {
     setRefreshing(true);

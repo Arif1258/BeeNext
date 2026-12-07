@@ -6,14 +6,8 @@ import {
   ChevronRight,
   ZoomIn,
   ZoomOut,
-  Maximize2,
-  Minimize2,
-  RotateCw,
   Loader2,
   AlertCircle,
-  ShieldCheck,
-  Expand,
-  FileText,
   Lock,
 } from "lucide-react";
 

@@ -53,17 +53,6 @@ interface VerticalTopicAccordionProps {
   forceExpandAll?: boolean;
 }
 
-// LeetCode Icon
-const LeetCodeIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-3.5 w-3.5 fill-amber-500 hover:fill-amber-400 transition-colors flex-shrink-0"
-    aria-label="Solve on LeetCode"
-  >
-    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c.058-.087.122-.171.192-.25l5.35-5.733c.523-.56.49-1.442-.075-1.966A1.368 1.368 0 0 0 13.483 0zm-2.88 8.44a1.376 1.376 0 0 0-1.026.467l-3.79 4.258a1.376 1.376 0 0 0 2.052 1.83l3.79-4.258a1.376 1.376 0 0 0-1.026-2.297z" />
-  </svg>
-);
-
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
@@ -332,10 +321,6 @@ export default function VerticalTopicAccordion({
       }
     });
   }
-
-  const isTopicOwned = (catId: string) => {
-    return ownsFullBundle || ownedCategoryIds.has(catId);
-  };
 
   const bookmarkedIds = React.useMemo(() => {
     const set = new Set<string>();

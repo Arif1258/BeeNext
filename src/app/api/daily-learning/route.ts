@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import { getDailyLearningForUser } from "@/lib/dailyLearning";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
-    const user = await getCurrentUser(req);
-    const payload = await getDailyLearningForUser(user?.id);
+    const session = getTokenSession(req);
+    const payload = await getDailyLearningForUser(session?.id);
     return NextResponse.json(payload, {
       headers: {
-        "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        "Cache-Control": "private, no-store, no-cache, must-revalidate, max-age=0",
       },
     });
   } catch (error) {

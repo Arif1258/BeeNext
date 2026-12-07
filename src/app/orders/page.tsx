@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import OrdersClient from "@/components/OrdersClient";
 import { Package, LogIn } from "lucide-react";
@@ -8,7 +8,25 @@ import { Package, LogIn } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function MyOrdersPage() {
-  const user = await getCurrentUser();
+  const session = getTokenSession();
+
+  const [user, orders] = session
+    ? await Promise.all([
+        prisma.user.findUnique({
+          where: { id: session.id },
+          select: { id: true, name: true, email: true },
+        }),
+        prisma.printedOrder.findMany({
+          where: {
+            OR: [
+              { userId: session.id },
+              { customerEmail: session.email.toLowerCase() },
+            ],
+          },
+          orderBy: { createdAt: "desc" },
+        }),
+      ])
+    : [null, []];
 
   if (!user) {
     return (
@@ -40,16 +58,6 @@ export default async function MyOrdersPage() {
       </div>
     );
   }
-
-  const orders = await prisma.printedOrder.findMany({
-    where: {
-      OR: [
-        { userId: user.id },
-        { customerEmail: user.email.toLowerCase() },
-      ],
-    },
-    orderBy: { createdAt: "desc" },
-  });
 
   return (
     <OrdersClient

@@ -17,7 +17,6 @@ export type { SupportedLanguage };
 import { getProblemStarterTemplates, ProblemTemplateEntry } from "@/lib/problemTemplates";
 import {
   executeOnlineCompilerTests,
-  executeOnlineCompilerSync,
   OnlineCompilerTestCase,
 } from "@/lib/onlineCompiler";
 

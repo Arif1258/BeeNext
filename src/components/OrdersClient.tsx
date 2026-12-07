@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { formatDate, formatCurrency } from "@/lib/utils";
 import {
@@ -9,7 +9,6 @@ import {
   MapPin,
   Calendar,
   AlertCircle,
-  Loader2,
   ArrowRight,
 } from "lucide-react";
 
@@ -48,25 +47,8 @@ interface OrdersClientProps {
 }
 
 export default function OrdersClient({ initialOrders, user }: OrdersClientProps) {
-  const [orders, setOrders] = useState<PrintedOrderItem[]>(initialOrders);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // Poll or refresh orders if needed
-  const refreshOrders = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch("/api/user/orders");
-      if (res.ok) {
-        const data = await res.json();
-        setOrders(data.orders || []);
-      }
-    } catch (err: any) {
-      setError(err.message || "Failed to refresh orders");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [orders] = useState<PrintedOrderItem[]>(initialOrders);
+  const [error] = useState<string | null>(null);
 
   const getOrderStatusBadge = (status: string) => {
     switch (status) {

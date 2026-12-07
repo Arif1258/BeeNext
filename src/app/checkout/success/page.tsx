@@ -2,15 +2,12 @@ import React from "react";
 import Link from "next/link";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { formatCurrency, formatDateTime } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
 import {
   CheckCircle2,
   Package,
   Truck,
   MapPin,
-  Calendar,
-  ArrowRight,
-  ShoppingBag,
   ShieldCheck,
   BookOpen,
 } from "lucide-react";

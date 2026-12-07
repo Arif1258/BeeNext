@@ -15,6 +15,7 @@
  * - Graceful handling of HTTP 429, timeouts, and provider unavailability
  */
 
+import crypto from "node:crypto";
 import { SupportedLanguage } from "@/lib/judge0";
 import prisma from "@/lib/prisma";
 
@@ -141,57 +142,65 @@ async function acquireDistributedExecutionLock(
   userId?: string,
   problemId?: string
 ): Promise<() => Promise<void>> {
-  // Opportunistic background cleanup of expired locks
-  prisma.executionLock
-    .deleteMany({
-      where: { expiresAt: { lt: new Date() } },
-    })
-    .catch(() => {});
-
   let lockId: string | null = null;
   let attempts = 0;
 
   while (attempts < 6) {
     try {
-      lockId = await prisma.$transaction(async (tx) => {
-        // 1. Opportunistic cleanup of expired locks within transaction
-        await tx.executionLock.deleteMany({
-          where: { expiresAt: { lt: new Date() } },
-        });
+      const now = new Date();
+      const oneMinuteAgo = new Date(now.getTime() - 60000);
+      const expiresAt = new Date(now.getTime() + 60000);
+      const candidateId = `lock_${crypto.randomUUID()}`;
 
-        // 2. Distributed rate limit check (sliding 60-second window across instances)
-        const oneMinuteAgo = new Date(Date.now() - 60000);
-        const recentCount = await tx.executionLock.count({
-          where: { createdAt: { gte: oneMinuteAgo } },
-        });
+      const result = await prisma.$transaction(
+        async (tx) => {
+          // Serialize lock acquisition across concurrent serverless invocations in PgBouncer tx mode
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(8421001)`;
 
-        if (recentCount >= ONLINECOMPILER_CONFIG.maxRequestsPerMinute) {
-          throw new Error("RATE_LIMIT_EXCEEDED");
-        }
+          const rows = await tx.$queryRaw<
+            Array<{ recentCount: number; activeCount: number; lockId: string | null }>
+          >`
+            WITH deleted AS (
+              DELETE FROM "execution_locks"
+              WHERE "expiresAt" < ${now}
+                AND "createdAt" < ${oneMinuteAgo}
+            ),
+            stats AS (
+              SELECT
+                COUNT(*) FILTER (WHERE "createdAt" >= ${oneMinuteAgo})::int AS recent_count,
+                COUNT(*) FILTER (WHERE "expiresAt" > ${now})::int AS active_count
+              FROM "execution_locks"
+            ),
+            inserted AS (
+              INSERT INTO "execution_locks" ("id", "userId", "problemId", "expiresAt", "createdAt")
+              SELECT ${candidateId}, ${userId || "anonymous"}, ${problemId || null}, ${expiresAt}, ${now}
+              FROM stats
+              WHERE stats.recent_count < ${ONLINECOMPILER_CONFIG.maxRequestsPerMinute}
+                AND stats.active_count < ${ONLINECOMPILER_CONFIG.maxConcurrency}
+              RETURNING "id"
+            )
+            SELECT
+              stats.recent_count AS "recentCount",
+              stats.active_count AS "activeCount",
+              (SELECT "id" FROM inserted) AS "lockId"
+            FROM stats
+          `;
 
-        // 3. Distributed concurrency check (max 3 concurrent requests across instances)
-        const activeCount = await tx.executionLock.count({
-          where: { expiresAt: { gt: new Date() } },
-        });
+          return rows[0];
+        },
+        { maxWait: 5000, timeout: 15000 }
+      );
 
-        if (activeCount >= ONLINECOMPILER_CONFIG.maxConcurrency) {
-          throw new Error("CONCURRENCY_SATURATED");
-        }
+      if (result?.lockId) {
+        lockId = result.lockId;
+        break;
+      }
 
-        // 4. Atomically insert lock with 60s expiration margin
-        // (Guarantees the lock never expires while the 25s provider fetch is still running)
-        const newLock = await tx.executionLock.create({
-          data: {
-            userId: userId || "anonymous",
-            problemId: problemId || null,
-            expiresAt: new Date(Date.now() + 60000),
-          },
-        });
+      if ((result?.recentCount ?? 0) >= ONLINECOMPILER_CONFIG.maxRequestsPerMinute) {
+        throw new Error("RATE_LIMIT_EXCEEDED");
+      }
 
-        return newLock.id;
-      });
-
-      if (lockId) break;
+      throw new Error("CONCURRENCY_SATURATED");
     } catch (err: any) {
       if (err.message === "RATE_LIMIT_EXCEEDED") {
         throw new Error(
@@ -218,7 +227,13 @@ async function acquireDistributedExecutionLock(
 
   return async () => {
     if (lockId) {
-      await prisma.executionLock.delete({ where: { id: lockId } }).catch(() => {});
+      // Expire concurrency slot immediately while keeping createdAt for the 60s rate-limit window
+      await prisma.executionLock
+        .updateMany({
+          where: { id: lockId },
+          data: { expiresAt: new Date(0) },
+        })
+        .catch(() => {});
     }
   };
 }
@@ -258,8 +273,9 @@ export async function executeOnlineCompilerTests({
 
   const task = (async () => {
     const releaseLocal = await executionQueue.acquire();
-    const releaseDistributed = await acquireDistributedExecutionLock(userId, problemId);
+    let releaseDistributed: (() => Promise<void>) | null = null;
     try {
+      releaseDistributed = await acquireDistributedExecutionLock(userId, problemId);
       const apiKey = getApiKey();
       const compiler = ONLINECOMPILER_CONFIG.compilers[language];
       if (!compiler) {
@@ -269,36 +285,40 @@ export async function executeOnlineCompilerTests({
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), ONLINECOMPILER_CONFIG.timeoutMs);
 
-      const response = await fetch(`${ONLINECOMPILER_CONFIG.baseUrl}/api/run-tests/`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          compiler,
-          code,
-          time_limit: timeLimit,
-          tests,
-        }),
-        signal: controller.signal,
-      });
+      try {
+        const response = await fetch(`${ONLINECOMPILER_CONFIG.baseUrl}/api/run-tests/`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            compiler,
+            code,
+            time_limit: timeLimit,
+            tests,
+          }),
+          signal: controller.signal,
+        });
 
-      clearTimeout(timeoutId);
+        if (response.status === 429) {
+          throw new Error("Execution rate limit reached (HTTP 429). Please wait a few seconds and try again.");
+        }
 
-      if (response.status === 429) {
-        throw new Error("Execution rate limit reached (HTTP 429). Please wait a few seconds and try again.");
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`OnlineCompiler returned status ${response.status}: ${errText.slice(0, 150)}`);
+        }
+
+        const data: OnlineCompilerRunTestsResponse = await response.json();
+        return data;
+      } finally {
+        clearTimeout(timeoutId);
       }
-
-      if (!response.ok) {
-        const errText = await response.text();
-        throw new Error(`OnlineCompiler returned status ${response.status}: ${errText.slice(0, 150)}`);
-      }
-
-      const data: OnlineCompilerRunTestsResponse = await response.json();
-      return data;
     } finally {
-      await releaseDistributed();
+      if (releaseDistributed) {
+        await releaseDistributed();
+      }
       releaseLocal();
     }
   })();
@@ -334,8 +354,9 @@ export async function executeOnlineCompilerSync({
   problemId?: string;
 }): Promise<OnlineCompilerSyncResponse> {
   const releaseLocal = await executionQueue.acquire();
-  const releaseDistributed = await acquireDistributedExecutionLock(userId, problemId);
+  let releaseDistributed: (() => Promise<void>) | null = null;
   try {
+    releaseDistributed = await acquireDistributedExecutionLock(userId, problemId);
     const apiKey = getApiKey();
     const compiler = ONLINECOMPILER_CONFIG.compilers[language];
     if (!compiler) {
@@ -345,44 +366,48 @@ export async function executeOnlineCompilerSync({
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), ONLINECOMPILER_CONFIG.timeoutMs);
 
-    const response = await fetch(`${ONLINECOMPILER_CONFIG.baseUrl}/api/run-code-sync/`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        compiler,
-        code,
-        input,
-        time_limit: timeLimit,
-      }),
-      signal: controller.signal,
-    });
+    try {
+      const response = await fetch(`${ONLINECOMPILER_CONFIG.baseUrl}/api/run-code-sync/`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          compiler,
+          code,
+          input,
+          time_limit: timeLimit,
+        }),
+        signal: controller.signal,
+      });
 
-    clearTimeout(timeoutId);
+      if (response.status === 429) {
+        throw new Error("Execution rate limit reached (HTTP 429). Please wait a few seconds and try again.");
+      }
 
-    if (response.status === 429) {
-      throw new Error("Execution rate limit reached (HTTP 429). Please wait a few seconds and try again.");
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`OnlineCompiler returned status ${response.status}: ${errText.slice(0, 150)}`);
+      }
+
+      const data = await response.json();
+      return {
+        output: data.output || "",
+        error: data.error || "",
+        status: data.status || (data.exit_code === 0 ? "success" : "error"),
+        exit_code: data.exit_code ?? 0,
+        signal: data.signal || null,
+        time: data.time || "0.00",
+        memory: data.memory || "0",
+      };
+    } finally {
+      clearTimeout(timeoutId);
     }
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`OnlineCompiler returned status ${response.status}: ${errText.slice(0, 150)}`);
-    }
-
-    const data = await response.json();
-    return {
-      output: data.output || "",
-      error: data.error || "",
-      status: data.status || (data.exit_code === 0 ? "success" : "error"),
-      exit_code: data.exit_code ?? 0,
-      signal: data.signal || null,
-      time: data.time || "0.00",
-      memory: data.memory || "0",
-    };
   } finally {
-    await releaseDistributed();
+    if (releaseDistributed) {
+      await releaseDistributed();
+    }
     releaseLocal();
   }
 }

@@ -42,7 +42,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
     if (!hasSkippedInitialSyncRef.current) {
       hasSkippedInitialSyncRef.current = true;
       // SSR already fetched with this session state; avoid redundant mount DB call
-      if (Boolean(user) === initialData.isAuthenticated) {
+      if (Boolean(user?.id) === initialData.isAuthenticated) {
         return;
       }
     }

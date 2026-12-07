@@ -35,29 +35,48 @@ export function verifyToken(token: string): UserSession | null {
   }
 }
 
-export async function getCurrentUser(req?: Request): Promise<UserSession | null> {
+function extractAuthToken(req?: Request): string | undefined {
+  let token: string | undefined;
+  if (req) {
+    const cookieHeader = req.headers.get("cookie");
+    if (cookieHeader) {
+      const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${COOKIE_NAME}=([^;]+)`));
+      if (match) token = match[1];
+    }
+  }
+
+  if (!token) {
+    try {
+      const cookieStore = cookies();
+      token = cookieStore.get(COOKIE_NAME)?.value;
+    } catch {
+      // cookies() called outside Next.js request scope
+    }
+  }
+
+  return token;
+}
+
+/**
+ * Verifies the JWT signature without a database roundtrip so routes can
+ * validate the user row and run read queries in a single parallel batch.
+ */
+export function getTokenSession(req?: Request): UserSession | null {
   try {
-    let token: string | undefined;
-    if (req) {
-      const cookieHeader = req.headers.get("cookie");
-      if (cookieHeader) {
-        const match = cookieHeader.match(new RegExp(`${COOKIE_NAME}=([^;]+)`));
-        if (match) token = match[1];
-      }
-    }
-
-    if (!token) {
-      try {
-        const cookieStore = cookies();
-        token = cookieStore.get(COOKIE_NAME)?.value;
-      } catch {
-        // cookies() called outside Next.js request scope
-      }
-    }
-
+    const token = extractAuthToken(req);
     if (!token) return null;
 
     const session = verifyToken(token);
+    if (!session?.id) return null;
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+export async function getCurrentUser(req?: Request): Promise<UserSession | null> {
+  try {
+    const session = getTokenSession(req);
     if (!session?.id) return null;
 
     // Verify user exists in DB and wasn't deleted or role changed

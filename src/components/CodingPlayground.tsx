@@ -27,7 +27,6 @@ import {
   FileCode,
   X,
   ArrowRight,
-  ShieldCheck,
   ChevronDown,
   ChevronUp,
   Flame,

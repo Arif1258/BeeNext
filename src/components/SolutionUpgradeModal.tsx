@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { Sparkles, X, ArrowRight, Lock, CheckCircle2 } from "lucide-react";
+import { X, ArrowRight, Lock, CheckCircle2 } from "lucide-react";
 
 interface SolutionUpgradeModalProps {
   isOpen: boolean;
