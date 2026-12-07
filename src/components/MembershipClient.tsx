@@ -292,9 +292,7 @@ export default function MembershipClient({
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
               Choose Your <span className="text-brand-red">BEENEXT</span> Plan
             </h1>
-            <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Browse all 464 DSA problems and Job Alerts for free. Upgrade to BeeNext Plus to unlock unrestricted execution, code solutions, study notes, company prep, and official job apply links.
-            </p>
+
           </div>
         </div>
 
@@ -320,64 +318,13 @@ export default function MembershipClient({
           </div>
         )}
 
-        {/* Lifetime Plus Banner Card (For Administrator Account) */}
-        {isLifetimePlus && (
-          <div className="rounded-2xl border border-emerald-500/40 bg-brand-card/90 p-6 sm:p-7 relative overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
-              <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="text-xl font-bold text-white">Lifetime Plus</h2>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                    <Check className="h-3 w-3 stroke-[3]" />
-                    <span>Current Plan</span>
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-400 font-mono mt-1">
-                  Administrator Privileges &bull; Complimentary Lifetime Access
-                </p>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-2xl sm:text-3xl font-extrabold text-white">Lifetime</span>
-                <span className="text-neutral-400 text-xs font-mono">/ no expiration</span>
-              </div>
-            </div>
-
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-neutral-200">
-              <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>All 464 DSA Problems &amp; Solutions</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Unlimited Playground Runs &amp; Submits</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>All Study Notes &amp; Company Prep</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Direct Job Alert Application Links</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>DSA Completion Certificate Access</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Permanent Non-Expiring Access</span>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Three Aligned Plans Grid: Normal, Monthly Plus, Yearly Plus */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
           {/* Card 1: Normal Account */}
           <div
             className={`rounded-2xl border bg-brand-card/75 p-6 flex flex-col justify-between transition-all duration-150 ${currentPlan === "NORMAL"
-                ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                : "border-white/[0.08] hover:border-white/[0.16]"
+              ? "border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              : "border-white/[0.08] hover:border-white/[0.16]"
               }`}
           >
             <div className="space-y-5">
@@ -428,11 +375,8 @@ export default function MembershipClient({
 
           {/* Card 2: Monthly Plan */}
           <div
-            onClick={() => {
-              if (!isLifetimePlus) setSelectedPlan("MONTHLY");
-            }}
-            className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
-              } ${currentPlan === "MONTHLY" || (selectedPlan === "MONTHLY" && !isLifetimePlus)
+            onClick={() => setSelectedPlan("MONTHLY")}
+            className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] cursor-pointer ${currentPlan === "MONTHLY" || selectedPlan === "MONTHLY"
                 ? "border-brand-red/60"
                 : "border-white/[0.1] hover:border-white/[0.22]"
               }`}
@@ -452,13 +396,11 @@ export default function MembershipClient({
                   <p className="text-xs text-neutral-400 font-mono">30 Days Full Plus Access</p>
                 </div>
 
-                {!isLifetimePlus && (
-                  <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
-                    {selectedPlan === "MONTHLY" && (
-                      <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
-                    )}
-                  </div>
-                )}
+                <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
+                  {selectedPlan === "MONTHLY" && (
+                    <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+                  )}
+                </div>
               </div>
 
               <div className="space-y-1 pb-4 border-b border-white/[0.07]">
@@ -484,47 +426,37 @@ export default function MembershipClient({
             </div>
 
             <div className="pt-6 mt-6 border-t border-white/[0.06]">
-              {isLifetimePlus ? (
-                <div className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 border border-white/[0.08] text-neutral-400 font-mono font-medium text-xs text-center flex items-center justify-center gap-2 select-none">
-                  <Check className="h-4 w-4 text-emerald-400" />
-                  <span>Included in Lifetime Plus</span>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleCheckout("MONTHLY");
-                  }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/[0.15] hover:border-brand-red/70 text-white font-mono font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-                >
-                  {loading && selectedPlan === "MONTHLY" ? (
-                    <span>Processing...</span>
-                  ) : (
-                    <>
-                      <span>
-                        {isPlusMember
-                          ? currentPlan === "MONTHLY"
-                            ? "Extend for ₹79"
-                            : "Switch to Monthly (₹79)"
-                          : "Get Monthly Access"}
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-brand-red" />
-                    </>
-                  )}
-                </button>
-              )}
+              <button
+                type="button"
+                disabled={loading}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCheckout("MONTHLY");
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/[0.15] hover:border-brand-red/70 text-white font-mono font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {loading && selectedPlan === "MONTHLY" ? (
+                  <span>Processing...</span>
+                ) : (
+                  <>
+                    <span>
+                      {isPlusMember
+                        ? currentPlan === "MONTHLY"
+                          ? "Extend for ₹79"
+                          : "Switch to Monthly (₹79)"
+                        : "Get Monthly Access"}
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-brand-red" />
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
           {/* Card 3: Yearly Plan (Featured) */}
           <div
-            onClick={() => {
-              if (!isLifetimePlus) setSelectedPlan("YEARLY");
-            }}
-            className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] ${isLifetimePlus ? "cursor-default" : "cursor-pointer"
-              } ${currentPlan === "YEARLY" || (selectedPlan === "YEARLY" && !isLifetimePlus)
+            onClick={() => setSelectedPlan("YEARLY")}
+            className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] cursor-pointer ${currentPlan === "YEARLY" || selectedPlan === "YEARLY"
                 ? "border-brand-red shadow-brand"
                 : "border-brand-red/45 hover:border-brand-red"
               }`}
@@ -550,13 +482,11 @@ export default function MembershipClient({
                   <p className="text-xs text-neutral-400 font-mono">365 Days Full Plus Access</p>
                 </div>
 
-                {!isLifetimePlus && (
-                  <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
-                    {selectedPlan === "YEARLY" && (
-                      <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
-                    )}
-                  </div>
-                )}
+                <div className="h-5 w-5 rounded-full border border-neutral-600 flex items-center justify-center shrink-0 mt-0.5">
+                  {selectedPlan === "YEARLY" && (
+                    <div className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+                  )}
+                </div>
               </div>
 
               <div className="space-y-1 pb-4 border-b border-white/[0.07]">
@@ -589,37 +519,30 @@ export default function MembershipClient({
             </div>
 
             <div className="pt-6 mt-6 border-t border-white/[0.06]">
-              {isLifetimePlus ? (
-                <div className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 border border-white/[0.08] text-neutral-400 font-mono font-medium text-xs text-center flex items-center justify-center gap-2 select-none">
-                  <Check className="h-4 w-4 text-emerald-400" />
-                  <span>Included in Lifetime Plus</span>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleCheckout("YEARLY");
-                  }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono font-bold text-xs sm:text-sm transition-all shadow-brand flex items-center justify-center gap-2 disabled:opacity-60"
-                >
-                  {loading && selectedPlan === "YEARLY" ? (
-                    <span>Processing...</span>
-                  ) : (
-                    <>
-                      <span>
-                        {isPlusMember
-                          ? currentPlan === "YEARLY"
-                            ? "Extend for ₹599 (Yearly)"
-                            : "Upgrade to Plus Yearly"
-                          : "Upgrade to Plus Yearly"}
-                      </span>
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
-              )}
+              <button
+                type="button"
+                disabled={loading}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCheckout("YEARLY");
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono font-bold text-xs sm:text-sm transition-all shadow-brand flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {loading && selectedPlan === "YEARLY" ? (
+                  <span>Processing...</span>
+                ) : (
+                  <>
+                    <span>
+                      {isPlusMember
+                        ? currentPlan === "YEARLY"
+                          ? "Extend for ₹599 (Yearly)"
+                          : "Upgrade to Plus Yearly"
+                        : "Upgrade to Plus Yearly"}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
