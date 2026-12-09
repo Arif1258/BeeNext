@@ -18,6 +18,8 @@ import {
   scheduleSelectivePrefetch,
   cancelSelectivePrefetch,
 } from "@/lib/selectivePrefetch";
+import { SubtopicCard, useExpandedSubtopics } from "@/components/SubtopicCard";
+import { groupProblemsIntoSubtopics } from "@/lib/dsaSubtopics";
 
 export interface ProblemItem {
   id: string;
@@ -82,6 +84,8 @@ export default function VerticalTopicAccordion({
   }>({ isOpen: false, type: "Brute Force" });
   // Map of topicId -> boolean to allow multiple topics to stay open independently until manually closed
   const [expandedTopicIds, setExpandedTopicIds] = useState<{ [id: string]: boolean }>({});
+  const { expandedSubtopicKeys, toggleSubtopic, persistExpandedSubtopics } =
+    useExpandedSubtopics();
   const hasRestoredScrollRef = React.useRef(false);
 
   // Sync expanded state with sessionStorage (tab-isolated) and fallback to localStorage
@@ -171,7 +175,7 @@ export default function VerticalTopicAccordion({
       cancelAnimationFrame(raf1);
       clearTimeout(timeoutId);
     };
-  }, [expandedTopicIds]);
+  }, [expandedTopicIds, expandedSubtopicKeys]);
 
   // Support browser native back and forward buttons (popstate)
   useEffect(() => {
@@ -307,6 +311,7 @@ export default function VerticalTopicAccordion({
         "beenext_expanded_topics",
         JSON.stringify(currentKeys)
       );
+      persistExpandedSubtopics();
     } catch (e) {}
   };
 
@@ -429,16 +434,34 @@ export default function VerticalTopicAccordion({
               </div>
             </div>
 
-                {/* Expanded Problem Rows */}
+                {/* Expanded Subtopics & Problem Rows */}
                 {isExpanded && (
-                  <div className="border-t border-white/[0.08] bg-brand-black/60 divide-y divide-white/[0.06]">
+                  <div className="border-t border-white/[0.08] bg-white/[0.015] pl-6 pr-3 py-2.5 sm:pl-8 sm:pr-3.5 sm:py-3 space-y-2">
                     {problems.length === 0 ? (
-                      <div className="py-4 px-4 text-xs font-mono text-neutral-500">
+                      <div className="py-3 px-3 text-xs font-mono text-neutral-500">
                         No problems in this topic yet.
                       </div>
                     ) : (
-                      problems.map((problem, pIdx) => {
-                        const problemNumber = String(problem.order || pIdx + 1).padStart(2, "0");
+                      groupProblemsIntoSubtopics(topic.slug, problems).map(
+                        (subtopic) => {
+                          const isSubExpanded =
+                            forceExpandAll ||
+                            Boolean(expandedSubtopicKeys[subtopic.key]);
+                          const subCompletedCount = subtopic.problems.filter(
+                            (p) => activeCompletedMap[p.id]
+                          ).length;
+
+                          return (
+                            <SubtopicCard
+                              key={subtopic.key}
+                              title={subtopic.title}
+                              completedCount={subCompletedCount}
+                              totalCount={subtopic.problems.length}
+                              isExpanded={isSubExpanded}
+                              onToggle={() => toggleSubtopic(subtopic.key)}
+                            >
+                              {subtopic.problems.map((problem, pIdx) => {
+                                const problemNumber = String(pIdx + 1).padStart(2, "0");
                         const isCompleted = Boolean(activeCompletedMap[problem.id]);
                         const isConceptual = isProblemConceptual(problem.slug);
                         const isBookmarked = bookmarkedIds.has(problem.id);
@@ -446,11 +469,7 @@ export default function VerticalTopicAccordion({
                         return (
                           <div
                             key={problem.id}
-                            className={`flex flex-col md:flex-row md:items-center justify-between px-4 py-2.5 transition-colors gap-2.5 border-l-2 ${
-                              isCompleted
-                                ? "border-l-emerald-500 bg-emerald-500/[0.04] hover:bg-emerald-500/[0.08]"
-                                : "border-l-transparent hover:bg-white/[0.03]"
-                            }`}
+                            className="flex flex-col md:flex-row md:items-center justify-between px-4 py-2.5 transition-colors gap-2.5 hover:bg-white/[0.03]"
                           >
                             {/* Left: Checkbox + Order + Title + Difficulty + Bookmark Badge */}
                             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
@@ -638,8 +657,12 @@ export default function VerticalTopicAccordion({
                               )}
                             </div>
                           </div>
-                        );
-                      })
+                                );
+                              })}
+                            </SubtopicCard>
+                          );
+                        }
+                      )
                     )}
                   </div>
                 )}

@@ -17,6 +17,8 @@ import {
   scheduleSelectivePrefetch,
   cancelSelectivePrefetch,
 } from "@/lib/selectivePrefetch";
+import { SubtopicCard, useExpandedSubtopics } from "@/components/SubtopicCard";
+import { groupProblemsIntoSubtopics } from "@/lib/dsaSubtopics";
 
 interface CategoryDetailClientProps {
   initialCategory: any;
@@ -36,6 +38,8 @@ export default function CategoryDetailClient({
     isOpen: boolean;
     type: "Brute Force" | "Optimal";
   }>({ isOpen: false, type: "Brute Force" });
+  const { expandedSubtopicKeys, toggleSubtopic, persistExpandedSubtopics } =
+    useExpandedSubtopics();
 
   const handleBeforeNavigate = () => {
     if (typeof window === "undefined" || !category?.id) return;
@@ -49,6 +53,7 @@ export default function CategoryDetailClient({
         sessionStorage.setItem("beenext_topics_expanded_ids", JSON.stringify(updated));
         localStorage.setItem("beenext_expanded_topics", JSON.stringify(updated));
       }
+      persistExpandedSubtopics();
     } catch (e) {}
   };
 
@@ -153,22 +158,38 @@ export default function CategoryDetailClient({
           </div>
         )}
 
-        {/* Clean Problem Rows List */}
-        <div className="rounded-xl border border-brand-border bg-brand-card overflow-hidden">
-          {problems.length === 0 ? (
-            <div className="py-12 text-center text-neutral-500 font-mono text-xs">
-              Problems are currently being curated for this topic.
-            </div>
-          ) : (
-            <div className="divide-y divide-brand-border/40 bg-brand-black px-2 sm:px-4 py-1">
-              {problems.map((prob, idx) => {
-                const problemNum = String(prob.order || idx + 1).padStart(2, "0");
+        {/* Expandable Subtopics & Clean Problem Rows */}
+        {problems.length === 0 ? (
+          <div className="rounded-xl border border-brand-border bg-brand-card py-12 text-center text-neutral-500 font-mono text-xs">
+            Problems are currently being curated for this topic.
+          </div>
+        ) : (
+          <div className="space-y-2.5 pl-2 sm:pl-4">
+            {groupProblemsIntoSubtopics(category?.slug || "", problems).map(
+              (subtopic) => {
+                const subCompletedCount = subtopic.problems.filter(
+                  (p) => completedMap[p.id]
+                ).length;
+                const isSubExpanded = Boolean(expandedSubtopicKeys[subtopic.key]);
+
+                return (
+                  <SubtopicCard
+                    key={subtopic.key}
+                    title={subtopic.title}
+                    completedCount={subCompletedCount}
+                    totalCount={subtopic.problems.length}
+                    isExpanded={isSubExpanded}
+                    onToggle={() => toggleSubtopic(subtopic.key)}
+                  >
+                    <div className="divide-y divide-white/[0.06] bg-transparent px-1 sm:px-2 py-1">
+                      {subtopic.problems.map((prob, idx) => {
+                        const problemNum = String(idx + 1).padStart(2, "0");
                 const isCompleted = Boolean(completedMap[prob.id]);
 
                 return (
                   <div
                     key={prob.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 px-2 hover:bg-neutral-900/60 rounded-md transition-colors gap-2"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 px-2 hover:bg-white/[0.03] rounded-md transition-colors gap-2"
                   >
                     {/* Left: Checkbox + Problem Name + Difficulty */}
                     <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 flex-1">
@@ -178,7 +199,7 @@ export default function CategoryDetailClient({
                         onClick={() => handleToggleProgress(prob.id)}
                         className={`h-4 w-4 rounded flex items-center justify-center border transition-all flex-shrink-0 ${
                           isCompleted
-                            ? "bg-emerald-500 border-emerald-500 text-white shadow-sm"
+                            ? "bg-emerald-500 border-emerald-500 text-white"
                             : "bg-transparent border-neutral-600 hover:border-brand-red text-transparent"
                         }`}
                         title={isCompleted ? "Completed (Click to unmark)" : "Mark as completed"}
@@ -352,11 +373,15 @@ export default function CategoryDetailClient({
                       )}
                     </div>
                   </div>
+                        );
+                      })}
+                    </div>
+                  </SubtopicCard>
                 );
-              })}
-            </div>
-          )}
-        </div>
+              }
+            )}
+          </div>
+        )}
       </div>
 
       {/* Solution Upgrade Modal for Normal Users */}
