@@ -1,18 +1,14 @@
 import fs from "fs";
 import path from "path";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-
-// Strictly Red and Black on White background — matching BeeNext Company Preparation PDFs
-const cRed = rgb(0.89, 0.14, 0.19); // #E3242B BeeNext signature red
-const cBlack = rgb(0.05, 0.05, 0.05);
-const cWhite = rgb(1, 1, 1);
-
-const PAGE_W = 595.28; // A4 width
-const PAGE_H = 841.89; // A4 height
-const MARGIN_X = 42;
-const CONTENT_W = PAGE_W - MARGIN_X * 2;
-const TOP_Y = PAGE_H - 62;
-const MIN_Y = 58;
+import { PDFDocument } from "pdf-lib";
+import {
+  COLORS,
+  embedStandardFonts,
+  createWhite16x9Page,
+  draw16x9CoverPage,
+  stampHeadersAndFooters16x9,
+  TwoColFlow16x9,
+} from "./lib/beenextPdf16x9.mjs";
 
 const IBM_INTERVIEW_EXPERIENCE = {
   id: "ibm-ase-interview-experience-1",
@@ -158,437 +154,59 @@ async function generateIbmPdf(exp) {
   const pdfDoc = await PDFDocument.create();
   pdfDoc.setTitle(exp.title);
   pdfDoc.setAuthor("BeeNext");
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
+  const fonts = await embedStandardFonts(pdfDoc);
   const pages = [];
-  function createPage() {
-    const p = pdfDoc.addPage([PAGE_W, PAGE_H]);
-    p.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: cWhite });
-    pages.push(p);
-    return p;
-  }
 
   const totalItems = exp.sections.reduce((acc, s) => acc + s.questions.length, 0);
 
-  // ==========================================
-  // PAGE 1: COVER PAGE (Consistent with BeeNext Red/Black/White Layout)
-  // ==========================================
-  {
-    const cover = createPage();
-    cover.drawRectangle({
-      x: MARGIN_X,
-      y: 62,
-      width: CONTENT_W,
-      height: PAGE_H - 104,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 1,
-    });
-    cover.drawRectangle({
-      x: MARGIN_X,
-      y: PAGE_H - 46,
-      width: CONTENT_W,
-      height: 4,
-      color: cRed,
-    });
+  // PAGE 1: 16:9 TWO-COLUMN HERO COVER
+  const cover = createWhite16x9Page(pdfDoc, pages);
+  draw16x9CoverPage(cover, fonts, {
+    categoryLabel: "COMPANY PREPARATION SERIES • IBM",
+    title: exp.title,
+    subtitle: `${exp.roleName} (${exp.summary})`,
+    summaryBoxTitle: "EDITORIAL FORMAT & ATTRIBUTION",
+    summaryBoxText:
+      "Compiled in original wording preserving factual round structure, interview questions, and candidate takeaways from externally reported community experience on takeuforward.org.",
+    tocHeading: `INTERVIEW SECTIONS (${exp.sections.length} ROUNDS • ${totalItems} ITEMS)`,
+    tocItems: exp.sections.map((s, idx) => ({
+      num: String(idx + 1).padStart(2, "0"),
+      title: s.heading,
+      meta: `${s.questions.length} ${s.questions.length === 1 ? "item" : "items"}`,
+    })),
+    footerLeft: "BEENEXT • IBM Placement Preparation",
+  });
 
-    // Logo & Series Badge
-    let y = PAGE_H - 92;
-    cover.drawText("BEE", { x: MARGIN_X + 20, y, size: 22, font: fontBold, color: cBlack });
-    cover.drawText("NEXT", { x: MARGIN_X + 67, y, size: 22, font: fontBold, color: cRed });
-    const badge = "COMPANY PREPARATION SERIES";
-    const bw = fontBold.widthOfTextAtSize(badge, 9);
-    cover.drawText(badge, {
-      x: PAGE_W - MARGIN_X - 20 - bw,
-      y: y + 5,
-      size: 9,
-      font: fontBold,
-      color: cBlack,
-    });
-
-    y -= 20;
-    cover.drawLine({
-      start: { x: MARGIN_X + 20, y },
-      end: { x: PAGE_W - MARGIN_X - 20, y },
-      thickness: 0.8,
-      color: cBlack,
-    });
-
-    y -= 34;
-    cover.drawText("IBM \u2022 2027 CAMPUS RECRUITMENT", {
-      x: MARGIN_X + 20,
-      y,
-      size: 19,
-      font: fontBold,
-      color: cBlack,
-    });
-
-    y -= 24;
-    const titleLines = wrapText(exp.title, fontBold, 14, CONTENT_W - 40);
-    for (const line of titleLines) {
-      cover.drawText(line, { x: MARGIN_X + 20, y, size: 14, font: fontBold, color: cRed });
-      y -= 18;
-    }
-
-    y -= 8;
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: y - 24,
-      width: CONTENT_W - 40,
-      height: 24,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    cover.drawText(
-      `Role: ${exp.roleName}   |   Rounds: 5   |   Topics & Prompts: ${totalItems}`,
-      {
-        x: MARGIN_X + 30,
-        y: y - 15.5,
-        size: 8.6,
-        font: fontBold,
-        color: cBlack,
-      }
-    );
-
-    y -= 44;
-    cover.drawText("COVERED ROUNDS & INTERVIEW SECTIONS", {
-      x: MARGIN_X + 20,
-      y,
-      size: 9.5,
-      font: fontBold,
-      color: cRed,
-    });
-    y -= 18;
-
-    for (const sec of exp.sections) {
-      const label = `${sec.heading}  (${sec.questions.length} ${sec.questions.length === 1 ? "Item" : "Items"})`;
-      const lines = wrapText(label, fontRegular, 9.2, CONTENT_W - 48);
-      for (const l of lines) {
-        cover.drawText(l, { x: MARGIN_X + 24, y, size: 9.2, font: fontRegular, color: cBlack });
-        y -= 16;
-      }
-    }
-
-    y -= 10;
-    cover.drawText("RECRUITMENT OVERVIEW", {
-      x: MARGIN_X + 20,
-      y,
-      size: 9.5,
-      font: fontBold,
-      color: cRed,
-    });
-    y -= 16;
-
-    for (const row of exp.processOverview.slice(0, 3)) {
-      const text = `${row.label}: ${row.value}`;
-      const lines = wrapText(text, fontRegular, 8.6, CONTENT_W - 48);
-      for (const l of lines) {
-        cover.drawText(l, { x: MARGIN_X + 24, y, size: 8.6, font: fontRegular, color: cBlack });
-        y -= 13;
-      }
-      y -= 4;
-    }
-
-    // Editorial Notice Box at bottom of cover page
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: 80,
-      width: CONTENT_W - 40,
-      height: 58,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: 80,
-      width: 3,
-      height: 58,
-      color: cRed,
-    });
-    cover.drawText("EDITORIAL FORMAT & DISCLAIMER", {
-      x: MARGIN_X + 30,
-      y: 124,
-      size: 8.2,
-      font: fontBold,
-      color: cRed,
-    });
-    cover.drawText(
-      "This guide compiles externally reported campus interview details organized in BeeNext's structured format.",
-      { x: MARGIN_X + 30, y: 110, size: 8, font: fontRegular, color: cBlack }
-    );
-    cover.drawText(
-      "Prepared in original wording preserving factual round structure, questions, and candidate takeaways.",
-      { x: MARGIN_X + 30, y: 98, size: 8, font: fontRegular, color: cBlack }
-    );
-    cover.drawText(
-      "Reference attribution is documented at the end of this guide. Not presented as a BeeNext firsthand experience.",
-      { x: MARGIN_X + 30, y: 86, size: 7.8, font: fontRegular, color: cBlack }
-    );
+  // PAGE 2+: 2-COLUMN RECRUITMENT & QUESTIONS
+  const flow = new TwoColFlow16x9(pdfDoc, pages, fonts);
+  flow.drawSectionBanner("Assessment & Interview Round Details", exp.summary);
+  for (const row of exp.processOverview) {
+    flow.drawBullet(`${row.label}: ${row.value}`, { size: 9.0, gapAfter: 4 });
   }
+  flow.y -= 6;
 
-  // ==========================================
-  // CONTENT PAGES
-  // ==========================================
-  let page = createPage();
-  let y = TOP_Y;
-
-  const ensureSpace = (needed) => {
-    if (y - needed < MIN_Y) {
-      page = createPage();
-      y = TOP_Y;
-    }
-  };
-
-  // Document Section Title
-  page.drawText(exp.title, {
-    x: MARGIN_X,
-    y: y - 10,
-    size: 13.5,
-    font: fontBold,
-    color: cRed,
-  });
-  y -= 18;
-  page.drawText(exp.summary, {
-    x: MARGIN_X,
-    y: y - 8,
-    size: 9.2,
-    font: fontRegular,
-    color: cBlack,
-  });
-  y -= 16;
-  page.drawLine({
-    start: { x: MARGIN_X, y },
-    end: { x: PAGE_W - MARGIN_X, y },
-    thickness: 1,
-    color: cRed,
-  });
-  y -= 16;
-
-  // Assessment & Round Details Box
-  {
-    const rowLayouts = exp.processOverview.map((row) => {
-      const labelText = `${row.label}: `;
-      const lines = wrapText(`${labelText}${row.value}`, fontRegular, 9, CONTENT_W - 24);
-      return { label: row.label, value: row.value, lines };
-    });
-
-    const totalLines = rowLayouts.reduce((s, r) => s + r.lines.length, 0);
-    const boxH = 26 + totalLines * 12.2 + rowLayouts.length * 4 + 8;
-    ensureSpace(boxH + 10);
-
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - boxH,
-      width: CONTENT_W,
-      height: boxH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.9,
-    });
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - 22,
-      width: CONTENT_W,
-      height: 22,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - 22,
-      width: 3,
-      height: 22,
-      color: cRed,
-    });
-    page.drawText("ASSESSMENT & INTERVIEW ROUND DETAILS", {
-      x: MARGIN_X + 12,
-      y: y - 14.5,
-      size: 9,
-      font: fontBold,
-      color: cRed,
-    });
-
-    let by = y - 34;
-    for (const row of rowLayouts) {
-      for (let li = 0; li < row.lines.length; li++) {
-        const line = row.lines[li];
-        if (li === 0) {
-          const prefix = `${row.label}:`;
-          if (line.startsWith(prefix)) {
-            const rest = line.slice(prefix.length);
-            const pw = fontBold.widthOfTextAtSize(prefix, 9);
-            page.drawText(prefix, { x: MARGIN_X + 12, y: by, size: 9, font: fontBold, color: cBlack });
-            page.drawText(rest, { x: MARGIN_X + 12 + pw, y: by, size: 9, font: fontRegular, color: cBlack });
-          } else {
-            page.drawText(line, { x: MARGIN_X + 12, y: by, size: 9, font: fontRegular, color: cBlack });
-          }
-        } else {
-          page.drawText(line, { x: MARGIN_X + 12, y: by, size: 9, font: fontRegular, color: cBlack });
-        }
-        by -= 12.2;
-      }
-      by -= 4;
-    }
-
-    y -= boxH + 18;
-  }
-
-  // Sections & Continuous Numbered Questions/Prompts
   let qCounter = 1;
   for (const sec of exp.sections) {
-    const firstQ = sec.questions[0] || "";
-    const firstQLines = wrapText(firstQ, fontRegular, 9.4, CONTENT_W - 36);
-    ensureSpace(34 + firstQLines.length * 13 + 10);
-
-    page.drawText(sec.heading, {
-      x: MARGIN_X,
-      y: y - 9,
-      size: 11.2,
-      font: fontBold,
-      color: cRed,
-    });
-    y -= 16;
-    page.drawLine({
-      start: { x: MARGIN_X, y },
-      end: { x: PAGE_W - MARGIN_X, y },
-      thickness: 0.75,
-      color: cRed,
-    });
-    y -= 13;
-
-    for (const question of sec.questions) {
-      const qLabel = `Q${qCounter}.`;
-      const labelW = Math.max(26, fontBold.widthOfTextAtSize(qLabel, 9.4) + 6);
-      const qLines = wrapText(question, fontRegular, 9.4, CONTENT_W - labelW - 4);
-      const blockH = qLines.length * 13 + 6;
-      ensureSpace(blockH);
-
-      page.drawText(qLabel, {
-        x: MARGIN_X + 2,
-        y: y - 8,
-        size: 9.4,
-        font: fontBold,
-        color: cRed,
-      });
-
-      for (const line of qLines) {
-        page.drawText(line, {
-          x: MARGIN_X + labelW,
-          y: y - 8,
-          size: 9.4,
-          font: fontRegular,
-          color: cBlack,
-        });
-        y -= 13;
-      }
-      y -= 5;
+    flow.drawSubheading(sec.heading);
+    for (const q of sec.questions) {
+      flow.drawBullet(`Q${qCounter}. ${q}`, { size: 9.3, gapAfter: 4 });
       qCounter++;
     }
-
-    y -= 8;
+    flow.y -= 5;
   }
 
-  // Small Source Attribution Box at the End of PDF
-  {
-    const attrLines = [
-      "Compiled and structured in BeeNext's preparation format using original wording for interview revision.",
-      "Reference Source: Externally reported community interview experience on takeuforward.org.",
-      "This document does not claim firsthand BeeNext interview authorship.",
-    ];
-    const boxH = 54;
-    ensureSpace(boxH + 10);
-    y -= 6;
+  flow.drawSubheading("Source Attribution");
+  flow.drawParagraph(
+    "Compiled and structured in BeeNext's preparation format using original wording for interview revision. Reference Source: Externally reported community interview experience on takeuforward.org. This document does not claim firsthand BeeNext interview authorship.",
+    { size: 8.6, color: COLORS.muted, gapAfter: 0 }
+  );
 
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - boxH,
-      width: CONTENT_W,
-      height: boxH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - boxH,
-      width: 3,
-      height: boxH,
-      color: cRed,
-    });
-    page.drawText("SOURCE ATTRIBUTION", {
-      x: MARGIN_X + 12,
-      y: y - 14,
-      size: 8.2,
-      font: fontBold,
-      color: cRed,
-    });
-    let ay = y - 26;
-    for (const line of attrLines) {
-      page.drawText(line, { x: MARGIN_X + 12, y: ay, size: 7.9, font: fontRegular, color: cBlack });
-      ay -= 11;
-    }
-  }
+  stampHeadersAndFooters16x9(pages, fonts, {
+    headerRight: "IBM • ASSOCIATE SYSTEM ENGINEER • EXPERIENCE 1",
+    footerLeft: "BEENEXT • IBM Placement Preparation",
+  });
 
-  // ==========================================
-  // HEADERS & FOOTERS ACROSS ALL PAGES
-  // ==========================================
-  const totalPages = pages.length;
-  const rightHeader = "IBM \u2022 ASSOCIATE SYSTEM ENGINEER \u2022 EXPERIENCE 1";
-
-  for (let i = 0; i < totalPages; i++) {
-    const p = pages[i];
-    const pageNum = i + 1;
-
-    if (i > 0) {
-      p.drawText("BEE", { x: MARGIN_X, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cBlack });
-      p.drawText("NEXT", { x: MARGIN_X + 24, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cRed });
-
-      const hw = fontBold.widthOfTextAtSize(rightHeader, 8);
-      p.drawText(rightHeader, {
-        x: PAGE_W - MARGIN_X - hw,
-        y: PAGE_H - 34,
-        size: 8,
-        font: fontBold,
-        color: cBlack,
-      });
-
-      p.drawLine({
-        start: { x: MARGIN_X, y: PAGE_H - 44 },
-        end: { x: PAGE_W - MARGIN_X, y: PAGE_H - 44 },
-        thickness: 0.75,
-        color: cBlack,
-      });
-    }
-
-    p.drawLine({
-      start: { x: MARGIN_X, y: 46 },
-      end: { x: PAGE_W - MARGIN_X, y: 46 },
-      thickness: 0.75,
-      color: cBlack,
-    });
-    p.drawText("BEENEXT \u2022 IBM Placement Preparation", {
-      x: MARGIN_X,
-      y: 32,
-      size: 8,
-      font: fontRegular,
-      color: cBlack,
-    });
-    const pageStr = `Page ${pageNum} of ${totalPages}`;
-    const pw = fontBold.widthOfTextAtSize(pageStr, 8);
-    p.drawText(pageStr, {
-      x: PAGE_W - MARGIN_X - pw,
-      y: 32,
-      size: 8,
-      font: fontBold,
-      color: cBlack,
-    });
-  }
-
-  return { bytes: await pdfDoc.save(), totalPages, totalItems };
+  return { bytes: await pdfDoc.save(), totalPages: pages.length, totalItems };
 }
 
 async function main() {

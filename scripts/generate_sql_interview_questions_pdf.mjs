@@ -1,91 +1,87 @@
 import fs from "fs";
 import path from "path";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument } from "pdf-lib";
+import {
+  PAGE_W,
+  PAGE_H,
+  MARGIN_X,
+  CONTENT_W,
+  COL_GAP,
+  COL_W,
+  TOP_Y,
+  MIN_Y,
+  COLORS,
+  sanitizeWinAnsi,
+  wrapText,
+  wrapCodeLine,
+  embedStandardFonts,
+  createWhite16x9Page,
+  stampHeadersAndFooters16x9,
+} from "./lib/beenextPdf16x9.mjs";
 
-// Strictly Red and Black on White background
-const cRed = rgb(0.89, 0.14, 0.19); // #E3242B BeeNext red
-const cBlack = rgb(0.05, 0.05, 0.05);
-const cWhite = rgb(1, 1, 1);
+const cRed = COLORS.red;
+const cBlack = COLORS.black;
+const cWhite = COLORS.white;
+const cLightGrey = COLORS.lightGrey;
+const cZebraGrey = COLORS.zebraGrey;
+const cBorderGrey = COLORS.borderGrey;
+const cCodeBg = COLORS.codeBg;
+const cMuted = COLORS.muted;
 
-const PAGE_W = 595.28;
-const PAGE_H = 841.89;
-const MARGIN_X = 42;
-const CONTENT_W = PAGE_W - MARGIN_X * 2;
-const TOP_Y = PAGE_H - 64;
-const MIN_Y = 58;
-
-function wrapText(text, font, fontSize, maxWidth) {
-  const paragraphs = text.split("\n");
-  const allLines = [];
-  for (const para of paragraphs) {
-    if (para.trim() === "") {
-      allLines.push("");
-      continue;
-    }
-    const words = para.split(" ");
-    let currentLine = "";
-    for (const word of words) {
-      const testLine = currentLine ? `${currentLine} ${word}` : word;
-      if (font.widthOfTextAtSize(testLine, fontSize) <= maxWidth) {
-        currentLine = testLine;
-      } else {
-        if (currentLine) allLines.push(currentLine);
-        currentLine = word;
-      }
-    }
-    if (currentLine) allLines.push(currentLine);
-  }
-  return allLines;
-}
-
-function measurePart(part, fonts) {
+function measurePart(part, fonts, maxW = COL_W) {
   const { fontRegular, fontBold, fontCode } = fonts;
   if (part.type === "text") {
-    const lines = wrapText(part.text, fontRegular, 9.2, CONTENT_W - 4);
-    return { height: lines.length * 12.5 + 5, lines };
+    const lines = wrapText(part.text, fontRegular, 8.7, maxW - 4);
+    return { height: lines.length * 11.4 + 4, lines };
   }
   if (part.type === "subheading") {
-    const lines = wrapText(part.text, fontBold, 9.5, CONTENT_W - 4);
-    return { height: lines.length * 13 + 4, lines };
+    const lines = wrapText(part.text, fontBold, 9.0, maxW - 4);
+    return { height: lines.length * 12.0 + 3, lines };
   }
   if (part.type === "bullets") {
-    let h = 3;
+    let h = 2;
     const itemLines = [];
     for (const item of part.items) {
-      const lines = wrapText(item, fontRegular, 9.1, CONTENT_W - 22);
+      const lines = wrapText(item, fontRegular, 8.5, maxW - 18);
       itemLines.push(lines);
-      h += lines.length * 12.2 + 3;
+      h += lines.length * 11.2 + 2.5;
     }
-    return { height: h + 3, itemLines };
+    return { height: h + 2, itemLines };
   }
   if (part.type === "sql") {
-    const codeLines = part.code.split("\n");
-    const titleH = part.title ? 16 : 0;
-    const boxH = titleH + codeLines.length * 11.2 + 12;
-    return { height: boxH + 7, boxH, codeLines };
+    const wrappedCode = [];
+    for (const rawLine of part.code.split("\n")) {
+      const wl = wrapCodeLine(rawLine, fontCode, 7.6, maxW - 16);
+      wrappedCode.push(...wl);
+    }
+    const titleH = part.title ? 14 : 0;
+    const boxH = titleH + wrappedCode.length * 9.9 + 10;
+    return { height: boxH + 6, boxH, codeLines: wrappedCode };
   }
   if (part.type === "table") {
     const numCols = part.headers.length;
-    const colWidths =
-      part.colWidths || Array.from({ length: numCols }, () => CONTENT_W / numCols);
-    const padX = 6;
+    const rawWidths =
+      part.colWidths || Array.from({ length: numCols }, () => maxW / numCols);
+    const totalRaw = rawWidths.reduce((a, b) => a + b, 0) || maxW;
+    const colWidths = rawWidths.map((w) => (w / totalRaw) * maxW);
+    const padX = 5;
     const headerWrapped = part.headers.map((h, i) =>
-      wrapText(String(h), fontBold, 8.3, colWidths[i] - padX * 2)
+      wrapText(String(h), fontBold, 7.7, colWidths[i] - padX * 2)
     );
     const headerMaxLines = Math.max(...headerWrapped.map((l) => l.length));
-    const headerH = headerMaxLines * 11 + 8;
+    const headerH = headerMaxLines * 10.2 + 7;
 
     const rowsWrapped = part.rows.map((row) =>
       row.map((cell, i) =>
-        wrapText(String(cell), fontRegular, 8.2, colWidths[i] - padX * 2)
+        wrapText(String(cell), fontRegular, 7.6, colWidths[i] - padX * 2)
       )
     );
     const rowHeights = rowsWrapped.map(
-      (r) => Math.max(...r.map((l) => l.length)) * 10.8 + 7
+      (r) => Math.max(...r.map((l) => l.length)) * 9.8 + 6
     );
     const totalTableH = headerH + rowHeights.reduce((a, b) => a + b, 0);
     return {
-      height: totalTableH + 8,
+      height: totalTableH + 6,
       totalTableH,
       colWidths,
       headerWrapped,
@@ -95,22 +91,29 @@ function measurePart(part, fonts) {
     };
   }
   if (part.type === "joinBlock") {
-    // Left side: diagram (155w x 82h); Right side: definition + query
-    const sqlLines = part.code.split("\n");
-    const defLines = wrapText(part.definition, fontRegular, 8.8, CONTENT_W - 172);
-    const rightTextH = defLines.length * 11.5 + 8 + sqlLines.length * 10.6 + 14;
-    const topSectionH = Math.max(92, rightTextH);
+    // Left side: diagram (144w x 82h); Right side: definition + query
+    const sqlLines = [];
+    for (const rawLine of part.code.split("\n")) {
+      const wl = wrapCodeLine(rawLine, fontCode, 7.2, maxW - 168);
+      sqlLines.push(...wl);
+    }
+    const defLines = wrapText(part.definition, fontRegular, 8.2, maxW - 160);
+    const rightTextH = defLines.length * 10.6 + 6 + sqlLines.length * 9.4 + 12;
+    const topSectionH = Math.max(86, rightTextH);
 
     // Output table below
     const numCols = part.headers.length;
-    const colWidths =
-      part.colWidths || Array.from({ length: numCols }, () => CONTENT_W / numCols);
-    const headerH = 18;
-    const rowH = 15.5;
+    const rawWidths =
+      part.colWidths || Array.from({ length: numCols }, () => maxW / numCols);
+    const totalRaw = rawWidths.reduce((a, b) => a + b, 0) || maxW;
+    const tblW = maxW - 12;
+    const colWidths = rawWidths.map((w) => (w / totalRaw) * tblW);
+    const headerH = 16;
+    const rowH = 14;
     const tableH = headerH + part.rows.length * rowH;
-    const totalH = 22 + topSectionH + 8 + tableH + 12;
+    const totalH = 20 + topSectionH + 6 + tableH + 10;
     return {
-      height: totalH + 10,
+      height: totalH + 8,
       totalH,
       topSectionH,
       defLines,
@@ -125,54 +128,29 @@ function measurePart(part, fonts) {
 }
 
 function drawVennDiagram(page, fonts, x, yTop, joinType) {
-  // Draw within box [x, yTop - 88, 152, 88]
-  const boxW = 152;
-  const boxH = 88;
+  const boxW = 142;
+  const boxH = 82;
   page.drawRectangle({
     x,
     y: yTop - boxH,
     width: boxW,
     height: boxH,
     color: cWhite,
-    borderColor: cBlack,
+    borderColor: cBorderGrey,
     borderWidth: 0.75,
   });
 
-  // Two circles of radius R=24 at (cx - 12, cy) and (cx + 12, cy)
-  // Using SVG coordinates: top-down inside drawSvgPath?
-  // Note: In pdf-lib, drawSvgPath({ x, y }) treats (x, y) as SVG origin (0,0) with y pointing DOWN in SVG paths!
-  // Let's use pure mathematical relative path inside SVG box (0..152, 0..88):
-  // Left circle center: (64, 44), Right circle center: (88, 44), R = 24, d = 24
-  // Intersection points: x = 76, y = 44 ± 24 * sqrt(3)/2 = 44 ± 20.7846 => 23.2154 and 64.7846
-  // Note SVG y goes down: top intersection T = (76, 23.2154), bottom intersection B = (76, 64.7846)
-  // Left crescent: M 76 23.2154 A 24 24 0 1 0 76 64.7846 A 24 24 0 0 1 76 23.2154 Z
-  //Wait: check sweep flags carefully!
-  // From T(76, 23.215) to B(76, 64.785) on Left circle (center 64, 44):
-  //   Vector from (64,44) to T is (+12, -20.785). To B is (+12, +20.785).
-  //   Going counter-clockwise (sweep=0 in SVG y-down) goes through (-X) outer arc (large-arc=1): M 76 23.215 A 24 24 0 1 0 76 64.785
-  //   Going clockwise (sweep=1 in SVG y-down) goes through inner arc (large-arc=0): from T to B is inner right edge of Left circle.
-  //   So from B back to T along inner right edge of Left circle is counter-clockwise (sweep=0, large-arc=0): A 24 24 0 0 0 76 23.215?
-  //   Let's check! Right circle center is (88, 44). Its inner LEFT edge goes from T(76, 23.215) to B(76, 64.785) via (64, 44):
-  //   From (88,44) to T is (-12, -20.785); to B is (-12, +20.785). Counter-clockwise (sweep=0) goes via left (-X) side (small arc: large-arc=0)!
-  //   Clockwise (sweep=1) goes via right (+X) outer arc (large-arc=1)!
-  // Let's verify all 3 disjoint regions in SVG coordinates (y-down):
-  // 1) Left crescent (E only):
-  //    T -> B along Left circle outer arc (large=1, sweep=0), then B -> T along Right circle inner-left arc (from B to T is clockwise, sweep=1, large=0).
+  // Offset by (-5, -3) relative to 152x88 design so SVG fits symmetrically inside 142x82
+  const svgOriginX = x - 5;
+  const svgOriginY = yTop + 3;
+
   const leftCrescentPath =
     "M 76 23.215 A 24 24 0 1 0 76 64.785 A 24 24 0 0 1 76 23.215 Z";
-  // 2) Lens (E intersect D):
-  //    T -> B along Right circle inner-left arc (ccw: large=0, sweep=0), then B -> T along Left circle inner-right arc (ccw: large=0, sweep=0).
   const lensPath =
     "M 76 23.215 A 24 24 0 0 0 76 64.785 A 24 24 0 0 0 76 23.215 Z";
-  // 3) Right crescent (D only):
-  //    T -> B along Right circle outer-right arc (cw: large=1, sweep=1), then B -> T along Left circle inner-right arc (ccw: large=0, sweep=0).
   const rightCrescentPath =
     "M 76 23.215 A 24 24 0 1 1 76 64.785 A 24 24 0 0 0 76 23.215 Z";
 
-  const svgOriginX = x;
-  const svgOriginY = yTop;
-
-  // Fill selected regions in Red
   if (joinType === "INNER") {
     page.drawSvgPath(lensPath, { x: svgOriginX, y: svgOriginY, color: cRed });
   } else if (joinType === "LEFT") {
@@ -187,34 +165,32 @@ function drawVennDiagram(page, fonts, x, yTop, joinType) {
     page.drawSvgPath(rightCrescentPath, { x: svgOriginX, y: svgOriginY, color: cRed });
   }
 
-  // Draw crisp black outlines for both circles
   page.drawCircle({
-    x: x + 64,
-    y: yTop - 44,
+    x: svgOriginX + 64,
+    y: svgOriginY - 44,
     size: 24,
     borderColor: cBlack,
-    borderWidth: 1.2,
+    borderWidth: 1.1,
   });
   page.drawCircle({
-    x: x + 88,
-    y: yTop - 44,
+    x: svgOriginX + 88,
+    y: svgOriginY - 44,
     size: 24,
     borderColor: cBlack,
-    borderWidth: 1.2,
+    borderWidth: 1.1,
   });
 
-  // Labels above/under circles in Black
   page.drawText("employees (E)", {
-    x: x + 10,
-    y: yTop - 13,
-    size: 7.5,
+    x: x + 6,
+    y: yTop - 12,
+    size: 7.0,
     font: fonts.fontBold,
     color: cBlack,
   });
   page.drawText("departments (D)", {
-    x: x + 84,
-    y: yTop - 13,
-    size: 7.5,
+    x: x + 78,
+    y: yTop - 12,
+    size: 7.0,
     font: fonts.fontBold,
     color: cBlack,
   });
@@ -226,122 +202,121 @@ function drawVennDiagram(page, fonts, x, yTop, joinType) {
       : joinType === "RIGHT"
       ? "Matched E + all D"
       : "All rows from E and D";
-  const lw = fonts.fontRegular.widthOfTextAtSize(legend, 7.2);
+  const lw = fonts.fontRegular.widthOfTextAtSize(legend, 6.8);
   page.drawText(legend, {
     x: x + (boxW - lw) / 2,
-    y: yTop - boxH + 7,
-    size: 7.2,
+    y: yTop - boxH + 5,
+    size: 6.8,
     font: fonts.fontRegular,
-    color: cBlack,
+    color: cMuted,
   });
 }
 
-function drawPart(page, y, part, measured, fonts) {
+function drawPart(page, colX, y, part, measured, fonts, maxW = COL_W) {
   const { fontRegular, fontBold, fontCode } = fonts;
 
   if (part.type === "text") {
     for (const line of measured.lines) {
       if (line !== "") {
-        page.drawText(line, {
-          x: MARGIN_X + 2,
-          y: y - 9,
-          size: 9.2,
+        page.drawText(sanitizeWinAnsi(line), {
+          x: colX + 2,
+          y: y - 8.5,
+          size: 8.7,
           font: fontRegular,
           color: cBlack,
         });
       }
-      y -= 12.5;
-    }
-    return y - 5;
-  }
-
-  if (part.type === "subheading") {
-    for (const line of measured.lines) {
-      page.drawText(line, {
-        x: MARGIN_X + 2,
-        y: y - 9.5,
-        size: 9.5,
-        font: fontBold,
-        color: cBlack,
-      });
-      y -= 13;
+      y -= 11.4;
     }
     return y - 4;
   }
 
-  if (part.type === "bullets") {
-    y -= 3;
-    for (const lines of measured.itemLines) {
-      page.drawCircle({
-        x: MARGIN_X + 9,
-        y: y - 6,
-        size: 1.9,
+  if (part.type === "subheading") {
+    for (const line of measured.lines) {
+      page.drawText(sanitizeWinAnsi(line), {
+        x: colX + 2,
+        y: y - 9,
+        size: 9.0,
+        font: fontBold,
         color: cBlack,
       });
+      y -= 12.0;
+    }
+    return y - 3;
+  }
+
+  if (part.type === "bullets") {
+    y -= 2;
+    for (const lines of measured.itemLines) {
+      page.drawCircle({
+        x: colX + 7,
+        y: y - 5.5,
+        size: 1.7,
+        color: cRed,
+      });
       for (const line of lines) {
-        page.drawText(line, {
-          x: MARGIN_X + 18,
-          y: y - 9,
-          size: 9.1,
+        page.drawText(sanitizeWinAnsi(line), {
+          x: colX + 15,
+          y: y - 8.5,
+          size: 8.5,
           font: fontRegular,
           color: cBlack,
         });
-        y -= 12.2;
+        y -= 11.2;
       }
-      y -= 3;
+      y -= 2.5;
     }
-    return y - 3;
+    return y - 2;
   }
 
   if (part.type === "sql") {
     const boxH = measured.boxH;
     page.drawRectangle({
-      x: MARGIN_X,
+      x: colX,
       y: y - boxH,
-      width: CONTENT_W,
+      width: maxW,
       height: boxH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
+      color: cCodeBg,
+      borderColor: cBorderGrey,
+      borderWidth: 0.7,
     });
-    // Red left accent strip
     page.drawRectangle({
-      x: MARGIN_X,
+      x: colX,
       y: y - boxH,
-      width: 2.8,
+      width: 2.5,
       height: boxH,
       color: cRed,
     });
 
-    let cy = y - 13;
+    let cy = y - 11.5;
     if (part.title) {
-      page.drawText(part.title, {
-        x: MARGIN_X + 10,
+      page.drawText(sanitizeWinAnsi(part.title), {
+        x: colX + 8,
         y: cy,
-        size: 8.2,
+        size: 7.7,
         font: fontBold,
         color: cBlack,
       });
       page.drawLine({
-        start: { x: MARGIN_X + 10, y: cy - 4 },
-        end: { x: PAGE_W - MARGIN_X - 8, y: cy - 4 },
-        thickness: 0.5,
-        color: cBlack,
+        start: { x: colX + 8, y: cy - 3.5 },
+        end: { x: colX + maxW - 6, y: cy - 3.5 },
+        thickness: 0.45,
+        color: cBorderGrey,
       });
-      cy -= 15;
+      cy -= 13.5;
     }
 
     for (const cline of measured.codeLines) {
-      page.drawText(cline, {
-        x: MARGIN_X + 10,
+      page.drawText(sanitizeWinAnsi(cline), {
+        x: colX + 8,
         y: cy,
-        size: 8.3,
+        size: 7.6,
         font: fontCode,
         color: cBlack,
       });
-      cy -= 11.2;
+      cy -= 9.9;
     }
-    return y - boxH - 7;
+    return y - boxH - 6;
   }
 
   if (part.type === "table") {
@@ -353,172 +328,173 @@ function drawPart(page, y, part, measured, fonts) {
       rowsWrapped,
       rowHeights,
     } = measured;
-    const padX = 6;
+    const padX = 5;
 
-    // Outer table border
     page.drawRectangle({
-      x: MARGIN_X,
+      x: colX,
       y: y - totalTableH,
-      width: CONTENT_W,
+      width: maxW,
       height: totalTableH,
       color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.85,
+      borderColor: cBorderGrey,
+      borderWidth: 0.8,
+    });
+    page.drawRectangle({
+      x: colX,
+      y: y - headerH,
+      width: maxW,
+      height: headerH,
+      color: cZebraGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.8,
     });
 
-    // Header bottom rule
-    page.drawLine({
-      start: { x: MARGIN_X, y: y - headerH },
-      end: { x: PAGE_W - MARGIN_X, y: y - headerH },
-      thickness: 1.2,
-      color: cBlack,
-    });
-
-    // Vertical column dividers
-    let vx = MARGIN_X;
+    let vx = colX;
     for (let c = 0; c < colWidths.length - 1; c++) {
       vx += colWidths[c];
       page.drawLine({
         start: { x: vx, y },
         end: { x: vx, y: y - totalTableH },
-        thickness: 0.5,
-        color: cBlack,
+        thickness: 0.45,
+        color: cBorderGrey,
       });
     }
 
-    // Header text
-    let cx = MARGIN_X;
+    let cx = colX;
     for (let c = 0; c < headerWrapped.length; c++) {
-      let hy = y - 12;
+      let hy = y - 10.5;
       for (const hline of headerWrapped[c]) {
-        page.drawText(hline, {
+        page.drawText(sanitizeWinAnsi(hline), {
           x: cx + padX,
           y: hy,
-          size: 8.3,
+          size: 7.7,
           font: fontBold,
           color: cBlack,
         });
-        hy -= 11;
+        hy -= 10.2;
       }
       cx += colWidths[c];
     }
 
-    // Data rows
     let ry = y - headerH;
     for (let r = 0; r < rowsWrapped.length; r++) {
       const rh = rowHeights[r];
-      if (r < rowsWrapped.length - 1) {
-        page.drawLine({
-          start: { x: MARGIN_X, y: ry - rh },
-          end: { x: PAGE_W - MARGIN_X, y: ry - rh },
-          thickness: 0.5,
-          color: cBlack,
+      if (r % 2 === 1) {
+        page.drawRectangle({
+          x: colX + 0.5,
+          y: ry - rh + 0.5,
+          width: maxW - 1,
+          height: rh - 0.5,
+          color: cLightGrey,
         });
       }
-      let rcx = MARGIN_X;
+      if (r < rowsWrapped.length - 1) {
+        page.drawLine({
+          start: { x: colX, y: ry - rh },
+          end: { x: colX + maxW, y: ry - rh },
+          thickness: 0.45,
+          color: cBorderGrey,
+        });
+      }
+      let rcx = colX;
       for (let c = 0; c < rowsWrapped[r].length; c++) {
-        let cellY = ry - 11.5;
+        let cellY = ry - 10.2;
         for (const line of rowsWrapped[r][c]) {
-          page.drawText(line, {
+          page.drawText(sanitizeWinAnsi(line), {
             x: rcx + padX,
             y: cellY,
-            size: 8.2,
+            size: 7.6,
             font: fontRegular,
             color: cBlack,
           });
-          cellY -= 10.8;
+          cellY -= 9.8;
         }
         rcx += colWidths[c];
       }
       ry -= rh;
     }
 
-    return y - totalTableH - 8;
+    return y - totalTableH - 6;
   }
 
   if (part.type === "joinBlock") {
     const { totalH, topSectionH, defLines, sqlLines, colWidths, headerH, rowH, tableH } =
       measured;
 
-    // Outer card
     page.drawRectangle({
-      x: MARGIN_X,
+      x: colX,
       y: y - totalH,
-      width: CONTENT_W,
+      width: maxW,
       height: totalH,
       color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.85,
+      borderColor: cBorderGrey,
+      borderWidth: 0.8,
     });
-
-    // Join Title bar
-    page.drawLine({
-      start: { x: MARGIN_X, y: y - 20 },
-      end: { x: PAGE_W - MARGIN_X, y: y - 20 },
-      thickness: 0.75,
-      color: cBlack,
+    page.drawRectangle({
+      x: colX,
+      y: y - 18,
+      width: maxW,
+      height: 18,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.8,
     });
-    page.drawText(part.title, {
-      x: MARGIN_X + 10,
-      y: y - 14,
-      size: 10,
+    page.drawText(sanitizeWinAnsi(part.title), {
+      x: colX + 8,
+      y: y - 12.5,
+      size: 9.0,
       font: fontBold,
-      color: cBlack,
+      color: cRed,
     });
 
-    const bodyTopY = y - 26;
+    const bodyTopY = y - 23;
+    drawVennDiagram(page, fonts, colX + 6, bodyTopY, part.joinType);
 
-    // Venn diagram on left
-    drawVennDiagram(page, fonts, MARGIN_X + 8, bodyTopY, part.joinType);
-
-    // Definition + SQL on right
-    let rx = MARGIN_X + 168;
-    let ry = bodyTopY - 8;
+    const rx = colX + 154;
+    let ry = bodyTopY - 7;
     for (const dline of defLines) {
-      page.drawText(dline, {
+      page.drawText(sanitizeWinAnsi(dline), {
         x: rx,
         y: ry,
-        size: 8.8,
+        size: 8.2,
         font: fontRegular,
         color: cBlack,
       });
-      ry -= 11.5;
+      ry -= 10.6;
     }
-    ry -= 3;
-    const sqlBoxH = sqlLines.length * 10.6 + 10;
+    ry -= 2;
+    const sqlBoxH = sqlLines.length * 9.4 + 9;
     page.drawRectangle({
       x: rx,
-      y: ry - sqlBoxH + 8,
-      width: CONTENT_W - 176,
+      y: ry - sqlBoxH + 7,
+      width: maxW - 160,
       height: sqlBoxH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.65,
+      color: cCodeBg,
+      borderColor: cBorderGrey,
+      borderWidth: 0.6,
     });
     page.drawRectangle({
       x: rx,
-      y: ry - sqlBoxH + 8,
-      width: 2.2,
+      y: ry - sqlBoxH + 7,
+      width: 2.0,
       height: sqlBoxH,
       color: cRed,
     });
     let sy = ry - 3;
     for (const sline of sqlLines) {
-      page.drawText(sline, {
-        x: rx + 7,
+      page.drawText(sanitizeWinAnsi(sline), {
+        x: rx + 6,
         y: sy,
-        size: 7.9,
+        size: 7.2,
         font: fontCode,
         color: cBlack,
       });
-      sy -= 10.6;
+      sy -= 9.4;
     }
 
-    // Example Output table below
-    const tableTopY = bodyTopY - topSectionH - 4;
-    const tblX = MARGIN_X + 8;
-    const tblW = CONTENT_W - 16;
-    const scaledWidths = colWidths.map((w) => (w / CONTENT_W) * tblW);
+    const tableTopY = bodyTopY - topSectionH - 3;
+    const tblX = colX + 6;
+    const tblW = maxW - 12;
 
     page.drawRectangle({
       x: tblX,
@@ -526,37 +502,40 @@ function drawPart(page, y, part, measured, fonts) {
       width: tblW,
       height: tableH,
       color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.7,
+      borderColor: cBorderGrey,
+      borderWidth: 0.65,
     });
-    page.drawLine({
-      start: { x: tblX, y: tableTopY - headerH },
-      end: { x: tblX + tblW, y: tableTopY - headerH },
-      thickness: 1,
-      color: cBlack,
+    page.drawRectangle({
+      x: tblX,
+      y: tableTopY - headerH,
+      width: tblW,
+      height: headerH,
+      color: cZebraGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.65,
     });
 
     let vx = tblX;
-    for (let c = 0; c < scaledWidths.length - 1; c++) {
-      vx += scaledWidths[c];
+    for (let c = 0; c < colWidths.length - 1; c++) {
+      vx += colWidths[c];
       page.drawLine({
         start: { x: vx, y: tableTopY },
         end: { x: vx, y: tableTopY - tableH },
-        thickness: 0.5,
-        color: cBlack,
+        thickness: 0.45,
+        color: cBorderGrey,
       });
     }
 
     let hx = tblX;
     for (let c = 0; c < part.headers.length; c++) {
-      page.drawText(part.headers[c], {
-        x: hx + 6,
-        y: tableTopY - 12,
-        size: 8.1,
+      page.drawText(sanitizeWinAnsi(part.headers[c]), {
+        x: hx + 5,
+        y: tableTopY - 11,
+        size: 7.5,
         font: fontBold,
         color: cBlack,
       });
-      hx += scaledWidths[c];
+      hx += colWidths[c];
     }
 
     let trY = tableTopY - headerH;
@@ -565,25 +544,25 @@ function drawPart(page, y, part, measured, fonts) {
         page.drawLine({
           start: { x: tblX, y: trY - rowH },
           end: { x: tblX + tblW, y: trY - rowH },
-          thickness: 0.5,
-          color: cBlack,
+          thickness: 0.45,
+          color: cBorderGrey,
         });
       }
       let cx = tblX;
       for (let c = 0; c < part.rows[r].length; c++) {
-        page.drawText(String(part.rows[r][c]), {
-          x: cx + 6,
-          y: trY - 11,
-          size: 8.0,
+        page.drawText(sanitizeWinAnsi(String(part.rows[r][c])), {
+          x: cx + 5,
+          y: trY - 10,
+          size: 7.4,
           font: fontRegular,
           color: cBlack,
         });
-        cx += scaledWidths[c];
+        cx += colWidths[c];
       }
       trY -= rowH;
     }
 
-    return y - totalH - 10;
+    return y - totalH - 8;
   }
 
   return y;
@@ -1272,51 +1251,55 @@ LIMIT 1;`,
 
 async function generatePdf() {
   const pdfDoc = await PDFDocument.create();
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontCode = await pdfDoc.embedFont(StandardFonts.Courier);
-  const fonts = { fontRegular, fontBold, fontCode };
+  const fonts = await embedStandardFonts(pdfDoc);
+  const { fontRegular, fontBold } = fonts;
 
   const pages = [];
-  function createPage() {
-    const page = pdfDoc.addPage([PAGE_W, PAGE_H]);
-    // Ensure crisp pure white page background
-    page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: cWhite });
-    pages.push(page);
-    return page;
+  const createPage = () => createWhite16x9Page(pdfDoc, pages);
+
+  const RIGHT_COL_X = MARGIN_X + COL_W + COL_GAP;
+  const DIVIDER_X = MARGIN_X + COL_W + COL_GAP / 2;
+
+  function drawColDivider(pg) {
+    pg.drawLine({
+      start: { x: DIVIDER_X, y: TOP_Y + 4 },
+      end: { x: DIVIDER_X, y: MIN_Y + 4 },
+      thickness: 0.55,
+      color: cBorderGrey,
+    });
   }
 
-  // Reserve Page 1 for Cover (filled after knowing exact question page numbers)
+  // Reserve Page 1 for Cover
   const coverPage = createPage();
 
   // ==========================================
-  // PAGE 2: REFERENCE SCHEMAS & SAMPLE DATA
+  // PAGE 2: REFERENCE SCHEMAS & SAMPLE DATA (2-COL)
   // ==========================================
   {
     const page = createPage();
-    let y = TOP_Y;
+    drawColDivider(page);
+    let yLeft = TOP_Y;
 
     page.drawText("Reference Database Schemas & Sample Data", {
       x: MARGIN_X,
-      y: y - 4,
-      size: 15,
+      y: yLeft - 4,
+      size: 13.5,
       font: fontBold,
       color: cRed,
     });
     page.drawLine({
-      start: { x: MARGIN_X, y: y - 13 },
-      end: { x: PAGE_W - MARGIN_X, y: y - 13 },
-      thickness: 1.2,
+      start: { x: MARGIN_X, y: yLeft - 12 },
+      end: { x: MARGIN_X + COL_W, y: yLeft - 12 },
+      thickness: 1.1,
       color: cRed,
     });
-    y -= 26;
+    yLeft -= 22;
 
     const schemaIntro = {
       type: "text",
       text: "All queries and example outputs throughout this guide use the consistent PostgreSQL-compatible schemas below so every edge case (duplicate salaries, NULL emails, unassigned departments, self-joins, and multi-order customers) is directly verifiable.",
     };
-    const mIntro = measurePart(schemaIntro, fonts);
-    y = drawPart(page, y, schemaIntro, mIntro, fonts);
+    yLeft = drawPart(page, MARGIN_X, yLeft, schemaIntro, measurePart(schemaIntro, fonts, COL_W), fonts, COL_W);
 
     const ddlBlock = {
       type: "sql",
@@ -1348,16 +1331,32 @@ CREATE TABLE orders (
     total_amount NUMERIC(10, 2) NOT NULL
 );`,
     };
-    const mDdl = measurePart(ddlBlock, fonts);
-    y = drawPart(page, y, ddlBlock, mDdl, fonts);
+    drawPart(page, MARGIN_X, yLeft, ddlBlock, measurePart(ddlBlock, fonts, COL_W), fonts, COL_W);
+
+    // Right Column: Sample Tables
+    let yRight = TOP_Y;
+    page.drawText("Verified Sample Tables", {
+      x: RIGHT_COL_X,
+      y: yRight - 4,
+      size: 13.5,
+      font: fontBold,
+      color: cBlack,
+    });
+    page.drawLine({
+      start: { x: RIGHT_COL_X, y: yRight - 12 },
+      end: { x: PAGE_W - MARGIN_X, y: yRight - 12 },
+      thickness: 1.0,
+      color: cBorderGrey,
+    });
+    yRight -= 22;
 
     const empHead = { type: "subheading", text: "Sample employees Table (8 rows)" };
-    y = drawPart(page, y, empHead, measurePart(empHead, fonts), fonts);
+    yRight = drawPart(page, RIGHT_COL_X, yRight, empHead, measurePart(empHead, fonts, COL_W), fonts, COL_W);
 
     const empTable = {
       type: "table",
       headers: ["emp_id", "emp_name", "email", "dept_id", "manager_id", "salary"],
-      colWidths: [48, 72, 136, 58, 74, 123.28],
+      colWidths: [44, 62, 118, 48, 62, 64],
       rows: [
         ["1", "Aarav", "aarav@corp.com", "10", "NULL", "1200"],
         ["2", "Diya", "diya@corp.com", "10", "1", "1000"],
@@ -1369,15 +1368,15 @@ CREATE TABLE orders (
         ["8", "Sara", "sara@corp.com", "NULL", "4", "450"],
       ],
     };
-    y = drawPart(page, y, empTable, measurePart(empTable, fonts), fonts);
+    yRight = drawPart(page, RIGHT_COL_X, yRight, empTable, measurePart(empTable, fonts, COL_W), fonts, COL_W);
 
     const deptHead = { type: "subheading", text: "Sample departments, customers & orders Summary" };
-    y = drawPart(page, y, deptHead, measurePart(deptHead, fonts), fonts);
+    yRight = drawPart(page, RIGHT_COL_X, yRight, deptHead, measurePart(deptHead, fonts, COL_W), fonts, COL_W);
 
     const deptCustTable = {
       type: "table",
       headers: ["departments (4 rows)", "customers (4 rows)", "orders (6 rows)"],
-      colWidths: [148, 165, 198.28],
+      colWidths: [115, 130, 175],
       rows: [
         ["(10, 'Engineering')", "(1, 'Ananya', 'Bengaluru')", "(101, cust 1, 2026-01-10, 2500.00)"],
         ["(20, 'Product')", "(2, 'Bharat', 'Mumbai')", "(102, cust 1, 2026-01-18, 1800.00)"],
@@ -1385,435 +1384,297 @@ CREATE TABLE orders (
         ["(40, 'Operations')", "(4, 'Dev', 'Hyderabad')", "(104..106, cust 3, Jan 22-28, 3 orders)"],
       ],
     };
-    y = drawPart(page, y, deptCustTable, measurePart(deptCustTable, fonts), fonts);
+    yRight = drawPart(page, RIGHT_COL_X, yRight, deptCustTable, measurePart(deptCustTable, fonts, COL_W), fonts, COL_W);
   }
 
   // ==========================================
-  // CONTENT PAGES: QUESTIONS 1 TO 20
+  // CONTENT PAGES: QUESTIONS 1 TO 20 (2-COLUMN FLOW)
   // ==========================================
   const questionStartPage = {};
   let page = createPage();
+  drawColDivider(page);
+  let col = 0;
   let y = TOP_Y;
 
-  for (const q of QUESTIONS) {
-    const headingLines = wrapText(q.heading, fontBold, 11.2, CONTENT_W);
-    const headingH = headingLines.length * 14.5 + 8;
+  function colX() {
+    return col === 0 ? MARGIN_X : RIGHT_COL_X;
+  }
 
-    // For normal questions, measure entire question block to keep it together on one page
-    if (q.num !== 19) {
-      const measuredParts = q.parts.map((p) => measurePart(p, fonts));
-      const totalQHeight =
-        headingH + measuredParts.reduce((sum, m) => sum + m.height, 0) + 12;
-
-      if (y - totalQHeight < MIN_Y && y < TOP_Y) {
-        page = createPage();
-        y = TOP_Y;
-      }
-
-      questionStartPage[q.num] = pages.length;
-
-      // Render Question Heading in RED
-      for (const hline of headingLines) {
-        page.drawText(hline, {
-          x: MARGIN_X,
-          y: y - 10,
-          size: 11.2,
-          font: fontBold,
-          color: cRed,
-        });
-        y -= 14.5;
-      }
-      page.drawLine({
-        start: { x: MARGIN_X, y: y - 2 },
-        end: { x: PAGE_W - MARGIN_X, y: y - 2 },
-        thickness: 0.75,
-        color: cRed,
-      });
-      y -= 10;
-
-      for (let idx = 0; idx < q.parts.length; idx++) {
-        y = drawPart(page, y, q.parts[idx], measuredParts[idx], fonts);
-      }
-
-      y -= 10;
+  function advanceColumn() {
+    if (col === 0) {
+      col = 1;
+      y = TOP_Y;
     } else {
-      // Q19: keep heading + first join together, then paginate cleanly between join cards
-      const firstJoinMeasured = measurePart(q.parts[0], fonts);
-      if (y - (headingH + firstJoinMeasured.height) < MIN_Y && y < TOP_Y) {
-        page = createPage();
-        y = TOP_Y;
-      }
-
-      questionStartPage[q.num] = pages.length;
-
-      for (const hline of headingLines) {
-        page.drawText(hline, {
-          x: MARGIN_X,
-          y: y - 10,
-          size: 11.2,
-          font: fontBold,
-          color: cRed,
-        });
-        y -= 14.5;
-      }
-      page.drawLine({
-        start: { x: MARGIN_X, y: y - 2 },
-        end: { x: PAGE_W - MARGIN_X, y: y - 2 },
-        thickness: 0.75,
-        color: cRed,
-      });
-      y -= 10;
-
-      for (const part of q.parts) {
-        const m = measurePart(part, fonts);
-        if (y - m.height < MIN_Y) {
-          page = createPage();
-          y = TOP_Y;
-        }
-        y = drawPart(page, y, part, m, fonts);
-      }
-      y -= 8;
+      page = createPage();
+      drawColDivider(page);
+      col = 0;
+      y = TOP_Y;
     }
   }
 
+  for (const q of QUESTIONS) {
+    const headingLines = wrapText(q.heading, fontBold, 10.0, COL_W - 2);
+    const headingH = headingLines.length * 12.8 + 8;
+    const measuredParts = q.parts.map((p) => measurePart(p, fonts, COL_W));
+    const totalQHeight =
+      headingH + measuredParts.reduce((sum, m) => sum + m.height, 0) + 10;
+
+    // Keep compact single-question blocks together in one column; for tall blocks, ensure heading + first part stay together
+    const maxColH = TOP_Y - MIN_Y;
+    if (q.num !== 19 && totalQHeight <= maxColH) {
+      if (y - totalQHeight < MIN_Y && y < TOP_Y) {
+        advanceColumn();
+      }
+    } else {
+      const firstH = headingH + (measuredParts[0]?.height || 0);
+      if (y - firstH < MIN_Y && y < TOP_Y) {
+        advanceColumn();
+      }
+    }
+
+    questionStartPage[q.num] = pages.length;
+
+    const x = colX();
+    for (const hline of headingLines) {
+      page.drawText(sanitizeWinAnsi(hline), {
+        x,
+        y: y - 9.5,
+        size: 10.0,
+        font: fontBold,
+        color: cRed,
+      });
+      y -= 12.8;
+    }
+    page.drawLine({
+      start: { x, y: y - 1 },
+      end: { x: x + COL_W, y: y - 1 },
+      thickness: 0.75,
+      color: cRed,
+    });
+    y -= 9;
+
+    for (let idx = 0; idx < q.parts.length; idx++) {
+      const m = measuredParts[idx];
+      if (y - m.height < MIN_Y && y < TOP_Y) {
+        advanceColumn();
+      }
+      y = drawPart(page, colX(), y, q.parts[idx], m, fonts, COL_W);
+    }
+
+    y -= 10;
+  }
+
   // ==========================================
-  // RENDER PAGE 1: COVER PAGE WITH EXACT TOC
+  // RENDER PAGE 1: 16:9 COVER PAGE WITH EXACT TOC
   // ==========================================
   {
     const totalPages = pages.length;
+    const rightPanelX = 416;
+    const rightPanelW = PAGE_W - MARGIN_X - rightPanelX;
 
-    // Clean double border cover frame
+    // Outer frame + Top red bar
     coverPage.drawRectangle({
-      x: MARGIN_X - 8,
-      y: 62,
-      width: CONTENT_W + 16,
-      height: PAGE_H - 104,
+      x: 16,
+      y: 16,
+      width: PAGE_W - 32,
+      height: PAGE_H - 32,
       color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 1,
+      borderColor: cBorderGrey,
+      borderWidth: 0.9,
     });
     coverPage.drawRectangle({
-      x: MARGIN_X - 8,
-      y: PAGE_H - 46,
-      width: CONTENT_W + 16,
+      x: 16,
+      y: PAGE_H - 20,
+      width: PAGE_W - 32,
       height: 4,
       color: cRed,
     });
 
-    // Brand row
-    coverPage.drawText("BEE", {
-      x: MARGIN_X + 12,
-      y: PAGE_H - 86,
-      size: 26,
-      font: fontBold,
-      color: cBlack,
-    });
-    coverPage.drawText("NEXT", {
-      x: MARGIN_X + 66,
-      y: PAGE_H - 86,
-      size: 26,
-      font: fontBold,
-      color: cRed,
-    });
-
-    const tagText = "TECHNICAL INTERVIEW SERIES";
-    const tagW = fontBold.widthOfTextAtSize(tagText, 8.5) + 18;
-    coverPage.drawRectangle({
-      x: PAGE_W - MARGIN_X - 12 - tagW,
-      y: PAGE_H - 89,
-      width: tagW,
-      height: 20,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.9,
-    });
-    coverPage.drawText(tagText, {
-      x: PAGE_W - MARGIN_X - 12 - tagW + 9,
-      y: PAGE_H - 82,
-      size: 8.5,
-      font: fontBold,
-      color: cBlack,
-    });
-
+    // Left Brand & Title Hero
+    coverPage.drawText("BEE", { x: 42, y: PAGE_H - 60, size: 23, font: fontBold, color: cBlack });
+    coverPage.drawText("NEXT", { x: 90, y: PAGE_H - 60, size: 23, font: fontBold, color: cRed });
     coverPage.drawLine({
-      start: { x: MARGIN_X + 12, y: PAGE_H - 104 },
-      end: { x: PAGE_W - MARGIN_X - 12, y: PAGE_H - 104 },
+      start: { x: 42, y: PAGE_H - 72 },
+      end: { x: 382, y: PAGE_H - 72 },
       thickness: 0.75,
-      color: cBlack,
+      color: cBorderGrey,
     });
 
-    // Pill label
-    const pill = "POSTGRESQL COMPATIBLE  •  20 ESSENTIAL QUERIES & CONCEPTS";
-    const pillW = fontBold.widthOfTextAtSize(pill, 8.5) + 20;
+    const pill = "POSTGRESQL COMPATIBLE  |  20 QUERIES";
+    const pillW = fontBold.widthOfTextAtSize(pill, 7.6) + 18;
     coverPage.drawRectangle({
-      x: MARGIN_X + 12,
-      y: PAGE_H - 140,
+      x: 42,
+      y: PAGE_H - 106,
       width: pillW,
-      height: 20,
-      color: cWhite,
-      borderColor: cRed,
-      borderWidth: 1,
+      height: 18,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.75,
     });
     coverPage.drawText(pill, {
-      x: MARGIN_X + 22,
-      y: PAGE_H - 133,
-      size: 8.5,
+      x: 51,
+      y: PAGE_H - 100,
+      size: 7.6,
       font: fontBold,
       color: cRed,
     });
 
-    // Main PDF Title
     coverPage.drawText("SQL Interview", {
-      x: MARGIN_X + 12,
-      y: PAGE_H - 182,
-      size: 30,
+      x: 42,
+      y: PAGE_H - 148,
+      size: 27,
       font: fontBold,
       color: cBlack,
     });
     coverPage.drawText("Questions & Answers", {
-      x: MARGIN_X + 12,
-      y: PAGE_H - 216,
-      size: 26,
+      x: 42,
+      y: PAGE_H - 178,
+      size: 22,
       font: fontBold,
       color: cRed,
     });
-    coverPage.drawText(
+    const subLines = wrapText(
       "Verified Queries, Window Functions, Joins, Permissions & Execution Semantics",
-      {
-        x: MARGIN_X + 12,
-        y: PAGE_H - 240,
-        size: 9.8,
-        font: fontRegular,
-        color: cBlack,
-      }
+      fontRegular,
+      9.8,
+      340
     );
-
-    coverPage.drawLine({
-      start: { x: MARGIN_X + 12, y: PAGE_H - 256 },
-      end: { x: PAGE_W - MARGIN_X - 12, y: PAGE_H - 256 },
-      thickness: 1.5,
-      color: cRed,
-    });
-
-    // Table of Contents Container
-    const tocTop = PAGE_H - 274;
-    const tocH = 408;
-    coverPage.drawRectangle({
-      x: MARGIN_X + 12,
-      y: tocTop - tocH,
-      width: CONTENT_W - 24,
-      height: tocH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.9,
-    });
-
-    coverPage.drawText("QUESTIONS INDEX (1 - 20)", {
-      x: MARGIN_X + 24,
-      y: tocTop - 20,
-      size: 10,
-      font: fontBold,
-      color: cRed,
-    });
-    const metaRight = `REFERENCE SCHEMA: p. 2  •  ${totalPages} PAGES TOTAL`;
-    const mrw = fontBold.widthOfTextAtSize(metaRight, 8.2);
-    coverPage.drawText(metaRight, {
-      x: PAGE_W - MARGIN_X - 24 - mrw,
-      y: tocTop - 19,
-      size: 8.2,
-      font: fontBold,
-      color: cBlack,
-    });
-    coverPage.drawLine({
-      start: { x: MARGIN_X + 24, y: tocTop - 28 },
-      end: { x: PAGE_W - MARGIN_X - 24, y: tocTop - 28 },
-      thickness: 0.75,
-      color: cBlack,
-    });
-
-    // 2 columns x 10 rows
-    const colW = (CONTENT_W - 48 - 16) / 2;
-    let ty = tocTop - 48;
-    for (let i = 0; i < 10; i++) {
-      const leftQ = QUESTIONS[i];
-      const rightQ = QUESTIONS[i + 10];
-
-      // Left entry
-      const leftX = MARGIN_X + 24;
-      coverPage.drawText(String(leftQ.num).padStart(2, "0") + ".", {
-        x: leftX,
-        y: ty,
-        size: 8.6,
-        font: fontBold,
-        color: cRed,
-      });
-      coverPage.drawText(leftQ.tocTitle, {
-        x: leftX + 18,
-        y: ty,
-        size: 8.0,
-        font: fontRegular,
-        color: cBlack,
-      });
-      const lp = `p.${questionStartPage[leftQ.num]}`;
-      coverPage.drawText(lp, {
-        x: leftX + colW - fontBold.widthOfTextAtSize(lp, 8),
-        y: ty,
-        size: 8,
-        font: fontBold,
-        color: cBlack,
-      });
-
-      // Right entry
-      const rightX = leftX + colW + 16;
-      coverPage.drawText(String(rightQ.num).padStart(2, "0") + ".", {
-        x: rightX,
-        y: ty,
-        size: 8.5,
-        font: fontBold,
-        color: cRed,
-      });
-      coverPage.drawText(rightQ.tocTitle, {
-        x: rightX + 18,
-        y: ty,
-        size: 8.0,
-        font: fontRegular,
-        color: cBlack,
-      });
-      const rp = `p.${questionStartPage[rightQ.num]}`;
-      coverPage.drawText(rp, {
-        x: rightX + colW - fontBold.widthOfTextAtSize(rp, 8),
-        y: ty,
-        size: 8,
-        font: fontBold,
-        color: cBlack,
-      });
-
-      if (i < 9) {
-        coverPage.drawLine({
-          start: { x: leftX, y: ty - 11 },
-          end: { x: PAGE_W - MARGIN_X - 24, y: ty - 11 },
-          thickness: 0.35,
-          color: cBlack,
-        });
-      }
-      ty -= 35;
+    let subY = PAGE_H - 204;
+    for (const sl of subLines) {
+      coverPage.drawText(sl, { x: 42, y: subY, size: 9.8, font: fontRegular, color: cMuted });
+      subY -= 14;
     }
 
-    // Bottom study note box inside cover frame
+    coverPage.drawRectangle({ x: 42, y: subY - 8, width: 56, height: 3, color: cRed });
+
+    // Prep Notes Card on bottom-left
     coverPage.drawRectangle({
-      x: MARGIN_X + 12,
-      y: 78,
-      width: CONTENT_W - 24,
-      height: 46,
-      color: cWhite,
-      borderColor: cBlack,
+      x: 42,
+      y: 66,
+      width: 340,
+      height: 68,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
       borderWidth: 0.75,
     });
-    coverPage.drawRectangle({
-      x: MARGIN_X + 12,
-      y: 78,
-      width: 3,
-      height: 46,
-      color: cRed,
-    });
+    coverPage.drawRectangle({ x: 42, y: 66, width: 3, height: 68, color: cRed });
     coverPage.drawText("INTERVIEW PREPARATION NOTES", {
-      x: MARGIN_X + 22,
-      y: 109,
-      size: 8.2,
+      x: 52,
+      y: 118,
+      size: 8.0,
       font: fontBold,
       color: cRed,
     });
-    coverPage.drawText(
-      "Every SQL solution uses standard PostgreSQL syntax, handles NULL and duplicate edge cases explicitly,",
-      {
-        x: MARGIN_X + 22,
-        y: 97,
-        size: 8,
-        font: fontRegular,
-        color: cBlack,
-      }
+    const noteLines = wrapText(
+      "Every SQL solution uses standard PostgreSQL syntax, handles NULL and duplicate edge cases explicitly, and follows the shared schemas on Page 2.",
+      fontRegular,
+      8.0,
+      320
     );
-    coverPage.drawText(
-      "and follows the shared schemas detailed on Page 2. Database-specific alternatives are noted inline.",
-      {
-        x: MARGIN_X + 22,
-        y: 86,
-        size: 8,
-        font: fontRegular,
-        color: cBlack,
-      }
-    );
-  }
-
-  // ==========================================
-  // HEADERS & FOOTERS ON ALL PAGES
-  // ==========================================
-  const totalPages = pages.length;
-  for (let i = 0; i < totalPages; i++) {
-    const p = pages[i];
-    const pageNum = i + 1;
-
-    if (i > 0) {
-      // Top Header
-      p.drawText("BEE", {
-        x: MARGIN_X,
-        y: PAGE_H - 35,
-        size: 11.5,
-        font: fontBold,
-        color: cBlack,
-      });
-      p.drawText("NEXT", {
-        x: MARGIN_X + 24,
-        y: PAGE_H - 35,
-        size: 11.5,
-        font: fontBold,
-        color: cRed,
-      });
-
-      const headerTitle = "SQL INTERVIEW QUESTIONS & ANSWERS";
-      const hw = fontBold.widthOfTextAtSize(headerTitle, 8.5);
-      p.drawText(headerTitle, {
-        x: PAGE_W - MARGIN_X - hw,
-        y: PAGE_H - 34,
-        size: 8.5,
-        font: fontBold,
-        color: cBlack,
-      });
-
-      p.drawLine({
-        start: { x: MARGIN_X, y: PAGE_H - 44 },
-        end: { x: PAGE_W - MARGIN_X, y: PAGE_H - 44 },
-        thickness: 0.75,
-        color: cBlack,
-      });
+    let ny = 104;
+    for (const nl of noteLines) {
+      coverPage.drawText(nl, { x: 52, y: ny, size: 8.0, font: fontRegular, color: cBlack });
+      ny -= 11;
     }
 
-    // Footer rule
-    p.drawLine({
-      start: { x: MARGIN_X, y: 46 },
-      end: { x: PAGE_W - MARGIN_X, y: 46 },
-      thickness: 0.75,
-      color: cBlack,
+    // Center divider
+    coverPage.drawLine({
+      start: { x: 398, y: 46 },
+      end: { x: 398, y: PAGE_H - 42 },
+      thickness: 0.85,
+      color: cBorderGrey,
     });
 
-    p.drawText("BEENEXT • Technical Interview Series", {
-      x: MARGIN_X,
-      y: 32,
-      size: 8,
-      font: fontRegular,
-      color: cBlack,
+    // Right TOC Container
+    const tocTop = PAGE_H - 52;
+    const tocH = 428;
+    coverPage.drawRectangle({
+      x: rightPanelX,
+      y: tocTop - tocH,
+      width: rightPanelW,
+      height: tocH,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.85,
     });
-
-    const pageStr = `Page ${pageNum} of ${totalPages}`;
-    const pw = fontBold.widthOfTextAtSize(pageStr, 8);
-    p.drawText(pageStr, {
-      x: PAGE_W - MARGIN_X - pw,
-      y: 32,
-      size: 8,
+    coverPage.drawText("QUESTIONS INDEX (1 - 20)", {
+      x: rightPanelX + 14,
+      y: tocTop - 22,
+      size: 9.2,
       font: fontBold,
       color: cBlack,
     });
+    const metaRight = `SCHEMA: p.2  |  ${totalPages} PAGES`;
+    const mrw = fontBold.widthOfTextAtSize(metaRight, 7.6);
+    coverPage.drawText(metaRight, {
+      x: rightPanelX + rightPanelW - 14 - mrw,
+      y: tocTop - 21,
+      size: 7.6,
+      font: fontBold,
+      color: cRed,
+    });
+    coverPage.drawLine({
+      start: { x: rightPanelX + 14, y: tocTop - 30 },
+      end: { x: rightPanelX + rightPanelW - 14, y: tocTop - 30 },
+      thickness: 0.65,
+      color: cBorderGrey,
+    });
+
+    const subColGap = 10;
+    const subColW = (rightPanelW - 28 - subColGap) / 2;
+    let ty = tocTop - 48;
+    for (let i = 0; i < 10; i++) {
+      const pair = [
+        { q: QUESTIONS[i], sx: rightPanelX + 14 },
+        { q: QUESTIONS[i + 10], sx: rightPanelX + 14 + subColW + subColGap },
+      ];
+      for (const { q, sx } of pair) {
+        coverPage.drawRectangle({
+          x: sx,
+          y: ty - 14,
+          width: subColW,
+          height: 29,
+          color: cWhite,
+          borderColor: cBorderGrey,
+          borderWidth: 0.5,
+        });
+        coverPage.drawText(String(q.num).padStart(2, "0") + ".", {
+          x: sx + 6,
+          y: ty - 3,
+          size: 7.8,
+          font: fontBold,
+          color: cRed,
+        });
+        let label = sanitizeWinAnsi(q.tocTitle);
+        while (fontRegular.widthOfTextAtSize(label, 7.2) > subColW - 44 && label.length > 8) {
+          label = label.slice(0, -4) + "...";
+        }
+        coverPage.drawText(label, {
+          x: sx + 22,
+          y: ty - 3,
+          size: 7.2,
+          font: fontRegular,
+          color: cBlack,
+        });
+        const pgLabel = `p.${questionStartPage[q.num]}`;
+        const pw = fontBold.widthOfTextAtSize(pgLabel, 7.2);
+        coverPage.drawText(pgLabel, {
+          x: sx + subColW - 5 - pw,
+          y: ty - 3,
+          size: 7.2,
+          font: fontBold,
+          color: cMuted,
+        });
+      }
+      ty -= 36;
+    }
   }
+
+  stampHeadersAndFooters16x9(pages, fonts, {
+    headerRight: "SQL INTERVIEW QUESTIONS & ANSWERS",
+    footerLeft: "BEENEXT  |  Technical Interview Series",
+    skipCoverHeader: true,
+  });
 
   return await pdfDoc.save();
 }

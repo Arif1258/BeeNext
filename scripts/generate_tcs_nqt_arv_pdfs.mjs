@@ -1,7 +1,18 @@
 import fs from "fs";
 import path from "path";
 import assert from "node:assert/strict";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument } from "pdf-lib";
+import {
+  COL_W,
+  MIN_Y,
+  COLORS,
+  sanitizeWinAnsi,
+  wrapText,
+  embedStandardFonts,
+  draw16x9CoverPage,
+  stampHeadersAndFooters16x9,
+  TwoColFlow16x9,
+} from "./lib/beenextPdf16x9.mjs";
 
 import quantA from "./tcs_nqt_arv_data/quant_01_to_09.mjs";
 import quantB from "./tcs_nqt_arv_data/quant_10_to_17.mjs";
@@ -10,17 +21,11 @@ import logicalA from "./tcs_nqt_arv_data/logical_01_to_07.mjs";
 import logicalB from "./tcs_nqt_arv_data/logical_08_to_14.mjs";
 import verbal from "./tcs_nqt_arv_data/verbal_01_to_08.mjs";
 
-// Strictly Red and Black on White background
-const cRed = rgb(0.89, 0.14, 0.19);
-const cBlack = rgb(0.05, 0.05, 0.05);
-const cWhite = rgb(1, 1, 1);
-
-const PAGE_W = 595.28;
-const PAGE_H = 841.89;
-const MARGIN_X = 42;
-const CONTENT_W = PAGE_W - MARGIN_X * 2;
-const TOP_Y = PAGE_H - 62;
-const MIN_Y = 58;
+const cRed = COLORS.red;
+const cBlack = COLORS.black;
+const cWhite = COLORS.white;
+const cLightGrey = COLORS.lightGrey;
+const cBorderGrey = COLORS.borderGrey;
 
 function checkAsciiWinAnsi(str, label) {
   const s = String(str);
@@ -33,64 +38,43 @@ function checkAsciiWinAnsi(str, label) {
   }
 }
 
-function wrapText(text, font, fontSize, maxWidth) {
-  const paragraphs = String(text).replace(/\r\n/g, "\n").split("\n");
-  const allLines = [];
-  for (const para of paragraphs) {
-    if (para === "") {
-      allLines.push("");
-      continue;
-    }
-    const words = para.split(" ");
-    let current = "";
-    for (const w of words) {
-      const candidate = current ? `${current} ${w}` : w;
-      if (font.widthOfTextAtSize(candidate, fontSize) <= maxWidth) {
-        current = candidate;
-      } else {
-        if (current) {
-          allLines.push(current);
-          current = "";
-        }
-        if (font.widthOfTextAtSize(w, fontSize) <= maxWidth) {
-          current = w;
-        } else {
-          let chunk = "";
-          for (let i = 0; i < w.length; i++) {
-            if (font.widthOfTextAtSize(chunk + w[i], fontSize) <= maxWidth) {
-              chunk += w[i];
-            } else {
-              if (chunk) allLines.push(chunk);
-              chunk = w[i];
-            }
-          }
-          current = chunk;
-        }
-      }
-    }
-    if (current) allLines.push(current);
-  }
-  return allLines;
-}
-
-function drawDiagram(page, yTop, type, fonts) {
-  const boxH = 108;
-  const x = MARGIN_X;
-  const w = CONTENT_W;
+function drawDiagram(realPage, colX, yTop, type, fonts, w = COL_W) {
+  const boxH = 104;
+  const x = colX;
   const yBot = yTop - boxH;
   const { fontBold, fontRegular } = fonts;
 
-  page.drawRectangle({
+  realPage.drawRectangle({
     x,
     y: yBot,
     width: w,
     height: boxH,
-    color: cWhite,
-    borderColor: cBlack,
+    color: cLightGrey,
+    borderColor: cBorderGrey,
     borderWidth: 0.8,
   });
 
-  const cx = x + w / 2;
+  // Scale horizontal diagram coordinates from 511.28pt portrait design to colW (438pt) cleanly
+  const scale = w / 511.28;
+  const sx = (px) => x + (px - x) * scale;
+  const page = {
+    drawRectangle: (o) => realPage.drawRectangle({ ...o, x: sx(o.x), width: o.width * scale }),
+    drawLine: (o) =>
+      realPage.drawLine({
+        ...o,
+        start: { x: sx(o.start.x), y: o.start.y },
+        end: { x: sx(o.end.x), y: o.end.y },
+      }),
+    drawCircle: (o) => realPage.drawCircle({ ...o, x: sx(o.x), size: o.size * scale }),
+    drawText: (txt, o) =>
+      realPage.drawText(sanitizeWinAnsi(txt), {
+        ...o,
+        x: sx(o.x),
+        size: Math.max(6.8, (o.size || 8) * scale),
+      }),
+  };
+
+  const cx = x + 511.28 / 2;
   const cy = yBot + boxH / 2;
 
   if (type === "speed_relative") {
@@ -271,298 +255,170 @@ function drawDiagram(page, yTop, type, fonts) {
 
 async function generateArvPdf(topic) {
   const pdfDoc = await PDFDocument.create();
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontCode = await pdfDoc.embedFont(StandardFonts.Courier);
-  const fonts = { fontRegular, fontBold, fontCode };
+  const fonts = await embedStandardFonts(pdfDoc);
+  const { fontRegular, fontBold } = fonts;
 
   const pages = [];
-  function createPage() {
-    const p = pdfDoc.addPage([PAGE_W, PAGE_H]);
-    p.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: cWhite });
-    pages.push(p);
-    return p;
-  }
 
   // ==========================================
-  // PAGE 1: COVER PAGE
+  // PAGE 1: 16:9 COVER PAGE
   // ==========================================
-  {
-    const cover = createPage();
-    cover.drawRectangle({
-      x: MARGIN_X,
-      y: 62,
-      width: CONTENT_W,
-      height: PAGE_H - 104,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 1,
-    });
-    cover.drawRectangle({
-      x: MARGIN_X,
-      y: PAGE_H - 46,
-      width: CONTENT_W,
-      height: 4,
-      color: cRed,
-    });
+  const coverPage = pdfDoc.addPage([960, 540]);
+  coverPage.drawRectangle({ x: 0, y: 0, width: 960, height: 540, color: cWhite });
+  pages.push(coverPage);
 
-    let y = PAGE_H - 92;
-    cover.drawText("BEE", { x: MARGIN_X + 20, y, size: 22, font: fontBold, color: cBlack });
-    cover.drawText("NEXT", { x: MARGIN_X + 67, y, size: 22, font: fontBold, color: cRed });
-    const badge = topic.section.toUpperCase();
-    const bw = fontBold.widthOfTextAtSize(badge, 8.5);
-    cover.drawText(badge, { x: PAGE_W - MARGIN_X - 20 - bw, y: y + 5, size: 8.5, font: fontBold, color: cBlack });
-
-    y -= 20;
-    cover.drawLine({ start: { x: MARGIN_X + 20, y }, end: { x: PAGE_W - MARGIN_X - 20, y }, thickness: 0.8, color: cBlack });
-
-    y -= 34;
-    cover.drawText("TCS NQT - 2027", { x: MARGIN_X + 20, y, size: 20, font: fontBold, color: cBlack });
-    y -= 26;
-
-    const titleLines = wrapText(topic.title, fontBold, 15, CONTENT_W - 40);
-    for (const l of titleLines) {
-      cover.drawText(l, { x: MARGIN_X + 20, y, size: 15, font: fontBold, color: cRed });
-      y -= 20;
-    }
-
-    y -= 8;
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: y - 24,
-      width: CONTENT_W - 40,
-      height: 24,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    cover.drawText(
-      `${topic.section}  |  Topic ${topic.order}  |  ${topic.questions.length} Solved Questions & Formulas`,
-      { x: MARGIN_X + 30, y: y - 16, size: 8.5, font: fontBold, color: cBlack }
-    );
-
-    y -= 46;
-    cover.drawText("LESSON COVERAGE", { x: MARGIN_X + 20, y, size: 9.5, font: fontBold, color: cRed });
-    y -= 18;
-    for (const c of topic.concepts) {
-      cover.drawText(`- ${c.heading}`, { x: MARGIN_X + 24, y, size: 9.5, font: fontBold, color: cBlack });
-      y -= 16;
-    }
-    cover.drawText(`- Key Formulas, Rules & Shortcuts`, { x: MARGIN_X + 24, y, size: 9.5, font: fontBold, color: cBlack });
-    y -= 16;
-    cover.drawText(`- Worked Examples & ${topic.questions.length} Topic-Specific Questions`, { x: MARGIN_X + 24, y, size: 9.5, font: fontBold, color: cBlack });
-
-    // Source Attribution Box
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: 80,
-      width: CONTENT_W - 40,
-      height: 56,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    cover.drawRectangle({ x: MARGIN_X + 20, y: 80, width: 3, height: 56, color: cRed });
-    cover.drawText("SOURCE ATTRIBUTION & PREPARATION GUIDE", { x: MARGIN_X + 30, y: 123, size: 8.2, font: fontBold, color: cRed });
-    cover.drawText("Syllabus Scope: Based on public syllabus topic lessons reference (takeuforward.org).", { x: MARGIN_X + 30, y: 109, size: 8, font: fontRegular, color: cBlack });
-    cover.drawText("Explanations, rules, formulas, worked examples, and practice questions are authored for BeeNext.", { x: MARGIN_X + 30, y: 97, size: 8, font: fontRegular, color: cBlack });
-    cover.drawText("Covers Topic Lesson fundamentals exclusively for fast, structured placement revision.", { x: MARGIN_X + 30, y: 86, size: 7.8, font: fontRegular, color: cBlack });
-  }
+  draw16x9CoverPage(coverPage, fonts, {
+    categoryLabel: `TCS NQT - 2027  |  ${topic.section.toUpperCase()}`,
+    title: topic.title,
+    subtitle: `${topic.section}  |  Topic ${topic.order}  |  ${topic.questions.length} Solved Questions & Formulas`,
+    summaryBoxTitle: "SOURCE ATTRIBUTION & PREPARATION GUIDE",
+    summaryBoxText:
+      "Syllabus Scope: Based on public syllabus topic lessons reference (takeuforward.org). Rules, formulas, worked examples, and step-by-step practice questions tailored for BeeNext.",
+    tocHeading: "LESSON COVERAGE",
+    tocItems: [
+      ...topic.concepts.map((c) => ({ label: c.heading, meta: "Concept" })),
+      ...(topic.formulas?.length ? [{ label: "Key Formulas, Rules & Shortcuts", meta: `${topic.formulas.length} items` }] : []),
+      ...(topic.examples?.length ? [{ label: "Worked Examples", meta: `${topic.examples.length} ex.` }] : []),
+      { label: "Topic-Specific Questions & Solutions", meta: `${topic.questions.length} Qs` },
+    ],
+  });
 
   // ==========================================
-  // PAGE 2+: CONCEPTS, FORMULAS, DIAGRAM, EXAMPLES
+  // PAGE 2+: TWO-COLUMN 16:9 CONTENT FLOW
   // ==========================================
-  let page = createPage();
-  let y = TOP_Y;
+  const flow = new TwoColFlow16x9(pdfDoc, pages, fonts, { startNewPage: true });
 
-  const ensureSpace = (needed) => {
-    if (y - needed < MIN_Y) {
-      page = createPage();
-      y = TOP_Y;
-    }
-  };
-
-  // Topic Heading (Red)
-  const mainTitleLines = wrapText(topic.title, fontBold, 14, CONTENT_W);
-  for (const tl of mainTitleLines) {
-    page.drawText(tl, { x: MARGIN_X, y: y - 10, size: 14, font: fontBold, color: cRed });
-    y -= 18;
-  }
-  page.drawLine({ start: { x: MARGIN_X, y }, end: { x: PAGE_W - MARGIN_X, y }, thickness: 1, color: cRed });
-  y -= 16;
+  flow.drawSectionBanner(topic.title);
 
   // Concepts & Definitions
   for (const concept of topic.concepts) {
-    const bulletBlocks = concept.points.map((pt) => wrapText(`- ${pt}`, fontRegular, 9.2, CONTENT_W - 8));
-    const needed = 16 + bulletBlocks.reduce((acc, ls) => acc + ls.length * 12.2 + 4, 0) + 6;
-    ensureSpace(Math.min(needed, 120));
-
-    page.drawText(concept.heading, { x: MARGIN_X, y: y - 8, size: 10.5, font: fontBold, color: cRed });
-    y -= 16;
-
-    for (const lines of bulletBlocks) {
-      ensureSpace(lines.length * 12.2 + 6);
-      for (const line of lines) {
-        page.drawText(line, { x: MARGIN_X + 6, y: y - 8, size: 9.2, font: fontRegular, color: cBlack });
-        y -= 12.2;
-      }
-      y -= 3;
+    flow.drawSubheading(concept.heading);
+    for (const pt of concept.points) {
+      flow.drawBullet(pt);
     }
-    y -= 6;
+    flow.y -= 3;
   }
 
   // Formulas, Rules & Shortcuts Table
   if (topic.formulas && topic.formulas.length > 0) {
-    const rowBlocks = topic.formulas.map((f) => ({
-      title: f.title,
-      lines: wrapText(f.formula, fontCode, 8.6, CONTENT_W - 155),
-    }));
-    const tableH = rowBlocks.reduce((sum, r) => sum + Math.max(20, r.lines.length * 11 + 8), 0);
-    ensureSpace(22 + tableH + 10);
-
-    page.drawText("Formulas, Rules & Shortcuts", { x: MARGIN_X, y: y - 8, size: 10.5, font: fontBold, color: cRed });
-    y -= 16;
-
-    for (const row of rowBlocks) {
-      const rh = Math.max(20, row.lines.length * 11 + 8);
-      page.drawRectangle({
-        x: MARGIN_X,
-        y: y - rh,
-        width: CONTENT_W,
-        height: rh,
-        color: cWhite,
-        borderColor: cBlack,
-        borderWidth: 0.75,
-      });
-      page.drawLine({ start: { x: MARGIN_X + 138, y }, end: { x: MARGIN_X + 138, y: y - rh }, thickness: 0.75, color: cBlack });
-      const titleLines = wrapText(row.title, fontBold, 8.3, 128);
-      let ty = y - 12;
-      for (const tl of titleLines) {
-        page.drawText(tl, { x: MARGIN_X + 6, y: ty, size: 8.3, font: fontBold, color: cBlack });
-        ty -= 10;
-      }
-      let fy = y - 12;
-      for (const fl of row.lines) {
-        page.drawText(fl, { x: MARGIN_X + 145, y: fy, size: 8.6, font: fontCode, color: cBlack });
-        fy -= 11;
-      }
-      y -= rh;
-    }
-    y -= 14;
+    flow.drawSubheading("Formulas, Rules & Shortcuts");
+    flow.drawTable(
+      ["Rule / Concept", "Formula & Shortcut"],
+      topic.formulas.map((f) => [f.title, f.formula]),
+      [130, 308]
+    );
   }
 
   // Vector Diagram if applicable
   if (topic.diagramType) {
-    ensureSpace(122);
-    y = drawDiagram(page, y, topic.diagramType, fonts);
+    flow.ensureSpace(116);
+    flow.y = drawDiagram(flow.page, flow.colX, flow.y, topic.diagramType, fonts, COL_W);
   }
 
   // Worked Examples
   if (topic.examples && topic.examples.length > 0) {
     for (const ex of topic.examples) {
-      const probLines = wrapText(ex.problem, fontBold, 9.1, CONTENT_W - 16);
-      const stepLines = ex.steps.flatMap((s) => wrapText(`- ${s}`, fontRegular, 8.9, CONTENT_W - 20));
-      const boxH = 16 + probLines.length * 12 + stepLines.length * 11.8 + 20;
-      ensureSpace(boxH + 14);
+      const probLines = wrapText(sanitizeWinAnsi(ex.problem), fontBold, 8.5, COL_W - 18);
+      const stepLines = ex.steps.flatMap((s) =>
+        wrapText(`- ${sanitizeWinAnsi(s)}`, fontRegular, 8.3, COL_W - 22)
+      );
+      const ansLines = wrapText(`Answer: ${sanitizeWinAnsi(ex.answer)}`, fontBold, 8.5, COL_W - 18);
+      const boxH = 14 + probLines.length * 11.2 + stepLines.length * 10.8 + ansLines.length * 11.2 + 12;
 
-      page.drawText(ex.title, { x: MARGIN_X, y: y - 8, size: 10, font: fontBold, color: cRed });
-      y -= 15;
+      flow.ensureSpace(boxH + 22);
+      flow.drawSubheading(ex.title);
 
-      page.drawRectangle({
-        x: MARGIN_X,
+      const x = flow.colX;
+      const y = flow.y;
+      flow.page.drawRectangle({
+        x,
         y: y - boxH,
-        width: CONTENT_W,
+        width: COL_W,
         height: boxH,
-        color: cWhite,
-        borderColor: cBlack,
-        borderWidth: 0.85,
+        color: cLightGrey,
+        borderColor: cBorderGrey,
+        borderWidth: 0.75,
       });
-      page.drawRectangle({ x: MARGIN_X, y: y - boxH, width: 3, height: boxH, color: cRed });
+      flow.page.drawRectangle({ x, y: y - boxH, width: 2.5, height: boxH, color: cRed });
 
-      let ey = y - 13;
+      let ey = y - 12;
       for (const pl of probLines) {
-        page.drawText(pl, { x: MARGIN_X + 10, y: ey, size: 9.1, font: fontBold, color: cBlack });
-        ey -= 12;
+        flow.page.drawText(pl, { x: x + 9, y: ey, size: 8.5, font: fontBold, color: cBlack });
+        ey -= 11.2;
       }
       ey -= 2;
       for (const sl of stepLines) {
-        page.drawText(sl, { x: MARGIN_X + 12, y: ey, size: 8.9, font: fontRegular, color: cBlack });
-        ey -= 11.8;
+        flow.page.drawText(sl, { x: x + 11, y: ey, size: 8.3, font: fontRegular, color: cBlack });
+        ey -= 10.8;
       }
       ey -= 2;
-      page.drawText(`Answer: ${ex.answer}`, { x: MARGIN_X + 10, y: ey, size: 9.1, font: fontBold, color: cBlack });
-      y -= boxH + 14;
+      for (const al of ansLines) {
+        flow.page.drawText(al, { x: x + 9, y: ey, size: 8.5, font: fontBold, color: cRed });
+        ey -= 11.2;
+      }
+      flow.y = y - boxH - 10;
     }
   }
 
   // ==========================================
   // TOPIC-SPECIFIC QUESTIONS & SOLUTIONS
   // ==========================================
-  ensureSpace(95);
-  page.drawText("Topic-Specific Questions & Step-by-Step Solutions", {
-    x: MARGIN_X,
-    y: y - 9,
-    size: 11,
-    font: fontBold,
-    color: cRed,
-  });
-  y -= 16;
-  page.drawLine({ start: { x: MARGIN_X, y }, end: { x: PAGE_W - MARGIN_X, y }, thickness: 0.9, color: cRed });
-  y -= 14;
+  flow.drawSectionBanner("Topic-Specific Questions & Solutions");
 
   for (const q of topic.questions) {
-    const qLines = wrapText(`Q${q.number}. ${q.question}`, fontBold, 9.6, CONTENT_W);
-    const ansLines = wrapText(`Answer: ${q.answer}`, fontBold, 9.1, CONTENT_W - 10);
-    const expLines = q.explanation.flatMap((line) => wrapText(line, fontRegular, 9.0, CONTENT_W - 14));
-    const totalNeeded = qLines.length * 13 + ansLines.length * 12.2 + expLines.length * 12 + 24;
+    const qLines = wrapText(sanitizeWinAnsi(`Q${q.number}. ${q.question}`), fontBold, 9.0, COL_W);
+    const ansLines = wrapText(sanitizeWinAnsi(`Answer: ${q.answer}`), fontBold, 8.5, COL_W - 8);
+    const expLines = q.explanation.flatMap((line) =>
+      wrapText(sanitizeWinAnsi(line), fontRegular, 8.3, COL_W - 12)
+    );
+    const firstBlockH = qLines.length * 11.8 + ansLines.length * 11.2 + 16;
+    const fullH = firstBlockH + expLines.length * 10.8 + 10;
 
-    ensureSpace(totalNeeded);
+    if (fullH <= 420) {
+      flow.ensureSpace(fullH);
+    } else {
+      flow.ensureSpace(firstBlockH);
+    }
 
     for (const ql of qLines) {
-      page.drawText(ql, { x: MARGIN_X, y: y - 8, size: 9.6, font: fontBold, color: cRed });
-      y -= 13;
+      flow.page.drawText(ql, { x: flow.colX, y: flow.y - 7.5, size: 9.0, font: fontBold, color: cRed });
+      flow.y -= 11.8;
     }
-    y -= 2;
+    flow.y -= 2;
     for (const al of ansLines) {
-      page.drawText(al, { x: MARGIN_X + 6, y: y - 8, size: 9.1, font: fontBold, color: cBlack });
-      y -= 12.2;
+      flow.page.drawText(al, { x: flow.colX + 5, y: flow.y - 7.5, size: 8.5, font: fontBold, color: cBlack });
+      flow.y -= 11.2;
     }
-    y -= 2;
+    flow.y -= 2;
     for (const el of expLines) {
-      page.drawText(el, { x: MARGIN_X + 10, y: y - 8, size: 9.0, font: fontRegular, color: cBlack });
-      y -= 12;
+      if (flow.y - 12 < MIN_Y) {
+        flow.nextColumnOrPage();
+      }
+      flow.page.drawText(el, { x: flow.colX + 8, y: flow.y - 7.5, size: 8.3, font: fontRegular, color: cBlack });
+      flow.y -= 10.8;
     }
-    y -= 6;
-    page.drawLine({ start: { x: MARGIN_X, y }, end: { x: PAGE_W - MARGIN_X, y }, thickness: 0.4, color: cBlack });
-    y -= 10;
+    flow.y -= 5;
+    flow.page.drawLine({
+      start: { x: flow.colX, y: flow.y },
+      end: { x: flow.colX + COL_W, y: flow.y },
+      thickness: 0.45,
+      color: cBorderGrey,
+    });
+    flow.y -= 9;
   }
 
-  // ==========================================
-  // HEADERS & FOOTERS
-  // ==========================================
-  const totalPages = pages.length;
-  let rightHeader = `TCS NQT - 2027 • ${topic.title.toUpperCase()}`;
-  while (fontBold.widthOfTextAtSize(rightHeader, 8) > CONTENT_W - 95 && rightHeader.length > 20) {
+  let rightHeader = `TCS NQT - 2027  |  ${sanitizeWinAnsi(topic.title).toUpperCase()}`;
+  while (fontBold.widthOfTextAtSize(rightHeader, 7.8) > 420 && rightHeader.length > 20) {
     rightHeader = rightHeader.slice(0, -4) + "...";
   }
 
-  for (let i = 0; i < totalPages; i++) {
-    const p = pages[i];
-    if (i > 0) {
-      p.drawText("BEE", { x: MARGIN_X, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cBlack });
-      p.drawText("NEXT", { x: MARGIN_X + 24, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cRed });
-      const hw = fontBold.widthOfTextAtSize(rightHeader, 8);
-      p.drawText(rightHeader, { x: PAGE_W - MARGIN_X - hw, y: PAGE_H - 34, size: 8, font: fontBold, color: cBlack });
-      p.drawLine({ start: { x: MARGIN_X, y: PAGE_H - 44 }, end: { x: PAGE_W - MARGIN_X, y: PAGE_H - 44 }, thickness: 0.75, color: cBlack });
-    }
-    p.drawLine({ start: { x: MARGIN_X, y: 46 }, end: { x: PAGE_W - MARGIN_X, y: 46 }, thickness: 0.75, color: cBlack });
-    p.drawText("BEENEXT • TCS NQT - 2027 Placement Preparation", { x: MARGIN_X, y: 32, size: 8, font: fontRegular, color: cBlack });
-    const pageStr = `Page ${i + 1} of ${totalPages}`;
-    const pw = fontBold.widthOfTextAtSize(pageStr, 8);
-    p.drawText(pageStr, { x: PAGE_W - MARGIN_X - pw, y: 32, size: 8, font: fontBold, color: cBlack });
-  }
+  stampHeadersAndFooters16x9(pages, fonts, {
+    headerRight: rightHeader,
+    footerLeft: "BEENEXT  |  TCS NQT - 2027 Placement Preparation",
+    skipCoverHeader: true,
+  });
 
-  return { bytes: await pdfDoc.save(), totalPages };
+  return { bytes: await pdfDoc.save(), totalPages: pages.length };
 }
 
 async function main() {

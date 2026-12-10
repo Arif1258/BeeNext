@@ -1,456 +1,455 @@
 import fs from "fs";
 import path from "path";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument } from "pdf-lib";
+import {
+  PAGE_W,
+  PAGE_H,
+  MARGIN_X,
+  COL_GAP,
+  COL_W,
+  TOP_Y,
+  MIN_Y,
+  COLORS,
+  sanitizeWinAnsi,
+  wrapText,
+  wrapCodeLine,
+  embedStandardFonts,
+  createWhite16x9Page,
+  stampHeadersAndFooters16x9,
+} from "./lib/beenextPdf16x9.mjs";
 
-// Strictly Red and Black on White background
-const cRed = rgb(0.89, 0.14, 0.19); // #E3242B BeeNext red
-const cBlack = rgb(0.05, 0.05, 0.05);
-const cWhite = rgb(1, 1, 1);
-
-const PAGE_W = 595.28; // A4 width
-const PAGE_H = 841.89; // A4 height
-const MARGIN_X = 42;
-const CONTENT_W = PAGE_W - MARGIN_X * 2;
-const TOP_Y = PAGE_H - 62;
-const MIN_Y = 58;
-
-function wrapText(text, font, fontSize, maxWidth) {
-  const paragraphs = String(text).replace(/\r\n/g, "\n").split("\n");
-  const allLines = [];
-  for (const para of paragraphs) {
-    if (para === "") {
-      allLines.push("");
-      continue;
-    }
-    const words = para.split(" ");
-    let currentLine = "";
-    for (const word of words) {
-      const testLine = currentLine ? `${currentLine} ${word}` : word;
-      if (font.widthOfTextAtSize(testLine, fontSize) <= maxWidth) {
-        currentLine = testLine;
-      } else {
-        if (currentLine) {
-          allLines.push(currentLine);
-          currentLine = "";
-        }
-        // Handle extremely long unbroken tokens cleanly
-        if (font.widthOfTextAtSize(word, fontSize) <= maxWidth) {
-          currentLine = word;
-        } else {
-          let chunk = "";
-          for (let i = 0; i < word.length; i++) {
-            const ch = word[i];
-            if (font.widthOfTextAtSize(chunk + ch, fontSize) <= maxWidth) {
-              chunk += ch;
-            } else {
-              if (chunk) allLines.push(chunk);
-              chunk = ch;
-            }
-          }
-          currentLine = chunk;
-        }
-      }
-    }
-    if (currentLine) allLines.push(currentLine);
-  }
-  return allLines;
-}
-
-function wrapCodeLine(line, font, fontSize, maxWidth) {
-  if (line === "") return [""];
-  if (font.widthOfTextAtSize(line, fontSize) <= maxWidth) return [line];
-  const leadingSpacesMatch = line.match(/^(\s*)/);
-  const indent = leadingSpacesMatch ? leadingSpacesMatch[1] + "    " : "    ";
-  const result = [];
-  let remaining = line;
-  while (font.widthOfTextAtSize(remaining, fontSize) > maxWidth) {
-    let splitAt = remaining.length;
-    while (splitAt > 1 && font.widthOfTextAtSize(remaining.slice(0, splitAt), fontSize) > maxWidth) {
-      splitAt--;
-    }
-    // Try to split on space if available after indent
-    const spaceIdx = remaining.lastIndexOf(" ", splitAt);
-    if (spaceIdx > indent.length) {
-      splitAt = spaceIdx;
-    }
-    result.push(remaining.slice(0, splitAt));
-    remaining = indent + remaining.slice(splitAt).trimStart();
-  }
-  if (remaining) result.push(remaining);
-  return result;
-}
+const cRed = COLORS.red;
+const cBlack = COLORS.black;
+const cWhite = COLORS.white;
+const cLightGrey = COLORS.lightGrey;
+const cBorderGrey = COLORS.borderGrey;
+const cCodeBg = COLORS.codeBg;
+const cMuted = COLORS.muted;
 
 async function generateTopicPdf(topic) {
   const pdfDoc = await PDFDocument.create();
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const fontCode = await pdfDoc.embedFont(StandardFonts.Courier);
-  const fontCodeBold = await pdfDoc.embedFont(StandardFonts.CourierBold);
+  const fonts = await embedStandardFonts(pdfDoc);
+  const { fontRegular, fontBold, fontCode } = fonts;
 
   const pages = [];
-  function createPage() {
-    const p = pdfDoc.addPage([PAGE_W, PAGE_H]);
-    p.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: cWhite });
-    pages.push(p);
-    return p;
+  const createPage = () => createWhite16x9Page(pdfDoc, pages);
+  const RIGHT_X = MARGIN_X + COL_W + COL_GAP;
+  const DIVIDER_X = MARGIN_X + COL_W + COL_GAP / 2;
+
+  function drawDivider(pg) {
+    pg.drawLine({
+      start: { x: DIVIDER_X, y: TOP_Y + 4 },
+      end: { x: DIVIDER_X, y: MIN_Y + 4 },
+      thickness: 0.55,
+      color: cBorderGrey,
+    });
   }
 
   // ==========================================
-  // PAGE 1: COVER PAGE
+  // PAGE 1: 16:9 COVER PAGE
   // ==========================================
   {
     const cover = createPage();
-    // Clean white frame border in Black + Red top accent bar
     cover.drawRectangle({
-      x: MARGIN_X,
-      y: 62,
-      width: CONTENT_W,
-      height: PAGE_H - 104,
+      x: 16,
+      y: 16,
+      width: PAGE_W - 32,
+      height: PAGE_H - 32,
       color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 1,
+      borderColor: cBorderGrey,
+      borderWidth: 0.9,
     });
     cover.drawRectangle({
-      x: MARGIN_X,
-      y: PAGE_H - 46,
-      width: CONTENT_W,
+      x: 16,
+      y: PAGE_H - 20,
+      width: PAGE_W - 32,
       height: 4,
       color: cRed,
     });
 
-    // Logo
-    let y = PAGE_H - 92;
-    cover.drawText("BEE", { x: MARGIN_X + 20, y, size: 22, font: fontBold, color: cBlack });
-    cover.drawText("NEXT", { x: MARGIN_X + 67, y, size: 22, font: fontBold, color: cRed });
-    const badge = "COMPANY PREPARATION SERIES";
-    const bw = fontBold.widthOfTextAtSize(badge, 9);
-    cover.drawText(badge, { x: PAGE_W - MARGIN_X - 20 - bw, y: y + 5, size: 9, font: fontBold, color: cBlack });
-
-    y -= 20;
+    // Left Hero
+    cover.drawText("BEE", { x: 42, y: PAGE_H - 60, size: 23, font: fontBold, color: cBlack });
+    cover.drawText("NEXT", { x: 90, y: PAGE_H - 60, size: 23, font: fontBold, color: cRed });
     cover.drawLine({
-      start: { x: MARGIN_X + 20, y },
-      end: { x: PAGE_W - MARGIN_X - 20, y },
-      thickness: 0.8,
-      color: cBlack,
+      start: { x: 42, y: PAGE_H - 72 },
+      end: { x: 382, y: PAGE_H - 72 },
+      thickness: 0.75,
+      color: cBorderGrey,
     });
 
-    y -= 34;
-    cover.drawText("TCS NQT - 2027", {
-      x: MARGIN_X + 20,
-      y,
-      size: 20,
+    const cat = "COMPANY PREPARATION SERIES  |  TCS NQT 2027";
+    const catW = fontBold.widthOfTextAtSize(cat, 7.6) + 18;
+    cover.drawRectangle({
+      x: 42,
+      y: PAGE_H - 106,
+      width: catW,
+      height: 18,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.75,
+    });
+    cover.drawText(cat, { x: 51, y: PAGE_H - 100, size: 7.6, font: fontBold, color: cRed });
+
+    const topicHeading = `Topic ${String(topic.topicNumber).padStart(2, "0")} of 13`;
+    cover.drawText("TCS NQT - 2027 Coding", {
+      x: 42,
+      y: PAGE_H - 144,
+      size: 24,
       font: fontBold,
       color: cBlack,
     });
-
-    y -= 24;
-    const topicHeading = `Topic ${String(topic.topicNumber).padStart(2, "0")} of 13: ${topic.title}`;
-    const titleLines = wrapText(topicHeading, fontBold, 14, CONTENT_W - 40);
-    for (const line of titleLines) {
-      cover.drawText(line, { x: MARGIN_X + 20, y, size: 14, font: fontBold, color: cRed });
-      y -= 18;
-    }
-
-    y -= 8;
-    // Metadata strip
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: y - 24,
-      width: CONTENT_W - 40,
-      height: 24,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.75,
-    });
-    cover.drawText(
-      `Total Questions: ${topic.questions.length}   |   Language: Java (Standard I/O)   |   Optimal Verified Solutions`,
-      {
-        x: MARGIN_X + 30,
-        y: y - 16,
-        size: 8.5,
-        font: fontBold,
-        color: cBlack,
-      }
-    );
-
-    y -= 44;
-    cover.drawText("INCLUDED CODING QUESTIONS", {
-      x: MARGIN_X + 20,
-      y,
-      size: 9.5,
+    cover.drawText(topicHeading, {
+      x: 42,
+      y: PAGE_H - 170,
+      size: 13.5,
       font: fontBold,
       color: cRed,
     });
-    y -= 16;
 
-    // Draw clean 2-column or 1-column question index
-    const useTwoCols = topic.questions.length > 12;
-    if (useTwoCols) {
-      const colW = (CONTENT_W - 56) / 2;
-      const half = Math.ceil(topic.questions.length / 2);
-      const startY = y;
-      for (let i = 0; i < topic.questions.length; i++) {
-        const q = topic.questions[i];
-        const col = i < half ? 0 : 1;
-        const row = i < half ? i : i - half;
-        const qx = MARGIN_X + 20 + col * (colW + 16);
-        const qy = startY - row * 15.5;
-        let label = `${q.number}. ${q.title}`;
-        while (fontRegular.widthOfTextAtSize(label, 8.2) > colW - 4 && label.length > 10) {
-          label = label.slice(0, -4) + "...";
-        }
-        cover.drawText(label, { x: qx, y: qy, size: 8.2, font: fontRegular, color: cBlack });
-      }
-    } else {
-      for (const q of topic.questions) {
-        const lines = wrapText(`${q.number}. ${q.title}`, fontRegular, 9, CONTENT_W - 44);
-        for (const l of lines) {
-          cover.drawText(l, { x: MARGIN_X + 20, y, size: 9, font: fontRegular, color: cBlack });
-          y -= 15;
-        }
-      }
+    const titleLines = wrapText(sanitizeWinAnsi(topic.title), fontBold, 17, 340);
+    let tyHero = PAGE_H - 196;
+    for (const tl of titleLines) {
+      cover.drawText(tl, { x: 42, y: tyHero, size: 17, font: fontBold, color: cBlack });
+      tyHero -= 22;
     }
 
-    // Attribution & Preparation Note Box at Bottom of Cover Frame
+    const metaText = `Total Questions: ${topic.questions.length}  |  Java (Standard I/O)  |  Verified Optimal`;
+    const metaLines = wrapText(metaText, fontRegular, 9.2, 340);
+    let my = tyHero - 4;
+    for (const ml of metaLines) {
+      cover.drawText(ml, { x: 42, y: my, size: 9.2, font: fontRegular, color: cMuted });
+      my -= 13;
+    }
+    cover.drawRectangle({ x: 42, y: my - 8, width: 56, height: 3, color: cRed });
+
+    // Bottom-left attribution box
     cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: 80,
-      width: CONTENT_W - 40,
-      height: 56,
-      color: cWhite,
-      borderColor: cBlack,
+      x: 42,
+      y: 66,
+      width: 340,
+      height: 76,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
       borderWidth: 0.75,
     });
-    cover.drawRectangle({
-      x: MARGIN_X + 20,
-      y: 80,
-      width: 3,
-      height: 56,
-      color: cRed,
-    });
+    cover.drawRectangle({ x: 42, y: 66, width: 3, height: 76, color: cRed });
     cover.drawText("SOURCE ATTRIBUTION & STUDY GUIDE", {
-      x: MARGIN_X + 30,
-      y: 123,
-      size: 8.2,
+      x: 52,
+      y: 126,
+      size: 8.0,
       font: fontBold,
       color: cRed,
     });
-    cover.drawText(
-      "Reference Source: takeuforward.org for public topic order and curriculum reference.",
-      { x: MARGIN_X + 30, y: 109, size: 8, font: fontRegular, color: cBlack }
+    const attrLines = wrapText(
+      "Reference Source: takeuforward.org for public topic order and curriculum reference. All problem specs and complete standalone Java solutions are authored for BeeNext.",
+      fontRegular,
+      7.9,
+      320
     );
-    cover.drawText(
-      "All problem descriptions, input/output specs, constraints, and Java solutions are authored for BeeNext.",
-      { x: MARGIN_X + 30, y: 97, size: 8, font: fontRegular, color: cBlack }
-    );
-    cover.drawText(
-      "Every Java solution is a complete standalone program using standard input/output tested against edge cases.",
-      { x: MARGIN_X + 30, y: 86, size: 7.8, font: fontRegular, color: cBlack }
-    );
-  }
-
-  // ==========================================
-  // QUESTION PAGES (ONE NEW PAGE PER QUESTION START)
-  // ==========================================
-  for (const q of topic.questions) {
-    let page = createPage();
-    let y = TOP_Y;
-
-    const ensureSpace = (needed) => {
-      if (y - needed < MIN_Y) {
-        page = createPage();
-        y = TOP_Y;
-      }
-    };
-
-    // 1. Question Number and Title (Red)
-    const headingText = `Q${q.number}. ${q.title}`;
-    const headingLines = wrapText(headingText, fontBold, 12.5, CONTENT_W);
-    for (const hLine of headingLines) {
-      page.drawText(hLine, { x: MARGIN_X, y: y - 10, size: 12.5, font: fontBold, color: cRed });
-      y -= 16;
+    let ay = 112;
+    for (const al of attrLines) {
+      cover.drawText(al, { x: 52, y: ay, size: 7.9, font: fontRegular, color: cBlack });
+      ay -= 10.8;
     }
-    y -= 2;
-    page.drawLine({
-      start: { x: MARGIN_X, y },
-      end: { x: PAGE_W - MARGIN_X, y },
-      thickness: 0.9,
-      color: cRed,
+
+    // Center divider
+    cover.drawLine({
+      start: { x: 398, y: 46 },
+      end: { x: 398, y: PAGE_H - 42 },
+      thickness: 0.85,
+      color: cBorderGrey,
     });
-    y -= 12;
 
-    // Helper for labeled black text blocks
-    const drawLabeledBlock = (label, text, fontToUse = fontRegular, size = 9.1) => {
-      const lines = wrapText(text, fontToUse, size, CONTENT_W);
-      const blockH = 13 + lines.length * 12.2 + 7;
-      ensureSpace(blockH);
-      page.drawText(label, { x: MARGIN_X, y: y - 8, size: 9.2, font: fontBold, color: cBlack });
-      y -= 13;
-      for (const l of lines) {
-        if (l !== "") {
-          page.drawText(l, { x: MARGIN_X, y: y - 8, size, font: fontToUse, color: cBlack });
-        }
-        y -= 12.2;
-      }
-      y -= 5;
-    };
-
-    // 2. Problem Description (Black)
-    drawLabeledBlock("Problem Description:", q.description, fontRegular, 9.2);
-
-    // 3. Input Format (Black)
-    drawLabeledBlock("Input Format:", q.inputFormat, fontRegular, 9.0);
-
-    // 4. Output Format (Black)
-    drawLabeledBlock("Output Format:", q.outputFormat, fontRegular, 9.0);
-
-    // 5. Constraints (Black)
-    drawLabeledBlock("Constraints:", q.constraints, fontCode, 8.6);
-
-    // 6. Sample Input and Output Box (Black on White)
-    const sampleInLines = wrapText(q.sampleInput, fontCode, 8.5, CONTENT_W - 22);
-    const sampleOutLines = wrapText(q.sampleOutput, fontCode, 8.5, CONTENT_W - 22);
-    const sampleH = 16 + sampleInLines.length * 11 + 16 + sampleOutLines.length * 11 + 10;
-    ensureSpace(sampleH + 10);
-
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - sampleH,
-      width: CONTENT_W,
-      height: sampleH,
-      color: cWhite,
-      borderColor: cBlack,
+    // Right panel: Question index (auto 1 or 2 sub-columns)
+    const rpX = 416;
+    const rpW = PAGE_W - MARGIN_X - rpX;
+    const tocTop = PAGE_H - 52;
+    const tocH = 428;
+    cover.drawRectangle({
+      x: rpX,
+      y: tocTop - tocH,
+      width: rpW,
+      height: tocH,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
       borderWidth: 0.85,
     });
-    let sy = y - 13;
-    page.drawText("Sample Input:", { x: MARGIN_X + 10, y: sy, size: 8.6, font: fontBold, color: cBlack });
-    sy -= 12;
-    for (const l of sampleInLines) {
-      page.drawText(l, { x: MARGIN_X + 12, y: sy, size: 8.5, font: fontCode, color: cBlack });
-      sy -= 11;
-    }
-    sy -= 3;
-    page.drawText("Sample Output:", { x: MARGIN_X + 10, y: sy, size: 8.6, font: fontBold, color: cBlack });
-    sy -= 12;
-    for (const l of sampleOutLines) {
-      page.drawText(l, { x: MARGIN_X + 12, y: sy, size: 8.5, font: fontCode, color: cBlack });
-      sy -= 11;
-    }
-    y -= sampleH + 12;
-
-    // 7. Java Solution (Black, never split code across pages unnecessarily)
-    const rawCodeLines = q.javaCode.replace(/\r\n/g, "\n").split("\n");
-    const codeFontSize = rawCodeLines.length > 42 ? 7.8 : 8.3;
-    const codeLineH = rawCodeLines.length > 42 ? 9.8 : 10.6;
-    const codeLines = [];
-    for (const cl of rawCodeLines) {
-      codeLines.push(...wrapCodeLine(cl, fontCode, codeFontSize, CONTENT_W - 20));
-    }
-    const codeBoxH = codeLines.length * codeLineH + 16;
-    const complexityH = 34;
-
-    // Move entire Java Solution + Complexities block together to a fresh page if it wouldn't fit whole
-    ensureSpace(16 + codeBoxH + complexityH);
-
-    page.drawText("Java Solution:", { x: MARGIN_X, y: y - 8, size: 9.4, font: fontBold, color: cBlack });
-    y -= 14;
-
-    page.drawRectangle({
-      x: MARGIN_X,
-      y: y - codeBoxH,
-      width: CONTENT_W,
-      height: codeBoxH,
-      color: cWhite,
-      borderColor: cBlack,
-      borderWidth: 0.9,
+    cover.drawText(`INCLUDED CODING QUESTIONS (${topic.questions.length})`, {
+      x: rpX + 14,
+      y: tocTop - 22,
+      size: 9.0,
+      font: fontBold,
+      color: cBlack,
+    });
+    cover.drawLine({
+      start: { x: rpX + 14, y: tocTop - 30 },
+      end: { x: rpX + rpW - 14, y: tocTop - 30 },
+      thickness: 0.65,
+      color: cBorderGrey,
     });
 
-    let cy = y - 13;
-    for (const cLine of codeLines) {
-      if (cLine !== "") {
-        page.drawText(cLine, {
-          x: MARGIN_X + 10,
-          y: cy,
-          size: codeFontSize,
-          font: fontCode,
-          color: cBlack,
+    const useSubCols = topic.questions.length > 13;
+    if (useSubCols) {
+      const gap = 8;
+      const sw = (rpW - 28 - gap) / 2;
+      const half = Math.ceil(topic.questions.length / 2);
+      for (let i = 0; i < topic.questions.length; i++) {
+        const q = topic.questions[i];
+        const colIdx = i < half ? 0 : 1;
+        const rowIdx = i < half ? i : i - half;
+        const sx = rpX + 14 + colIdx * (sw + gap);
+        const sy = tocTop - 48 - rowIdx * 24;
+        if (sy < tocTop - tocH + 10) break;
+        cover.drawRectangle({
+          x: sx,
+          y: sy - 10,
+          width: sw,
+          height: 20,
+          color: cWhite,
+          borderColor: cBorderGrey,
+          borderWidth: 0.5,
         });
+        cover.drawText(String(q.number).padStart(2, "0"), {
+          x: sx + 5,
+          y: sy - 2,
+          size: 7.4,
+          font: fontBold,
+          color: cRed,
+        });
+        let label = sanitizeWinAnsi(q.title);
+        while (fontRegular.widthOfTextAtSize(label, 7.2) > sw - 26 && label.length > 6) {
+          label = label.slice(0, -4) + "...";
+        }
+        cover.drawText(label, { x: sx + 21, y: sy - 2, size: 7.2, font: fontRegular, color: cBlack });
       }
-      cy -= codeLineH;
+    } else {
+      const rowStep = Math.min(28, (tocH - 46) / Math.max(1, topic.questions.length));
+      for (let i = 0; i < topic.questions.length; i++) {
+        const q = topic.questions[i];
+        const sy = tocTop - 50 - i * rowStep;
+        const boxH = Math.min(23, rowStep - 4);
+        cover.drawRectangle({
+          x: rpX + 14,
+          y: sy - 8,
+          width: rpW - 28,
+          height: boxH,
+          color: cWhite,
+          borderColor: cBorderGrey,
+          borderWidth: 0.5,
+        });
+        cover.drawText(String(q.number).padStart(2, "0"), {
+          x: rpX + 22,
+          y: sy + 1,
+          size: 7.8,
+          font: fontBold,
+          color: cRed,
+        });
+        let label = sanitizeWinAnsi(q.title);
+        while (fontRegular.widthOfTextAtSize(label, 7.8) > rpW - 68 && label.length > 10) {
+          label = label.slice(0, -4) + "...";
+        }
+        cover.drawText(label, { x: rpX + 42, y: sy + 1, size: 7.8, font: fontRegular, color: cBlack });
+      }
     }
-    y -= codeBoxH + 12;
-
-    // 8. Time & Space Complexity (Black)
-    ensureSpace(30);
-    page.drawText("Time Complexity:", { x: MARGIN_X, y: y - 8, size: 9.1, font: fontBold, color: cBlack });
-    const tcW = fontBold.widthOfTextAtSize("Time Complexity: ", 9.1);
-    page.drawText(q.timeComplexity, { x: MARGIN_X + tcW, y: y - 8, size: 9.1, font: fontRegular, color: cBlack });
-    y -= 14;
-
-    page.drawText("Space Complexity:", { x: MARGIN_X, y: y - 8, size: 9.1, font: fontBold, color: cBlack });
-    const scW = fontBold.widthOfTextAtSize("Space Complexity: ", 9.1);
-    page.drawText(q.spaceComplexity, { x: MARGIN_X + scW, y: y - 8, size: 9.1, font: fontRegular, color: cBlack });
   }
 
   // ==========================================
-  // HEADERS & FOOTERS ACROSS ALL PAGES
+  // QUESTION PAGES: SPLIT SPEC (LEFT) + JAVA CODE (RIGHT)
   // ==========================================
-  const totalPages = pages.length;
-  let rightHeader = `TCS NQT - 2027 • ${topic.title.toUpperCase()}`;
-  while (fontBold.widthOfTextAtSize(rightHeader, 8) > CONTENT_W - 95 && rightHeader.length > 20) {
+  for (const q of topic.questions) {
+    let leftPage = createPage();
+    drawDivider(leftPage);
+    let ly = TOP_Y;
+    let rightPage = leftPage;
+    let ry = TOP_Y;
+
+    const nextLeftPage = () => {
+      const idx = pages.indexOf(leftPage);
+      if (idx + 1 < pages.length) {
+        leftPage = pages[idx + 1];
+      } else {
+        leftPage = createPage();
+        drawDivider(leftPage);
+      }
+      ly = TOP_Y;
+    };
+
+    const nextRightPage = () => {
+      const idx = pages.indexOf(rightPage);
+      if (idx + 1 < pages.length) {
+        rightPage = pages[idx + 1];
+      } else {
+        rightPage = createPage();
+        drawDivider(rightPage);
+      }
+      ry = TOP_Y;
+    };
+
+    // --- LEFT COLUMN: Problem Spec + I/O + Sample + Complexity ---
+    const headingText = sanitizeWinAnsi(`Q${q.number}. ${q.title}`);
+    const headingLines = wrapText(headingText, fontBold, 11.2, COL_W);
+    for (const hLine of headingLines) {
+      leftPage.drawText(hLine, { x: MARGIN_X, y: ly - 9, size: 11.2, font: fontBold, color: cRed });
+      ly -= 14;
+    }
+    leftPage.drawLine({
+      start: { x: MARGIN_X, y: ly },
+      end: { x: MARGIN_X + COL_W, y: ly },
+      thickness: 0.85,
+      color: cRed,
+    });
+    ly -= 10;
+
+    const drawSpecBlock = (label, text, fontToUse = fontRegular, size = 8.4) => {
+      const clean = sanitizeWinAnsi(text);
+      const lines = wrapText(clean, fontToUse, size, COL_W);
+      const lineH = size + 2.4;
+      const blockH = 11.5 + lines.length * lineH + 5;
+      if (ly - blockH < MIN_Y && ly < TOP_Y) {
+        nextLeftPage();
+      }
+      leftPage.drawText(label, { x: MARGIN_X, y: ly - 7, size: 8.6, font: fontBold, color: cBlack });
+      ly -= 11.5;
+      for (const l of lines) {
+        if (ly - lineH < MIN_Y) nextLeftPage();
+        if (l !== "") {
+          leftPage.drawText(l, { x: MARGIN_X, y: ly - 7, size, font: fontToUse, color: cBlack });
+        }
+        ly -= lineH;
+      }
+      ly -= 4;
+    };
+
+    drawSpecBlock("Problem Description:", q.description, fontRegular, 8.5);
+    drawSpecBlock("Input Format:", q.inputFormat, fontRegular, 8.3);
+    drawSpecBlock("Output Format:", q.outputFormat, fontRegular, 8.3);
+    drawSpecBlock("Constraints:", q.constraints, fontCode, 7.9);
+
+    // Sample I/O Box
+    const sampleInLines = wrapText(sanitizeWinAnsi(q.sampleInput), fontCode, 7.9, COL_W - 18);
+    const sampleOutLines = wrapText(sanitizeWinAnsi(q.sampleOutput), fontCode, 7.9, COL_W - 18);
+    const sampleH = 14 + sampleInLines.length * 9.8 + 13 + sampleOutLines.length * 9.8 + 8;
+    if (ly - sampleH < MIN_Y && ly < TOP_Y) nextLeftPage();
+
+    leftPage.drawRectangle({
+      x: MARGIN_X,
+      y: ly - sampleH,
+      width: COL_W,
+      height: sampleH,
+      color: cLightGrey,
+      borderColor: cBorderGrey,
+      borderWidth: 0.75,
+    });
+    leftPage.drawRectangle({
+      x: MARGIN_X,
+      y: ly - sampleH,
+      width: 2.5,
+      height: sampleH,
+      color: cRed,
+    });
+    let sy = ly - 11.5;
+    leftPage.drawText("Sample Input:", { x: MARGIN_X + 9, y: sy, size: 8.0, font: fontBold, color: cBlack });
+    sy -= 10.5;
+    for (const l of sampleInLines) {
+      leftPage.drawText(l, { x: MARGIN_X + 10, y: sy, size: 7.9, font: fontCode, color: cBlack });
+      sy -= 9.8;
+    }
+    sy -= 2.5;
+    leftPage.drawText("Sample Output:", { x: MARGIN_X + 9, y: sy, size: 8.0, font: fontBold, color: cBlack });
+    sy -= 10.5;
+    for (const l of sampleOutLines) {
+      leftPage.drawText(l, { x: MARGIN_X + 10, y: sy, size: 7.9, font: fontCode, color: cBlack });
+      sy -= 9.8;
+    }
+    ly -= sampleH + 8;
+
+    // Complexity lines
+    const tcLines = wrapText(`Time Complexity: ${sanitizeWinAnsi(q.timeComplexity)}`, fontRegular, 8.3, COL_W);
+    const scLines = wrapText(`Space Complexity: ${sanitizeWinAnsi(q.spaceComplexity)}`, fontRegular, 8.3, COL_W);
+    if (ly - ((tcLines.length + scLines.length) * 11 + 8) < MIN_Y && ly < TOP_Y) nextLeftPage();
+    for (const l of tcLines) {
+      leftPage.drawText(l, { x: MARGIN_X, y: ly - 7, size: 8.3, font: fontBold, color: cBlack });
+      ly -= 11;
+    }
+    for (const l of scLines) {
+      leftPage.drawText(l, { x: MARGIN_X, y: ly - 7, size: 8.3, font: fontBold, color: cBlack });
+      ly -= 11;
+    }
+
+    // --- RIGHT COLUMN: Java Solution (Paginated cleanly if > 1 column) ---
+    const rawCodeLines = sanitizeWinAnsi(q.javaCode).replace(/\r\n/g, "\n").split("\n");
+    const codeFontSize = rawCodeLines.length > 44 ? 7.2 : 7.6;
+    const codeLineH = rawCodeLines.length > 44 ? 9.1 : 9.7;
+    const wrappedCode = [];
+    for (const cl of rawCodeLines) {
+      wrappedCode.push(...wrapCodeLine(cl, fontCode, codeFontSize, COL_W - 18));
+    }
+
+    let codeIdx = 0;
+    let chunkNum = 0;
+    while (codeIdx < wrappedCode.length) {
+      const availH = ry - MIN_Y - 16;
+      const maxLinesHere = Math.max(8, Math.floor((availH - 14) / codeLineH));
+      const slice = wrappedCode.slice(codeIdx, codeIdx + maxLinesHere);
+      codeIdx += slice.length;
+      chunkNum++;
+
+      rightPage.drawText(
+        chunkNum === 1 ? "Java Solution (Standard I/O):" : "Java Solution (Continued):",
+        { x: RIGHT_X, y: ry - 8, size: 8.8, font: fontBold, color: cBlack }
+      );
+      ry -= 14;
+
+      const boxH = slice.length * codeLineH + 12;
+      rightPage.drawRectangle({
+        x: RIGHT_X,
+        y: ry - boxH,
+        width: COL_W,
+        height: boxH,
+        color: cCodeBg,
+        borderColor: cBorderGrey,
+        borderWidth: 0.75,
+      });
+      rightPage.drawRectangle({
+        x: RIGHT_X,
+        y: ry - boxH,
+        width: 2.5,
+        height: boxH,
+        color: cRed,
+      });
+
+      let cy = ry - 10;
+      for (const cLine of slice) {
+        if (cLine !== "") {
+          rightPage.drawText(cLine, {
+            x: RIGHT_X + 9,
+            y: cy,
+            size: codeFontSize,
+            font: fontCode,
+            color: cBlack,
+          });
+        }
+        cy -= codeLineH;
+      }
+
+      if (codeIdx < wrappedCode.length) {
+        nextRightPage();
+      }
+    }
+  }
+
+  let rightHeader = `TCS NQT - 2027  |  ${sanitizeWinAnsi(topic.title).toUpperCase()}`;
+  while (fontBold.widthOfTextAtSize(rightHeader, 7.8) > 420 && rightHeader.length > 20) {
     rightHeader = rightHeader.slice(0, -4) + "...";
   }
 
-  for (let i = 0; i < totalPages; i++) {
-    const p = pages[i];
-    const pageNum = i + 1;
+  stampHeadersAndFooters16x9(pages, fonts, {
+    headerRight: rightHeader,
+    footerLeft: "BEENEXT  |  TCS NQT - 2027 Placement Preparation",
+    skipCoverHeader: true,
+  });
 
-    if (i > 0) {
-      p.drawText("BEE", { x: MARGIN_X, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cBlack });
-      p.drawText("NEXT", { x: MARGIN_X + 24, y: PAGE_H - 35, size: 11.5, font: fontBold, color: cRed });
-
-      const hw = fontBold.widthOfTextAtSize(rightHeader, 8);
-      p.drawText(rightHeader, {
-        x: PAGE_W - MARGIN_X - hw,
-        y: PAGE_H - 34,
-        size: 8,
-        font: fontBold,
-        color: cBlack,
-      });
-
-      p.drawLine({
-        start: { x: MARGIN_X, y: PAGE_H - 44 },
-        end: { x: PAGE_W - MARGIN_X, y: PAGE_H - 44 },
-        thickness: 0.75,
-        color: cBlack,
-      });
-    }
-
-    p.drawLine({
-      start: { x: MARGIN_X, y: 46 },
-      end: { x: PAGE_W - MARGIN_X, y: 46 },
-      thickness: 0.75,
-      color: cBlack,
-    });
-    p.drawText("BEENEXT • TCS NQT - 2027 Placement Preparation", {
-      x: MARGIN_X,
-      y: 32,
-      size: 8,
-      font: fontRegular,
-      color: cBlack,
-    });
-    const pageStr = `Page ${pageNum} of ${totalPages}`;
-    const pw = fontBold.widthOfTextAtSize(pageStr, 8);
-    p.drawText(pageStr, {
-      x: PAGE_W - MARGIN_X - pw,
-      y: 32,
-      size: 8,
-      font: fontBold,
-      color: cBlack,
-    });
-  }
-
-  return { bytes: await pdfDoc.save(), totalPages };
+  return { bytes: await pdfDoc.save(), totalPages: pages.length };
 }
 
 async function main() {

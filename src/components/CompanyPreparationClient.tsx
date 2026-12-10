@@ -9,12 +9,9 @@ import {
   Sparkles,
   Briefcase,
   X,
-  ShieldCheck,
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
-  Maximize2,
-  Minimize2,
   Code2,
   MessageSquareText,
   FolderOpen,
@@ -386,60 +383,29 @@ export default function CompanyPreparationClient() {
           <div
             ref={viewerContainerRef}
             className={
-              isFullscreen
-                ? "fixed inset-0 z-50 bg-black flex flex-col w-screen h-screen max-w-none rounded-none overflow-hidden"
+              selectedItem.pdfFile || isFullscreen
+                ? "fixed inset-0 z-50 bg-neutral-950 flex flex-col w-screen h-[100dvh] max-w-none overflow-hidden"
                 : "fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
             }
           >
-            <div
-              className={
-                isFullscreen
-                  ? "bg-neutral-950 w-full h-full flex flex-col overflow-hidden relative"
-                  : "bg-neutral-950 border border-brand-border rounded-2xl w-full max-w-4xl h-auto min-h-[420px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative animate-fadeIn"
-              }
-            >
-              {/* Viewer Header */}
-              <div className="flex items-center justify-between border-b border-brand-border px-3 sm:px-4 py-2 sm:py-2.5 bg-neutral-900/95 shrink-0">
-                <div className="flex items-center gap-2 truncate mr-2">
-                  <Briefcase className="h-4 w-4 text-brand-red shrink-0" />
-                  <div className="flex items-center gap-2 truncate">
+            {selectedItem.pdfFile ? (
+              <ProtectedPdfViewer
+                file={selectedItem.pdfFile}
+                title={selectedItem.title}
+                userEmail={user?.email || "Licensed Member"}
+                isFullscreen={isFullscreen}
+                onToggleFullscreen={toggleFullscreen}
+                onClose={handleCloseViewer}
+              />
+            ) : (
+              <div className="bg-neutral-950 border border-brand-border rounded-2xl w-full max-w-4xl h-auto min-h-[420px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative animate-fadeIn">
+                <div className="flex items-center justify-between border-b border-brand-border px-3 sm:px-4 py-2 bg-neutral-900/95 shrink-0">
+                  <div className="flex items-center gap-2 truncate mr-2">
+                    <Briefcase className="h-4 w-4 text-brand-red shrink-0" />
                     <h3 className="text-xs sm:text-sm font-bold text-white truncate">
                       {selectedItem.title}
                     </h3>
-                    <span className="hidden sm:inline-block text-[10px] font-mono text-neutral-400 truncate">
-                      &bull; BeeNext Plus Protected Content
-                    </span>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                  <span className="hidden md:inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                    <ShieldCheck className="h-3 w-3" />
-                    <span className="truncate max-w-[180px]">Licensed to {user?.email}</span>
-                  </span>
-
-                  {selectedItem.pdfFile && (
-                    <button
-                      type="button"
-                      onClick={toggleFullscreen}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-200 hover:text-white hover:border-neutral-500 font-mono text-xs transition-colors"
-                      title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                      aria-label={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-                    >
-                      {isFullscreen ? (
-                        <>
-                          <Minimize2 className="h-3.5 w-3.5 text-brand-red" />
-                          <span className="hidden sm:inline text-xs">Exit Fullscreen</span>
-                        </>
-                      ) : (
-                        <>
-                          <Maximize2 className="h-3.5 w-3.5 text-neutral-300" />
-                          <span className="hidden sm:inline text-xs">Fullscreen</span>
-                        </>
-                      )}
-                    </button>
-                  )}
-
                   <button
                     type="button"
                     onClick={handleCloseViewer}
@@ -450,20 +416,7 @@ export default function CompanyPreparationClient() {
                     <X className="h-4 w-4" />
                   </button>
                 </div>
-              </div>
-
-              {/* Viewer Body: Protected Viewer (if PDF attached) or Coming Soon Message */}
-              <div className="flex-1 relative bg-neutral-900 w-full h-full overflow-hidden flex flex-col justify-center">
-                {selectedItem.pdfFile ? (
-                  <ProtectedPdfViewer
-                    file={selectedItem.pdfFile}
-                    title={selectedItem.title}
-                    userEmail={user?.email || "Licensed Member"}
-                    isFullscreen={isFullscreen}
-                    onToggleFullscreen={toggleFullscreen}
-                    onClose={handleCloseViewer}
-                  />
-                ) : (
+                <div className="flex-1 relative bg-neutral-900 w-full h-full overflow-hidden flex flex-col justify-center">
                   <div className="flex flex-col items-center justify-center text-center px-4 py-12 sm:py-16 select-none">
                     <div className="h-16 w-16 rounded-2xl bg-neutral-800/70 border border-neutral-700/60 flex items-center justify-center text-neutral-400 mb-4 shadow-inner">
                       <Briefcase className="h-8 w-8 text-brand-red" />
@@ -486,9 +439,9 @@ export default function CompanyPreparationClient() {
                       <span>Included in your Plus Membership</span>
                     </span>
                   </div>
-                )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 

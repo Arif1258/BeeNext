@@ -171,6 +171,51 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
 /**
  * Resolves local file fallback when running locally or during transition
  */
+function streamLocalPdfResponse(
+  localFilePath: string,
+  rangeHeader: string | null,
+  commonHeaders: Record<string, string>
+) {
+  const stat = fs.statSync(localFilePath);
+  const totalSize = stat.size;
+
+  if (rangeHeader && rangeHeader.startsWith("bytes=")) {
+    const parts = rangeHeader.replace(/bytes=/, "").split("-");
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : totalSize - 1;
+
+    if (!isNaN(start) && start < totalSize) {
+      const finalEnd = Math.min(end, totalSize - 1);
+      const chunkSize = finalEnd - start + 1;
+      const chunkBuffer = Buffer.alloc(chunkSize);
+      const fd = fs.openSync(localFilePath, "r");
+      try {
+        fs.readSync(fd, chunkBuffer, 0, chunkSize, start);
+      } finally {
+        fs.closeSync(fd);
+      }
+
+      return new Response(chunkBuffer, {
+        status: 206,
+        headers: {
+          ...commonHeaders,
+          "Content-Range": `bytes ${start}-${finalEnd}/${totalSize}`,
+          "Content-Length": String(chunkSize),
+        },
+      });
+    }
+  }
+
+  const fileBuffer = fs.readFileSync(localFilePath);
+  return new Response(fileBuffer, {
+    status: 200,
+    headers: {
+      ...commonHeaders,
+      "Content-Length": String(totalSize),
+    },
+  });
+}
+
 function resolveLocalPdfFile(safeBaseName: string, registeredRelPath: string): string | null {
   const privateVaultRoots = [
     path.resolve(process.cwd(), "protected_notes"),
@@ -292,6 +337,8 @@ export async function GET(req: Request) {
       "Accept-Ranges": "bytes",
     };
 
+
+
     // 6. Primary Storage: Secure Private Cloud Storage (Cloudflare R2 / AWS S3)
     const cloudNote = await getPrivateCloudNote(registeredRelPath, rangeHeader);
     if (cloudNote) {
@@ -312,46 +359,7 @@ export async function GET(req: Request) {
     // 7. Secondary / Development Fallback: Local Private Filesystem
     const localFilePath = resolveLocalPdfFile(safeBaseName, registeredRelPath);
     if (localFilePath && fs.existsSync(localFilePath)) {
-      const stat = fs.statSync(localFilePath);
-      const totalSize = stat.size;
-
-      // Support Range request for local file streaming
-      if (rangeHeader && rangeHeader.startsWith("bytes=")) {
-        const parts = rangeHeader.replace(/bytes=/, "").split("-");
-        const start = parseInt(parts[0], 10);
-        const end = parts[1] ? parseInt(parts[1], 10) : totalSize - 1;
-
-        if (!isNaN(start) && start < totalSize) {
-          const finalEnd = Math.min(end, totalSize - 1);
-          const chunkSize = finalEnd - start + 1;
-          const chunkBuffer = Buffer.alloc(chunkSize);
-          const fd = fs.openSync(localFilePath, "r");
-          try {
-            fs.readSync(fd, chunkBuffer, 0, chunkSize, start);
-          } finally {
-            fs.closeSync(fd);
-          }
-
-          return new Response(chunkBuffer, {
-            status: 206,
-            headers: {
-              ...commonHeaders,
-              "Content-Range": `bytes ${start}-${finalEnd}/${totalSize}`,
-              "Content-Length": String(chunkSize),
-            },
-          });
-        }
-      }
-
-      // Full file response
-      const fileBuffer = fs.readFileSync(localFilePath);
-      return new Response(fileBuffer, {
-        status: 200,
-        headers: {
-          ...commonHeaders,
-          "Content-Length": String(totalSize),
-        },
-      });
+      return streamLocalPdfResponse(localFilePath, rangeHeader, commonHeaders);
     }
 
     // 8. File Not Found in either Cloud or Local Storage

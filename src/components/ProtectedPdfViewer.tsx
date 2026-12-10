@@ -9,7 +9,14 @@ import {
   Loader2,
   AlertCircle,
   Lock,
+  BookOpen,
+  ShieldCheck,
+  Maximize2,
+  Minimize2,
+  X,
 } from "lucide-react";
+
+type FitMode = "page" | "width" | "custom";
 
 interface ProtectedPdfViewerProps {
   file: string;
@@ -20,16 +27,23 @@ interface ProtectedPdfViewerProps {
   onClose?: () => void;
 }
 
+const ZOOM_STEP = 0.05;
+const MIN_SCALE = 0.25;
+const MAX_SCALE = 3.0;
+
 export default function ProtectedPdfViewer({
   file,
   title,
   userEmail,
+  isFullscreen = false,
+  onToggleFullscreen,
   onClose,
 }: ProtectedPdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageInput, setPageInput] = useState<string>("1");
-  const [scale, setScale] = useState<number>(1.1);
+  const [scale, setScale] = useState<number>(1.0);
+  const [fitMode, setFitMode] = useState<FitMode>("page");
   const [loading, setLoading] = useState<boolean>(true);
   const [rendering, setRendering] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -38,18 +52,61 @@ export default function ProtectedPdfViewer({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pdfDocRef = useRef<any>(null);
   const renderTaskRef = useRef<any>(null);
-  const basePageSizeRef = useRef<{ width: number; height: number }>({ width: 600, height: 800 });
+  const basePageSizeRef = useRef<{ width: number; height: number }>({
+    width: 1280,
+    height: 720,
+  });
 
-  // 1. Prevent Browser Printing & Save Shortcuts
+  // Compute scale that maximizes viewport utilization without overflow
+  const computeFitScale = useCallback(
+    (mode: "page" | "width", pageW: number, pageH: number): number | null => {
+      const el = containerRef.current;
+      if (!el || pageW <= 0 || pageH <= 0) return null;
+
+      const availW = el.clientWidth - 16;
+      const availH = el.clientHeight - 16;
+      if (availW <= 0 || availH <= 0) return null;
+
+      const raw =
+        mode === "width"
+          ? availW / pageW
+          : Math.min(availW / pageW, availH / pageH);
+
+      const clamped = Math.max(MIN_SCALE, Math.min(raw, MAX_SCALE));
+      return Math.round(clamped * 1000) / 1000;
+    },
+    []
+  );
+
+  // 1. Prevent Browser Printing / Save Shortcuts & Enable Arrow Page Navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "s" || e.key === "u")) {
         e.preventDefault();
+        return;
+      }
+
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      if (activeTag === "input" || activeTag === "textarea") return;
+
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        setCurrentPage((prev) => {
+          const next = numPages > 0 ? Math.min(prev + 1, numPages) : prev;
+          if (next !== prev) setPageInput(String(next));
+          return next;
+        });
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        setCurrentPage((prev) => {
+          const next = Math.max(prev - 1, 1);
+          if (next !== prev) setPageInput(String(next));
+          return next;
+        });
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [numPages]);
 
   // 2. Fetch PDF Binary & Initialize PDF.js Document
   useEffect(() => {
@@ -61,18 +118,15 @@ export default function ProtectedPdfViewer({
         setErrorMessage(null);
         setCurrentPage(1);
         setPageInput("1");
+        setFitMode("page");
 
-        // Dynamically import pdfjs-dist on client side
         const pdfjsLib = await import("pdfjs-dist");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
 
-        // Fetch securely through protected streaming API
         const streamUrl = `/api/notes/stream?file=${encodeURIComponent(file)}`;
         const res = await fetch(streamUrl, {
           credentials: "include",
-          headers: {
-            "Accept": "application/pdf",
-          },
+          headers: { Accept: "application/pdf" },
         });
 
         if (!res.ok) {
@@ -99,6 +153,23 @@ export default function ProtectedPdfViewer({
 
         const pdfDoc = await loadingTask.promise;
         if (isCancelled) return;
+
+        // Pre-compute optimal default whole-page fit before first paint
+        const firstPage = await pdfDoc.getPage(1);
+        if (isCancelled) return;
+        const firstViewport = firstPage.getViewport({ scale: 1.0 });
+        basePageSizeRef.current = {
+          width: firstViewport.width,
+          height: firstViewport.height,
+        };
+        const initialFit = computeFitScale(
+          "page",
+          firstViewport.width,
+          firstViewport.height
+        );
+        if (initialFit !== null) {
+          setScale(initialFit);
+        }
 
         pdfDocRef.current = pdfDoc;
         setNumPages(pdfDoc.numPages);
@@ -131,16 +202,34 @@ export default function ProtectedPdfViewer({
         }
       }
     };
-  }, [file]);
+  }, [file, computeFitScale]);
 
-  // 3. Render Current Page on HTML5 Canvas (One page at a time)
+  // 3. Re-fit cleanly when viewport resizes or fullscreen toggles (while in auto-fit mode)
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || fitMode === "custom") return;
+
+    const updateFit = () => {
+      const { width, height } = basePageSizeRef.current;
+      const next = computeFitScale(fitMode, width, height);
+      if (next !== null) {
+        setScale((prev) => (Math.abs(prev - next) > 0.004 ? next : prev));
+      }
+    };
+
+    updateFit();
+    const observer = new ResizeObserver(updateFit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [fitMode, isFullscreen, loading, computeFitScale]);
+
+  // 4. Render Current Page on HTML5 Canvas (One page at a time)
   const renderCurrentPage = useCallback(async () => {
     if (!pdfDocRef.current || !canvasRef.current || currentPage < 1) return;
 
     try {
       setRendering(true);
 
-      // Cancel previous ongoing render task if still active
       if (renderTaskRef.current) {
         try {
           renderTaskRef.current.cancel();
@@ -160,21 +249,32 @@ export default function ProtectedPdfViewer({
         height: unscaledViewport.height,
       };
 
-      // Support HiDPI / Retina screens
+      // If page aspect ratio differs from previous page while in auto-fit mode, adjust scale first
+      let effectiveScale = scale;
+      if (fitMode !== "custom") {
+        const fitted = computeFitScale(
+          fitMode,
+          unscaledViewport.width,
+          unscaledViewport.height
+        );
+        if (fitted !== null && Math.abs(fitted - scale) > 0.008) {
+          effectiveScale = fitted;
+          setScale(fitted);
+        }
+      }
+
       const pixelRatio = window.devicePixelRatio || 1;
-      const viewport = page.getViewport({ scale: scale * pixelRatio });
+      const viewport = page.getViewport({ scale: effectiveScale * pixelRatio });
 
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       canvas.style.width = `${Math.floor(viewport.width / pixelRatio)}px`;
       canvas.style.height = `${Math.floor(viewport.height / pixelRatio)}px`;
 
-      const renderContext = {
+      const renderTask = page.render({
         canvasContext: ctx,
         viewport,
-      };
-
-      const renderTask = page.render(renderContext);
+      });
       renderTaskRef.current = renderTask;
 
       await renderTask.promise;
@@ -185,7 +285,7 @@ export default function ProtectedPdfViewer({
       }
       setRendering(false);
     }
-  }, [currentPage, scale]);
+  }, [currentPage, scale, fitMode, computeFitScale]);
 
   useEffect(() => {
     if (!loading && pdfDocRef.current) {
@@ -193,7 +293,7 @@ export default function ProtectedPdfViewer({
     }
   }, [loading, currentPage, scale, renderCurrentPage]);
 
-  // 4. Navigation Handlers
+  // 5. Navigation Handlers
   const handlePrevPage = () => {
     if (currentPage > 1) {
       const prev = currentPage - 1;
@@ -210,22 +310,7 @@ export default function ProtectedPdfViewer({
     }
   };
 
-  const handlePageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPageInput(e.target.value);
-  };
-
-  const handlePageInputSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      const pageNum = parseInt(pageInput, 10);
-      if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= numPages) {
-        setCurrentPage(pageNum);
-      } else {
-        setPageInput(String(currentPage));
-      }
-    }
-  };
-
-  const handlePageInputBlur = () => {
+  const commitPageInput = () => {
     const pageNum = parseInt(pageInput, 10);
     if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= numPages) {
       setCurrentPage(pageNum);
@@ -234,31 +319,39 @@ export default function ProtectedPdfViewer({
     }
   };
 
-  // 5. Zoom & Fit Handlers
+  // 6. Zoom (strict 5% increments) & Fit Handlers
   const handleZoomIn = () => {
-    setScale((prev) => Math.min(Math.round((prev + 0.05) * 100) / 100, 2.5));
+    setFitMode("custom");
+    setScale((prev) =>
+      Math.min(Math.round((prev + ZOOM_STEP) * 100) / 100, MAX_SCALE)
+    );
   };
 
   const handleZoomOut = () => {
-    setScale((prev) => Math.max(Math.round((prev - 0.05) * 100) / 100, 0.6));
+    setFitMode("custom");
+    setScale((prev) =>
+      Math.max(Math.round((prev - ZOOM_STEP) * 100) / 100, MIN_SCALE)
+    );
   };
 
   const handleFitWidth = () => {
-    if (!containerRef.current || !basePageSizeRef.current.width) return;
-    const containerWidth = containerRef.current.clientWidth - 24;
-    if (containerWidth > 0) {
-      const newScale = containerWidth / basePageSizeRef.current.width;
-      setScale(Math.max(0.6, Math.min(newScale, 2.2)));
-    }
+    setFitMode("width");
+    const next = computeFitScale(
+      "width",
+      basePageSizeRef.current.width,
+      basePageSizeRef.current.height
+    );
+    if (next !== null) setScale(next);
   };
 
   const handleFitPage = () => {
-    if (!containerRef.current || !basePageSizeRef.current.height) return;
-    const containerHeight = containerRef.current.clientHeight - 20;
-    if (containerHeight > 0) {
-      const newScale = containerHeight / basePageSizeRef.current.height;
-      setScale(Math.max(0.5, Math.min(newScale, 1.9)));
-    }
+    setFitMode("page");
+    const next = computeFitScale(
+      "page",
+      basePageSizeRef.current.width,
+      basePageSizeRef.current.height
+    );
+    if (next !== null) setScale(next);
   };
 
   return (
@@ -275,134 +368,196 @@ export default function ProtectedPdfViewer({
         }
       `}</style>
 
-      {/* Reader Toolbar Controls - Compact & Aligned */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 bg-neutral-900 border-b border-neutral-800 text-xs shrink-0 z-20">
-        {/* Left: Page Navigation Controls */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
+      {/* Unified Compact Single Toolbar (~40-44px on desktop, responsive wrapping on mobile) */}
+      <div className="min-h-[42px] lg:h-[42px] px-2 sm:px-3 py-1 lg:py-0 bg-neutral-900 border-b border-neutral-800 flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 text-xs shrink-0 z-20">
+        {/* Left: PDF Title + Protected Content Indicator */}
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 lg:flex-1">
+          <BookOpen className="h-3.5 w-3.5 text-brand-red shrink-0" />
+          <h3
+            className="text-xs sm:text-[13px] font-semibold text-white truncate max-w-[140px] sm:max-w-[210px] lg:max-w-[240px]"
+            title={title}
+          >
+            {title}
+          </h3>
+          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-neutral-300 bg-neutral-800/90 border border-neutral-700/70 px-1.5 py-0.5 rounded shrink-0">
+            <ShieldCheck className="h-2.5 w-2.5 text-brand-red" />
+            <span>Protected</span>
+          </span>
+          {rendering && (
+            <Loader2
+              className="h-3 w-3 animate-spin text-brand-red shrink-0"
+              aria-label="Rendering page"
+            />
+          )}
+        </div>
+
+        {/* Center: Page Navigation + 5% Zoom Controls + Fit Width / Fit Page */}
+        <div className="flex items-center gap-0.5 sm:gap-1 shrink-0 order-3 lg:order-2 w-full lg:w-auto justify-center pt-1 pb-0.5 lg:py-0 border-t border-neutral-800/80 lg:border-t-0">
           <button
             type="button"
             onClick={handlePrevPage}
             disabled={currentPage <= 1 || loading}
-            className="p-1 sm:p-1.5 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            title="Previous Page"
+            className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+            title="Previous Page (Left Arrow)"
             aria-label="Previous Page"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
 
-          <div className="flex items-center gap-1 font-mono text-neutral-300 text-xs">
-            <span className="hidden sm:inline text-neutral-400">Page</span>
+          <div className="flex items-center gap-1 font-mono text-neutral-300 text-[10px] sm:text-[11px] whitespace-nowrap shrink-0">
             <input
               type="text"
               inputMode="numeric"
               value={pageInput}
-              onChange={handlePageInputChange}
-              onKeyDown={handlePageInputSubmit}
-              onBlur={handlePageInputBlur}
+              onChange={(e) => setPageInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") commitPageInput();
+              }}
+              onBlur={commitPageInput}
               disabled={loading || numPages === 0}
-              className="w-9 sm:w-11 text-center py-0.5 rounded bg-neutral-950 border border-neutral-700 text-white font-mono text-xs focus:outline-none focus:border-brand-red disabled:opacity-50"
+              className="w-7 sm:w-9 text-center py-0.5 rounded bg-neutral-950 border border-neutral-700 text-white font-mono text-[10px] sm:text-[11px] focus:outline-none focus:border-brand-red disabled:opacity-50"
               title="Enter page number and press Enter"
               aria-label="Current Page Number"
             />
-            <span className="text-neutral-400">/ {numPages || "–"}</span>
+            <span className="text-neutral-400 tabular-nums whitespace-nowrap">/ {numPages || "–"}</span>
           </div>
 
           <button
             type="button"
             onClick={handleNextPage}
             disabled={currentPage >= numPages || loading}
-            className="p-1 sm:p-1.5 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            title="Next Page"
+            className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+            title="Next Page (Right Arrow)"
             aria-label="Next Page"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
 
-          {rendering && (
-            <div className="hidden sm:flex items-center gap-1 text-[10px] font-mono text-neutral-400 pl-1">
-              <Loader2 className="h-3 w-3 animate-spin text-brand-red" />
-              <span>Rendering...</span>
-            </div>
-          )}
-        </div>
+          <div className="h-3.5 w-px bg-neutral-700/80 mx-0.5 sm:mx-1 shrink-0" />
 
-        {/* Center/Right: Zoom and Fit Controls */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
           <button
             type="button"
             onClick={handleZoomOut}
-            disabled={scale <= 0.6 || loading}
-            className="p-1 sm:p-1.5 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            title="Zoom Out"
+            disabled={scale <= MIN_SCALE || loading}
+            className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+            title="Zoom Out (-5%)"
             aria-label="Zoom Out"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
 
-          <span className="font-mono text-[11px] text-neutral-300 w-10 text-center">
+          <span className="font-mono text-[10px] sm:text-[11px] text-neutral-200 w-8 sm:w-9 text-center tabular-nums whitespace-nowrap shrink-0">
             {Math.round(scale * 100)}%
           </span>
 
           <button
             type="button"
             onClick={handleZoomIn}
-            disabled={scale >= 2.5 || loading}
-            className="p-1 sm:p-1.5 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            title="Zoom In"
+            disabled={scale >= MAX_SCALE || loading}
+            className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+            title="Zoom In (+5%)"
             aria-label="Zoom In"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
 
-          <div className="h-3.5 w-px bg-neutral-700 mx-1 hidden sm:block" />
+          <div className="h-3.5 w-px bg-neutral-700/80 mx-0.5 sm:mx-1 shrink-0" />
 
           <button
             type="button"
             onClick={handleFitWidth}
             disabled={loading}
-            className="inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 text-[11px] font-mono transition-colors"
-            title="Fit to Container Width"
+            className={`px-1.5 sm:px-2 py-0.5 rounded-md border text-[10px] sm:text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors ${
+              fitMode === "width"
+                ? "border-brand-red/60 bg-brand-red/15 text-white"
+                : "border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500"
+            }`}
+            title="Fit Page to Screen Width"
           >
-            <span>Fit Width</span>
+            Fit Width
           </button>
 
           <button
             type="button"
             onClick={handleFitPage}
             disabled={loading}
-            className="inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 text-[11px] font-mono transition-colors"
-            title="Fit to Page Height"
+            className={`px-1.5 sm:px-2 py-0.5 rounded-md border text-[10px] sm:text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors ${
+              fitMode === "page"
+                ? "border-brand-red/60 bg-brand-red/15 text-white"
+                : "border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500"
+            }`}
+            title="Fit Whole Page on Screen"
           >
-            <span>Fit Page</span>
+            Fit Page
           </button>
+        </div>
 
-          <div className="h-3.5 w-px bg-neutral-700 mx-1 hidden md:block" />
+        {/* Right: Licensed User + View Only + Fullscreen + Close */}
+        <div className="flex items-center justify-end gap-1.5 shrink-0 order-2 lg:order-3 lg:flex-1">
+          {userEmail && (
+            <span
+              className="hidden xl:inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full max-w-[175px]"
+              title={`Licensed to ${userEmail}`}
+            >
+              <ShieldCheck className="h-3 w-3 shrink-0" />
+              <span className="truncate">{userEmail}</span>
+            </span>
+          )}
 
-          {/* View Only Security Indicator (No duplicate fullscreen button) */}
-          <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono text-neutral-400 bg-neutral-800/80 px-2 py-0.5 rounded border border-neutral-700/60">
-            <Lock className="h-3 w-3 text-brand-red" />
+          <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono text-neutral-300 bg-neutral-800/80 px-1.5 py-0.5 rounded border border-neutral-700/60 shrink-0">
+            <Lock className="h-2.5 w-2.5 text-brand-red shrink-0" />
             <span>View Only</span>
           </span>
+
+          {onToggleFullscreen && (
+            <button
+              type="button"
+              onClick={onToggleFullscreen}
+              className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-200 hover:text-white hover:border-neutral-500 transition-colors"
+              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+              aria-label={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5 text-brand-red" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" />
+              )}
+            </button>
+          )}
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
+              title="Close Viewer"
+              aria-label="Close Viewer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Canvas Scroll Viewport - Maximized Height */}
+      {/* Full-Screen Viewport Canvas Area */}
       <div
         ref={containerRef}
-        className="flex-1 relative overflow-auto bg-neutral-900/90 flex items-start justify-center p-1.5 sm:p-2.5"
+        className="flex-1 relative overflow-auto bg-neutral-900 flex p-1.5 sm:p-2"
       >
-        {/* Loading State Indicator */}
         {loading && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-neutral-950/90 z-30">
             <Loader2 className="h-9 w-9 text-brand-red animate-spin mb-3" />
-            <h4 className="text-sm font-bold text-white tracking-wide">Loading Protected Note Document</h4>
-            <p className="text-xs text-neutral-400 font-mono mt-1">Decrypting &amp; preparing pages for {userEmail || "member"}...</p>
+            <h4 className="text-sm font-bold text-white tracking-wide">
+              Loading Protected Note Document
+            </h4>
+            <p className="text-xs text-neutral-400 font-mono mt-1">
+              Decrypting &amp; preparing pages for {userEmail || "member"}...
+            </p>
           </div>
         )}
 
-        {/* Error State Indicator */}
         {errorMessage && !loading && (
-          <div className="max-w-md w-full bg-neutral-900 border border-neutral-800 rounded-2xl p-6 text-center my-auto shadow-xl">
+          <div className="max-w-md w-full bg-neutral-900 border border-neutral-800 rounded-2xl p-6 text-center m-auto shadow-xl">
             <div className="h-12 w-12 rounded-xl bg-red-500/10 border border-red-500/20 text-brand-red flex items-center justify-center mx-auto mb-3">
               <AlertCircle className="h-6 w-6" />
             </div>
@@ -420,16 +575,15 @@ export default function ProtectedPdfViewer({
           </div>
         )}
 
-        {/* Canvas & Subtle Personalized Diagonal Watermark Container */}
         {!errorMessage && (
           <div
-            className={`relative transition-all shadow-2xl rounded-sm overflow-hidden bg-white ${loading ? "opacity-0" : "opacity-100"
-              }`}
+            className={`relative m-auto transition-opacity duration-150 shadow-2xl rounded-sm overflow-hidden bg-white ${
+              loading ? "opacity-0" : "opacity-100"
+            }`}
             style={{
               boxShadow: "0 10px 40px -10px rgba(0, 0, 0, 0.7)",
             }}
           >
-            {/* The Actual Rendered PDF Page Canvas */}
             <canvas ref={canvasRef} className="block pointer-events-none" />
 
             {/* Subtle Diagonal Repeated Watermark Grid Overlay */}
