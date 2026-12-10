@@ -30,6 +30,8 @@ export interface User {
   membershipPlan?: "MONTHLY" | "YEARLY" | "LIFETIME_PLUS" | string | null;
   membershipStartedAt?: string | null;
   membershipExpiresAt?: string | null;
+  freeJobAppliedId?: string | null;
+  freeJobAppliedAt?: string | null;
   isActivePlus?: boolean;
   currentPlan?: "NORMAL" | "MONTHLY" | "YEARLY" | "LIFETIME_PLUS" | null;
   printedOrders?: Array<{

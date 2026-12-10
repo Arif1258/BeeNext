@@ -7,6 +7,7 @@ import DailyChallengeSection from "@/components/DailyChallengeSection";
 import CodingActivityHeatmap from "@/components/CodingActivityHeatmap";
 import { useAuth } from "@/context/AuthContext";
 import { DailyProblemData } from "@/lib/dailyChallenge";
+import { isYearEndOfferActive, YEAR_END_OFFER_END_MS } from "@/lib/membership";
 
 interface TopicsClientProps {
   initialCategories: TopicItem[];
@@ -123,6 +124,7 @@ export default function TopicsClient({
   const [simulatedStats, setSimulatedStats] = useState(() =>
     getSimulatedTopicStats(initialTodayDate, initialHourIST)
   );
+  const [offerActive, setOfferActive] = useState<boolean>(() => isYearEndOfferActive());
 
   useEffect(() => {
     const updateStats = () => {
@@ -133,6 +135,7 @@ export default function TopicsClient({
         }
         return nextStats;
       });
+      setOfferActive(isYearEndOfferActive());
     };
 
     // Sync immediately on mount in case SSR/ISR cached an earlier IST hour
@@ -151,12 +154,22 @@ export default function TopicsClient({
       hourlyInterval = setInterval(updateStats, 60 * 60 * 1000);
     }, Math.max(1000, msUntilNextHour));
 
+    // Automatically hide offer button cleanly at exact Year-End expiry
+    const msUntilOfferExpiry = YEAR_END_OFFER_END_MS - Date.now();
+    let offerExpiryTimeout: NodeJS.Timeout | null = null;
+    if (msUntilOfferExpiry > 0 && msUntilOfferExpiry < 2147483647) {
+      offerExpiryTimeout = setTimeout(() => {
+        setOfferActive(false);
+      }, msUntilOfferExpiry + 50);
+    }
+
     // Periodic check every 30 seconds to catch system wake/tab resumption
     const resumeCheckInterval = setInterval(updateStats, 30 * 1000);
 
     return () => {
       clearTimeout(topOfHourTimeout);
       if (hourlyInterval) clearInterval(hourlyInterval);
+      if (offerExpiryTimeout) clearTimeout(offerExpiryTimeout);
       clearInterval(resumeCheckInterval);
     };
   }, []);
@@ -197,7 +210,7 @@ export default function TopicsClient({
             colors: ["#E52532", "#FFFFFF"],
           });
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     if (user) {
@@ -297,27 +310,41 @@ export default function TopicsClient({
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
               BEE<span className="text-brand-red">NEXT</span> – HERO TO INFINITY DSA SHEET
             </h1>
+
             <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed max-w-2xl">
               A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
             </p>
+            {offerActive && (
+              <Link
+                href="/membership"
+                data-testid="topics-offer-button"
+                className="inline-flex items-center rounded-md bg-[#FEF08A] hover:bg-[#FDE047] border border-[#FACC15]/70 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold text-neutral-950 leading-tight shadow-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FEF08A]/70"
+              >
+                50% OFF Membership &middot; Till 31 Dec 2026
+              </Link>
+            )}
             {/* Original Compact User Statistics (Single horizontal line with pulsing green indicator) */}
             <div
-              className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm pt-0.5"
+              className="flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1.5 text-xs sm:text-sm pt-0.5"
               title="statistics"
             >
-              <span className="relative flex h-2 w-2 items-center justify-center shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              </span>
-              <span className="text-emerald-400 font-medium whitespace-nowrap">
-                {simulatedStats.online} online
-              </span>
-              <span className="text-neutral-500 font-normal" aria-hidden="true">
-                &middot;
-              </span>
-              <span className="text-neutral-300 font-normal whitespace-nowrap">
-                {simulatedStats.learners} learners
-              </span>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="relative flex h-2 w-2 items-center justify-center shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                </span>
+                <span className="text-emerald-400 font-medium whitespace-nowrap">
+                  {simulatedStats.online} online
+                </span>
+                <span className="text-neutral-500 font-normal" aria-hidden="true">
+                  &middot;
+                </span>
+                <span className="text-neutral-300 font-normal whitespace-nowrap">
+                  {simulatedStats.learners} learners
+                </span>
+              </div>
+
+
             </div>
           </div>
 

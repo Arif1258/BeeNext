@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import {
-  MEMBERSHIP_PLANS,
   PlanType,
   CurrentMembershipPlan,
   determineUserCurrentPlan,
   getDeterministicMembershipsCount,
+  getEffectiveMembershipPricing,
+  isYearEndOfferActive,
+  YEAR_END_OFFER_END_MS,
 } from "@/lib/membership";
 import {
   Check,
@@ -33,14 +35,14 @@ const NORMAL_INCLUDED_FEATURES = [
   "Interactive Monaco Code Editor (4 Languages)",
   "1 Free Run & 1 Free Submit Daily on Daily Challenge",
   "Personal Progress Tracking & Activity Heatmap",
-  "Browse Verified Job Alerts & Openings",
+  "Browse Job Alerts & 1 Free Job Application",
 ];
 
 const NORMAL_UNAVAILABLE_FEATURES = [
   "Unrestricted Cloud Execution & Submissions",
   "Brute Force & Optimal Written Solutions",
   "Protected PDF Study Notes & Company Prep",
-  "Job Alert Application Links & Certificate",
+  "Unlimited Job Applications & Certificate",
 ];
 
 interface MembershipClientProps {
@@ -60,15 +62,32 @@ export default function MembershipClient({
     () => initialTotalMemberships ?? getDeterministicMembershipsCount()
   );
 
-  // Keep daily membership count synced at midnight IST without reloads
+  const [offerActive, setOfferActive] = useState<boolean>(() => isYearEndOfferActive());
+
+  // Keep daily membership count & limited-time offer status synced at midnight IST without reloads
   useEffect(() => {
-    const syncCount = () => {
+    const syncTimeSensitiveState = () => {
       setTotalMembershipsTaken(getDeterministicMembershipsCount());
+      setOfferActive(isYearEndOfferActive());
     };
-    syncCount();
-    const interval = setInterval(syncCount, 60 * 1000);
-    return () => clearInterval(interval);
+    syncTimeSensitiveState();
+
+    const interval = setInterval(syncTimeSensitiveState, 60 * 1000);
+    const msUntilExpiry = YEAR_END_OFFER_END_MS - Date.now();
+    let expiryTimeout: ReturnType<typeof setTimeout> | undefined;
+    if (msUntilExpiry > 0 && msUntilExpiry < 2147483647) {
+      expiryTimeout = setTimeout(() => setOfferActive(false), msUntilExpiry + 50);
+    }
+
+    return () => {
+      clearInterval(interval);
+      if (expiryTimeout) clearTimeout(expiryTimeout);
+    };
   }, []);
+
+  const pricing = getEffectiveMembershipPricing(
+    offerActive ? YEAR_END_OFFER_END_MS - 1 : YEAR_END_OFFER_END_MS
+  );
 
   // Determine current plan using server-side prop or live auth user
   const currentPlan: CurrentMembershipPlan | null = authLoading
@@ -303,6 +322,39 @@ export default function MembershipClient({
           </div>
         </div>
 
+        {/* Limited-Time Year-End Offer Banner (auto-hides on 1 Jan 2027 00:00 IST) */}
+        {pricing.offerActive && (
+          <div
+            data-testid="year-end-offer-banner"
+            className="relative overflow-hidden rounded-2xl border border-brand-red/40 bg-gradient-to-r from-brand-red/[0.14] via-brand-card to-brand-card px-5 py-4 sm:px-6 shadow-brand"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red/20 border border-brand-red/35 text-brand-red shrink-0 mt-0.5 sm:mt-0">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                      {pricing.offerTitle}
+                    </h2>
+                    <span className="px-2 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                      Limited Time
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-neutral-300 leading-snug">
+                    {pricing.offerDescription}
+                  </p>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-2 self-start sm:self-center rounded-xl border border-brand-red/30 bg-brand-black/70 px-3 py-1.5 text-[11px] font-mono text-neutral-200 shrink-0">
+                <Clock className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                <span>Valid until 31 Dec 2026</span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Success Alert */}
         {successMessage && (
           <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-300 text-sm flex items-center justify-between gap-3">
@@ -411,15 +463,33 @@ export default function MembershipClient({
               </div>
 
               <div className="space-y-1 pb-4 border-b border-white/[0.07]">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹79</span>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  {pricing.MONTHLY.isDiscounted && (
+                    <span
+                      data-testid="monthly-original-price"
+                      className="text-lg sm:text-xl font-bold text-neutral-500 line-through font-mono"
+                    >
+                      ₹{pricing.MONTHLY.originalPrice}
+                    </span>
+                  )}
+                  <span
+                    data-testid="monthly-active-price"
+                    className="text-3xl sm:text-4xl font-extrabold text-white"
+                  >
+                    ₹{pricing.MONTHLY.price}
+                  </span>
                   <span className="text-neutral-400 text-xs font-mono">/ month</span>
+                  {pricing.MONTHLY.discountBadge && (
+                    <span className="text-[11px] font-mono font-bold text-brand-redLight bg-brand-red/15 border border-brand-red/35 px-2 py-0.5 rounded-md uppercase">
+                      {pricing.MONTHLY.discountBadge}
+                    </span>
+                  )}
                 </div>
-                <p className="text-xs text-neutral-400">{MEMBERSHIP_PLANS.MONTHLY.tagline}</p>
+                <p className="text-xs text-neutral-400">{pricing.MONTHLY.tagline}</p>
               </div>
 
               <div className="space-y-2.5">
-                {MEMBERSHIP_PLANS.MONTHLY.features.map((feature, i) => (
+                {pricing.MONTHLY.features.map((feature, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-200">
                     <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
                     <span>{feature}</span>
@@ -427,7 +497,7 @@ export default function MembershipClient({
                 ))}
                 <div className="flex items-start gap-2.5 text-xs text-neutral-200">
                   <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                  <span>Direct Job Alert application links &amp; Company Prep</span>
+                  <span>Unlimited Job Alert applications &amp; Company Prep</span>
                 </div>
               </div>
             </div>
@@ -449,8 +519,8 @@ export default function MembershipClient({
                     <span>
                       {isPlusMember
                         ? currentPlan === "MONTHLY"
-                          ? "Extend for ₹79"
-                          : "Switch to Monthly (₹79)"
+                          ? `Extend for ₹${pricing.MONTHLY.price}`
+                          : `Switch to Monthly (₹${pricing.MONTHLY.price})`
                         : "Get Monthly Access"}
                     </span>
                     <ArrowRight className="h-4 w-4 text-brand-red" />
@@ -477,7 +547,7 @@ export default function MembershipClient({
                       <Sparkles className="h-4 w-4 text-brand-red shrink-0" />
                     </h2>
                     <span className="px-2 py-0.5 rounded-md bg-brand-red text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                      Best Value • Save 37%
+                      {pricing.YEARLY.discountBadge}
                     </span>
                     {currentPlan === "YEARLY" && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
@@ -498,17 +568,30 @@ export default function MembershipClient({
 
               <div className="space-y-1 pb-4 border-b border-white/[0.07]">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white">₹599</span>
+                  {pricing.YEARLY.isDiscounted && (
+                    <span
+                      data-testid="yearly-original-price"
+                      className="text-lg sm:text-xl font-bold text-neutral-500 line-through font-mono"
+                    >
+                      ₹{pricing.YEARLY.originalPrice}
+                    </span>
+                  )}
+                  <span
+                    data-testid="yearly-active-price"
+                    className="text-3xl sm:text-4xl font-extrabold text-white"
+                  >
+                    ₹{pricing.YEARLY.price}
+                  </span>
                   <span className="text-neutral-400 text-xs font-mono">/ year</span>
                   <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
-                    ≈ ₹50 / month
+                    ≈ ₹{pricing.YEARLY.monthlyEquivalent} / month
                   </span>
                 </div>
-                <p className="text-xs text-neutral-300">{MEMBERSHIP_PLANS.YEARLY.tagline}</p>
+                <p className="text-xs text-neutral-300">{pricing.YEARLY.tagline}</p>
               </div>
 
               <div className="space-y-2.5">
-                {MEMBERSHIP_PLANS.YEARLY.features.map((feature, i) => (
+                {pricing.YEARLY.features.map((feature, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs text-neutral-200">
                     <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
                     <span>{feature}</span>
@@ -520,7 +603,7 @@ export default function MembershipClient({
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-neutral-200">
                   <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                  <span>Direct Job Alert application links &amp; Certificate</span>
+                  <span>Unlimited Job Alert applications &amp; Certificate</span>
                 </div>
               </div>
             </div>
@@ -542,7 +625,7 @@ export default function MembershipClient({
                     <span>
                       {isPlusMember
                         ? currentPlan === "YEARLY"
-                          ? "Extend for ₹599 (Yearly)"
+                          ? `Extend for ₹${pricing.YEARLY.price} (Yearly)`
                           : "Upgrade to Plus Yearly"
                         : "Upgrade to Plus Yearly"}
                     </span>
@@ -690,10 +773,10 @@ export default function MembershipClient({
                       <span>Job Alerts &amp; Official Application Links</span>
                     </td>
                     <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-300">
-                      <span>View Listings Only</span>
+                      <span>1 Free Application</span>
                     </td>
                     <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400 font-bold">
-                      <span>Full Apply Access</span>
+                      <span>Unlimited Applications</span>
                     </td>
                   </tr>
 

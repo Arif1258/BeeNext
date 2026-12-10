@@ -43,6 +43,8 @@ export async function GET() {
           membershipPlan: true,
           membershipStartedAt: true,
           membershipExpiresAt: true,
+          freeJobAppliedId: true,
+          freeJobAppliedAt: true,
           currentStreak: true,
           longestStreak: true,
           lastStreakDate: true,

@@ -1,8 +1,22 @@
+// Year-End Special Offer ends on 31 December 2026 at 11:59:59 PM IST,
+// restoring regular pricing (₹79 / ₹599) from 1 January 2027 (00:00:00 IST).
+export const YEAR_END_OFFER_END_MS = new Date("2027-01-01T00:00:00+05:30").getTime();
+
+export const REGULAR_MEMBERSHIP_PRICES = {
+  MONTHLY: 79,
+  YEARLY: 599,
+} as const;
+
+export const OFFER_MEMBERSHIP_PRICES = {
+  MONTHLY: 39,
+  YEARLY: 299,
+} as const;
+
 export const MEMBERSHIP_PLANS = {
   MONTHLY: {
     id: "MONTHLY",
     name: "Monthly Plan",
-    price: 79,
+    price: REGULAR_MEMBERSHIP_PRICES.MONTHLY,
     durationDays: 30,
     tagline: "Ideal for short-term interview preparation",
     features: [
@@ -19,7 +33,7 @@ export const MEMBERSHIP_PLANS = {
   YEARLY: {
     id: "YEARLY",
     name: "Yearly Plan",
-    price: 599,
+    price: REGULAR_MEMBERSHIP_PRICES.YEARLY,
     durationDays: 365,
     tagline: "Best value — complete roadmap for a full year",
     discount: "Save 37%",
@@ -33,6 +47,53 @@ export const MEMBERSHIP_PLANS = {
 
 export type PlanType = keyof typeof MEMBERSHIP_PLANS;
 export type CurrentMembershipPlan = "NORMAL" | "MONTHLY" | "YEARLY" | "LIFETIME_PLUS";
+
+export function isYearEndOfferActive(at: Date | number = Date.now()): boolean {
+  const ts = typeof at === "number" ? at : at.getTime();
+  return Number.isFinite(ts) && ts < YEAR_END_OFFER_END_MS;
+}
+
+export function getPlanEffectivePrice(
+  plan: PlanType,
+  at: Date | number = Date.now()
+): number {
+  return isYearEndOfferActive(at)
+    ? OFFER_MEMBERSHIP_PRICES[plan]
+    : REGULAR_MEMBERSHIP_PRICES[plan];
+}
+
+export function getEffectiveMembershipPricing(at: Date | number = Date.now()) {
+  const offerActive = isYearEndOfferActive(at);
+
+  return {
+    offerActive,
+    offerTitle: "Year-End Special Offer — 50% OFF",
+    offerDescription:
+      "Upgrade to BeeNext Plus at exclusive discounted prices. Limited-time offer valid until 31 December 2026.",
+    MONTHLY: {
+      ...MEMBERSHIP_PLANS.MONTHLY,
+      price: offerActive ? OFFER_MEMBERSHIP_PRICES.MONTHLY : REGULAR_MEMBERSHIP_PRICES.MONTHLY,
+      originalPrice: REGULAR_MEMBERSHIP_PRICES.MONTHLY,
+      isDiscounted: offerActive,
+      discountBadge: offerActive ? "50% OFF" : null,
+    },
+    YEARLY: {
+      ...MEMBERSHIP_PLANS.YEARLY,
+      price: offerActive ? OFFER_MEMBERSHIP_PRICES.YEARLY : REGULAR_MEMBERSHIP_PRICES.YEARLY,
+      originalPrice: REGULAR_MEMBERSHIP_PRICES.YEARLY,
+      isDiscounted: offerActive,
+      discountBadge: offerActive ? "Best Value • 50% OFF" : "Best Value • Save 37%",
+      monthlyEquivalent: offerActive ? 25 : 50,
+      features: [
+        "Everything in Monthly Plan",
+        "365 days of uninterrupted access",
+        offerActive
+          ? "Lowest price per month (≈ ₹25/mo equivalent)"
+          : "Lowest price per month (≈ ₹50/mo equivalent)",
+      ],
+    },
+  };
+}
 
 export function isUserActivePlus(
   user:

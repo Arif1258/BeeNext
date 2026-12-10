@@ -12,6 +12,7 @@ import {
   Download,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { getPlanEffectivePrice } from "@/lib/membership";
 
 interface CertificateStatusData {
   isLoggedIn: boolean;
@@ -222,7 +223,7 @@ export default function CertificatePage() {
                   <span className="text-emerald-400">Active Plus subscription verified.</span>
                 ) : (
                   <Link href="/membership" className="text-brand-red hover:underline font-semibold">
-                    Upgrade to Plus (from ₹79) &rarr;
+                    Upgrade to Plus (from ₹{getPlanEffectivePrice("MONTHLY")}) &rarr;
                   </Link>
                 )}
               </div>
@@ -363,7 +364,7 @@ export default function CertificatePage() {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-8 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono text-xs sm:text-sm font-bold shadow-brand"
                     >
                       <Sparkles className="h-4 w-4" />
-                      <span>Activate Plus Membership (from ₹79)</span>
+                      <span>Activate Plus Membership (from ₹{getPlanEffectivePrice("MONTHLY")})</span>
                     </Link>
                   </div>
                 </div>

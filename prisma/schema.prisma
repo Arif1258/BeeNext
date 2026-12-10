@@ -93,6 +93,9 @@ model User {
   membershipStartedAt  DateTime?
   membershipExpiresAt  DateTime?
 
+  freeJobAppliedId     String?
+  freeJobAppliedAt     DateTime?
+
   purchases         Purchase[]
   printedOrders     PrintedOrder[]
   bookmarks         Bookmark[]

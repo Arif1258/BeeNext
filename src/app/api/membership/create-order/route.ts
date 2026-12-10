@@ -2,8 +2,15 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createRazorpayOrder } from "@/lib/razorpay";
-import { MEMBERSHIP_PLANS, PlanType } from "@/lib/membership";
+import {
+  getPlanEffectivePrice,
+  isYearEndOfferActive,
+  PlanType,
+  REGULAR_MEMBERSHIP_PRICES,
+} from "@/lib/membership";
 import { MembershipPlan } from "@prisma/client";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
@@ -25,12 +32,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const planConfig = MEMBERSHIP_PLANS[plan as PlanType];
-    const amount = planConfig.price;
+    const now = Date.now();
+    const offerActive = isYearEndOfferActive(now);
+    const amount = getPlanEffectivePrice(plan as PlanType, now);
+    const regularPrice = REGULAR_MEMBERSHIP_PRICES[plan as PlanType];
 
     const receipt = `mem_${session.id.slice(0, 8)}_${Date.now()}`.slice(0, 40);
 
-    // Create Razorpay order
+    // Create Razorpay order using server-verified time-bound amount
     const orderResult = await createRazorpayOrder({
       amountInRupees: amount,
       receipt,
@@ -39,6 +48,7 @@ export async function POST(req: Request) {
         userEmail: session.email,
         plan,
         type: "MEMBERSHIP",
+        offerApplied: offerActive ? "YEAR_END_50_OFF" : "REGULAR",
       },
     });
 
@@ -59,6 +69,8 @@ export async function POST(req: Request) {
       orderId: orderResult.orderId,
       membershipOrderId: membershipOrder.id,
       amount: orderResult.amount,
+      regularPrice,
+      offerActive,
       currency: orderResult.currency,
       keyId: orderResult.keyId,
       isMock: orderResult.isMock,

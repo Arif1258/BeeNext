@@ -51,11 +51,18 @@ interface JobAlertsClientProps {
 }
 
 export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
-  const { user, loading: authLoading, isPlusMember } = useAuth();
+  const { user, loading: authLoading, isPlusMember, refreshUser } = useAuth();
 
   const [jobs, setJobs] = useState<PublicJob[]>(initialJobs ?? []);
   const [loading, setLoading] = useState(initialJobs === undefined);
   const [error, setError] = useState<string | null>(null);
+  const [unlockedFreeJobId, setUnlockedFreeJobId] = useState<string | null>(
+    user?.freeJobAppliedId ?? null
+  );
+
+  useEffect(() => {
+    setUnlockedFreeJobId(user?.freeJobAppliedId ?? null);
+  }, [user?.freeJobAppliedId]);
 
   // Login Required & Upgrade Required Modal state
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -102,14 +109,14 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
         return;
       }
 
-      if (!isPlusMember) {
+      if (!isPlusMember && unlockedFreeJobId && unlockedFreeJobId !== job.id) {
         setTargetJobForModal(job);
         setShowUpgradeModal(true);
         return;
       }
     }
 
-    // 2. Call server endpoint to verify authentication, active Plus membership, and fetch official URL
+    // 2. Call server endpoint to verify authentication, free quota / Plus membership, and fetch official URL
     setApplyingJobId(job.id);
     try {
       const res = await fetch(`/api/jobs/${job.id}/apply`);
@@ -121,15 +128,31 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
         return;
       }
 
-      if (res.status === 403 || data.requiresUpgrade || data.code === "PLUS_REQUIRED") {
+      if (
+        res.status === 403 ||
+        data.requiresUpgrade ||
+        data.code === "FREE_JOB_LIMIT_REACHED" ||
+        data.code === "PLUS_REQUIRED"
+      ) {
+        if (data.freeJobAppliedId) {
+          setUnlockedFreeJobId(data.freeJobAppliedId);
+        }
         setTargetJobForModal(job);
         setShowUpgradeModal(true);
+        void refreshUser();
         return;
       }
 
       if (!res.ok) {
         setApplyError(data.error || "Unable to proceed with application.");
         return;
+      }
+
+      if (data.freeJobAppliedId) {
+        setUnlockedFreeJobId(data.freeJobAppliedId);
+      }
+      if (data.freeApplicationUnlockedNow) {
+        void refreshUser();
       }
 
       if (data.applyUrl) {
@@ -155,7 +178,7 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
               Job <span className="text-brand-red">Alerts</span>
             </h1>
             <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Verified software engineering openings, internships, and off-campus drives. Browse all listings freely; Plus members unlock official application links.
+              Verified software engineering openings, internships, and off-campus drives. Normal users get 1 free job application; Plus unlocks unlimited applications.
             </p>
           </div>
 
@@ -169,13 +192,30 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
             </div>
 
             {!authLoading && user && !isPlusMember && (
-              <Link
-                href="/membership"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold shadow-brand transition-colors"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Upgrade to Apply</span>
-              </Link>
+              <>
+                <div
+                  data-testid="free-job-status-badge"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono ${
+                    unlockedFreeJobId
+                      ? "bg-neutral-950 border-white/[0.1] text-neutral-300"
+                      : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                  }`}
+                >
+                  {unlockedFreeJobId ? (
+                    <span>Free Application Used</span>
+                  ) : (
+                    <span>1 Free Application Available</span>
+                  )}
+                </div>
+
+                <Link
+                  href="/membership"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold shadow-brand transition-colors"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Upgrade to Plus</span>
+                </Link>
+              </>
             )}
           </div>
         </div>
@@ -288,12 +328,20 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                   </div>
 
                   {/* Card Footer: Compact Apply Now Button */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end">
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      {!authLoading && user && !isPlusMember && unlockedFreeJobId === job.id && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400">
+                          <CheckCircle2 className="h-3 w-3 shrink-0" />
+                          <span>Free Unlock Used</span>
+                        </span>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() => handleApplyClick(job)}
                       disabled={isApplying}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-[11px] font-mono font-semibold tracking-wide transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white text-[11px] font-mono font-semibold tracking-wide transition-colors disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
                     >
                       {isApplying ? (
                         <>
@@ -302,9 +350,13 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                         </>
                       ) : (
                         <>
-                          {!authLoading && user && !isPlusMember && (
-                            <Lock className="h-3 w-3 opacity-90" />
-                          )}
+                          {!authLoading &&
+                            user &&
+                            !isPlusMember &&
+                            Boolean(unlockedFreeJobId) &&
+                            unlockedFreeJobId !== job.id && (
+                              <Lock className="h-3 w-3 opacity-90" />
+                            )}
                           <span>Apply Now</span>
                           <ExternalLink className="h-3 w-3" />
                         </>
@@ -360,7 +412,7 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                   </p>
                 )}
                 <p className="text-neutral-400 leading-relaxed pt-1">
-                  Log in to verify your BeeNext account and access direct application links to official company careers portals with BeeNext Plus.
+                  Log in to verify your BeeNext account and access direct application links. Normal accounts include 1 free job application, and Plus unlocks unlimited applications.
                 </p>
               </div>
 
@@ -388,21 +440,22 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
         )}
 
         {/* ========================================================= */}
-        {/* UPGRADE TO PLUS MODAL POPUP FOR NORMAL / EXPIRED MEMBERS  */}
+        {/* UPGRADE TO PLUS MODAL POPUP AFTER FREE APPLICATION USED   */}
         {/* ========================================================= */}
         {showUpgradeModal && (
           <div
             role="dialog"
             aria-modal="true"
+            data-testid="job-upgrade-modal"
             onClick={() => {
               setShowUpgradeModal(false);
               setTargetJobForModal(null);
             }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative text-left"
+              className="bg-brand-card border border-brand-border rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl relative text-left"
             >
               <button
                 type="button"
@@ -410,57 +463,57 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                   setShowUpgradeModal(false);
                   setTargetJobForModal(null);
                 }}
-                className="absolute top-4 right-4 rounded-lg p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                className="absolute top-3.5 right-3.5 rounded-lg p-1 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="flex items-center gap-3 pr-8">
-                <div className="h-10 w-10 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
-                  <Lock className="h-5 w-5" />
+              <div className="flex items-center gap-3 pr-7">
+                <div className="h-9 w-9 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+                  <Sparkles className="h-4 w-4" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-white tracking-tight">
-                    Plus Membership Required
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-white tracking-tight leading-snug">
+                    Upgrade to BeeNext Plus
                   </h3>
                   {targetJobForModal && (
-                    <p className="text-xs text-brand-red font-mono font-medium truncate max-w-[260px]">
+                    <p className="text-[11px] text-neutral-400 font-mono truncate">
                       {targetJobForModal.role} &bull; {targetJobForModal.companyName}
                     </p>
                   )}
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                Direct official job application links are available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
+              <p className="text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                You have used your free job application. Upgrade to BeeNext Plus to unlock unlimited job applications.
               </p>
 
-              <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>Unrestricted Job Alert Application Links</span>
+              <div className="space-y-2 rounded-xl bg-neutral-900/90 border border-neutral-800 p-3 text-xs">
+                <div className="flex items-start gap-2 text-neutral-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-500 mt-1.5 shrink-0" />
+                  <span>
+                    <strong className="text-neutral-200 font-semibold">Normal:</strong> One free job application.
+                  </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>Company-wise Preparation &amp; Premium PDF Notes</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>Full Access to Cloud Execution &amp; Solutions</span>
+                <div className="flex items-start gap-2 text-neutral-200">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white font-semibold">Plus:</strong> Unlimited job applications.
+                  </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-1">
+              <div className="flex items-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     setShowUpgradeModal(false);
                     setTargetJobForModal(null);
                   }}
-                  className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-mono font-medium transition-colors text-center"
+                  className="flex-1 py-2 px-3 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white text-xs font-mono font-medium transition-colors text-center"
                 >
-                  Close
+                  Maybe Later
                 </button>
                 <Link
                   href="/membership"
@@ -468,7 +521,7 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                     setShowUpgradeModal(false);
                     setTargetJobForModal(null);
                   }}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-all shadow-brand flex items-center justify-center gap-1.5 text-center"
+                  className="flex-1 py-2 px-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-colors flex items-center justify-center gap-1.5 text-center"
                 >
                   <span>Upgrade to Plus</span>
                   <ArrowRight className="h-3.5 w-3.5" />

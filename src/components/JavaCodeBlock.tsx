@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Copy, Check, Lock, Sparkles } from "lucide-react";
+import { getPlanEffectivePrice } from "@/lib/membership";
 
 interface JavaCodeBlockProps {
   code: string;
@@ -44,7 +45,7 @@ export default function JavaCodeBlock({
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold font-mono transition-all shadow-brand"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Upgrade to Plus (from ₹79)</span>
+            <span>Upgrade to Plus (from ₹{getPlanEffectivePrice("MONTHLY")})</span>
           </Link>
         </div>
       </div>
