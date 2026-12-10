@@ -84,10 +84,29 @@ const s3 = new S3Client({
   forcePathStyle: true,
 });
 
-// Exactly the 21 unique PDF notes required by the BeeNext Notes page
+// All unique PDF notes required by the BeeNext Notes page (20 DSA + 20 Non-DSA + SQL Interview Questions)
 export const MAPPED_21_NOTES = [
-  // 1. Section 1: DSA Topics Note
+  // Section 1: DSA Topics Notes (20 dedicated PDFs)
+  { key: "Beginner_Problems.pdf", path: "Beginner_Problems.pdf" },
   { key: "Sorting_Algorithms.pdf", path: "Sorting_Algorithms.pdf" },
+  { key: "Arrays.pdf", path: "Arrays.pdf" },
+  { key: "Hashing.pdf", path: "Hashing.pdf" },
+  { key: "Binary_Search.pdf", path: "Binary_Search.pdf" },
+  { key: "Strings_Basic_and_Medium.pdf", path: "Strings_Basic_and_Medium.pdf" },
+  { key: "Recursion.pdf", path: "Recursion.pdf" },
+  { key: "Linked_List.pdf", path: "Linked_List.pdf" },
+  { key: "Bit_Manipulation.pdf", path: "Bit_Manipulation.pdf" },
+  { key: "Greedy_Algorithms.pdf", path: "Greedy_Algorithms.pdf" },
+  { key: "Sliding_Window_Two_Pointer.pdf", path: "Sliding_Window_Two_Pointer.pdf" },
+  { key: "Stack_and_Queues.pdf", path: "Stack_and_Queues.pdf" },
+  { key: "Binary_Trees.pdf", path: "Binary_Trees.pdf" },
+  { key: "Binary_Search_Trees.pdf", path: "Binary_Search_Trees.pdf" },
+  { key: "Heaps.pdf", path: "Heaps.pdf" },
+  { key: "Graphs.pdf", path: "Graphs.pdf" },
+  { key: "Dynamic_Programming.pdf", path: "Dynamic_Programming.pdf" },
+  { key: "Tries.pdf", path: "Tries.pdf" },
+  { key: "Strings_Advanced_Algorithms.pdf", path: "Strings_Advanced_Algorithms.pdf" },
+  { key: "Maths.pdf", path: "Maths.pdf" },
 
   // Section 2: CS Fundamentals (4 notes)
   { key: "DBMS/DBMS.pdf", path: "DBMS/DBMS.pdf" },
