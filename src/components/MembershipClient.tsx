@@ -326,29 +326,29 @@ export default function MembershipClient({
         {pricing.offerActive && (
           <div
             data-testid="year-end-offer-banner"
-            className="relative overflow-hidden rounded-2xl border border-brand-red/40 bg-gradient-to-r from-brand-red/[0.14] via-brand-card to-brand-card px-5 py-4 sm:px-6 shadow-brand"
+            className="relative overflow-hidden rounded-2xl border border-[#FACC15]/80 bg-[#FEF08A] px-5 py-4 sm:px-6 text-neutral-950 shadow-sm"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red/20 border border-brand-red/35 text-brand-red shrink-0 mt-0.5 sm:mt-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDE047]/80 border border-[#EAB308]/50 text-neutral-950 shrink-0 mt-0.5 sm:mt-0">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                    <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-neutral-950">
                       {pricing.offerTitle}
                     </h2>
-                    <span className="px-2 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FDE047] border border-[#EAB308]/60 text-neutral-950 text-[10px] font-mono font-bold uppercase tracking-wider">
                       Limited Time
                     </span>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-neutral-300 leading-snug">
+                  <p className="text-xs sm:text-[13px] text-neutral-800 leading-snug">
                     {pricing.offerDescription}
                   </p>
                 </div>
               </div>
-              <div className="inline-flex items-center gap-2 self-start sm:self-center rounded-xl border border-brand-red/30 bg-brand-black/70 px-3 py-1.5 text-[11px] font-mono text-neutral-200 shrink-0">
-                <Clock className="h-3.5 w-3.5 text-brand-red shrink-0" />
+              <div className="inline-flex items-center gap-2 self-start sm:self-center rounded-xl border border-[#EAB308]/50 bg-[#FEF9C3] px-3 py-1.5 text-[11px] font-mono font-semibold text-neutral-900 shrink-0">
+                <Clock className="h-3.5 w-3.5 text-neutral-800 shrink-0" />
                 <span>Valid until 31 Dec 2026</span>
               </div>
             </div>
