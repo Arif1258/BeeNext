@@ -8,6 +8,9 @@ import path from "path";
 
 export const dynamic = "force-dynamic";
 
+// PDFs explicitly open to all visitors (logged-out, Normal, and Plus users)
+const PUBLIC_FREE_NOTE_PDFS = new Set<string>(["Greedy_Algorithms.pdf"]);
+
 // Strict allowlist mapping of all authorized BeeNext PDF notes to relative vault paths
 const ALLOWED_NOTE_PDFS: Record<string, string> = {
   // Section 1: DSA Topic Notes (20 dedicated topic PDFs + legacy alias fallbacks)
@@ -255,50 +258,68 @@ function resolveLocalPdfFile(safeBaseName: string, registeredRelPath: string): s
 
 export async function GET(req: Request) {
   try {
-    // 1. Authentication Check: Unauthenticated requests receive 401
-    const session = await getCurrentUser();
-    if (!session || !session.id) {
-      return NextResponse.json(
-        { error: "Authentication required to access premium notes." },
-        { status: 401 }
-      );
-    }
-
-    // 2. Fresh User & Membership Verification from PostgreSQL Database
-    const user = await prisma.user.findUnique({
-      where: { id: session.id },
-      select: {
-        id: true,
-        email: true,
-        role: true,
-        membershipType: true,
-        membershipExpiresAt: true,
-      },
-    });
-
-    if (!user) {
-      return NextResponse.json(
-        { error: "User account not found." },
-        { status: 401 }
-      );
-    }
-
-    // 3. Authorization Check: Active Plus membership or Administrator required
-    const isPlus = user.role === "ADMIN" || isUserActivePlus(user);
-    if (!isPlus) {
-      return NextResponse.json(
-        {
-          error: "Active BeeNext Plus membership is required to access premium notes.",
-          code: "PLUS_REQUIRED",
-        },
-        { status: 403 }
-      );
-    }
-
-    // 4. File Parameter Extraction & Validation
+    // Parse and resolve requested note file first to identify publicly accessible free notes
     const { searchParams } = new URL(req.url);
     const requestedFile = searchParams.get("file") || searchParams.get("noteId");
 
+    let safeBaseName = requestedFile ? path.basename(requestedFile).trim() : "";
+    // Normalize C++ if URL query string converted '+' to spaces
+    if (
+      safeBaseName &&
+      !ALLOWED_NOTE_PDFS[safeBaseName] &&
+      safeBaseName.replace(/\s+/g, "++") in ALLOWED_NOTE_PDFS
+    ) {
+      safeBaseName = safeBaseName.replace(/\s+/g, "++");
+    }
+
+    const registeredRelPath = safeBaseName ? ALLOWED_NOTE_PDFS[safeBaseName] : undefined;
+    const isPublicFreeNote = Boolean(
+      registeredRelPath && PUBLIC_FREE_NOTE_PDFS.has(registeredRelPath)
+    );
+
+    if (!isPublicFreeNote) {
+      // 1. Authentication Check: Unauthenticated requests receive 401
+      const session = await getCurrentUser();
+      if (!session || !session.id) {
+        return NextResponse.json(
+          { error: "Authentication required to access premium notes." },
+          { status: 401 }
+        );
+      }
+
+      // 2. Fresh User & Membership Verification from PostgreSQL Database
+      const user = await prisma.user.findUnique({
+        where: { id: session.id },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+          membershipType: true,
+          membershipExpiresAt: true,
+        },
+      });
+
+      if (!user) {
+        return NextResponse.json(
+          { error: "User account not found." },
+          { status: 401 }
+        );
+      }
+
+      // 3. Authorization Check: Active Plus membership or Administrator required
+      const isPlus = user.role === "ADMIN" || isUserActivePlus(user);
+      if (!isPlus) {
+        return NextResponse.json(
+          {
+            error: "Active BeeNext Plus membership is required to access premium notes.",
+            code: "PLUS_REQUIRED",
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    // 4. File Parameter Validation
     if (!requestedFile) {
       return NextResponse.json(
         { error: "No note file specified." },
@@ -306,14 +327,7 @@ export async function GET(req: Request) {
       );
     }
 
-    let safeBaseName = path.basename(requestedFile).trim();
-    // Normalize C++ if URL query string converted '+' to spaces
-    if (!ALLOWED_NOTE_PDFS[safeBaseName] && safeBaseName.replace(/\s+/g, "++") in ALLOWED_NOTE_PDFS) {
-      safeBaseName = safeBaseName.replace(/\s+/g, "++");
-    }
-
     // 5. Strict Allowlist Verification: File must be registered in ALLOWED_NOTE_PDFS
-    const registeredRelPath = ALLOWED_NOTE_PDFS[safeBaseName];
     if (!registeredRelPath) {
       return NextResponse.json(
         { error: "Requested note is not authorized or available." },

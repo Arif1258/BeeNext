@@ -28,6 +28,7 @@ interface NoteItem {
   title: string;
   pdfFile?: string;
   isNew?: boolean;
+  isFree?: boolean;
 }
 
 const DSA_TOPICS_NOTES: NoteItem[] = [
@@ -40,7 +41,7 @@ const DSA_TOPICS_NOTES: NoteItem[] = [
   { id: "recursion", title: "7. Recursion", pdfFile: "Recursion.pdf" },
   { id: "linked-list", title: "8. Linked-List", pdfFile: "Linked_List.pdf" },
   { id: "bit-manipulation", title: "9. Bit Manipulation", pdfFile: "Bit_Manipulation.pdf" },
-  { id: "greedy", title: "10. Greedy Algorithms", pdfFile: "Greedy_Algorithms.pdf" },
+  { id: "greedy", title: "10. Greedy Algorithms", pdfFile: "Greedy_Algorithms.pdf", isFree: true },
   { id: "sliding-window", title: "11. Sliding Window", pdfFile: "Sliding_Window_Two_Pointer.pdf" },
   { id: "stack-queues", title: "12. Stack / Queues", pdfFile: "Stack_and_Queues.pdf" },
   { id: "binary-trees", title: "13. Binary Trees", pdfFile: "Binary_Trees.pdf" },
@@ -117,20 +118,19 @@ const NOTE_SECTIONS: NoteSectionConfig[] = [
   { num: 5, title: "Section 5: Backend Development", rows: [BACKEND_DEV_NOTES] },
   { num: 6, title: "Section 6: Database", rows: [DATABASE_NOTES] },
   { num: 7, title: "Section 7: DevOps", rows: [DEVOPS_NOTES] },
-  {
-    num: 8,
-    title: "Section 8: Version Control",
-    rows: [VERSION_CONTROL_NOTES, SQL_INTERVIEW_NOTES],
-  },
+  { num: 8, title: "Section 8: Version Control", rows: [VERSION_CONTROL_NOTES] },
+  { num: 9, title: "Section 9: SQL Interview Questions", rows: [SQL_INTERVIEW_NOTES] },
 ];
 
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG
 const MacFolderIcon = ({
   isLocked = false,
   isNew = false,
+  isFree = false,
 }: {
   isLocked?: boolean;
   isNew?: boolean;
+  isFree?: boolean;
 }) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
     <svg
@@ -169,10 +169,19 @@ const MacFolderIcon = ({
         </linearGradient>
       </defs>
     </svg>
-    {isNew && (
-      <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
-        NEW
+    {isFree ? (
+      <span
+        data-testid="folder-free-badge"
+        className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-[#FEF08A] border border-[#FACC15]/80 text-neutral-950 text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm"
+      >
+        FREE
       </span>
+    ) : (
+      isNew && (
+        <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
+          NEW
+        </span>
+      )
     )}
     {isLocked && (
       <span className="absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-400">
@@ -226,8 +235,10 @@ export default function NotesClient() {
     setSelectedNote(null);
   };
 
+  const canOpenNote = (note: NoteItem | null) => Boolean(note && (note.isFree || isPlusMember));
+
   const handleOpenNote = (note: NoteItem) => {
-    if (!isPlusMember) {
+    if (!canOpenNote(note)) {
       setSelectedNote(note);
       setShowUpgradeModal(true);
       return;
@@ -244,7 +255,7 @@ export default function NotesClient() {
         className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={note.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember} isNew={note.isNew} />
+        <MacFolderIcon isLocked={!isPlusMember && !note.isFree} isNew={note.isNew} isFree={note.isFree} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-2 max-w-[108px] text-center transition-colors">
           {note.title}
         </span>
@@ -335,8 +346,8 @@ export default function NotesClient() {
         </div>
       </div>
 
-      {/* Protected Embedded PDF Viewer Modal for Plus Users */}
-      {selectedNote && isPlusMember && (
+      {/* Protected Embedded PDF Viewer Modal for Authorized or Free Notes */}
+      {selectedNote && canOpenNote(selectedNote) && (
         <div
           ref={viewerContainerRef}
           className={
@@ -349,7 +360,7 @@ export default function NotesClient() {
             <ProtectedPdfViewer
               file={selectedNote.pdfFile}
               title={selectedNote.title}
-              userEmail={user?.email || "Licensed Member"}
+              userEmail={user?.email || (selectedNote.isFree ? "Free Access" : "Licensed Member")}
               isFullscreen={isFullscreen}
               onToggleFullscreen={toggleFullscreen}
               onClose={handleCloseViewer}
@@ -394,7 +405,7 @@ export default function NotesClient() {
       )}
 
       {/* Upgrade Prompt Modal in Center of Screen for Normal Users */}
-      {showUpgradeModal && selectedNote && !isPlusMember && (
+      {showUpgradeModal && selectedNote && !canOpenNote(selectedNote) && (
         <div
           role="dialog"
           aria-modal="true"
