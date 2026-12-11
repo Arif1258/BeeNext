@@ -4,7 +4,7 @@ export interface CompanyPreparationItem {
   pdfFile?: string;
   description?: string;
   group?: string;
-  isNew?: boolean;
+  isFree?: boolean;
 }
 
 export interface CompanySection {
@@ -63,12 +63,48 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         title: "SP/DSE Assessment 7",
         description: "Coding assessment questions on pastry buying rush, reactor strain stabilization, cake packing, and song partitioning.",
         pdfFile: "Infosys_SP_DSE_Assessment_7.pdf",
+        isFree: true,
       },
       {
         id: "infosys-sp-dse-assessment-8",
         title: "SP/DSE Assessment 8",
         description: "Coding assessment questions on serving coffee in a circular queue, student wait time, freelancer rest days, and secure locker codes.",
         pdfFile: "Infosys_SP_DSE_Assessment_8.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-9",
+        title: "SP/DSE Assessment 9",
+        description:
+          "Memory-based reconstructed coding questions (6 Dec 2026) on photo scores, tournament credits, video keyframes, and bead string splitting.",
+        pdfFile: "Infosys_SP_DSE_Assessment_9.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-10",
+        title: "SP/DSE Assessment 10",
+        description:
+          "Memory-based reconstructed coding questions (6 Dec 2026, adapted difficulties) on street painting, lamp spacing, train pass savings, and canoe weight balancing.",
+        pdfFile: "Infosys_SP_DSE_Assessment_10.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-11",
+        title: "SP/DSE Assessment 11",
+        description:
+          "Memory-based reconstructed coding questions (6 Dec 2026, adapted difficulties) on choir arrangement, resonance crystals, market change, and house colourings.",
+        pdfFile: "Infosys_SP_DSE_Assessment_11.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-12",
+        title: "SP/DSE Assessment 12",
+        description:
+          "Memory-based reconstructed practice questions (adapted difficulties) on task rounds, water transfer, variable-width tiling, and grid path with one slip.",
+        pdfFile: "Infosys_SP_DSE_Assessment_12.pdf",
+      },
+      {
+        id: "infosys-sp-dse-assessment-13",
+        title: "SP/DSE Assessment 13",
+        description:
+          "Reconstructed L3-inspired practice questions (adapted difficulties) on prime-factor subarrays, gate scheduling, coordinate scoring, and tree path XOR.",
+        pdfFile: "Infosys_SP_DSE_Assessment_13.pdf",
       },
       {
         id: "infosys-sp-dse-interview-1",
@@ -105,6 +141,112 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         title: "SP/DSE Interview Experience 6",
         description: "DSA round, SQL analytics, Core Java, DBMS, Computer Fundamentals, Generative AI, and Project Discussion.",
         pdfFile: "Infosys_SP_DSE_Interview_Experience_6.pdf",
+        isFree: true,
+      },
+      {
+        id: "infosys-sp-dse-interview-7",
+        title: "SP/DSE Interview Experience 7",
+        description:
+          "3 Dec 2026: Wingspan coding (Maximum Tasks with Mandatory Cooldown), DBMS/SQL, OS, Computer Networks, and Project Discussion.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_7.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-8",
+        title: "SP/DSE Interview Experience 8",
+        description:
+          "11 Dec 2026 (Noida): Wingspan coding round and technical questions on OOPs, APIs/REST, SQL GROUP BY, OS, and Browser Networking.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_8.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-9",
+        title: "SP/DSE Interview Experience 9",
+        description:
+          "11 Dec 2026 (Delhi): Wingspan coding round (17 mins) and questions on System Design, AI/GenAI, React Hooks, JS closures, and SQL Window Functions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_9.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-10",
+        title: "SP/DSE Interview Experience 10",
+        description:
+          "3 Dec 2026 (Hyderabad): Wingspan coding round and questions on DBMS/BCNF, DELETE vs TRUNCATE, FastAPI/REST, HTTP POST vs PUT, React, and C++ output tracing.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_10.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-11",
+        title: "SP/DSE Interview Experience 11",
+        description:
+          "10 Dec 2026: Wingspan coding (Tyres and Ledgers, Task Completion with Cooling Period) and Java, Python, OOPs, DSA, DBMS, SQL, GenAI, and ML questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_11.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-12",
+        title: "SP/DSE Interview Experience 12",
+        description:
+          "3 Dec 2026: Stock Buy and Sell with Parity Constraints, linked list, internship, OTP rate limiting, JWT, bcrypt, CAP theorem, Docker, and AI questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_12.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-13",
+        title: "SP/DSE Interview Experience 13",
+        description:
+          "4 Dec 2026 (Hyderabad): Lemonade Change with VIP Customers and linked list, BST, anagram, HashMap, SQL, DBMS, OOPs, and AI questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_13.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-14",
+        title: "SP/DSE Interview Experience 14",
+        description:
+          "Reported 6 Dec 2026: Wingspan coding round and rapid-fire System Design, project architecture, Graphs, MST, Heaps, Hashing, Trees, SQL, and OS questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_14.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-15",
+        title: "SP/DSE Interview Experience 15",
+        description:
+          "Reported 9 Dec 2026: Wingspan coding, pen-and-paper LC 1312 (Palindrome Insertions), and SQL, DBMS, OS, DSA, Networks & System Design questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_15.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-16",
+        title: "SP/DSE Interview Experience 16",
+        description:
+          "2 Dec 2026 (Hyderabad): Wingspan Sorting & Two Pointers, Odd-Even Logic, Graph Shortest Path, AVL Trees, SQL GROUP BY/ORDER BY, CN & Servlets.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_16.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-17",
+        title: "SP/DSE Interview Experience 17",
+        description:
+          "2 Dec 2026 (Reported 8 Dec): Live coding round, SQL 9th highest salary with duplicates, BST vs. Balanced Tree, Python == vs. is, React, npm & Git.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_17.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-18",
+        title: "SP/DSE Interview Experience 18",
+        description:
+          "Reported 7 Oct 2026: Pair Sum, Zero Sum Pair, Coin Change (Min Coins), DBMS, OS, CN, OOP, REST API, SAP Fiori, AWS vs. Azure, Node-cron & AI/ML.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_18.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-19",
+        title: "SP/DSE Interview Experience 19",
+        description:
+          "4 Dec 2026: Off-campus SP shortlist with Wingspan coding (Maximum Processes with Mandatory Cooldown), projects, and core CS fundamentals.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_19.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-20",
+        title: "SP/DSE Interview Experience 20",
+        description:
+          "Published 4 Dec 2026 (Secondary Report): Wingspan live coding (In-Place Matrix Transpose), SQL Joins, QuickSort, BST, DP, System Design, AI/RAG & projects.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_20.pdf",
+      },
+      {
+        id: "infosys-sp-dse-interview-21",
+        title: "SP/DSE Interview Experience 21",
+        description:
+          "Nov 2026 (Anonymized Report): 25-min live medium-hard coding round plus AWS resume discussion, Operating Systems, and DevOps questions.",
+        pdfFile: "Infosys_SP_DSE_Interview_Experience_21.pdf",
       },
     ],
   },
@@ -119,6 +261,7 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         title: "Number Logic and Prime Numbers",
         description: "18 Java coding problems covering number logic, GCD/LCM, primes, and binary exponentiation.",
         pdfFile: "TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+        isFree: true,
       },
       {
         id: "tcs-nqt-02-number-representation-and-bit-manipulation",
@@ -482,21 +625,18 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
         title: "TCS Ninja Interview Experience",
         pdfFile: "TCS_NQT_Interview_Experience_1_Ninja.pdf",
         group: "Interview Experiences",
-        isNew: true,
       },
       {
         id: "tcs-nqt-interview-2-digital",
         title: "TCS Digital Interview Experience",
         pdfFile: "TCS_NQT_Interview_Experience_2_Digital.pdf",
         group: "Interview Experiences",
-        isNew: true,
       },
       {
         id: "tcs-nqt-interview-3-prime",
         title: "TCS Prime Interview Experience",
         pdfFile: "TCS_NQT_Interview_Experience_3_Prime.pdf",
         group: "Interview Experiences",
-        isNew: true,
       },
     ],
   },
@@ -513,7 +653,7 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
           "Online & on-campus coding rounds, AI writing and verbal assessments, and Technical/HR interview for IBM Associate System Engineer (2027 Campus Drive).",
         pdfFile: "IBM_Associate_System_Engineer_Experience_1.pdf",
         group: "Interview Experiences",
-        isNew: true,
+        isFree: true,
       },
       {
         id: "ibm-ase-experience-2",
@@ -522,7 +662,6 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
           "IBM Consulting 2027 campus drive (Nov 2026) across HackerRank coding/debugging, Knockri behavioural, SHL communication, Technical Interview, and LOI outcome.",
         pdfFile: "IBM_Associate_System_Engineer_Experience_2.pdf",
         group: "Interview Experiences",
-        isNew: true,
       },
     ],
   },

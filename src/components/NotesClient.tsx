@@ -27,7 +27,6 @@ interface NoteItem {
   id: string;
   title: string;
   pdfFile?: string;
-  isNew?: boolean;
   isFree?: boolean;
 }
 
@@ -56,13 +55,13 @@ const DSA_TOPICS_NOTES: NoteItem[] = [
 
 const CS_FUNDAMENTALS_NOTES: NoteItem[] = [
   { id: "dbms", title: "DBMS", pdfFile: "DBMS.pdf" },
-  { id: "os", title: "Operating System", pdfFile: "Operating_Systems.pdf" },
+  { id: "os", title: "Operating System", pdfFile: "Operating_Systems.pdf", isFree: true },
   { id: "cn", title: "Computer Networks", pdfFile: "Computer_Networks.pdf" },
   { id: "oops", title: "OOPS", pdfFile: "OOPS.pdf" },
 ];
 
 const PROGRAMMING_LANG_NOTES: NoteItem[] = [
-  { id: "c-lang", title: "C", pdfFile: "C_Programming.pdf" },
+  { id: "c-lang", title: "C", pdfFile: "C_Programming.pdf", isFree: true },
   { id: "cpp-lang", title: "C++", pdfFile: "C++_Programming.pdf" },
   { id: "java-lang", title: "Java", pdfFile: "Java_Programming.pdf" },
   { id: "python-lang", title: "Python", pdfFile: "Python_Programming.pdf" },
@@ -100,7 +99,7 @@ const SQL_INTERVIEW_NOTES: NoteItem[] = [
     id: "sql-interview-questions",
     title: "SQL Interview Questions",
     pdfFile: "SQL_Interview_Questions.pdf",
-    isNew: true,
+    isFree: true,
   },
 ];
 
@@ -125,11 +124,9 @@ const NOTE_SECTIONS: NoteSectionConfig[] = [
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG
 const MacFolderIcon = ({
   isLocked = false,
-  isNew = false,
   isFree = false,
 }: {
   isLocked?: boolean;
-  isNew?: boolean;
   isFree?: boolean;
 }) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
@@ -169,19 +166,13 @@ const MacFolderIcon = ({
         </linearGradient>
       </defs>
     </svg>
-    {isFree ? (
+    {isFree && (
       <span
         data-testid="folder-free-badge"
         className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-[#FEF08A] border border-[#FACC15]/80 text-neutral-950 text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm"
       >
         FREE
       </span>
-    ) : (
-      isNew && (
-        <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
-          NEW
-        </span>
-      )
     )}
     {isLocked && (
       <span className="absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-400">
@@ -255,7 +246,7 @@ export default function NotesClient() {
         className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={note.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember && !note.isFree} isNew={note.isNew} isFree={note.isFree} />
+        <MacFolderIcon isLocked={!isPlusMember && !note.isFree} isFree={note.isFree} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-2 max-w-[108px] text-center transition-colors">
           {note.title}
         </span>

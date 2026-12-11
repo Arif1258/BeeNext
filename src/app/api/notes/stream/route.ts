@@ -9,7 +9,16 @@ import path from "path";
 export const dynamic = "force-dynamic";
 
 // PDFs explicitly open to all visitors (logged-out, Normal, and Plus users)
-const PUBLIC_FREE_NOTE_PDFS = new Set<string>(["Greedy_Algorithms.pdf"]);
+const PUBLIC_FREE_NOTE_PDFS = new Set<string>([
+  "Greedy_Algorithms.pdf",
+  "Operating_Systems/Operating_Systems.pdf",
+  "C_Programming/C_Programming.pdf",
+  "SQL_Interview_Questions/SQL_Interview_Questions.pdf",
+  "company/Infosys_SP_DSE_Assessment_7.pdf",
+  "company/Infosys_SP_DSE_Interview_Experience_6.pdf",
+  "tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+  "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+]);
 
 // Strict allowlist mapping of all authorized BeeNext PDF notes to relative vault paths
 const ALLOWED_NOTE_PDFS: Record<string, string> = {
@@ -86,12 +95,32 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "Infosys_SP_DSE_Assessment_6.pdf": "company/Infosys_SP_DSE_Assessment_6.pdf",
   "Infosys_SP_DSE_Assessment_7.pdf": "company/Infosys_SP_DSE_Assessment_7.pdf",
   "Infosys_SP_DSE_Assessment_8.pdf": "company/Infosys_SP_DSE_Assessment_8.pdf",
+  "Infosys_SP_DSE_Assessment_9.pdf": "company/Infosys_SP_DSE_Assessment_9.pdf",
+  "Infosys_SP_DSE_Assessment_10.pdf": "company/Infosys_SP_DSE_Assessment_10.pdf",
+  "Infosys_SP_DSE_Assessment_11.pdf": "company/Infosys_SP_DSE_Assessment_11.pdf",
+  "Infosys_SP_DSE_Assessment_12.pdf": "company/Infosys_SP_DSE_Assessment_12.pdf",
+  "Infosys_SP_DSE_Assessment_13.pdf": "company/Infosys_SP_DSE_Assessment_13.pdf",
   "Infosys_SP_DSE_Interview_Experience_1.pdf": "company/Infosys_SP_DSE_Interview_Experience_1.pdf",
   "Infosys_SP_DSE_Interview_Experience_2.pdf": "company/Infosys_SP_DSE_Interview_Experience_2.pdf",
   "Infosys_SP_DSE_Interview_Experience_3.pdf": "company/Infosys_SP_DSE_Interview_Experience_3.pdf",
   "Infosys_SP_DSE_Interview_Experience_4.pdf": "company/Infosys_SP_DSE_Interview_Experience_4.pdf",
   "Infosys_SP_DSE_Interview_Experience_5.pdf": "company/Infosys_SP_DSE_Interview_Experience_5.pdf",
   "Infosys_SP_DSE_Interview_Experience_6.pdf": "company/Infosys_SP_DSE_Interview_Experience_6.pdf",
+  "Infosys_SP_DSE_Interview_Experience_7.pdf": "company/Infosys_SP_DSE_Interview_Experience_7.pdf",
+  "Infosys_SP_DSE_Interview_Experience_8.pdf": "company/Infosys_SP_DSE_Interview_Experience_8.pdf",
+  "Infosys_SP_DSE_Interview_Experience_9.pdf": "company/Infosys_SP_DSE_Interview_Experience_9.pdf",
+  "Infosys_SP_DSE_Interview_Experience_10.pdf": "company/Infosys_SP_DSE_Interview_Experience_10.pdf",
+  "Infosys_SP_DSE_Interview_Experience_11.pdf": "company/Infosys_SP_DSE_Interview_Experience_11.pdf",
+  "Infosys_SP_DSE_Interview_Experience_12.pdf": "company/Infosys_SP_DSE_Interview_Experience_12.pdf",
+  "Infosys_SP_DSE_Interview_Experience_13.pdf": "company/Infosys_SP_DSE_Interview_Experience_13.pdf",
+  "Infosys_SP_DSE_Interview_Experience_14.pdf": "company/Infosys_SP_DSE_Interview_Experience_14.pdf",
+  "Infosys_SP_DSE_Interview_Experience_15.pdf": "company/Infosys_SP_DSE_Interview_Experience_15.pdf",
+  "Infosys_SP_DSE_Interview_Experience_16.pdf": "company/Infosys_SP_DSE_Interview_Experience_16.pdf",
+  "Infosys_SP_DSE_Interview_Experience_17.pdf": "company/Infosys_SP_DSE_Interview_Experience_17.pdf",
+  "Infosys_SP_DSE_Interview_Experience_18.pdf": "company/Infosys_SP_DSE_Interview_Experience_18.pdf",
+  "Infosys_SP_DSE_Interview_Experience_19.pdf": "company/Infosys_SP_DSE_Interview_Experience_19.pdf",
+  "Infosys_SP_DSE_Interview_Experience_20.pdf": "company/Infosys_SP_DSE_Interview_Experience_20.pdf",
+  "Infosys_SP_DSE_Interview_Experience_21.pdf": "company/Infosys_SP_DSE_Interview_Experience_21.pdf",
 
   // Company-wise Preparation: TCS NQT - 2027 (13 Topic PDFs)
   "TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf": "tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",

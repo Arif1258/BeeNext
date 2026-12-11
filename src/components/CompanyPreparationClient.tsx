@@ -36,10 +36,10 @@ import {
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG (matching Notes)
 const MacFolderIcon = ({
   isLocked = false,
-  isNew = false,
+  isFree = false,
 }: {
   isLocked?: boolean;
-  isNew?: boolean;
+  isFree?: boolean;
 }) => (
   <div className="relative inline-block select-none transition-transform duration-150 group-hover:scale-105">
     <svg
@@ -78,9 +78,12 @@ const MacFolderIcon = ({
         </linearGradient>
       </defs>
     </svg>
-    {isNew && (
-      <span className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-brand-red text-white text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm">
-        NEW
+    {isFree && (
+      <span
+        data-testid="folder-free-badge"
+        className="absolute -top-1 -right-1.5 px-1.5 py-[1px] rounded bg-[#FEF08A] border border-[#FACC15]/80 text-neutral-950 text-[8px] sm:text-[8.5px] font-mono font-extrabold uppercase tracking-wider leading-tight shadow-sm"
+      >
+        FREE
       </span>
     )}
     {isLocked && (
@@ -251,8 +254,11 @@ export default function CompanyPreparationClient() {
     setSelectedItem(null);
   };
 
+  const canOpenItem = (item: CompanyPreparationItem | null) =>
+    Boolean(item && (item.isFree || isPlusMember));
+
   const handleOpenFolder = (item: CompanyPreparationItem) => {
-    if (!isPlusMember) {
+    if (!canOpenItem(item)) {
       setSelectedItem(item);
       setShowUpgradeModal(true);
       return;
@@ -269,7 +275,7 @@ export default function CompanyPreparationClient() {
         className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={item.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember} isNew={item.isNew} />
+        <MacFolderIcon isLocked={!isPlusMember && !item.isFree} isFree={item.isFree} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-3 max-w-[125px] text-center transition-colors">
           {item.title}
         </span>
@@ -377,9 +383,10 @@ export default function CompanyPreparationClient() {
             );
           })}
         </div>
+      </div>
 
-        {/* Protected Modal / Embedded Viewer for Plus Members */}
-        {selectedItem && isPlusMember && (
+      {/* Protected Modal / Embedded Viewer for Plus Members & Free Notes */}
+        {selectedItem && canOpenItem(selectedItem) && (
           <div
             ref={viewerContainerRef}
             className={
@@ -392,7 +399,7 @@ export default function CompanyPreparationClient() {
               <ProtectedPdfViewer
                 file={selectedItem.pdfFile}
                 title={selectedItem.title}
-                userEmail={user?.email || "Licensed Member"}
+                userEmail={user?.email || (selectedItem.isFree ? "Free Access" : "Licensed Member")}
                 isFullscreen={isFullscreen}
                 onToggleFullscreen={toggleFullscreen}
                 onClose={handleCloseViewer}
@@ -446,7 +453,7 @@ export default function CompanyPreparationClient() {
         )}
 
         {/* Upgrade Prompt Modal in Center of Screen for Normal Users */}
-        {showUpgradeModal && selectedItem && !isPlusMember && (
+        {showUpgradeModal && selectedItem && !canOpenItem(selectedItem) && (
           <div
             role="dialog"
             aria-modal="true"
@@ -531,7 +538,6 @@ export default function CompanyPreparationClient() {
             </div>
           </div>
         )}
-      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import {
   PAGE_W,
   PAGE_H,
   MARGIN_X,
+  CONTENT_W,
   COL_GAP,
   COL_W,
   TOP_Y,
@@ -894,6 +895,313 @@ export async function createAssessment1FullPdf16x9({
     headerRight: "INFOSYS  |  SP/DSE ASSESSMENT 1",
     footerLeft: "BEENEXT  |  Company Preparation Series",
     skipCoverHeader: true,
+  });
+
+  return await pdfDoc.save();
+}
+
+function drawTwoPerPageBanner(page, fonts, { bannerTitle, badgeText, subtitleText }) {
+  const { fontRegular, fontBold } = fonts;
+  const topY = PAGE_H - 46;
+  const bannerH = 38;
+
+  page.drawRectangle({
+    x: MARGIN_X,
+    y: topY - bannerH,
+    width: CONTENT_W,
+    height: bannerH,
+    color: COLORS.lightGrey,
+    borderColor: COLORS.borderGrey,
+    borderWidth: 0.85,
+  });
+  page.drawRectangle({
+    x: MARGIN_X,
+    y: topY - bannerH,
+    width: 3.5,
+    height: bannerH,
+    color: COLORS.red,
+  });
+
+  page.drawText(sanitizeWinAnsi(bannerTitle), {
+    x: MARGIN_X + 12,
+    y: topY - 15,
+    size: 13.5,
+    font: fontBold,
+    color: COLORS.black,
+  });
+
+  const safeTag = sanitizeWinAnsi(badgeText);
+  const tagW = fontBold.widthOfTextAtSize(safeTag, 7.2) + 12;
+  page.drawRectangle({
+    x: PAGE_W - MARGIN_X - tagW - 10,
+    y: topY - 18,
+    width: tagW,
+    height: 14,
+    color: COLORS.white,
+    borderColor: COLORS.red,
+    borderWidth: 0.75,
+  });
+  page.drawText(safeTag, {
+    x: PAGE_W - MARGIN_X - tagW - 4,
+    y: topY - 13.5,
+    size: 7.2,
+    font: fontBold,
+    color: COLORS.red,
+  });
+
+  page.drawText(sanitizeWinAnsi(subtitleText), {
+    x: MARGIN_X + 12,
+    y: topY - 29.5,
+    size: 7.7,
+    font: fontRegular,
+    color: COLORS.muted,
+  });
+
+  return topY - bannerH - 12;
+}
+
+function drawCompactQuestionCard(page, fonts, colX, topY, bottomY, q) {
+  const { fontRegular, fontBold, fontCodeBold } = fonts;
+  const cardH = topY - bottomY;
+
+  page.drawRectangle({
+    x: colX,
+    y: bottomY,
+    width: COL_W,
+    height: cardH,
+    color: COLORS.white,
+    borderColor: COLORS.borderGrey,
+    borderWidth: 0.85,
+  });
+
+  const titleLines = wrapText(
+    sanitizeWinAnsi(`${q.qNumStr} ${q.title}`),
+    fontBold,
+    10.8,
+    COL_W - 86
+  );
+  const headerH = Math.max(26, titleLines.length * 13 + 10);
+  page.drawRectangle({
+    x: colX,
+    y: topY - headerH,
+    width: COL_W,
+    height: headerH,
+    color: COLORS.lightGrey,
+    borderColor: COLORS.borderGrey,
+    borderWidth: 0.85,
+  });
+  page.drawRectangle({
+    x: colX,
+    y: topY - headerH,
+    width: 3,
+    height: headerH,
+    color: COLORS.red,
+  });
+
+  let ty = topY - 15.5;
+  for (const tl of titleLines) {
+    page.drawText(tl, {
+      x: colX + 10,
+      y: ty,
+      size: 10.8,
+      font: fontBold,
+      color: COLORS.black,
+    });
+    ty -= 13;
+  }
+  drawDiffPill(page, fonts, colX + COL_W - 8, topY - 15, q.diffText);
+
+  const innerX = colX + 12;
+  const innerW = COL_W - 24;
+  let cy = topY - headerH - 15;
+
+  page.drawText("PROBLEM DESCRIPTION", {
+    x: innerX,
+    y: cy,
+    size: 7.8,
+    font: fontBold,
+    color: COLORS.red,
+  });
+  cy -= 12;
+
+  const descLines = wrapText(sanitizeWinAnsi(q.description), fontRegular, 8.3, innerW);
+  for (const dl of descLines) {
+    page.drawText(dl, {
+      x: innerX,
+      y: cy,
+      size: 8.3,
+      font: fontRegular,
+      color: COLORS.black,
+    });
+    cy -= 11;
+  }
+
+  cy -= 6;
+  page.drawLine({
+    start: { x: innerX, y: cy + 3 },
+    end: { x: innerX + innerW, y: cy + 3 },
+    thickness: 0.55,
+    color: COLORS.borderGrey,
+  });
+  cy -= 9;
+
+  page.drawText("RULES, INPUT FORMAT & CONSTRAINTS", {
+    x: innerX,
+    y: cy,
+    size: 7.8,
+    font: fontBold,
+    color: COLORS.red,
+  });
+  cy -= 12;
+
+  for (const rule of q.rules) {
+    const rLines = wrapText(sanitizeWinAnsi(`- ${rule}`), fontRegular, 8.0, innerW - 4);
+    for (const rl of rLines) {
+      page.drawText(rl, {
+        x: innerX + 2,
+        y: cy,
+        size: 8.0,
+        font: fontRegular,
+        color: COLORS.darkText,
+      });
+      cy -= 10.6;
+    }
+    cy -= 1.2;
+  }
+
+  const inLines = q.sampleInput.split("\n");
+  const outLines = q.sampleOutput.split("\n");
+  const maxSampleLines = Math.max(inLines.length, outLines.length, 1);
+  const sampleBoxH = Math.max(58, 26 + maxSampleLines * 11 + 10);
+  const sampleBoxBottom = bottomY + 10;
+  const sampleBoxTop = sampleBoxBottom + sampleBoxH;
+
+  const halfGap = 10;
+  const inBoxW = Math.floor(innerW * 0.62);
+  const outBoxX = innerX + inBoxW + halfGap;
+  const outBoxW = innerW - inBoxW - halfGap;
+
+  page.drawRectangle({
+    x: innerX,
+    y: sampleBoxBottom,
+    width: inBoxW,
+    height: sampleBoxH,
+    color: COLORS.lightGrey,
+    borderColor: COLORS.borderGrey,
+    borderWidth: 0.75,
+  });
+  page.drawRectangle({
+    x: innerX,
+    y: sampleBoxBottom,
+    width: 2.5,
+    height: sampleBoxH,
+    color: COLORS.red,
+  });
+  page.drawText("SAMPLE INPUT", {
+    x: innerX + 9,
+    y: sampleBoxTop - 13,
+    size: 7.5,
+    font: fontBold,
+    color: COLORS.red,
+  });
+  let siy = sampleBoxTop - 26;
+  for (const l of inLines) {
+    page.drawText(sanitizeWinAnsi(l), {
+      x: innerX + 9,
+      y: siy,
+      size: 8.2,
+      font: fontCodeBold,
+      color: COLORS.black,
+    });
+    siy -= 11;
+  }
+
+  page.drawRectangle({
+    x: outBoxX,
+    y: sampleBoxBottom,
+    width: outBoxW,
+    height: sampleBoxH,
+    color: COLORS.lightGrey,
+    borderColor: COLORS.borderGrey,
+    borderWidth: 0.75,
+  });
+  page.drawRectangle({
+    x: outBoxX,
+    y: sampleBoxBottom,
+    width: 2.5,
+    height: sampleBoxH,
+    color: COLORS.black,
+  });
+  page.drawText("SAMPLE OUTPUT", {
+    x: outBoxX + 9,
+    y: sampleBoxTop - 13,
+    size: 7.5,
+    font: fontBold,
+    color: COLORS.black,
+  });
+  let soy = sampleBoxTop - 26;
+  for (const l of outLines) {
+    page.drawText(sanitizeWinAnsi(l), {
+      x: outBoxX + 9,
+      y: soy,
+      size: 8.6,
+      font: fontCodeBold,
+      color: COLORS.red,
+    });
+    soy -= 11;
+  }
+
+  if (cy < sampleBoxTop + 6) {
+    throw new Error(`Layout overflow in ${q.qNumStr} ${q.title}: cy=${cy}, sampleBoxTop=${sampleBoxTop}`);
+  }
+}
+
+/**
+ * Renders a compact 2-page, 2-questions-per-page 16:9 Infosys SP/DSE Assessment PDF.
+ */
+export async function createAssessmentTwoPerPagePdf16x9({
+  assessmentNum,
+  badgeText = "MEMORY-BASED RECONSTRUCTED ASSESSMENT",
+  subtitleText,
+  footerLeft,
+  questions,
+}) {
+  if (!Array.isArray(questions) || questions.length !== 4) {
+    throw new Error("createAssessmentTwoPerPagePdf16x9 requires exactly 4 questions");
+  }
+
+  const pdfDoc = await PDFDocument.create();
+  const fonts = await embedStandardFonts(pdfDoc);
+  const pages = [];
+  const cardBottomY = 38;
+
+  for (let pageIdx = 0; pageIdx < 2; pageIdx++) {
+    const page = createWhite16x9Page(pdfDoc, pages);
+    const bannerTitle =
+      pageIdx === 0
+        ? `Infosys SP/DSE Assessment - ${assessmentNum}`
+        : `Infosys SP/DSE Assessment - ${assessmentNum} (Questions 3 & 4)`;
+    const contentTop = drawTwoPerPageBanner(page, fonts, {
+      bannerTitle,
+      badgeText,
+      subtitleText,
+    });
+
+    page.drawLine({
+      start: { x: DIVIDER_X, y: contentTop },
+      end: { x: DIVIDER_X, y: cardBottomY },
+      thickness: 0.6,
+      color: COLORS.borderGrey,
+    });
+
+    drawCompactQuestionCard(page, fonts, MARGIN_X, contentTop, cardBottomY, questions[pageIdx * 2]);
+    drawCompactQuestionCard(page, fonts, RIGHT_X, contentTop, cardBottomY, questions[pageIdx * 2 + 1]);
+  }
+
+  stampHeadersAndFooters16x9(pages, fonts, {
+    headerRight: `INFOSYS  |  SP/DSE ASSESSMENT - ${assessmentNum}`,
+    footerLeft,
+    skipCoverHeader: false,
   });
 
   return await pdfDoc.save();
