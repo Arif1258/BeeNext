@@ -10407,5 +10407,757 @@
       "python": "class Solution:\n    def fib(self, n: int) -> int:\n        # Write your code here\n        pass",
       "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar fib = function(n) {\n    // Write your code here\n    \n};"
     }
+  },
+  "contains-duplicate": {
+    "title": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "isConceptual": false,
+    "methodName": "containsDuplicate",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var containsDuplicate = function(nums) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "summary-ranges": {
+    "title": "Summary Ranges",
+    "slug": "summary-ranges",
+    "isConceptual": false,
+    "methodName": "summaryRanges",
+    "returnType": "List<String>",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public List<String> summaryRanges(int[] nums) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<string> summaryRanges(vector<int>& nums) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def summaryRanges(self, nums: List[int]) -> List[str]:\n        # Write your code here\n        pass",
+      "javascript": "var summaryRanges = function(nums) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "plus-one": {
+    "title": "Plus One",
+    "slug": "plus-one",
+    "isConceptual": false,
+    "methodName": "plusOne",
+    "returnType": "int[]",
+    "params": [
+      {
+        "name": "digits",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int[] plusOne(int[] digits) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        # Write your code here\n        pass",
+      "javascript": "var plusOne = function(digits) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "island-perimeter": {
+    "title": "Island Perimeter",
+    "slug": "island-perimeter",
+    "isConceptual": false,
+    "methodName": "islandPerimeter",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int islandPerimeter(int[][] grid) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int islandPerimeter(vector<vector<int>>& grid) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def islandPerimeter(self, grid: List[List[int]]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var islandPerimeter = function(grid) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "backspace-string-compare": {
+    "title": "Backspace String Compare",
+    "slug": "backspace-string-compare",
+    "isConceptual": false,
+    "methodName": "backspaceCompare",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean backspaceCompare(String s, String t) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool backspaceCompare(string s, string t) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var backspaceCompare = function(s, t) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "ransom-note": {
+    "title": "Ransom Note",
+    "slug": "ransom-note",
+    "isConceptual": false,
+    "methodName": "canConstruct",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "ransomNote",
+        "type": "String"
+      },
+      {
+        "name": "magazine",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean canConstruct(String ransomNote, String magazine) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool canConstruct(string ransomNote, string magazine) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var canConstruct = function(ransomNote, magazine) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "word-pattern": {
+    "title": "Word Pattern",
+    "slug": "word-pattern",
+    "isConceptual": false,
+    "methodName": "wordPattern",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "String"
+      },
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean wordPattern(String pattern, String s) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool wordPattern(string pattern, string s) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def wordPattern(self, pattern: str, s: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var wordPattern = function(pattern, s) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "is-subsequence": {
+    "title": "Is Subsequence",
+    "slug": "is-subsequence",
+    "isConceptual": false,
+    "methodName": "isSubsequence",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean isSubsequence(String s, String t) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool isSubsequence(string s, string t) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var isSubsequence = function(s, t) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "squares-of-a-sorted-array": {
+    "title": "Squares of a Sorted Array",
+    "slug": "squares-of-a-sorted-array",
+    "isConceptual": false,
+    "methodName": "sortedSquares",
+    "returnType": "int[]",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int[] sortedSquares(int[] nums) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> sortedSquares(vector<int>& nums) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        # Write your code here\n        pass",
+      "javascript": "var sortedSquares = function(nums) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "length-of-last-word": {
+    "title": "Length of Last Word",
+    "slug": "length-of-last-word",
+    "isConceptual": false,
+    "methodName": "lengthOfLastWord",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int lengthOfLastWord(String s) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int lengthOfLastWord(string s) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def lengthOfLastWord(self, s: str) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var lengthOfLastWord = function(s) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "happy-number": {
+    "title": "Happy Number",
+    "slug": "happy-number",
+    "isConceptual": false,
+    "methodName": "isHappy",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean isHappy(int n) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool isHappy(int n) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var isHappy = function(n) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "add-binary": {
+    "title": "Add Binary",
+    "slug": "add-binary",
+    "isConceptual": false,
+    "methodName": "addBinary",
+    "returnType": "String",
+    "params": [
+      {
+        "name": "a",
+        "type": "String"
+      },
+      {
+        "name": "b",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public String addBinary(String a, String b) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    string addBinary(string a, string b) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        # Write your code here\n        pass",
+      "javascript": "var addBinary = function(a, b) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "group-anagrams": {
+    "title": "Group Anagrams",
+    "slug": "group-anagrams",
+    "isConceptual": false,
+    "methodName": "groupAnagrams",
+    "returnType": "List<List<String>>",
+    "params": [
+      {
+        "name": "strs",
+        "type": "String[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        # Write your code here\n        pass",
+      "javascript": "var groupAnagrams = function(strs) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "valid-sudoku": {
+    "title": "Valid Sudoku",
+    "slug": "valid-sudoku",
+    "isConceptual": false,
+    "methodName": "isValidSudoku",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "board",
+        "type": "char[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean isValidSudoku(char[][] board) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool isValidSudoku(vector<vector<char>>& board) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def isValidSudoku(self, board: List[List[str]]) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var isValidSudoku = function(board) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "subarray-sums-divisible-by-k": {
+    "title": "Subarray Sums Divisible by K",
+    "slug": "subarray-sums-divisible-by-k",
+    "isConceptual": false,
+    "methodName": "subarraysDivByK",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int subarraysDivByK(int[] nums, int k) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int subarraysDivByK(vector<int>& nums, int k) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def subarraysDivByK(self, nums: List[int], k: int) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var subarraysDivByK = function(nums, k) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "max-area-of-island": {
+    "title": "Max Area of Island",
+    "slug": "max-area-of-island",
+    "isConceptual": false,
+    "methodName": "maxAreaOfIsland",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int maxAreaOfIsland(int[][] grid) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int maxAreaOfIsland(vector<vector<int>>& grid) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var maxAreaOfIsland = function(grid) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "zigzag-conversion": {
+    "title": "Zigzag Conversion",
+    "slug": "zigzag-conversion",
+    "isConceptual": false,
+    "methodName": "convert",
+    "returnType": "String",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "numRows",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public String convert(String s, int numRows) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    string convert(string s, int numRows) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def convert(self, s: str, numRows: int) -> str:\n        # Write your code here\n        pass",
+      "javascript": "var convert = function(s, numRows) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "daily-temperatures": {
+    "title": "Daily Temperatures",
+    "slug": "daily-temperatures",
+    "isConceptual": false,
+    "methodName": "dailyTemperatures",
+    "returnType": "int[]",
+    "params": [
+      {
+        "name": "temperatures",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> dailyTemperatures(vector<int>& temperatures) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        # Write your code here\n        pass",
+      "javascript": "var dailyTemperatures = function(temperatures) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "car-fleet": {
+    "title": "Car Fleet",
+    "slug": "car-fleet",
+    "isConceptual": false,
+    "methodName": "carFleet",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "target",
+        "type": "int"
+      },
+      {
+        "name": "position",
+        "type": "int[]"
+      },
+      {
+        "name": "speed",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int carFleet(int target, int[] position, int[] speed) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int carFleet(int target, vector<int>& position, vector<int>& speed) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var carFleet = function(target, position, speed) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "evaluate-reverse-polish-notation": {
+    "title": "Evaluate Reverse Polish Notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "isConceptual": false,
+    "methodName": "evalRPN",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "tokens",
+        "type": "String[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int evalRPN(String[] tokens) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int evalRPN(vector<string>& tokens) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var evalRPN = function(tokens) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "decode-string": {
+    "title": "Decode String",
+    "slug": "decode-string",
+    "isConceptual": false,
+    "methodName": "decodeString",
+    "returnType": "String",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public String decodeString(String s) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    string decodeString(string s) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def decodeString(self, s: str) -> str:\n        # Write your code here\n        pass",
+      "javascript": "var decodeString = function(s) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "gas-station": {
+    "title": "Gas Station",
+    "slug": "gas-station",
+    "isConceptual": false,
+    "methodName": "canCompleteCircuit",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "gas",
+        "type": "int[]"
+      },
+      {
+        "name": "cost",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int canCompleteCircuit(vector<int>& gas, vector<int>& cost) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var canCompleteCircuit = function(gas, cost) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "k-closest-points-to-origin": {
+    "title": "K Closest Points to Origin",
+    "slug": "k-closest-points-to-origin",
+    "isConceptual": false,
+    "methodName": "kClosest",
+    "returnType": "int[][]",
+    "params": [
+      {
+        "name": "points",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int[][] kClosest(int[][] points, int k) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        # Write your code here\n        pass",
+      "javascript": "var kClosest = function(points, k) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "car-pooling": {
+    "title": "Car Pooling",
+    "slug": "car-pooling",
+    "isConceptual": false,
+    "methodName": "carPooling",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "trips",
+        "type": "int[][]"
+      },
+      {
+        "name": "capacity",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean carPooling(int[][] trips, int capacity) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool carPooling(vector<vector<int>>& trips, int capacity) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var carPooling = function(trips, capacity) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "first-missing-positive": {
+    "title": "First Missing Positive",
+    "slug": "first-missing-positive",
+    "isConceptual": false,
+    "methodName": "firstMissingPositive",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int firstMissingPositive(vector<int>& nums) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var firstMissingPositive = function(nums) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "longest-increasing-path-in-a-matrix": {
+    "title": "Longest Increasing Path in a Matrix",
+    "slug": "longest-increasing-path-in-a-matrix",
+    "isConceptual": false,
+    "methodName": "longestIncreasingPath",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int longestIncreasingPath(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int longestIncreasingPath(vector<vector<int>>& matrix) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var longestIncreasingPath = function(matrix) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "text-justification": {
+    "title": "Text Justification",
+    "slug": "text-justification",
+    "isConceptual": false,
+    "methodName": "fullJustify",
+    "returnType": "List<String>",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      },
+      {
+        "name": "maxWidth",
+        "type": "int"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public List<String> fullJustify(String[] words, int maxWidth) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<string> fullJustify(vector<string>& words, int maxWidth) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def fullJustify(self, words: List[str], maxWidth: int) -> List[str]:\n        # Write your code here\n        pass",
+      "javascript": "var fullJustify = function(words, maxWidth) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "substring-with-concatenation-of-all-words": {
+    "title": "Substring with Concatenation of All Words",
+    "slug": "substring-with-concatenation-of-all-words",
+    "isConceptual": false,
+    "methodName": "findSubstring",
+    "returnType": "List<Integer>",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "words",
+        "type": "String[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public List<Integer> findSubstring(String s, String[] words) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> findSubstring(string s, vector<string>& words) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def findSubstring(self, s: str, words: List[str]) -> List[int]:\n        # Write your code here\n        pass",
+      "javascript": "var findSubstring = function(s, words) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "regular-expression-matching": {
+    "title": "Regular Expression Matching",
+    "slug": "regular-expression-matching",
+    "isConceptual": false,
+    "methodName": "isMatch",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean isMatch(String s, String p) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool isMatch(string s, string p) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var isMatch = function(s, p) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "basic-calculator": {
+    "title": "Basic Calculator",
+    "slug": "basic-calculator",
+    "isConceptual": false,
+    "methodName": "calculate",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int calculate(String s) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int calculate(string s) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def calculate(self, s: str) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var calculate = function(s) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "longest-valid-parentheses": {
+    "title": "Longest Valid Parentheses",
+    "slug": "longest-valid-parentheses",
+    "isConceptual": false,
+    "methodName": "longestValidParentheses",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int longestValidParentheses(String s) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int longestValidParentheses(string s) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var longestValidParentheses = function(s) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "minimum-interval-to-include-each-query": {
+    "title": "Minimum Interval to Include Each Query",
+    "slug": "minimum-interval-to-include-each-query",
+    "isConceptual": false,
+    "methodName": "minInterval",
+    "returnType": "int[]",
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      },
+      {
+        "name": "queries",
+        "type": "int[]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int[] minInterval(int[][] intervals, int[] queries) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> minInterval(vector<vector<int>>& intervals, vector<int>& queries) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        # Write your code here\n        pass",
+      "javascript": "var minInterval = function(intervals, queries) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "reconstruct-itinerary": {
+    "title": "Reconstruct Itinerary",
+    "slug": "reconstruct-itinerary",
+    "isConceptual": false,
+    "methodName": "findItinerary",
+    "returnType": "List<String>",
+    "params": [
+      {
+        "name": "tickets",
+        "type": "List<List<String>>"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public List<String> findItinerary(List<List<String>> tickets) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<string> findItinerary(vector<vector<string>>& tickets) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        # Write your code here\n        pass",
+      "javascript": "var findItinerary = function(tickets) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "scramble-string": {
+    "title": "Scramble String",
+    "slug": "scramble-string",
+    "isConceptual": false,
+    "methodName": "isScramble",
+    "returnType": "boolean",
+    "params": [
+      {
+        "name": "s1",
+        "type": "String"
+      },
+      {
+        "name": "s2",
+        "type": "String"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public boolean isScramble(String s1, String s2) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool isScramble(string s1, string s2) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def isScramble(self, s1: str, s2: str) -> bool:\n        # Write your code here\n        pass",
+      "javascript": "var isScramble = function(s1, s2) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "dungeon-game": {
+    "title": "Dungeon Game",
+    "slug": "dungeon-game",
+    "isConceptual": false,
+    "methodName": "calculateMinimumHP",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "dungeon",
+        "type": "int[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int calculateMinimumHP(int[][] dungeon) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int calculateMinimumHP(vector<vector<int>>& dungeon) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def calculateMinimumHP(self, dungeon: List[List[int]]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var calculateMinimumHP = function(dungeon) {\n    // Write your code here\n    \n};"
+    }
+  },
+  "russian-doll-envelopes": {
+    "title": "Russian Doll Envelopes",
+    "slug": "russian-doll-envelopes",
+    "isConceptual": false,
+    "methodName": "maxEnvelopes",
+    "returnType": "int",
+    "params": [
+      {
+        "name": "envelopes",
+        "type": "int[][]"
+      }
+    ],
+    "templates": {
+      "java": "class Solution {\n    public int maxEnvelopes(int[][] envelopes) {\n        // Write your code here\n        \n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int maxEnvelopes(vector<vector<int>>& envelopes) {\n        // Write your code here\n        \n    }\n};",
+      "python": "class Solution:\n    def maxEnvelopes(self, envelopes: List[List[int]]) -> int:\n        # Write your code here\n        pass",
+      "javascript": "var maxEnvelopes = function(envelopes) {\n    // Write your code here\n    \n};"
+    }
   }
 }

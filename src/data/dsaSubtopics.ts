@@ -968,5 +968,67 @@ export const TOPIC_SUBTOPICS_MAP: Record<string, SubtopicDefinition[]> = {
         "count-primes-in-range-l-to-r"
       ]
     }
+  ],
+  "miscellaneous": [
+    {
+      "slug": "arrays-hashing-matrix",
+      "title": "Arrays, Hashing & Matrix",
+      "problemSlugs": [
+        "contains-duplicate",
+        "summary-ranges",
+        "plus-one",
+        "island-perimeter",
+        "group-anagrams",
+        "valid-sudoku",
+        "subarray-sums-divisible-by-k",
+        "max-area-of-island",
+        "first-missing-positive",
+        "longest-increasing-path-in-a-matrix"
+      ]
+    },
+    {
+      "slug": "strings-two-pointers-parsing",
+      "title": "Strings, Two Pointers & Parsing",
+      "problemSlugs": [
+        "backspace-string-compare",
+        "ransom-note",
+        "word-pattern",
+        "is-subsequence",
+        "squares-of-a-sorted-array",
+        "length-of-last-word",
+        "zigzag-conversion",
+        "text-justification",
+        "substring-with-concatenation-of-all-words",
+        "regular-expression-matching"
+      ]
+    },
+    {
+      "slug": "stacks-simulation-math",
+      "title": "Stacks, Simulation & Math",
+      "problemSlugs": [
+        "happy-number",
+        "add-binary",
+        "daily-temperatures",
+        "car-fleet",
+        "evaluate-reverse-polish-notation",
+        "decode-string",
+        "basic-calculator",
+        "longest-valid-parentheses"
+      ]
+    },
+    {
+      "slug": "greedy-intervals-graphs-dp",
+      "title": "Greedy, Intervals, Graphs & DP",
+      "problemSlugs": [
+        "gas-station",
+        "k-closest-points-to-origin",
+        "car-pooling",
+        "minimum-interval-to-include-each-query",
+        "reconstruct-itinerary",
+        "scramble-string",
+        "dungeon-game",
+        "russian-doll-envelopes"
+      ]
+    }
   ]
 };

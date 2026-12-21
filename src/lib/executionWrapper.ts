@@ -305,11 +305,68 @@ export function normalizeOutput(val: any): string {
   }
 }
 
-export function compareOutputs(actual: any, expected: any): boolean {
+export function compareOutputs(
+  actual: any,
+  expected: any,
+  problemSlug?: string,
+  rawInput?: string
+): boolean {
   const normActual = normalizeOutput(actual);
   const normExpected = normalizeOutput(expected);
 
   if (normActual === normExpected) return true;
+
+  // Problem-specific validators for problems allowing arbitrary ordering / tie-breaks
+  if (problemSlug === "group-anagrams") {
+    try {
+      const a = JSON.parse(normActual);
+      const b = JSON.parse(normExpected);
+      if (
+        Array.isArray(a) &&
+        Array.isArray(b) &&
+        a.length === b.length &&
+        a.every((g) => Array.isArray(g)) &&
+        b.every((g) => Array.isArray(g))
+      ) {
+        const canonical = (groups: any[][]) =>
+          groups
+            .map((g) => [...g].map(String).sort())
+            .sort((x, y) => JSON.stringify(x).localeCompare(JSON.stringify(y)));
+        return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+      }
+    } catch {}
+  }
+
+  if (problemSlug === "k-closest-points-to-origin" && rawInput) {
+    try {
+      const a = JSON.parse(normActual);
+      const args = parseInputToArgs(rawInput);
+      const pts: number[][] = args.points;
+      const k = Number(args.k);
+      if (Array.isArray(a) && Array.isArray(pts) && a.length === k) {
+        const pool = new Map<string, number>();
+        for (const p of pts) {
+          const key = `${p[0]},${p[1]}`;
+          pool.set(key, (pool.get(key) || 0) + 1);
+        }
+        const sortedDists = pts
+          .map((p) => p[0] * p[0] + p[1] * p[1])
+          .sort((x, y) => x - y)
+          .slice(0, k);
+        const actualDists: number[] = [];
+        for (const p of a) {
+          if (!Array.isArray(p) || p.length !== 2) return false;
+          const key = `${p[0]},${p[1]}`;
+          const rem = pool.get(key) || 0;
+          if (rem <= 0) return false;
+          pool.set(key, rem - 1);
+          actualDists.push(p[0] * p[0] + p[1] * p[1]);
+        }
+        actualDists.sort((x, y) => x - y);
+        return JSON.stringify(actualDists) === JSON.stringify(sortedDists);
+      }
+    } catch {}
+  }
 
   // Empty tree / node / collection equivalence: null vs []
   if (
@@ -2553,7 +2610,22 @@ public class Main {
             StringBuilder sb = new StringBuilder("[");
             for (int i = 0; i < l.size(); i++) {
                 if (i > 0) sb.append(",");
-                sb.append(format(l.get(i)));
+                Object item = l.get(i);
+                if (item instanceof String) {
+                    String s = (String) item;
+                    sb.append('"');
+                    for (int k = 0; k < s.length(); k++) {
+                        char ch = s.charAt(k);
+                        if (ch == '\\\\' || ch == '"') sb.append('\\\\').append(ch);
+                        else if (ch == '\\n') sb.append("\\\\n");
+                        else if (ch == '\\r') sb.append("\\\\r");
+                        else if (ch == '\\t') sb.append("\\\\t");
+                        else sb.append(ch);
+                    }
+                    sb.append('"');
+                } else {
+                    sb.append(format(item));
+                }
             }
             return sb.append("]").toString();
         }
@@ -2757,14 +2829,33 @@ ${switchCases}
                 }
               }
               const literal = serializeCppLiteral(v, cppType);
+              if (cppType.includes("int[][]") || cppType.includes("vector<vector<int>>")) {
+                return `            vector<vector<int>> a${i} = ${literal};`;
+              }
+              if (cppType.includes("char[][]") || cppType.includes("vector<vector<char>>")) {
+                return `            vector<vector<char>> a${i} = ${literal};`;
+              }
+              if (
+                cppType.includes("List<List<String>>") ||
+                cppType.includes("ArrayList<ArrayList<String>>") ||
+                cppType.includes("String[][]") ||
+                cppType.includes("vector<vector<string>>")
+              ) {
+                return `            vector<vector<string>> a${i} = ${literal};`;
+              }
+              if (
+                cppType.includes("String[]") ||
+                cppType.includes("List<String>") ||
+                cppType.includes("ArrayList<String>") ||
+                cppType.includes("vector<string>")
+              ) {
+                return `            vector<string> a${i} = ${literal};`;
+              }
               if (cppType.includes("int[]") || cppType.includes("vector<int>")) {
                 return `            vector<int> a${i} = ${literal};`;
               }
               if (cppType.includes("String") || cppType.includes("string")) {
                 return `            string a${i} = ${literal};`;
-              }
-              if (cppType.includes("int[][]") || cppType.includes("vector<vector<int>>")) {
-                return `            vector<vector<int>> a${i} = ${literal};`;
               }
               return `            auto a${i} = ${literal};`;
             })
@@ -3037,6 +3128,55 @@ void printVal(const vector<vector<T>>& mat) {
     cout << "]\\n";
 }
 
+static void writeJsonStr(const string& s) {
+    cout << "\\"";
+    for (char ch : s) {
+        if (ch == '\\\\' || ch == '\\"') cout << '\\\\' << ch;
+        else if (ch == '\\n') cout << "\\\\n";
+        else if (ch == '\\r') cout << "\\\\r";
+        else if (ch == '\\t') cout << "\\\\t";
+        else cout << ch;
+    }
+    cout << "\\"";
+}
+
+void printVal(const vector<string>& vec) {
+    cout << "[";
+    for (size_t i = 0; i < vec.size(); i++) {
+        if (i > 0) cout << ",";
+        writeJsonStr(vec[i]);
+    }
+    cout << "]\\n";
+}
+
+void printVal(const vector<vector<string>>& mat) {
+    cout << "[";
+    for (size_t i = 0; i < mat.size(); i++) {
+        if (i > 0) cout << ",";
+        cout << "[";
+        for (size_t j = 0; j < mat[i].size(); j++) {
+            if (j > 0) cout << ",";
+            writeJsonStr(mat[i][j]);
+        }
+        cout << "]";
+    }
+    cout << "]\\n";
+}
+
+void printVal(const vector<vector<int>>& mat) {
+    cout << "[";
+    for (size_t i = 0; i < mat.size(); i++) {
+        if (i > 0) cout << ",";
+        cout << "[";
+        for (size_t j = 0; j < mat[i].size(); j++) {
+            if (j > 0) cout << ",";
+            cout << mat[i][j];
+        }
+        cout << "]";
+    }
+    cout << "]\\n";
+}
+
 template<typename T>
 void printVal(const vector<T>& vec) {
     cout << "[";
@@ -3277,7 +3417,7 @@ export async function evaluateTestSuiteWithOnlineCompiler({
         } else if (ocRes?.hidden) {
           passed = ocRes.verdict === "accepted" && ocRes.exit_code === 0;
           status = passed ? "Accepted" : "Wrong Answer";
-        } else if (ocRes.exit_code === 0 && (compareOutputs(actualOutput, tc.expectedOutput) || ocRes.verdict === "accepted")) {
+        } else if (ocRes.exit_code === 0 && (compareOutputs(actualOutput, tc.expectedOutput, problemSlug, tc.input) || ocRes.verdict === "accepted")) {
           status = "Accepted";
           passed = true;
         } else {

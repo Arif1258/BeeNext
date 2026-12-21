@@ -128,7 +128,7 @@ function hashStringToInt(str: string): number {
 
 /**
  * Fetches or deterministically selects today's Daily Challenge problem.
- * Avoids repeating problems until all non-conceptual coding problems (464) are exhausted.
+ * Avoids repeating problems until all published non-conceptual coding problems are exhausted.
  */
 export async function getOrCreateDailyChallenge(dateStr?: string): Promise<DailyProblemData | null> {
   const todayStr = dateStr || getTodayISTDateString();

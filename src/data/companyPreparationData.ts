@@ -11,6 +11,7 @@ export interface CompanySection {
   id: string;
   companyName: string;
   order: number;
+  logo?: string;
   description?: string;
   items: CompanyPreparationItem[];
 }
@@ -20,6 +21,7 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
     id: "infosys",
     companyName: "Infosys",
     order: 1,
+    logo: "/images/companies/infosys.svg",
     description: "Infosys campus and off-campus recruitment rounds.",
     items: [
       {
@@ -254,6 +256,7 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
     id: "tcs-nqt-2027",
     companyName: "TCS NQT - 2027",
     order: 2,
+    logo: "/images/companies/tcs.svg",
     description: "Topic-wise coding preparation across 13 topics and 144 Java problems.",
     items: [
       {
@@ -644,6 +647,7 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
     id: "ibm",
     companyName: "IBM",
     order: 3,
+    logo: "/images/companies/ibm.svg",
     description: "IBM campus recruitment assessments and interview experiences.",
     items: [
       {
@@ -662,6 +666,204 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
           "IBM Consulting 2027 campus drive (Nov 2026) across HackerRank coding/debugging, Knockri behavioural, SHL communication, Technical Interview, and LOI outcome.",
         pdfFile: "IBM_Associate_System_Engineer_Experience_2.pdf",
         group: "Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "juspay",
+    companyName: "Juspay",
+    order: 4,
+    logo: "/images/companies/juspay.svg",
+    description: "Juspay SRE and SDE/SDE Intern interview experiences, hiring processes, and questions-only prep packs.",
+    items: [
+      // Section 1: SRE Interview Experiences (4 existing PDFs — untouched)
+      {
+        id: "juspay-sre-experience-1",
+        title: "Juspay SRE Interview Experience 1 – On-Campus Hiring (August 2025)",
+        description:
+          "Indexed JoinTaro on-campus SRE report (Bengaluru, Aug 2025, No Offer / Positive) with OSI case study and distinct Linux, OS, networking, and coding practice questions.",
+        pdfFile: "Juspay_SRE_Interview_Experience_1.pdf",
+        group: "SRE Interview Experiences",
+      },
+      {
+        id: "juspay-sre-experience-2",
+        title: "Juspay SRE Interview Experience 2 – Experienced Hiring (October 2026)",
+        description:
+          "Indexed 2 YOE SRE/DevOps hiring context (4 rounds, 15 LPA offer) plus distinct hybrid-cloud Kubernetes, Docker, IDP/SDLC, DBMS, system design, and incident practice questions.",
+        pdfFile: "Juspay_SRE_Interview_Experience_2.pdf",
+        group: "SRE Interview Experiences",
+      },
+      {
+        id: "juspay-sre-experience-3",
+        title: "Juspay SRE Experience 3 – Campus Hiring Process (2025–26)",
+        description:
+          "Reported campus recruitment timeline and filtering funnel (not a verified firsthand transcript) with observability, SRE/SLOs, storage, cloud, and MCQ practice questions.",
+        pdfFile: "Juspay_SRE_Experience_3.pdf",
+        group: "SRE Interview Experiences",
+      },
+      {
+        id: "juspay-sre-experience-4",
+        title: "Juspay SRE Experience 4 – Hackathon and Interview Process (2026)",
+        description:
+          "Secondhand account of Juspay's two-part hackathon & interview flow (not a verified firsthand transcript) with concurrency, tree-lock follow-ups, debugging, DR, and security questions.",
+        pdfFile: "Juspay_SRE_Experience_4.pdf",
+        group: "SRE Interview Experiences",
+      },
+      // Section 2: SDE / SDE Intern Interview Experiences (8 new PDFs)
+      {
+        id: "juspay-sde-experience-1",
+        title: "Juspay SDE Interview Experience 1 – SDE Intern, On-Campus (March 2026)",
+        description:
+          "16 MCQs (OS/CN/Math/Physics), 3-question no-backtrack OA (Sliding Window, Fenwick Tree), Tree of Space Part A, Open the Lock BFS, and full-day granular path locking Part B.",
+        pdfFile: "Juspay_SDE_Interview_Experience_1.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-2",
+        title: "Juspay SDE Interview Experience 2 – SDE Intern, Off-Campus (February 2026)",
+        description:
+          "Full verified GFG report: cold-mail screening, 16 MCQs, 1.5h OA, Tree of Space, Basic Calculator (LC 224), OOP scenario, 6–7h primitives thread-safety, Conference Room Booking, and COA/OS.",
+        pdfFile: "Juspay_SDE_Interview_Experience_2.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-3",
+        title: "Juspay SDE Interview Experience 3 – SDE Intern, On-Campus (February 2026)",
+        description:
+          "Full verified GFG report: Hashing/Trees/Graph+DP OA, M-ary Tree Locking System (N=7, M=2), Part B scale & thread-safety follow-ups, Core CS/CN/OS interview, and HR.",
+        pdfFile: "Juspay_SDE_Interview_Experience_3.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-4",
+        title: "Juspay SDE Interview Experience 4 – SDE Intern (September 2025)",
+        description:
+          "5/7-round experience (indexed LeetCode Discuss): Binary Search/Graphs, Physics/Math MCQs, Tree of Space, Rainwater Puddle Formation (DSU), Count Inversion Pairs, CPU Scheduling, and Part B locking.",
+        pdfFile: "Juspay_SDE_Interview_Experience_4.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-5",
+        title: "Juspay SDE Interview Experience 5 – Off-Campus Hiring (August 2025)",
+        description:
+          "Indexed Medium Backend hiring account (MCQs, Tree/Graph OA, Tree of Space, Part B review/thread safety, tech & system design) plus separately labeled Counting Complete Graphs practice spec.",
+        pdfFile: "Juspay_SDE_Interview_Experience_5.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-6",
+        title: "Juspay SDE Interview Experience 6 – SDE Intern, On-Campus (May 2025)",
+        description:
+          "Indexed Talscale SDE Intern + PPO maze OA specs (Maximum Weight Node, Largest Sum Cycle, Nearest Meeting Cell), Hackathon Part A/B context, and Core CS practice questions.",
+        pdfFile: "Juspay_SDE_Interview_Experience_6.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-7",
+        title: "Juspay SDE Interview Experience 7 – Successful SDE Intern Candidate (2025)",
+        description:
+          "Full verified TakeUforward report (Selected, single-day marathon to 1:30 AM): OA, 16 MCQs, JWT/OAuth/DNS/Redis/CDN/rate limiting/Docker, Majority Element, and Dijkstra/geo ETA.",
+        pdfFile: "Juspay_SDE_Interview_Experience_7.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+      {
+        id: "juspay-sde-experience-8",
+        title: "Juspay SDE Interview Experience 8 – On-Campus Hiring, Batch 2025 (May 2024)",
+        description:
+          "Full verified GFG report (27 LPA): 90m Otemyt OA (Maximum Weight Node, Largest Cycle, Meeting Cell), 3h HackerEarth Tree of Space, 8h Part B thread-safety + mentor caveat.",
+        pdfFile: "Juspay_SDE_Interview_Experience_8.pdf",
+        group: "SDE / SDE Intern Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "accenture",
+    companyName: "Accenture",
+    order: 5,
+    logo: "/images/companies/accenture.svg",
+    description: "Accenture ASE and AASE / Advanced-track interview experiences, round patterns, and questions-only prep packs.",
+    items: [
+      // Section 1: ASE – Associate Software Engineer (5 PDFs)
+      {
+        id: "accenture-ase-experience-1",
+        title: "Accenture ASE Interview Experience 1 – Off-Campus Intern (January 2026)",
+        description:
+          "Verified GFG report (28 Jan 2026): game-based cognitive, ~50 Likert behavioral items, CS + MS Excel/Word MCQs, Arrays/Queues coding, automated communication, and 20-25m interview.",
+        pdfFile: "Accenture_ASE_Interview_Experience_1.pdf",
+        group: "ASE – Associate Software Engineer",
+      },
+      {
+        id: "accenture-ase-experience-2",
+        title: "Accenture ASE Interview Experience 2 – On-Campus, 4.5 LPA (August 2025)",
+        description:
+          "Verified GFG report (14 Aug 2025, ~70 selected): HR-proctored campus OA, 2 easy coding Qs (2 visible + 10 hidden cases), non-elim communication, and 10-15m project/company interview.",
+        pdfFile: "Accenture_ASE_Interview_Experience_2.pdf",
+        group: "ASE – Associate Software Engineer",
+      },
+      {
+        id: "accenture-ase-experience-3",
+        title: "Accenture ASE Interview Experience 3 – Kolkata, Selected (January 2025)",
+        description:
+          "Verified GFG report (29 Jan 2025, Narula Institute, Kolkata): 90 MCQs, Rebound Height + Longest Temperature Decrement, communication tasks, and 16 interview Qs (LOI 28 Sep 2024).",
+        pdfFile: "Accenture_ASE_Interview_Experience_3.pdf",
+        group: "ASE – Associate Software Engineer",
+      },
+      {
+        id: "accenture-ase-experience-4",
+        title: "Accenture ASE Interview Experience 4 – 2025 Batch, Selected (Updated July 2025)",
+        description:
+          "Verified GFG report (updated 23 Jul 2025, 34/405 selected): exact 90-MCQ section counts, 63-item communication breakdown, full timeline, and 7-min interview.",
+        pdfFile: "Accenture_ASE_Interview_Experience_4.pdf",
+        group: "ASE – Associate Software Engineer",
+      },
+      {
+        id: "accenture-ase-experience-5",
+        title: "Accenture ASE Interview Experience 5 – On-Campus, Selected (October 2024)",
+        description:
+          "Verified GFG report (22 Oct 2024, IET DAVV Indore, 68/210 selected): MSB OA, verbatim binary 1s count & team win count coding Qs, and 7 project/MERN/C++ interview Qs.",
+        pdfFile: "Accenture_ASE_Interview_Experience_5.pdf",
+        group: "ASE – Associate Software Engineer",
+      },
+      // Section 2: AASE – Advanced Associate Software Engineer (5 PDFs)
+      {
+        id: "accenture-aase-experience-1",
+        title: "Accenture AASE Interview Experience 1 – 2026 Batch, Selected (December 2025)",
+        description:
+          "Verified GFG report (29 Dec 2025): 50 behavioral + gamified cognitive, Tech MCQs, HTML/CSS/JS + SQL Joins + Dynamic Sliding Window, TPO escalation, and 10 Nov interview (selected 03 Dec).",
+        pdfFile: "Accenture_AASE_Interview_Experience_1.pdf",
+        group: "AASE – Advanced Associate Software Engineer",
+      },
+      {
+        id: "accenture-aase-experience-2",
+        title: "Accenture AASE Interview Experience 2 – New Delhi, MAIT IPU (January 2025)",
+        description:
+          "Verified GFG AASE replacement report (29 Jan 2025): 30m screening, 15m communication, proprietary-software glitches during video interview, and two-project/AI interest prompts.",
+        pdfFile: "Accenture_AASE_Interview_Experience_2.pdf",
+        group: "AASE – Advanced Associate Software Engineer",
+      },
+      {
+        id: "accenture-aase-experience-3",
+        title: "Accenture AASE Interview Experience 3 – Dual-Track ASE/AASE (Updated October 2024)",
+        description:
+          "Verified GFG dual-track replacement report: 90 MCQs, Two Sum + String coding, AASE vs ASE passing-case matrix, communication sensitivity, and 6 web/project interview Qs.",
+        pdfFile: "Accenture_AASE_Interview_Experience_3.pdf",
+        group: "AASE – Advanced Associate Software Engineer",
+      },
+      {
+        id: "accenture-aase-experience-4",
+        title: "Accenture AASE Interview Experience 4 – NIT Kurukshetra, 11.89 LPA Track (July 2026)",
+        description:
+          "Verified July 2026 GFG report (AAEA 11.89 LPA, not 6.5 LPA AASE): non-elim game, elim MCQs, strict 3/3 SQL + Java/Python + HTML/CSS/JS coding, elim comm, and 1-hr project interview.",
+        pdfFile: "Accenture_AASE_Interview_Experience_4.pdf",
+        group: "AASE – Advanced Associate Software Engineer",
+      },
+      {
+        id: "accenture-aase-experience-5",
+        title: "Accenture AASE Interview Experience 5 – NIT Jamshedpur, 11.89 LPA Track (October 2024)",
+        description:
+          "Verified GFG report (AAEA 11.89 LPA, 6/220 selected): Python bit-manipulation pseudocode, String + Next Greater Element (10+20m graded), and 12 DSA/OOP/Queue-via-Stack/HR interview Qs.",
+        pdfFile: "Accenture_AASE_Interview_Experience_5.pdf",
+        group: "AASE – Advanced Associate Software Engineer",
       },
     ],
   },

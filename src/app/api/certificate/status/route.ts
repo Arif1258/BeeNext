@@ -11,10 +11,19 @@ const PRIVATE_NO_CACHE_HEADERS = {
   "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
 };
 
-const getCachedPublishedProblemCount = unstable_cache(
-  async () => (await prisma.problem.count({ where: { isPublished: true } })) || 464,
-  ["certificate-published-problem-count"],
-  { revalidate: 300, tags: ["problems"] }
+const getCachedPublishedCounts = unstable_cache(
+  async () => {
+    const [totalProblems, totalCategories] = await Promise.all([
+      prisma.problem.count({ where: { isPublished: true } }),
+      prisma.category.count({ where: { isPublished: true } }),
+    ]);
+    return {
+      totalProblems: totalProblems || 500,
+      totalCategories: totalCategories || 21,
+    };
+  },
+  ["certificate-published-dsa-counts"],
+  { revalidate: 300, tags: ["problems", "categories"] }
 );
 
 export async function GET() {
@@ -22,12 +31,13 @@ export async function GET() {
     const session = getTokenSession();
 
     if (!session) {
-      const totalProblems = await getCachedPublishedProblemCount();
+      const { totalProblems, totalCategories } = await getCachedPublishedCounts();
       return NextResponse.json(
         {
           isLoggedIn: false,
           user: null,
           totalProblems,
+          totalCategories,
           completedProblems: 0,
           completionPercentage: 0,
           is85Completed: false,
@@ -41,8 +51,8 @@ export async function GET() {
       );
     }
 
-    const [totalProblems, user, completedProblems, existingCertOrder] = await Promise.all([
-      getCachedPublishedProblemCount(),
+    const [{ totalProblems, totalCategories }, user, completedProblems, existingCertOrder] = await Promise.all([
+      getCachedPublishedCounts(),
       prisma.user.findUnique({
         where: { id: session.id },
         select: {
@@ -78,6 +88,7 @@ export async function GET() {
           isLoggedIn: false,
           user: null,
           totalProblems,
+          totalCategories,
           completedProblems: 0,
           completionPercentage: 0,
           is85Completed: false,
@@ -97,7 +108,7 @@ export async function GET() {
         : 0;
 
     // Strict requirements:
-    // 1. >= 85% DSA sheet completed (for 464 problems, >= 395)
+    // 1. >= 85% DSA sheet completed (for 500 problems, >= 425)
     // 2. Active Plus membership (valid PLUS type and membershipExpiresAt > now)
     const is85Completed =
       totalProblems > 0 && completedProblems / totalProblems >= 0.85;
@@ -129,6 +140,7 @@ export async function GET() {
           email: user.email,
         },
         totalProblems,
+        totalCategories,
         completedProblems,
         completionPercentage,
         is85Completed,
@@ -185,7 +197,7 @@ export async function POST(req: Request) {
     }
 
     const totalProblems =
-      (await prisma.problem.count({ where: { isPublished: true } })) || 464;
+      (await prisma.problem.count({ where: { isPublished: true } })) || 500;
     const completedProblems = await prisma.userProgress.count({
       where: {
         userId: user.id,

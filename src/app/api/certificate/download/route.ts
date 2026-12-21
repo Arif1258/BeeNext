@@ -102,7 +102,7 @@ export async function GET() {
     const isPreviouslyIssued = Boolean(user.certificateClaimedAt || certOrder);
 
     const totalProblems =
-      (await prisma.problem.count({ where: { isPublished: true } })) || 464;
+      (await prisma.problem.count({ where: { isPublished: true } })) || 500;
     const completedProblems = await prisma.userProgress.count({
       where: {
         userId: user.id,

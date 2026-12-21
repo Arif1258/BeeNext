@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, ArrowUpRight } from "lucide-react";
 import { CUSTOMER_SUPPORT_EMAIL } from "@/components/Footer";
+import { getPublishedDsaCounts } from "@/lib/dsaCounts";
+
+export const revalidate = 3600;
 
 interface SocialLinkItem {
   platform: string;
@@ -37,11 +40,13 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "About BeeNext - DSA & Interview Preparation Platform",
-  description:
-    "Learn about BeeNext: 464 curated DSA problems, interactive coding playground, daily challenges, daily theoretical learning, study notes, company-wise preparation, job alerts, membership, and certification.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { totalProblems } = await getPublishedDsaCounts();
+  return {
+    title: "About BeeNext - DSA & Interview Preparation Platform",
+    description: `Learn about BeeNext: ${totalProblems} curated DSA problems, interactive coding playground, daily challenges, daily theoretical learning, study notes, company-wise preparation, job alerts, membership, and certification.`,
+  };
+}
 
 interface SectionItem {
   title: string;
@@ -50,23 +55,25 @@ interface SectionItem {
   linkLabel?: string;
 }
 
-const SECTIONS: SectionItem[] = [
+function buildSections(totalProblems: number, totalCategories: number): SectionItem[] {
+  const requiredForCert = Math.ceil(totalProblems * 0.85);
+  return [
   {
     title: "About BeeNext",
     description:
-      "BeeNext is a structured technical interview preparation and career readiness platform designed for computer science students, fresh graduates, and working software engineers. Rather than scattering resources across disconnected websites, BeeNext brings together a 464-problem DSA Sheet, an interactive multi-language coding playground, daily coding and theoretical learning habits, protected study notes, company-specific preparation tracks, and curated job alerts in one focused workspace. Every section is organized around consistent daily practice, measurable progress tracking, and clear topic-by-topic mastery. Whether you are building foundational problem-solving skills from scratch or preparing for campus placements and off-campus interviews, the platform gives you a practical roadmap from core fundamentals to final rounds.",
+      `BeeNext is a structured technical interview preparation and career readiness platform designed for computer science students, fresh graduates, and working software engineers. Rather than scattering resources across disconnected websites, BeeNext brings together a ${totalProblems}-problem DSA Sheet, an interactive multi-language coding playground, daily coding and theoretical learning habits, protected study notes, company-specific preparation tracks, and curated job alerts in one focused workspace. Every section is organized around consistent daily practice, measurable progress tracking, and clear topic-by-topic mastery. Whether you are building foundational problem-solving skills from scratch or preparing for campus placements and off-campus interviews, the platform gives you a practical roadmap from core fundamentals to final rounds.`,
   },
   {
     title: "DSA Sheet",
     description:
-      "The BeeNext DSA Sheet organizes 464 curated coding problems across 20 progressive topics—ranging from arrays, sorting, strings, and linked lists to trees, graphs, tries, and dynamic programming—so you always know what to study next. Each problem includes difficulty tags (Easy, Medium, and Hard), personal completion tracking, problem bookmarks, external LeetCode links where available, and a 53-week coding activity heatmap alongside a difficulty performance breakdown. Your solved progress is saved automatically to your account, allowing you to resume seamlessly across sessions and focus on weak areas. All 464 problems in the sheet are free for every learner to browse and solve, while full Brute Force and Optimal reference solutions with complexity breakdowns are unlocked with BeeNext Plus.",
+      `The BeeNext DSA Sheet organizes ${totalProblems} curated coding problems across ${totalCategories} progressive topics—ranging from arrays, sorting, strings, and linked lists to trees, graphs, tries, dynamic programming, and miscellaneous high-frequency interview problems—so you always know what to study next. Each problem includes difficulty tags (Easy, Medium, and Hard), personal completion tracking, problem bookmarks, external LeetCode links where available, and a 53-week coding activity heatmap alongside a difficulty performance breakdown. Your solved progress is saved automatically to your account, allowing you to resume seamlessly across sessions and focus on weak areas. All ${totalProblems} problems in the sheet are free for every learner to browse and solve, while full Brute Force and Optimal reference solutions with complexity breakdowns are unlocked with BeeNext Plus.`,
     href: "/topics",
     linkLabel: "Explore DSA Sheet",
   },
   {
     title: "Coding Playground",
     description:
-      "Solve DSA problems directly inside your browser using the interactive Monaco code editor with support for C++, Java, Python, and JavaScript, removing the friction of local compiler setup. Use the Run action to test your logic quickly against sample cases or custom inputs, inspect execution output and runtime diagnostics, and refine edge-case handling. When you are confident in your implementation, use Submit to validate your solution against hidden evaluation test suites and record accepted progress automatically. Logged-in Normal accounts can practice with daily free executions on the Daily Challenge, while active BeeNext Plus members receive unrestricted cloud code runs and submissions across all 464 problems.",
+      `Solve DSA problems directly inside your browser using the interactive Monaco code editor with support for C++, Java, Python, and JavaScript, removing the friction of local compiler setup. Use the Run action to test your logic quickly against sample cases or custom inputs, inspect execution output and runtime diagnostics, and refine edge-case handling. When you are confident in your implementation, use Submit to validate your solution against hidden evaluation test suites and record accepted progress automatically. Logged-in Normal accounts can practice with daily free executions on the Daily Challenge, while active BeeNext Plus members receive unrestricted cloud code runs and submissions across all ${totalProblems} problems.`,
   },
   {
     title: "Daily Challenge",
@@ -99,14 +106,14 @@ const SECTIONS: SectionItem[] = [
   {
     title: "Membership",
     description:
-      "BeeNext offers both a free Normal tier and affordable Plus plans so every student can begin learning immediately and upgrade when ready. Normal (Free) accounts include full access to browse all 464 DSA problems, personal progress tracking, the activity heatmap, browsing Job Alerts, Daily Learning, and 1 free Run plus 1 free Submit each day on the Daily Challenge. Upgrading to BeeNext Plus—available as a Monthly plan (₹79 for 30 days) or Yearly plan (₹599 for 365 days, saving 37%)—unlocks unrestricted cloud code execution and hidden test submissions, complete Brute Force and Optimal solutions, all protected PDF Study Notes, Company-wise Preparation materials, Job Alert application links, and Certificate eligibility.",
+      `BeeNext offers both a free Normal tier and affordable Plus plans so every student can begin learning immediately and upgrade when ready. Normal (Free) accounts include full access to browse all ${totalProblems} DSA problems, personal progress tracking, the activity heatmap, browsing Job Alerts, Daily Learning, and 1 free Run plus 1 free Submit each day on the Daily Challenge. Upgrading to BeeNext Plus—available as a Monthly plan (₹79 for 30 days) or Yearly plan (₹599 for 365 days, saving 37%)—unlocks unrestricted cloud code execution and hidden test submissions, complete Brute Force and Optimal solutions, all protected PDF Study Notes, Company-wise Preparation materials, Job Alert application links, and Certificate eligibility.`,
     href: "/membership",
     linkLabel: "Compare Plans",
   },
   {
     title: "Certificate",
     description:
-      "Earn an official, downloadable high-resolution PDF Certificate of Achievement from BeeNext to showcase your consistency and completion of the DSA curriculum. To qualify, students must hold an active BeeNext Plus membership and solve at least 85% of the DSA Sheet (395 or more problems), ensuring the credential reflects genuine hands-on problem-solving effort. Each issued certificate features a unique verification credential ID along with your name and completion details so employers and recruiters can verify your achievement cleanly. You can monitor your live completion percentage and claim status directly from the Certificate page at any time.",
+      `Earn an official, downloadable high-resolution PDF Certificate of Achievement from BeeNext to showcase your consistency and completion of the DSA curriculum. To qualify, students must hold an active BeeNext Plus membership and solve at least 85% of the DSA Sheet (${requiredForCert} or more problems), ensuring the credential reflects genuine hands-on problem-solving effort. Each issued certificate features a unique verification credential ID along with your name and completion details so employers and recruiters can verify your achievement cleanly. You can monitor your live completion percentage and claim status directly from the Certificate page at any time.`,
     href: "/certificate",
     linkLabel: "Check Certificate Status",
   },
@@ -117,9 +124,12 @@ const SECTIONS: SectionItem[] = [
     href: "/learn",
     linkLabel: "Open Daily Learning",
   },
-];
+  ];
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { totalProblems, totalCategories } = await getPublishedDsaCounts();
+  const SECTIONS = buildSections(totalProblems, totalCategories);
   return (
     <div className="min-h-screen bg-brand-black text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
       <div className="mx-auto w-full max-w-7xl">

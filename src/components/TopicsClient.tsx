@@ -312,7 +312,7 @@ export default function TopicsClient({
             </h1>
 
             <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed max-w-2xl">
-              A curated DSA Sheet with 464 coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
+              A curated DSA Sheet with {totalProblemsCount} coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
             </p>
             {offerActive && (
               <Link

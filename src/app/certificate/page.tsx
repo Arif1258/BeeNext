@@ -17,6 +17,7 @@ import { getPlanEffectivePrice } from "@/lib/membership";
 interface CertificateStatusData {
   isLoggedIn: boolean;
   totalProblems: number;
+  totalCategories?: number;
   completedProblems: number;
   completionPercentage: number;
   is85Completed: boolean;
@@ -44,7 +45,8 @@ export default function CertificatePage() {
 
   const [data, setData] = useState<CertificateStatusData>({
     isLoggedIn: false,
-    totalProblems: 464,
+    totalProblems: 500,
+    totalCategories: 21,
     completedProblems: 0,
     completionPercentage: 0,
     is85Completed: false,
@@ -181,7 +183,7 @@ export default function CertificatePage() {
                 Complete &ge;85% of DSA Sheet
               </h3>
               <p className="text-xs text-neutral-400 leading-relaxed">
-                Solve and mark at least {Math.ceil((data.totalProblems || 464) * 0.85)} of the {data.totalProblems || 464} problems across all 20 categories.
+                Solve and mark at least {Math.ceil((data.totalProblems || 500) * 0.85)} of the {data.totalProblems || 500} problems across all {data.totalCategories || 21} categories.
               </p>
               <div className="mt-3 pt-3 border-t border-neutral-800/80 text-[11px] font-mono text-neutral-400">
                 Current progress: <strong className="text-white">{completedProblems}</strong> / {totalProblems} questions solved.

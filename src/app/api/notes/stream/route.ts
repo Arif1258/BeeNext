@@ -198,6 +198,32 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   // Company-wise Preparation: IBM
   "IBM_Associate_System_Engineer_Experience_1.pdf": "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
   "IBM_Associate_System_Engineer_Experience_2.pdf": "ibm/IBM_Associate_System_Engineer_Experience_2.pdf",
+
+  // Company-wise Preparation: Juspay (SRE + SDE / SDE Intern)
+  "Juspay_SRE_Interview_Experience_1.pdf": "juspay/Juspay_SRE_Interview_Experience_1.pdf",
+  "Juspay_SRE_Interview_Experience_2.pdf": "juspay/Juspay_SRE_Interview_Experience_2.pdf",
+  "Juspay_SRE_Experience_3.pdf": "juspay/Juspay_SRE_Experience_3.pdf",
+  "Juspay_SRE_Experience_4.pdf": "juspay/Juspay_SRE_Experience_4.pdf",
+  "Juspay_SDE_Interview_Experience_1.pdf": "juspay/Juspay_SDE_Interview_Experience_1.pdf",
+  "Juspay_SDE_Interview_Experience_2.pdf": "juspay/Juspay_SDE_Interview_Experience_2.pdf",
+  "Juspay_SDE_Interview_Experience_3.pdf": "juspay/Juspay_SDE_Interview_Experience_3.pdf",
+  "Juspay_SDE_Interview_Experience_4.pdf": "juspay/Juspay_SDE_Interview_Experience_4.pdf",
+  "Juspay_SDE_Interview_Experience_5.pdf": "juspay/Juspay_SDE_Interview_Experience_5.pdf",
+  "Juspay_SDE_Interview_Experience_6.pdf": "juspay/Juspay_SDE_Interview_Experience_6.pdf",
+  "Juspay_SDE_Interview_Experience_7.pdf": "juspay/Juspay_SDE_Interview_Experience_7.pdf",
+  "Juspay_SDE_Interview_Experience_8.pdf": "juspay/Juspay_SDE_Interview_Experience_8.pdf",
+
+  // Company-wise Preparation: Accenture (5 ASE + 5 AASE)
+  "Accenture_ASE_Interview_Experience_1.pdf": "accenture/Accenture_ASE_Interview_Experience_1.pdf",
+  "Accenture_ASE_Interview_Experience_2.pdf": "accenture/Accenture_ASE_Interview_Experience_2.pdf",
+  "Accenture_ASE_Interview_Experience_3.pdf": "accenture/Accenture_ASE_Interview_Experience_3.pdf",
+  "Accenture_ASE_Interview_Experience_4.pdf": "accenture/Accenture_ASE_Interview_Experience_4.pdf",
+  "Accenture_ASE_Interview_Experience_5.pdf": "accenture/Accenture_ASE_Interview_Experience_5.pdf",
+  "Accenture_AASE_Interview_Experience_1.pdf": "accenture/Accenture_AASE_Interview_Experience_1.pdf",
+  "Accenture_AASE_Interview_Experience_2.pdf": "accenture/Accenture_AASE_Interview_Experience_2.pdf",
+  "Accenture_AASE_Interview_Experience_3.pdf": "accenture/Accenture_AASE_Interview_Experience_3.pdf",
+  "Accenture_AASE_Interview_Experience_4.pdf": "accenture/Accenture_AASE_Interview_Experience_4.pdf",
+  "Accenture_AASE_Interview_Experience_5.pdf": "accenture/Accenture_AASE_Interview_Experience_5.pdf",
 };
 
 /**

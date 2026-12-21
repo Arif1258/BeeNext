@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import CompanyPreparationClient from "@/components/CompanyPreparationClient";
 
 export const metadata: Metadata = {
-  title: "Company Preparation | BeeNext",
+  title: "Company Wise Preparation | BeeNext",
   description:
-    "Curated company-specific interview preparation, technical tracks, and question patterns for Infosys SP and DSE roles.",
+    "Curated company-wise interview preparation, coding assessments, and interview experiences for Infosys, TCS NQT, IBM, and Juspay.",
 };
 
 export default function CompanyPreparationPage() {

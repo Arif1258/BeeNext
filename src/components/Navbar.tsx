@@ -9,6 +9,7 @@ import NavbarStreak from "@/components/NavbarStreak";
 import {
   BookOpen,
   FileText,
+  Building2,
   Briefcase,
   Lightbulb,
   Sparkles,
@@ -103,10 +104,12 @@ export default function Navbar() {
       );
     }
     if (path === "/notes") {
+      return pathname === "/notes" || pathname?.startsWith("/notes/");
+    }
+    if (path === "/company-preparation") {
       return (
-        pathname === "/notes" ||
-        pathname?.startsWith("/notes/") ||
-        pathname === "/company-preparation"
+        pathname === "/company-preparation" ||
+        pathname?.startsWith("/company-preparation/")
       );
     }
     if (path === "/orders") {
@@ -137,6 +140,7 @@ export default function Navbar() {
     { href: "/topics", label: "DSA Topics", icon: BookOpen },
     { href: "/learn", label: "Learn", icon: Lightbulb },
     { href: "/notes", label: "Notes", icon: FileText },
+    { href: "/company-preparation", label: "Company Prep", icon: Building2 },
     { href: "/job-alerts", label: "Job Alerts", icon: Briefcase },
     { href: "/membership", label: "Membership", icon: Sparkles },
     { href: "/about", label: "About", icon: Info },
@@ -147,7 +151,7 @@ export default function Navbar() {
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between gap-3">
         {/* Left: Brand Logo + Primary Navigation */}
-        <div className="flex items-center gap-4 lg:gap-7 min-w-0">
+        <div className="flex items-center gap-4 xl:gap-7 min-w-0">
           <Link
             href="/topics"
             prefetch={true}
@@ -169,8 +173,8 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop & Tablet Primary Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5" aria-label="Primary">
+          {/* Desktop Primary Navigation */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="Primary">
             {navItems.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               const isNavigating = pendingHref === href && !active;
@@ -182,7 +186,7 @@ export default function Navbar() {
                   onClick={() => {
                     if (pathname !== href) setPendingHref(href);
                   }}
-                  className={`group flex items-center gap-1.5 px-2 lg:px-3 py-1.5 rounded-lg text-xs lg:text-[13px] xl:text-sm font-medium transition-all duration-150 whitespace-nowrap ${
+                  className={`group flex items-center gap-1.5 px-2 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-all duration-150 whitespace-nowrap ${
                     active
                       ? "bg-white/[0.09] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                       : isNavigating
@@ -379,8 +383,8 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden items-center">
+          {/* Mobile & Tablet Menu Toggle */}
+          <div className="flex lg:hidden items-center">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -395,10 +399,10 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
-          className="md:hidden border-t border-white/[0.08] bg-brand-black/95 backdrop-blur-xl px-4 py-3 space-y-1"
+          className="lg:hidden border-t border-white/[0.08] bg-brand-black/95 backdrop-blur-xl px-4 py-3 space-y-1"
           aria-label="Mobile Navigation"
         >
           {navItems.map(({ href, label, icon: Icon }) => {

@@ -181,7 +181,7 @@ export default function CodingActivityHeatmap({
     return (
       effectiveDifficulty.easy.total +
       effectiveDifficulty.medium.total +
-      effectiveDifficulty.hard.total || totalProblemsCount || 464
+      effectiveDifficulty.hard.total || totalProblemsCount || 500
     );
   }, [effectiveDifficulty, totalProblemsCount]);
 

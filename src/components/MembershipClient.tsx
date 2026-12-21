@@ -30,8 +30,8 @@ import {
   Users,
 } from "lucide-react";
 
-const NORMAL_INCLUDED_FEATURES = [
-  "Access to all 464 DSA Sheet Coding Problems",
+const buildNormalIncludedFeatures = (problemCount: number) => [
+  `Access to all ${problemCount} DSA Sheet Coding Problems`,
   "Interactive Monaco Code Editor (4 Languages)",
   "1 Free Run & 1 Free Submit Daily on Daily Challenge",
   "Personal Progress Tracking & Activity Heatmap",
@@ -48,12 +48,15 @@ const NORMAL_UNAVAILABLE_FEATURES = [
 interface MembershipClientProps {
   initialCurrentPlan?: CurrentMembershipPlan | null;
   initialTotalMemberships?: number;
+  totalProblems?: number;
 }
 
 export default function MembershipClient({
   initialCurrentPlan = null,
   initialTotalMemberships,
+  totalProblems = 500,
 }: MembershipClientProps) {
+  const NORMAL_INCLUDED_FEATURES = buildNormalIncludedFeatures(totalProblems);
   const router = useRouter();
   const { user, loading: authLoading, isPlusMember, refreshUser } = useAuth();
   const [selectedPlan, setSelectedPlan] = useState<PlanType>("YEARLY");
@@ -666,7 +669,7 @@ export default function MembershipClient({
                   <tr>
                     <td className="py-3.5 px-5 sm:px-6 font-medium text-white flex items-center gap-2.5">
                       <Code2 className="h-4 w-4 text-neutral-400 shrink-0" />
-                      <span>All 464 DSA Sheet Coding Problems</span>
+                      <span>All {totalProblems} DSA Sheet Coding Problems</span>
                     </td>
                     <td className="py-3.5 px-4 sm:px-6 text-center text-emerald-400">
                       <Check className="h-4 w-4 mx-auto" />
@@ -718,7 +721,7 @@ export default function MembershipClient({
                   <tr className="bg-brand-red/[0.04]">
                     <td className="py-3.5 px-5 sm:px-6 font-semibold text-white flex items-center gap-2.5">
                       <Zap className="h-4 w-4 text-brand-red shrink-0" />
-                      <span>Unrestricted Cloud Execution (All 464 Problems)</span>
+                      <span>Unrestricted Cloud Execution (All {totalProblems} Problems)</span>
                     </td>
                     <td className="py-3.5 px-4 sm:px-6 text-center text-neutral-500">
                       <X className="h-4 w-4 mx-auto" />

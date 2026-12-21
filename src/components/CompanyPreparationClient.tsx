@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useAuth } from "@/context/AuthContext";
@@ -18,6 +18,7 @@ import {
   Calculator,
   Brain,
   BookOpenText,
+  Search,
 } from "lucide-react";
 
 const ProtectedPdfViewer = dynamic(() => import("@/components/ProtectedPdfViewer"), {
@@ -94,8 +95,18 @@ const MacFolderIcon = ({
   </div>
 );
 
-// Scalable Company Logo component (clean uniform emblem beside the company heading)
-function CompanyLogoBadge({ companyId, companyName }: { companyId: string; companyName: string }) {
+// Uniform square company logo box with high-res official logo and monogram fallback
+function CompanyLogoBadge({
+  companyId,
+  companyName,
+  logo,
+}: {
+  companyId: string;
+  companyName: string;
+  logo?: string;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+
   const monogram =
     companyId === "infosys"
       ? "IN"
@@ -103,12 +114,32 @@ function CompanyLogoBadge({ companyId, companyName }: { companyId: string; compa
         ? "TCS"
         : companyId === "ibm"
           ? "IBM"
-          : companyName
-              .split(/\s+/)
-              .filter(Boolean)
-              .slice(0, 2)
-              .map((w) => w[0]?.toUpperCase() || "")
-              .join("");
+          : companyId === "juspay"
+            ? "JP"
+            : companyId === "accenture"
+              ? "ACC"
+              : companyName
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((w) => w[0]?.toUpperCase() || "")
+                  .join("");
+
+  if (logo && !imgFailed) {
+    return (
+      <div
+        className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white p-1.5 shrink-0 overflow-hidden"
+      >
+        <img
+          src={logo}
+          alt={`${companyName} logo`}
+          className="h-full w-full object-contain"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -215,7 +246,31 @@ export default function CompanyPreparationClient() {
   const [selectedItem, setSelectedItem] = useState<CompanyPreparationItem | null>(null);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const viewerContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Dynamic alphabetical sorting (A-Z) so new companies always appear in order
+  const sortedCompanies = useMemo(
+    () =>
+      [...COMPANY_PREPARATION_SECTIONS].sort((a, b) =>
+        a.companyName.localeCompare(b.companyName, "en", { sensitivity: "base" })
+      ),
+    []
+  );
+
+  const filteredCompanies = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return sortedCompanies;
+    return sortedCompanies.filter((sec) => sec.companyName.toLowerCase().includes(q));
+  }, [sortedCompanies, searchQuery]);
+
+  useEffect(() => {
+    if (searchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [searchOpen]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -293,37 +348,87 @@ export default function CompanyPreparationClient() {
           </p>
         </div>
 
-        {/* Back to Notes Navigation Link */}
+        {/* Back to Notes Navigation Link + Quick Jump Pills + Compact Search */}
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/notes"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-neutral-400 hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-neutral-400 hover:text-white transition-colors group shrink-0"
           >
             <ArrowLeft className="h-4 w-4 text-brand-red group-hover:-translate-x-1 transition-transform" />
             <span>Back to Notes</span>
           </Link>
 
-          {/* Scalable Quick Jump Pills when multiple companies exist */}
-          {COMPANY_PREPARATION_SECTIONS.length > 1 && (
-            <div className="hidden sm:flex items-center gap-2 flex-wrap">
-              {COMPANY_PREPARATION_SECTIONS.map((sec) => (
-                <a
-                  key={sec.id}
-                  href={`#company-${sec.id}`}
-                  className="px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-950 hover:border-brand-red/50 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+          <div className="flex items-center gap-2 justify-end min-w-0">
+            {/* Scalable Quick Jump Pills (alphabetical order) */}
+            {sortedCompanies.length > 1 && (
+              <div className="hidden md:flex items-center gap-2 flex-wrap justify-end">
+                {sortedCompanies.map((sec) => (
+                  <a
+                    key={sec.id}
+                    href={`#company-${sec.id}`}
+                    className="px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-950 hover:border-brand-red/50 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                  >
+                    {sec.companyName}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Compact Search Toggle & Input */}
+            {searchOpen ? (
+              <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.15] bg-neutral-950 px-2.5 py-1 focus-within:border-brand-red/60 transition-colors w-44 sm:w-56 shrink-0">
+                <Search className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setSearchQuery("");
+                      setSearchOpen(false);
+                    }
+                  }}
+                  placeholder="Search companies..."
+                  aria-label="Search companies"
+                  className="w-full bg-transparent text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (searchQuery) {
+                      setSearchQuery("");
+                      searchInputRef.current?.focus();
+                    } else {
+                      setSearchOpen(false);
+                    }
+                  }}
+                  aria-label={searchQuery ? "Clear search" : "Close search"}
+                  title={searchQuery ? "Clear search" : "Close search"}
+                  className="text-neutral-400 hover:text-white transition-colors shrink-0"
                 >
-                  {sec.companyName}
-                </a>
-              ))}
-            </div>
-          )}
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search companies"
+                title="Search companies"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-neutral-950 text-neutral-300 hover:border-brand-red/50 hover:text-white transition-colors shrink-0"
+              >
+                <Search className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Header Hero */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div className="space-y-1.5">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-              Company <span className="text-brand-red">Preparation</span>
+              Company Wise <span className="text-brand-red">Preparation</span>
             </h1>
             <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
               Prepare with real coding assessments, interview experiences, and placement materials organized by company. Plus members get access to all modules.
@@ -343,45 +448,52 @@ export default function CompanyPreparationClient() {
 
         {/* SCALABLE COMPANY CARDS */}
         <div className="space-y-6">
-          {COMPANY_PREPARATION_SECTIONS.map((section) => {
-            const groups = groupCompanyItems(section.items);
-            return (
-              <section
-                id={`company-${section.id}`}
-                key={section.id}
-                className="rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
-              >
-                {/* Company Card Header */}
-                <div className="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
-                  <CompanyLogoBadge
-                    companyId={section.id}
-                    companyName={section.companyName}
-                  />
-                  <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
-                    {section.companyName}
-                  </h2>
-                </div>
+          {filteredCompanies.length === 0 ? (
+            <div className="rounded-2xl border border-white/[0.08] bg-brand-card/70 px-6 py-12 text-center">
+              <p className="text-sm font-mono text-neutral-400">No companies found</p>
+            </div>
+          ) : (
+            filteredCompanies.map((section) => {
+              const groups = groupCompanyItems(section.items);
+              return (
+                <section
+                  id={`company-${section.id}`}
+                  key={section.id}
+                  className="rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
+                >
+                  {/* Company Card Header */}
+                  <div className="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
+                    <CompanyLogoBadge
+                      companyId={section.id}
+                      companyName={section.companyName}
+                      logo={section.logo}
+                    />
+                    <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
+                      {section.companyName}
+                    </h2>
+                  </div>
 
-                {/* Organized Category Subsections */}
-                <div className="p-5 sm:p-6 divide-y divide-white/[0.06] space-y-6">
-                  {groups.map((grp, idx) => (
-                    <div key={grp.key} className={idx > 0 ? "pt-6 space-y-3.5" : "space-y-3.5"}>
-                      <div className="flex items-center gap-2">
-                        {grp.icon}
-                        <h3 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-200">
-                          {grp.label}
-                        </h3>
-                      </div>
+                  {/* Organized Category Subsections */}
+                  <div className="p-5 sm:p-6 divide-y divide-white/[0.06] space-y-6">
+                    {groups.map((grp, idx) => (
+                      <div key={grp.key} className={idx > 0 ? "pt-6 space-y-3.5" : "space-y-3.5"}>
+                        <div className="flex items-center gap-2">
+                          {grp.icon}
+                          <h3 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-neutral-200">
+                            {grp.label}
+                          </h3>
+                        </div>
 
-                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-3 gap-y-4">
-                        {grp.items.map(renderMacFolder)}
+                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-x-2 sm:gap-x-3 gap-y-4">
+                          {grp.items.map(renderMacFolder)}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+                    ))}
+                  </div>
+                </section>
+              );
+            })
+          )}
         </div>
       </div>
 

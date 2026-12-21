@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getDeterministicMembershipsCount } from "@/lib/membership";
+import { getPublishedDsaCounts } from "@/lib/dsaCounts";
 import MembershipClient from "@/components/MembershipClient";
 
 export const metadata: Metadata = {
@@ -13,8 +14,14 @@ export const metadata: Metadata = {
 // live user plan status resolves cleanly from AuthContext without blocking navigation.
 export const revalidate = 3600;
 
-export default function MembershipPage() {
+export default async function MembershipPage() {
   const initialTotalMemberships = getDeterministicMembershipsCount();
+  const { totalProblems } = await getPublishedDsaCounts();
 
-  return <MembershipClient initialTotalMemberships={initialTotalMemberships} />;
+  return (
+    <MembershipClient
+      initialTotalMemberships={initialTotalMemberships}
+      totalProblems={totalProblems}
+    />
+  );
 }
