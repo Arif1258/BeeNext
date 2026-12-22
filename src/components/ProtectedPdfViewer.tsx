@@ -14,7 +14,11 @@ import {
   Maximize2,
   Minimize2,
   X,
+  Laptop,
 } from "lucide-react";
+
+const MOBILE_PDF_NOTICE_SESSION_KEY = "beenext_mobile_pdf_notice_shown";
+const MOBILE_PDF_NOTICE_DURATION_MS = 5000;
 
 type FitMode = "page" | "width" | "custom";
 
@@ -47,6 +51,8 @@ export default function ProtectedPdfViewer({
   const [loading, setLoading] = useState<boolean>(true);
   const [rendering, setRendering] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showMobileNotice, setShowMobileNotice] = useState<boolean>(false);
+  const mobileNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -107,6 +113,47 @@ export default function ProtectedPdfViewer({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [numPages]);
+
+  // 1b. Show a compact, non-blocking recommendation once per browser session on mobile devices
+  useEffect(() => {
+    if (loading || errorMessage) return;
+
+    const isMobileViewport =
+      window.matchMedia("(max-width: 767px)").matches ||
+      (window.matchMedia("(pointer: coarse)").matches &&
+        Math.min(window.innerWidth, window.innerHeight) < 768);
+
+    if (!isMobileViewport) return;
+
+    try {
+      if (window.sessionStorage.getItem(MOBILE_PDF_NOTICE_SESSION_KEY) === "1") {
+        return;
+      }
+      window.sessionStorage.setItem(MOBILE_PDF_NOTICE_SESSION_KEY, "1");
+    } catch {
+      // ignore storage errors in restricted browsing modes
+    }
+
+    setShowMobileNotice(true);
+    mobileNoticeTimerRef.current = setTimeout(() => {
+      setShowMobileNotice(false);
+    }, MOBILE_PDF_NOTICE_DURATION_MS);
+
+    return () => {
+      if (mobileNoticeTimerRef.current) {
+        clearTimeout(mobileNoticeTimerRef.current);
+        mobileNoticeTimerRef.current = null;
+      }
+    };
+  }, [loading, errorMessage]);
+
+  const dismissMobileNotice = () => {
+    if (mobileNoticeTimerRef.current) {
+      clearTimeout(mobileNoticeTimerRef.current);
+      mobileNoticeTimerRef.current = null;
+    }
+    setShowMobileNotice(false);
+  };
 
   // 2. Fetch PDF Binary & Initialize PDF.js Document
   useEffect(() => {
@@ -613,6 +660,32 @@ export default function ProtectedPdfViewer({
           </div>
         )}
       </div>
+
+      {/* Non-blocking Mobile Reading Experience Notice (once per session, auto-dismisses after 5s) */}
+      {showMobileNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="mobile-pdf-notice"
+          className="absolute bottom-3 left-3 right-3 z-40 mx-auto max-w-sm rounded-xl border border-neutral-700/90 bg-neutral-900/95 backdrop-blur-md px-3 py-2.5 shadow-2xl flex items-start gap-2.5 animate-fadeIn"
+        >
+          <div className="h-7 w-7 rounded-lg bg-brand-red/15 border border-brand-red/30 flex items-center justify-center shrink-0 mt-0.5">
+            <Laptop className="h-3.5 w-3.5 text-brand-red" aria-hidden="true" />
+          </div>
+          <p className="text-[11px] leading-snug text-neutral-200 flex-1 pr-1">
+            For a better reading experience, we recommend viewing this PDF on a laptop or desktop.
+          </p>
+          <button
+            type="button"
+            onClick={dismissMobileNotice}
+            aria-label="Dismiss notification"
+            title="Dismiss"
+            className="p-0.5 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors shrink-0"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

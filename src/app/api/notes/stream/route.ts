@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isUserActivePlus } from "@/lib/membership";
 import { getPrivateCloudNote } from "@/lib/cloudStorage";
+import { COMPANY_FIRST_FREE_PDF_FILES } from "@/data/companyPreparationData";
 import fs from "fs";
 import path from "path";
 
@@ -224,6 +225,97 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "Accenture_AASE_Interview_Experience_3.pdf": "accenture/Accenture_AASE_Interview_Experience_3.pdf",
   "Accenture_AASE_Interview_Experience_4.pdf": "accenture/Accenture_AASE_Interview_Experience_4.pdf",
   "Accenture_AASE_Interview_Experience_5.pdf": "accenture/Accenture_AASE_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: Cognizant (2 GenC + 1 GenC Pro + 5 GenC Next)
+  "Cognizant_GenC_Interview_Experience_1.pdf": "cognizant/Cognizant_GenC_Interview_Experience_1.pdf",
+  "Cognizant_GenC_Interview_Experience_2.pdf": "cognizant/Cognizant_GenC_Interview_Experience_2.pdf",
+  "Cognizant_GenC_Pro_Interview_Experience_1.pdf": "cognizant/Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+  "Cognizant_GenC_Next_Interview_Experience_1.pdf": "cognizant/Cognizant_GenC_Next_Interview_Experience_1.pdf",
+  "Cognizant_GenC_Next_Interview_Experience_2.pdf": "cognizant/Cognizant_GenC_Next_Interview_Experience_2.pdf",
+  "Cognizant_GenC_Next_Interview_Experience_3.pdf": "cognizant/Cognizant_GenC_Next_Interview_Experience_3.pdf",
+  "Cognizant_GenC_Next_Interview_Experience_4.pdf": "cognizant/Cognizant_GenC_Next_Interview_Experience_4.pdf",
+  "Cognizant_GenC_Next_Interview_Experience_5.pdf": "cognizant/Cognizant_GenC_Next_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: Capgemini (5 Exceller + 5 Software Engineer)
+  "Capgemini_Exceller_Interview_Experience_1.pdf": "capgemini/Capgemini_Exceller_Interview_Experience_1.pdf",
+  "Capgemini_Exceller_Interview_Experience_2.pdf": "capgemini/Capgemini_Exceller_Interview_Experience_2.pdf",
+  "Capgemini_Exceller_Interview_Experience_3.pdf": "capgemini/Capgemini_Exceller_Interview_Experience_3.pdf",
+  "Capgemini_Exceller_Interview_Experience_4.pdf": "capgemini/Capgemini_Exceller_Interview_Experience_4.pdf",
+  "Capgemini_Exceller_Interview_Experience_5.pdf": "capgemini/Capgemini_Exceller_Interview_Experience_5.pdf",
+  "Capgemini_Software_Engineer_Interview_Experience_1.pdf": "capgemini/Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+  "Capgemini_Software_Engineer_Interview_Experience_2.pdf": "capgemini/Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+  "Capgemini_Software_Engineer_Interview_Experience_3.pdf": "capgemini/Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+  "Capgemini_Software_Engineer_Interview_Experience_4.pdf": "capgemini/Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+  "Capgemini_Software_Engineer_Interview_Experience_5.pdf": "capgemini/Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: Wipro (5 Elite + 5 Turbo + 5 WILP)
+  "Wipro_Elite_Interview_Experience_1.pdf": "wipro/Wipro_Elite_Interview_Experience_1.pdf",
+  "Wipro_Elite_Interview_Experience_2.pdf": "wipro/Wipro_Elite_Interview_Experience_2.pdf",
+  "Wipro_Elite_Interview_Experience_3.pdf": "wipro/Wipro_Elite_Interview_Experience_3.pdf",
+  "Wipro_Elite_Interview_Experience_4.pdf": "wipro/Wipro_Elite_Interview_Experience_4.pdf",
+  "Wipro_Elite_Interview_Experience_5.pdf": "wipro/Wipro_Elite_Interview_Experience_5.pdf",
+  "Wipro_Turbo_Interview_Experience_1.pdf": "wipro/Wipro_Turbo_Interview_Experience_1.pdf",
+  "Wipro_Turbo_Interview_Experience_2.pdf": "wipro/Wipro_Turbo_Interview_Experience_2.pdf",
+  "Wipro_Turbo_Interview_Experience_3.pdf": "wipro/Wipro_Turbo_Interview_Experience_3.pdf",
+  "Wipro_Turbo_Interview_Experience_4.pdf": "wipro/Wipro_Turbo_Interview_Experience_4.pdf",
+  "Wipro_Turbo_Interview_Experience_5.pdf": "wipro/Wipro_Turbo_Interview_Experience_5.pdf",
+  "Wipro_WILP_Interview_Experience_1.pdf": "wipro/Wipro_WILP_Interview_Experience_1.pdf",
+  "Wipro_WILP_Interview_Experience_2.pdf": "wipro/Wipro_WILP_Interview_Experience_2.pdf",
+  "Wipro_WILP_Interview_Experience_3.pdf": "wipro/Wipro_WILP_Interview_Experience_3.pdf",
+  "Wipro_WILP_Interview_Experience_4.pdf": "wipro/Wipro_WILP_Interview_Experience_4.pdf",
+  "Wipro_WILP_Interview_Experience_5.pdf": "wipro/Wipro_WILP_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: HCLTech (8 GET + 1 Software Engineer + 1 Off-Campus)
+  "HCLTech_GET_Interview_Experience_1.pdf": "hcltech/HCLTech_GET_Interview_Experience_1.pdf",
+  "HCLTech_GET_Interview_Experience_2.pdf": "hcltech/HCLTech_GET_Interview_Experience_2.pdf",
+  "HCLTech_GET_Interview_Experience_3.pdf": "hcltech/HCLTech_GET_Interview_Experience_3.pdf",
+  "HCLTech_GET_Interview_Experience_4.pdf": "hcltech/HCLTech_GET_Interview_Experience_4.pdf",
+  "HCLTech_GET_Interview_Experience_5.pdf": "hcltech/HCLTech_GET_Interview_Experience_5.pdf",
+  "HCLTech_GET_Interview_Experience_6.pdf": "hcltech/HCLTech_GET_Interview_Experience_6.pdf",
+  "HCLTech_GET_Interview_Experience_7.pdf": "hcltech/HCLTech_GET_Interview_Experience_7.pdf",
+  "HCLTech_GET_Interview_Experience_8.pdf": "hcltech/HCLTech_GET_Interview_Experience_8.pdf",
+  "HCLTech_Software_Engineer_Interview_Experience_1.pdf": "hcltech/HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+  "HCLTech_Off_Campus_Interview_Experience_1.pdf": "hcltech/HCLTech_Off_Campus_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: LTIMindtree (9 GET + 1 SE + 1 JDT + 1 Fresher)
+  "LTIMindtree_GET_Interview_Experience_1.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_1.pdf",
+  "LTIMindtree_GET_Interview_Experience_2.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_2.pdf",
+  "LTIMindtree_GET_Interview_Experience_3.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_3.pdf",
+  "LTIMindtree_GET_Interview_Experience_4.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_4.pdf",
+  "LTIMindtree_GET_Interview_Experience_5.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_5.pdf",
+  "LTIMindtree_GET_Interview_Experience_6.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_6.pdf",
+  "LTIMindtree_GET_Interview_Experience_7.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_7.pdf",
+  "LTIMindtree_GET_Interview_Experience_8.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_8.pdf",
+  "LTIMindtree_GET_Interview_Experience_9.pdf": "ltimindtree/LTIMindtree_GET_Interview_Experience_9.pdf",
+  "LTIMindtree_Software_Engineer_Interview_Experience_1.pdf": "ltimindtree/LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+  "LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf": "ltimindtree/LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+  "LTIMindtree_Fresher_Interview_Experience_1.pdf": "ltimindtree/LTIMindtree_Fresher_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Tech Mahindra (2 ASE + 1 Supercoder + 1 SE + 6 On-Campus)
+  "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+  "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+  "Tech_Mahindra_Supercoder_Interview_Experience_1.pdf": "tech-mahindra/Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+  "Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf": "tech-mahindra/Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_1.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_2.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_3.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_4.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_5.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+  "Tech_Mahindra_On_Campus_Interview_Experience_6.pdf": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+
+  // Company-wise Preparation: Deloitte (6 Analyst + 2 BTA + 2 TA + 1 T&T + 1 NLA)
+  "Deloitte_Analyst_Interview_Experience_1.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_1.pdf",
+  "Deloitte_Analyst_Interview_Experience_2.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_2.pdf",
+  "Deloitte_Analyst_Interview_Experience_3.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_3.pdf",
+  "Deloitte_Analyst_Interview_Experience_4.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_4.pdf",
+  "Deloitte_Analyst_Interview_Experience_5.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_5.pdf",
+  "Deloitte_Analyst_Interview_Experience_6.pdf": "deloitte/Deloitte_Analyst_Interview_Experience_6.pdf",
+  "Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+  "Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+  "Deloitte_Technology_Analyst_Interview_Experience_1.pdf": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+  "Deloitte_Technology_Analyst_Interview_Experience_2.pdf": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+  "Deloitte_Technology_Transformation_Interview_Experience_1.pdf": "deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+  "Deloitte_NLA_Interview_Experience_1.pdf": "deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
 };
 
 /**
@@ -329,7 +421,9 @@ export async function GET(req: Request) {
 
     const registeredRelPath = safeBaseName ? ALLOWED_NOTE_PDFS[safeBaseName] : undefined;
     const isPublicFreeNote = Boolean(
-      registeredRelPath && PUBLIC_FREE_NOTE_PDFS.has(registeredRelPath)
+      registeredRelPath &&
+        (PUBLIC_FREE_NOTE_PDFS.has(registeredRelPath) ||
+          COMPANY_FIRST_FREE_PDF_FILES.has(safeBaseName))
     );
 
     if (!isPublicFreeNote) {

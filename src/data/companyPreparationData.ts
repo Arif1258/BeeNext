@@ -867,4 +867,740 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
       },
     ],
   },
+  {
+    id: "cognizant",
+    companyName: "Cognizant",
+    order: 6,
+    logo: "/images/companies/cognizant.svg",
+    description: "Cognizant GenC, GenC Pro, and GenC Next hiring tracks.",
+    items: [
+      // Section 1: GenC Interview Experiences (2 PDFs)
+      {
+        id: "cognizant-genc-experience-1",
+        title: "Cognizant GenC Interview Experience 1",
+        description:
+          "Python Cluster: iON CoCubes aptitude screening, Python/SQL/Cloud technical OA, and Superset technical interview (questions only).",
+        pdfFile: "Cognizant_GenC_Interview_Experience_1.pdf",
+        group: "GenC Interview Experiences",
+      },
+      {
+        id: "cognizant-genc-experience-2",
+        title: "Cognizant GenC Interview Experience 2",
+        description:
+          "Java Cluster: communication and aptitude rounds, 90-min offline SQL/Java/Web technical OA, and ~25-min Superset interview (questions only).",
+        pdfFile: "Cognizant_GenC_Interview_Experience_2.pdf",
+        group: "GenC Interview Experiences",
+      },
+      // Section 2: GenC Pro Interview Experiences (1 PDF)
+      {
+        id: "cognizant-genc-pro-experience-1",
+        title: "Cognizant GenC Pro Interview Experience 1",
+        description:
+          "Cybersecurity Cluster: communication, gamified assessments, technical OA across security/Java/Web/SQL, and live interview questions (questions only).",
+        pdfFile: "Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+        group: "GenC Pro Interview Experiences",
+      },
+      // Section 3: GenC Next Interview Experiences (5 PDFs)
+      {
+        id: "cognizant-genc-next-experience-1",
+        title: "Cognizant GenC Next Interview Experience 1",
+        description:
+          "Java Cluster: eligibility criteria, 3-hour MSB skill-based assessment breakdown, and hybrid Technical plus HR interview (questions only).",
+        pdfFile: "Cognizant_GenC_Next_Interview_Experience_1.pdf",
+        group: "GenC Next Interview Experiences",
+      },
+      {
+        id: "cognizant-genc-next-experience-2",
+        title: "Cognizant GenC Next Interview Experience 2",
+        description:
+          "Python Developer: skill cluster workflow, coding and SQL prompts, OOPs, cloud, and behavioral interview questions (questions only).",
+        pdfFile: "Cognizant_GenC_Next_Interview_Experience_2.pdf",
+        group: "GenC Next Interview Experiences",
+      },
+      {
+        id: "cognizant-genc-next-experience-3",
+        title: "Cognizant GenC Next Interview Experience 3",
+        description:
+          "C++ and DSA: 24-hour time conversion and token extraction OA prompts plus extensive DSA, OOPs, DBMS, and CS interview questions (questions only).",
+        pdfFile: "Cognizant_GenC_Next_Interview_Experience_3.pdf",
+        group: "GenC Next Interview Experiences",
+      },
+      {
+        id: "cognizant-genc-next-experience-4",
+        title: "Cognizant GenC Next Interview Experience 4",
+        description:
+          "C# and Web Development: Skill Cluster 3 communication, 4 games, C#/SQL/HTML/CSS/JS assessment, and 33 to 36 min hybrid interview (questions only).",
+        pdfFile: "Cognizant_GenC_Next_Interview_Experience_4.pdf",
+        group: "GenC Next Interview Experiences",
+      },
+      {
+        id: "cognizant-genc-next-experience-5",
+        title: "Cognizant GenC Next Interview Experience 5",
+        description:
+          "Pool Campus Drive: AMCAT Versant, games, 120-min coding/SQL/Web OA, and hybrid interview across ER modeling, DSA, OOPs, and SQL (questions only).",
+        pdfFile: "Cognizant_GenC_Next_Interview_Experience_5.pdf",
+        group: "GenC Next Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "capgemini",
+    companyName: "Capgemini",
+    order: 7,
+    logo: "/images/companies/capgemini.svg",
+    description: "Capgemini Exceller and Software Engineer recruitment tracks.",
+    items: [
+      // Section 1: Exceller Interview Experiences (5 PDFs)
+      {
+        id: "capgemini-exceller-experience-1",
+        title: "Capgemini Exceller Interview Experience 1",
+        description:
+          "Exceller campus drive (A4/A4(P)/A5): CoCubes 25Q/25m tech, essay, 4 games, Array+Stack coding, Aspiring Minds comm, and Superset interview (questions only).",
+        pdfFile: "Capgemini_Exceller_Interview_Experience_1.pdf",
+        group: "Exceller Interview Experiences",
+      },
+      {
+        id: "capgemini-exceller-experience-2",
+        title: "Capgemini Exceller Interview Experience 2",
+        description:
+          "Exceller diversity hiring drive: 15 pseudocodes + 10 MCQs, cognitive games + 75 psychometric Qs, 4-part comm, and SQL/C++/Python/SDLC interview (questions only).",
+        pdfFile: "Capgemini_Exceller_Interview_Experience_2.pdf",
+        group: "Exceller Interview Experiences",
+      },
+      {
+        id: "capgemini-exceller-experience-3",
+        title: "Capgemini Exceller Interview Experience 3",
+        description:
+          "Exceller Software Engineer campus drive: home comm, offline CoCubes 40Q + compulsory 2Q coding tiering, cognitive games, and offline interview (questions only).",
+        pdfFile: "Capgemini_Exceller_Interview_Experience_3.pdf",
+        group: "Exceller Interview Experiences",
+      },
+      {
+        id: "capgemini-exceller-experience-4",
+        title: "Capgemini Exceller Interview Experience 4",
+        description:
+          "Exceller Superset drive: 40Q/40m tech MCQ, 30Q/30m English, 4 random games, SVAR comm, and internship/coding/HR interview (questions only).",
+        pdfFile: "Capgemini_Exceller_Interview_Experience_4.pdf",
+        group: "Exceller Interview Experiences",
+      },
+      {
+        id: "capgemini-exceller-experience-5",
+        title: "Capgemini Exceller Interview Experience 5",
+        description:
+          "Analyst (A4) base Exceller tier: camera-proctored 90Q/90m aptitude, 50Q/75m coding MCQ, and 15-min 3-panel interview with Bubble Sort (questions only).",
+        pdfFile: "Capgemini_Exceller_Interview_Experience_5.pdf",
+        group: "Exceller Interview Experiences",
+      },
+      // Section 2: Software Engineer Interview Experiences (5 PDFs)
+      {
+        id: "capgemini-se-experience-1",
+        title: "Capgemini Software Engineer Interview Experience 1",
+        description:
+          "AON platform drive: 30 English + 45 Python/SQL/Shell MCQs, 4 of 24 weighted games, optional coding, 30m tech, and 10 to 15m HR round (questions only).",
+        pdfFile: "Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      {
+        id: "capgemini-se-experience-2",
+        title: "Capgemini Software Engineer Interview Experience 2",
+        description:
+          "Campus Software Engineer drive: aptitude, tech, and gamified OA plus Armstrong challenge, SQL DDL/DML/DQL, and HTML/CSS interview prompts (questions only).",
+        pdfFile: "Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      {
+        id: "capgemini-se-experience-3",
+        title: "Capgemini Software Engineer Interview Experience 3",
+        description:
+          "On-campus PPT drive (4.5/5.5/7.5 LPA): 20Q/20m tech, 200+ word essay, gamified coding gate, 2 coding problems, verbal, and resume interview (questions only).",
+        pdfFile: "Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      {
+        id: "capgemini-se-experience-4",
+        title: "Capgemini Software Engineer Interview Experience 4",
+        description:
+          "Off-campus portal drive (Bangalore): Quant/Logical/Verbal OA, video tech interview with sorting & DS live coding, and next-day HR round (questions only).",
+        pdfFile: "Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      {
+        id: "capgemini-se-experience-5",
+        title: "Capgemini Software Engineer Interview Experience 5",
+        description:
+          "Campus mass-recruitment drive: 30m aptitude/essay, 20m 2-section pseudocode OA, Java trick & rhetorical interview Qs, and HR round (questions only).",
+        pdfFile: "Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "wipro",
+    companyName: "Wipro",
+    order: 8,
+    logo: "/images/companies/wipro.svg",
+    description: "Wipro Elite, Turbo, and WILP recruitment tracks.",
+    items: [
+      // Section 1: Elite Interview Experiences (5 PDFs)
+      {
+        id: "wipro-elite-experience-1",
+        title: "Wipro Elite Interview Experience 1",
+        description:
+          "On-campus Project Engineer: AMCAT 5-section OA (matrix transpose + balanced parentheses), communication round, Java/SQL/OS, and HR interview (questions only).",
+        pdfFile: "Wipro_Elite_Interview_Experience_1.pdf",
+        group: "Elite Interview Experiences",
+      },
+      {
+        id: "wipro-elite-experience-2",
+        title: "Wipro Elite Interview Experience 2",
+        description:
+          "On-campus Project Engineer: AMCAT aptitude/essay/coding, C storage classes & struct/union technical round, and telephonic HR interview (questions only).",
+        pdfFile: "Wipro_Elite_Interview_Experience_2.pdf",
+        group: "Elite Interview Experiences",
+      },
+      {
+        id: "wipro-elite-experience-3",
+        title: "Wipro Elite Interview Experience 3",
+        description:
+          "Ajith Kumar Reddy: CoCubes 100 to 120m OA, 60m voice test, and 20 to 30m Superset business discussion on Python, SQL, ML, and DS (questions only).",
+        pdfFile: "Wipro_Elite_Interview_Experience_3.pdf",
+        group: "Elite Interview Experiences",
+      },
+      {
+        id: "wipro-elite-experience-4",
+        title: "Wipro Elite Interview Experience 4",
+        description:
+          "Elite NTH: 128m AMCAT OA (pair-sum, max-min freq diff), C++ stack/heap memory, Python tuples, char count, number-reverse diff, and leadership scenario (questions only).",
+        pdfFile: "Wipro_Elite_Interview_Experience_4.pdf",
+        group: "Elite Interview Experiences",
+      },
+      {
+        id: "wipro-elite-experience-5",
+        title: "Wipro Elite Interview Experience 5",
+        description:
+          "Elite NTH: 128m OA, 25m business discussion covering primes 1 to N, QuickSort vs Bubble Sort, DS types, and C/DBMS integration (questions only).",
+        pdfFile: "Wipro_Elite_Interview_Experience_5.pdf",
+        group: "Elite Interview Experiences",
+      },
+      // Section 2: Turbo Interview Experiences (5 PDFs)
+      {
+        id: "wipro-turbo-experience-1",
+        title: "Wipro Turbo Interview Experience 1",
+        description:
+          "NIT Durgapur Project Engineer: AMCAT 5-section OA (pattern + string rotation), OOPs, DBMS, AC algorithm, Fibonacci, primes, and HR call (questions only).",
+        pdfFile: "Wipro_Turbo_Interview_Experience_1.pdf",
+        group: "Turbo Interview Experiences",
+      },
+      {
+        id: "wipro-turbo-experience-2",
+        title: "Wipro Turbo Interview Experience 2",
+        description:
+          "VJTI Mumbai Project Engineer: AMCAT array/string coding, 30m resume/Django technical round, and 30m HR stress interview (questions only).",
+        pdfFile: "Wipro_Turbo_Interview_Experience_2.pdf",
+        group: "Turbo Interview Experiences",
+      },
+      {
+        id: "wipro-turbo-experience-3",
+        title: "Wipro Turbo Interview Experience 3",
+        description:
+          "CoCubes 70Q/70m MCQ, C/C++ PI with pen-paper sentence/string reversal, prime & pattern coding, and situational HR choices (questions only).",
+        pdfFile: "Wipro_Turbo_Interview_Experience_3.pdf",
+        group: "Turbo Interview Experiences",
+      },
+      {
+        id: "wipro-turbo-experience-4",
+        title: "Wipro Turbo Interview Experience 4",
+        description:
+          "NIT Srinagar Project Engineer: AMCAT no-backtrack OA, diamond number pattern, string rotation, Firebase/TCP-IP/Java, puzzle, and HR (questions only).",
+        pdfFile: "Wipro_Turbo_Interview_Experience_4.pdf",
+        group: "Turbo Interview Experiences",
+      },
+      {
+        id: "wipro-turbo-experience-5",
+        title: "Wipro Turbo Interview Experience 5",
+        description:
+          "Wipro Digital Turbo: CoCubes 60Q/70m MCQ + prime factor sum, perfect squares, triangle count, patterns, ML/frontend, and HR (questions only).",
+        pdfFile: "Wipro_Turbo_Interview_Experience_5.pdf",
+        group: "Turbo Interview Experiences",
+      },
+      // Section 3: WILP Interview Experiences (5 PDFs)
+      {
+        id: "wipro-wilp-experience-1",
+        title: "Wipro WILP Interview Experience 1",
+        description:
+          "Campus WILP drive: online assessment and virtual interview covering academics, debate leadership, languages, and missed-deadline scenario (questions only).",
+        pdfFile: "Wipro_WILP_Interview_Experience_1.pdf",
+        group: "WILP Interview Experiences",
+      },
+      {
+        id: "wipro-wilp-experience-2",
+        title: "Wipro WILP Interview Experience 2",
+        description:
+          "University of Delhi B.Sc. Electronics: 80m OA + WET, 20 to 25m BDR (15 questions on projects, ethics, conflict, higher ed, and Wipro), plus peer topics (questions only).",
+        pdfFile: "Wipro_WILP_Interview_Experience_2.pdf",
+        group: "WILP Interview Experiences",
+      },
+      {
+        id: "wipro-wilp-experience-3",
+        title: "Wipro WILP Interview Experience 3",
+        description:
+          "B.Sc. CS WILP track: 60Q/60m aptitude, 20m WET essay, and Superset BDR covering OOP pillars, SDLC/Waterfall, conflict, and relocation (questions only).",
+        pdfFile: "Wipro_WILP_Interview_Experience_3.pdf",
+        group: "WILP Interview Experiences",
+      },
+      {
+        id: "wipro-wilp-experience-4",
+        title: "Wipro WILP Interview Experience 4",
+        description:
+          "Resume-focused 20 to 25m WILP interview: 16 prompts spanning HTML, DB, Java OOP, datatypes, stack vs heap, leadership, and goals (questions only).",
+        pdfFile: "Wipro_WILP_Interview_Experience_4.pdf",
+        group: "WILP Interview Experiences",
+      },
+      {
+        id: "wipro-wilp-experience-5",
+        title: "Wipro WILP Interview Experience 5",
+        description:
+          "Two-round WILP interview: array vs linked list, physical Ethernet port question, struct vs union, complete binary tree, bond, and relocation (questions only).",
+        pdfFile: "Wipro_WILP_Interview_Experience_5.pdf",
+        group: "WILP Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "hcltech",
+    companyName: "HCLTech",
+    order: 9,
+    logo: "/images/companies/hcltech.svg",
+    description:
+      "HCLTech Graduate Engineer Trainee, Software Engineer, and Off-Campus interview tracks.",
+    items: [
+      // Section 1: Graduate Engineer Trainee Interview Experiences (8 PDFs)
+      {
+        id: "hcltech-get-experience-1",
+        title: "HCLTech GET Interview Experience 1",
+        description:
+          "On-campus full-time GET: 75Q/90m OA, HR screening, MERN stack technical interview (JS, React Virtual DOM, OOPs, DBMS), and HR conflict round (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_1.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-2",
+        title: "HCLTech GET Interview Experience 2",
+        description:
+          "On-campus GET: 4-section OA, array and string coding round, ~45m Java technical interview (StringBuilder, JVM/JRE/JDK, OOPs), and ~30m HR round (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_2.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-3",
+        title: "HCLTech GET Interview Experience 3",
+        description:
+          "On-campus GET offer: HackerRank 42Q/90m OA (primality/lowest divisor & array equalization in C/C++), ~30m tech with pattern printing, and ~10m HR (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_3.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-4",
+        title: "HCLTech GET Interview Experience 4",
+        description:
+          "Campus GET drive: ~2h aptitude, 15m online GD on school cell phones, Python/Cloud technical round, personal-views HR1, and backlog doc check (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_4.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-5",
+        title: "HCLTech GET Interview Experience 5",
+        description:
+          "CoCubes GET process: 95Q/95m OA (aptitude, verbal, logical, pseudocode, networking/domain), 15m tech (SQL, C vs C++), and 15m HR leave letter task (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_5.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-6",
+        title: "HCLTech GET Interview Experience 6",
+        description:
+          "Off-campus PAN India GET (MS Meet): 30 to 45m tech on PHP exceptions, string reversal, OOP, AES/DES/RSA crypto, TCP/IP ports, and 15 to 30m HR (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_6.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-7",
+        title: "HCLTech GET Interview Experience 7",
+        description:
+          "Off-campus Cybersecurity GET: online aptitude, 12-person GD, offline Tech+HR fundamentals, and ~10m final HR with confirmed selection (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_7.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "hcltech-get-experience-8",
+        title: "HCLTech GET Interview Experience 8",
+        description:
+          "GET track: 75Q/75m online test (no negative marking), Java polymorphism/main/static/super technical round, and goals/shifts HR interview (questions only).",
+        pdfFile: "HCLTech_GET_Interview_Experience_8.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      // Section 2: Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "hcltech-se-experience-1",
+        title: "HCLTech Software Engineer Interview Experience 1",
+        description:
+          "On-campus Software Engineer (no separate tech round): aptitude, Excel/shortcuts, Armstrong & divisible-by-K coding, and ~15m HR interview (questions only).",
+        pdfFile: "HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 3: Off-Campus Interview Experiences (1 PDF)
+      {
+        id: "hcltech-off-campus-experience-1",
+        title: "HCLTech Off-Campus Interview Experience 1",
+        description:
+          "Off-campus (role undisclosed): 95m HackerRank OA (2D matrix coding + SQL), MS Teams tech across C/C++/Java/DSA/DBMS/CSS, and service terms (questions only).",
+        pdfFile: "HCLTech_Off_Campus_Interview_Experience_1.pdf",
+        group: "Off-Campus Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "ltimindtree",
+    companyName: "LTIMindtree",
+    order: 10,
+    logo: "/images/companies/ltimindtree.svg",
+    description:
+      "LTIMindtree GET, Software Engineer, Java Developer Trainee, and Fresher interview tracks.",
+    items: [
+      // Section 1: Graduate Engineer Trainee Interview Experiences (9 PDFs)
+      {
+        id: "ltimindtree-get-experience-1",
+        title: "LTIMindtree GET Interview Experience 1",
+        description:
+          "On-campus full-stack GET: 130m 5-part OA (competency, 2 coding, SVAR, essay, personality), MERN & Spring Boot migration tech round, and HR (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_1.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-2",
+        title: "LTIMindtree GET Interview Experience 2",
+        description:
+          "GET process: 20 to 25m tech (SQL joins, duplicate table, indexing, DELETE vs TRUNCATE, 2nd-highest salary, OOP, Python coding) and 6 to 7m AI-focused HR (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_2.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-3",
+        title: "LTIMindtree GET Interview Experience 3",
+        description:
+          "On-campus GET: medium OA, 35 to 40m tech (projects, main overloading, sum of primes, Armstrong, SQL UPDATE/ORDER BY), and 15 to 20m STAR HR (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_3.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-4",
+        title: "LTIMindtree GET Interview Experience 4",
+        description:
+          "Full-time GET (60% criteria, INR 4,05,233): 95m 4-part OA, 40 to 45m tech (palindrome, Fibonacci, ML & linear regression), and HR dispute round (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_4.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-5",
+        title: "LTIMindtree GET Interview Experience 5",
+        description:
+          "Five-stage GET drive: L0/L1/L2 aptitude, comm software, 2 coding Qs, ~30m tech (Decision Tree vs Random Forest, 2nd largest, Java/Python) — no HR invite (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_5.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-6",
+        title: "LTIMindtree GET Interview Experience 6",
+        description:
+          "On-campus GET (~50% shortlisted selected): 95m OA, ~30m mixed DevOps tech (C++ output, OOP, SQL keys & normalization), and ~5m HR round (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_6.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-7",
+        title: "LTIMindtree GET Interview Experience 7",
+        description:
+          "GET drive (INR 4,05,223): 20 to 25m core tech (OOP, cloud, CN, relational vs non-relational DB) and 10 to 15m HR; offer later revoked for missed formality (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_7.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-8",
+        title: "LTIMindtree GET Interview Experience 8",
+        description:
+          "Sister Nivedita University virtual 5-round GET drive: ~1h quant OA, blinking-line English speaking, 2 story coding Qs + MCQs, tech & HR scope (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_8.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      {
+        id: "ltimindtree-get-experience-9",
+        title: "LTIMindtree GET Interview Experience 9",
+        description:
+          "Graphic Era University GET (INR 4,05,233): 95m OA, 20 to 25m tech with live project demo & UI/UX, and 15 to 25m HR (team vs group, dispute) (questions only).",
+        pdfFile: "LTIMindtree_GET_Interview_Experience_9.pdf",
+        group: "Graduate Engineer Trainee Interview Experiences",
+      },
+      // Section 2: Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "ltimindtree-se-experience-1",
+        title: "LTIMindtree Software Engineer Interview Experience 1",
+        description:
+          "Historical pre-merger LTI drive: L0/L1/L2 level mapping, String + DP coding, 18 rapid-fire tech Qs (20 to 25m), and ~20m HR — Level 1 LOI (questions only).",
+        pdfFile: "LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 3: Java Developer Trainee Interview Experiences (1 PDF)
+      {
+        id: "ltimindtree-jdt-experience-1",
+        title: "LTIMindtree Java Developer Trainee Interview Experience 1",
+        description:
+          "Off-campus Jaipur drive: 7-section 135m OA (AI camera & Histogram), 40 to 45m MS Teams tech (Spring Bean lifecycle, REST API, Pascal), and 20m HR (questions only).",
+        pdfFile: "LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+        group: "Java Developer Trainee Interview Experiences",
+      },
+      // Section 4: Fresher Interview Experiences (1 PDF)
+      {
+        id: "ltimindtree-fresher-experience-1",
+        title: "LTIMindtree Fresher Interview Experience 1",
+        description:
+          "On-campus fresher: 120m 6-section OA, ~30m in-person office tech (reverse digits, star pyramid, word frequency, SQL diff), and 5 to 7m online HR (questions only).",
+        pdfFile: "LTIMindtree_Fresher_Interview_Experience_1.pdf",
+        group: "Fresher Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "tech-mahindra",
+    companyName: "Tech Mahindra",
+    order: 11,
+    logo: "/images/companies/tech-mahindra.svg",
+    description:
+      "Tech Mahindra ASE, Supercoder, Software Engineer, and On-Campus interview tracks.",
+    items: [
+      // Section 1: Associate Software Engineer Interview Experiences (2 PDFs)
+      {
+        id: "tech-mahindra-ase-experience-1",
+        title: "Tech Mahindra Associate Software Engineer Interview Experience 1",
+        description:
+          "On-campus ASE (5 rounds): aptitude & uniform essay, 2 coding Qs (binary, longest palindrome), 50Q psychometric, 20m AI speech, frontend/OOP tech & HR (questions only).",
+        pdfFile: "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Associate Software Engineer Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-ase-experience-2",
+        title: "Tech Mahindra Associate Software Engineer Interview Experience 2",
+        description:
+          "Full-time ASE (60% criteria): office-collaboration picture essay, 2 coding Qs (2nd smallest, anagram), at-home AI vocab, 30m tech & 15m HR (questions only).",
+        pdfFile: "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+        group: "Associate Software Engineer Interview Experiences",
+      },
+      // Section 2: Supercoder Interview Experiences (1 PDF)
+      {
+        id: "tech-mahindra-supercoder-experience-1",
+        title: "Tech Mahindra Supercoder Interview Experience 1",
+        description:
+          "ASE Supercoder (70% criteria): 40Q/40m aptitude, 1h coding, 45m in-person MERN/SQL/SAP tech, 15m HR, plus Supercoder Test (pyramid & band swaps) (questions only).",
+        pdfFile: "Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+        group: "Supercoder Interview Experiences",
+      },
+      // Section 3: Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "tech-mahindra-se-experience-1",
+        title: "Tech Mahindra Software Engineer Interview Experience 1",
+        description:
+          "Pool campus drive (432 to 59 funnel): traffic-signal essay, 45m coding, 72Q personality, SVAR oral test, senior tech & competing-offers HR (questions only).",
+        pdfFile: "Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 4: On-Campus Interview Experiences (6 PDFs)
+      {
+        id: "tech-mahindra-on-campus-experience-1",
+        title: "Tech Mahindra On-Campus Interview Experience 1",
+        description:
+          "On-campus assessment: 60m aptitude, 90m psychometric/tech/Automata (10 disclosed MCQs, reverse int, below-zero count), and SVAR extempore on air pollution (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-on-campus-experience-2",
+        title: "Tech Mahindra On-Campus Interview Experience 2",
+        description:
+          "5-round, 7-day campus drive: 5 coding specs (Network Protocol binary, Digicomparts filter, Fibonacci, chemical energy, trailing zeros), speech, tech & HR (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-on-campus-experience-3",
+        title: "Tech Mahindra On-Campus Interview Experience 3",
+        description:
+          "AMCAT/SHL 5-round drive (CoE/Supercoder slabs, 3m probation): 90+90m OA, 30m 7-part speech, two TI prompt sets (25 Qs incl. pattern 1 1 2 4 3 9), and HR (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-on-campus-experience-4",
+        title: "Tech Mahindra On-Campus Interview Experience 4",
+        description:
+          "AMCAT/SHL 5-round drive: 90m grammar + picture perception, 90m tech/psychometric, 30m 7-part speech, 7m project TI, and 7 to 8m HR (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-on-campus-experience-5",
+        title: "Tech Mahindra On-Campus Interview Experience 5",
+        description:
+          "On-campus drive: 90m 4-part written OA, web-dev TI (React vs Angular, Node.js, reverse linked list, binary search, map, normal forms), and HR (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+      {
+        id: "tech-mahindra-on-campus-experience-6",
+        title: "Tech Mahindra On-Campus Interview Experience 6",
+        description:
+          "Virtual SHL 5-round drive (70% cut-off, 2-year bond): 45m MCQ + 25m story, 45m coding + 15m psych, 1.5h SHL speech, 30 to 35m TI & 15 to 20m HR (questions only).",
+        pdfFile: "Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+        group: "On-Campus Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "deloitte",
+    companyName: "Deloitte",
+    order: 12,
+    logo: "/images/companies/deloitte.svg",
+    description:
+      "Deloitte Analyst, Business Technology Analyst, Technology Analyst, Technology & Transformation, and NLA tracks.",
+    items: [
+      // Section 1: Analyst Interview Experiences (6 PDFs)
+      {
+        id: "deloitte-analyst-experience-1",
+        title: "Deloitte Analyst Interview Experience 1",
+        description:
+          "Deloitte USI FTE: 67Q/90m OA (sectional cutoff, 2 strings), string reverse, SQL LEFT JOIN count (17 vs 6,000 rows), joins/GROUP BY/aggregates, and HR (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_1.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-analyst-experience-2",
+        title: "Deloitte Analyst Interview Experience 2",
+        description:
+          "NIT Jamshedpur (6.5+ CGPA): 5-part OA (2 intermediate DSA), 40 to 45m Tech+HR (MERN, C++ vs Java/Python, SQL joins & pattern matching) — 22 of 38 selected (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_2.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-analyst-experience-3",
+        title: "Deloitte Analyst Interview Experience 3",
+        description:
+          "AMCAT drive (160 to 44 to 7 funnel): Mech-to-IT transition, multiple inheritance pseudocode/Python, cloud, SQL joins, C/C++/Python & Python DB connectivity (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_3.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-analyst-experience-4",
+        title: "Deloitte Analyst Interview Experience 4",
+        description:
+          "E&I candidate (Indore): single 40m video Tech+HR on DELETE vs TRUNCATE, SQL join outputs, recursive Fibonacci, swap without temp, puzzle, Cloud/AI & ChatGPT (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_4.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-analyst-experience-5",
+        title: "Deloitte Analyst Interview Experience 5",
+        description:
+          "SASTRA University (6.0+ CGPA, 700 to 127 shortlist): mini-project critique, 7 behavioral Qs, and staircase minimum-steps (constraints undisclosed) (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_5.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-analyst-experience-6",
+        title: "Deloitte Analyst Interview Experience 6",
+        description:
+          "Deloitte USI FTE (3h OA, 300+ to 20 to 9 selected): resume/SQL/DSA panel scope and formality GD-style meeting (offer letter pending at post time) (questions only).",
+        pdfFile: "Deloitte_Analyst_Interview_Experience_6.pdf",
+        group: "Analyst Interview Experiences",
+      },
+      // Section 2: Business Technology Analyst Interview Experiences (2 PDFs)
+      {
+        id: "deloitte-bta-experience-1",
+        title: "Deloitte Business Technology Analyst Interview Experience 1",
+        description:
+          "Deloitte USI BTA: OA + Versant, 45m Tech (inverted pyramid, Bubble/Merge Sort, marquee/Bootstrap), 45m Managerial (DB migration, Excel Python), and 30m HR (questions only).",
+        pdfFile: "Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+        group: "Business Technology Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-bta-experience-2",
+        title: "Deloitte Business Technology Analyst Interview Experience 2",
+        description:
+          "Campus BTA (6.5+ CGPA): 129m OA, 30m GD/JAM, and 25m video interview covering OOP, SQL, Java & Bursting-Balloons-like problem (questions only).",
+        pdfFile: "Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+        group: "Business Technology Analyst Interview Experiences",
+      },
+      // Section 3: Technology Analyst Interview Experiences (2 PDFs)
+      {
+        id: "deloitte-ta-experience-1",
+        title: "Deloitte Technology Analyst Interview Experience 1",
+        description:
+          "Cyber & Strategic Risk (206 to 66 to 20 selected): 90m 5-part OA (75% cutoff), 30Q tech/Excel, cybersecurity attacks/tools, and HR scenarios (questions only).",
+        pdfFile: "Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+        group: "Technology Analyst Interview Experiences",
+      },
+      {
+        id: "deloitte-ta-experience-2",
+        title: "Deloitte Technology Analyst Interview Experience 2",
+        description:
+          "Deloitte USI virtual AMCAT (186 to 64 funnel; OA timing discrepancy noted) + GMeet interview with project scenarios and Notepad pattern coding (questions only).",
+        pdfFile: "Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+        group: "Technology Analyst Interview Experiences",
+      },
+      // Section 4: Technology & Transformation Interview Experiences (1 PDF)
+      {
+        id: "deloitte-tt-experience-1",
+        title: "Deloitte Technology & Transformation Interview Experience 1",
+        description:
+          "Deloitte India (9 T&T profiles): 60m NO-coding OA, 15 to 20m automobile-sales group case study, and PI — rejected 2h post-PI (questions only).",
+        pdfFile: "Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+        group: "Technology & Transformation Interview Experiences",
+      },
+      // Section 5: National Level Assessment Interview Experiences (1 PDF)
+      {
+        id: "deloitte-nla-experience-1",
+        title: "Deloitte NLA Interview Experience 1",
+        description:
+          "HirePro NLA (90m, 65 MCQ + 2 coding, no negative marking): 30 to 40m video interview with missing number 1 to N, complexity, OOP & cancellation scenario (questions only).",
+        pdfFile: "Deloitte_NLA_Interview_Experience_1.pdf",
+        group: "National Level Assessment Interview Experiences",
+      },
+    ],
+  },
 ];
+
+/**
+ * Returns the item ID of the first PDF in a company section.
+ * Applies automatically to all existing and future companies.
+ */
+export function getCompanyFirstFreeItemId(section: CompanySection): string | null {
+  return section.items.find((item) => Boolean(item.pdfFile))?.id ?? null;
+}
+
+/**
+ * Returns true if a company preparation item is accessible for free
+ * (either explicitly marked `isFree` or automatically the first PDF of its company).
+ */
+export function isCompanyItemFree(
+  section: CompanySection,
+  item: CompanyPreparationItem
+): boolean {
+  return Boolean(item.isFree) || item.id === getCompanyFirstFreeItemId(section);
+}
+
+/**
+ * Base PDF filenames automatically unlocked because they are the first PDF
+ * of their respective company in COMPANY_PREPARATION_SECTIONS.
+ */
+export const COMPANY_FIRST_FREE_PDF_FILES: ReadonlySet<string> = new Set(
+  COMPANY_PREPARATION_SECTIONS.map(
+    (section) => section.items.find((item) => Boolean(item.pdfFile))?.pdfFile
+  ).filter((pdfFile): pdfFile is string => Boolean(pdfFile))
+);

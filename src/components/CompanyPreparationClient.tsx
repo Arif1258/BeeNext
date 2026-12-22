@@ -32,6 +32,7 @@ const ProtectedPdfViewer = dynamic(() => import("@/components/ProtectedPdfViewer
 import {
   COMPANY_PREPARATION_SECTIONS,
   CompanyPreparationItem,
+  getCompanyFirstFreeItemId,
 } from "@/data/companyPreparationData";
 
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG (matching Notes)
@@ -117,13 +118,27 @@ function CompanyLogoBadge({
           : companyId === "juspay"
             ? "JP"
             : companyId === "accenture"
-              ? "ACC"
-              : companyName
-                  .split(/\s+/)
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .map((w) => w[0]?.toUpperCase() || "")
-                  .join("");
+            ? "ACC"
+            : companyId === "cognizant"
+              ? "CG"
+              : companyId === "capgemini"
+                ? "CAP"
+                : companyId === "wipro"
+                  ? "WP"
+                  : companyId === "hcltech"
+                    ? "HCL"
+                    : companyId === "ltimindtree"
+                      ? "LTI"
+                      : companyId === "tech-mahindra"
+                        ? "TM"
+                        : companyId === "deloitte"
+                          ? "DEL"
+                          : companyName
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((w) => w[0]?.toUpperCase() || "")
+                .join("");
 
   if (logo && !imgFailed) {
     return (
@@ -260,6 +275,19 @@ export default function CompanyPreparationClient() {
     []
   );
 
+  // Preserve explicitly free items and automatically make the first PDF of every company free
+  const freeItemIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const section of COMPANY_PREPARATION_SECTIONS) {
+      const firstFreeId = getCompanyFirstFreeItemId(section);
+      if (firstFreeId) ids.add(firstFreeId);
+      for (const item of section.items) {
+        if (item.isFree) ids.add(item.id);
+      }
+    }
+    return ids;
+  }, []);
+
   const filteredCompanies = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return sortedCompanies;
@@ -309,8 +337,11 @@ export default function CompanyPreparationClient() {
     setSelectedItem(null);
   };
 
+  const isItemFree = (item: CompanyPreparationItem | null) =>
+    Boolean(item && freeItemIds.has(item.id));
+
   const canOpenItem = (item: CompanyPreparationItem | null) =>
-    Boolean(item && (item.isFree || isPlusMember));
+    Boolean(item && (isItemFree(item) || isPlusMember));
 
   const handleOpenFolder = (item: CompanyPreparationItem) => {
     if (!canOpenItem(item)) {
@@ -322,6 +353,7 @@ export default function CompanyPreparationClient() {
   };
 
   const renderMacFolder = (item: CompanyPreparationItem) => {
+    const itemIsFree = isItemFree(item);
     return (
       <button
         type="button"
@@ -330,7 +362,7 @@ export default function CompanyPreparationClient() {
         className="group flex flex-col items-center justify-start p-2.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.04] cursor-pointer transition-all duration-150 select-none text-center focus:outline-none focus-visible:border-brand-red/60"
         title={item.title}
       >
-        <MacFolderIcon isLocked={!isPlusMember && !item.isFree} isFree={item.isFree} />
+        <MacFolderIcon isLocked={!isPlusMember && !itemIsFree} isFree={itemIsFree} />
         <span className="mt-2 text-[11px] sm:text-xs font-medium text-neutral-300 group-hover:text-white leading-tight line-clamp-3 max-w-[125px] text-center transition-colors">
           {item.title}
         </span>
@@ -342,11 +374,7 @@ export default function CompanyPreparationClient() {
     <div className="min-h-screen bg-brand-black text-white py-6 sm:py-8 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
       <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-7">
         {/* Top Security & Copyright Warning Banner */}
-        <div className="rounded-xl border border-yellow-600/30 bg-yellow-950/60 px-4 py-2 text-center text-xs sm:text-[13px] font-medium text-yellow-400">
-          <p className="leading-relaxed">
-            ⚠ Sharing notes with others may result in account suspension and permanent access restriction from BeeNext.
-          </p>
-        </div>
+
 
         {/* Back to Notes Navigation Link + Quick Jump Pills + Compact Search */}
         <div className="flex items-center justify-between gap-3">
@@ -498,158 +526,158 @@ export default function CompanyPreparationClient() {
       </div>
 
       {/* Protected Modal / Embedded Viewer for Plus Members & Free Notes */}
-        {selectedItem && canOpenItem(selectedItem) && (
-          <div
-            ref={viewerContainerRef}
-            className={
-              selectedItem.pdfFile || isFullscreen
-                ? "fixed inset-0 z-50 bg-neutral-950 flex flex-col w-screen h-[100dvh] max-w-none overflow-hidden"
-                : "fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
-            }
-          >
-            {selectedItem.pdfFile ? (
-              <ProtectedPdfViewer
-                file={selectedItem.pdfFile}
-                title={selectedItem.title}
-                userEmail={user?.email || (selectedItem.isFree ? "Free Access" : "Licensed Member")}
-                isFullscreen={isFullscreen}
-                onToggleFullscreen={toggleFullscreen}
-                onClose={handleCloseViewer}
-              />
-            ) : (
-              <div className="bg-neutral-950 border border-brand-border rounded-2xl w-full max-w-4xl h-auto min-h-[420px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative animate-fadeIn">
-                <div className="flex items-center justify-between border-b border-brand-border px-3 sm:px-4 py-2 bg-neutral-900/95 shrink-0">
-                  <div className="flex items-center gap-2 truncate mr-2">
-                    <Briefcase className="h-4 w-4 text-brand-red shrink-0" />
-                    <h3 className="text-xs sm:text-sm font-bold text-white truncate">
-                      {selectedItem.title}
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCloseViewer}
-                    className="p-1 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
-                    title="Close Viewer"
-                    aria-label="Close Viewer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+      {selectedItem && canOpenItem(selectedItem) && (
+        <div
+          ref={viewerContainerRef}
+          className={
+            selectedItem.pdfFile || isFullscreen
+              ? "fixed inset-0 z-50 bg-neutral-950 flex flex-col w-screen h-[100dvh] max-w-none overflow-hidden"
+              : "fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
+          }
+        >
+          {selectedItem.pdfFile ? (
+            <ProtectedPdfViewer
+              file={selectedItem.pdfFile}
+              title={selectedItem.title}
+              userEmail={user?.email || (isItemFree(selectedItem) ? "Free Access" : "Licensed Member")}
+              isFullscreen={isFullscreen}
+              onToggleFullscreen={toggleFullscreen}
+              onClose={handleCloseViewer}
+            />
+          ) : (
+            <div className="bg-neutral-950 border border-brand-border rounded-2xl w-full max-w-4xl h-auto min-h-[420px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative animate-fadeIn">
+              <div className="flex items-center justify-between border-b border-brand-border px-3 sm:px-4 py-2 bg-neutral-900/95 shrink-0">
+                <div className="flex items-center gap-2 truncate mr-2">
+                  <Briefcase className="h-4 w-4 text-brand-red shrink-0" />
+                  <h3 className="text-xs sm:text-sm font-bold text-white truncate">
+                    {selectedItem.title}
+                  </h3>
                 </div>
-                <div className="flex-1 relative bg-neutral-900 w-full h-full overflow-hidden flex flex-col justify-center">
-                  <div className="flex flex-col items-center justify-center text-center px-4 py-12 sm:py-16 select-none">
-                    <div className="h-16 w-16 rounded-2xl bg-neutral-800/70 border border-neutral-700/60 flex items-center justify-center text-neutral-400 mb-4 shadow-inner">
-                      <Briefcase className="h-8 w-8 text-brand-red" />
-                    </div>
-
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-brand-red bg-brand-red/10 border border-brand-red/25 px-3 py-1 rounded-full mb-3">
-                      Coming Soon
-                    </span>
-
-                    <h4 className="text-lg sm:text-xl font-bold text-white mb-2">
-                      {selectedItem.title}
-                    </h4>
-
-                    <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed mb-6">
-                      This company preparation module is currently being finalized and will be available for Plus members soon.
-                    </p>
-
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 bg-neutral-950 border border-neutral-800 px-3.5 py-1.5 rounded-full shadow-sm">
-                      <Sparkles className="h-3.5 w-3.5 text-brand-red" />
-                      <span>Included in your Plus Membership</span>
-                    </span>
+                <button
+                  type="button"
+                  onClick={handleCloseViewer}
+                  className="p-1 rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
+                  title="Close Viewer"
+                  aria-label="Close Viewer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex-1 relative bg-neutral-900 w-full h-full overflow-hidden flex flex-col justify-center">
+                <div className="flex flex-col items-center justify-center text-center px-4 py-12 sm:py-16 select-none">
+                  <div className="h-16 w-16 rounded-2xl bg-neutral-800/70 border border-neutral-700/60 flex items-center justify-center text-neutral-400 mb-4 shadow-inner">
+                    <Briefcase className="h-8 w-8 text-brand-red" />
                   </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-brand-red bg-brand-red/10 border border-brand-red/25 px-3 py-1 rounded-full mb-3">
+                    Coming Soon
+                  </span>
+
+                  <h4 className="text-lg sm:text-xl font-bold text-white mb-2">
+                    {selectedItem.title}
+                  </h4>
+
+                  <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed mb-6">
+                    This company preparation module is currently being finalized and will be available for Plus members soon.
+                  </p>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 bg-neutral-950 border border-neutral-800 px-3.5 py-1.5 rounded-full shadow-sm">
+                    <Sparkles className="h-3.5 w-3.5 text-brand-red" />
+                    <span>Included in your Plus Membership</span>
+                  </span>
                 </div>
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </div>
+      )}
 
-        {/* Upgrade Prompt Modal in Center of Screen for Normal Users */}
-        {showUpgradeModal && selectedItem && !canOpenItem(selectedItem) && (
+      {/* Upgrade Prompt Modal in Center of Screen for Normal Users */}
+      {showUpgradeModal && selectedItem && !canOpenItem(selectedItem) && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            setShowUpgradeModal(false);
+            setSelectedItem(null);
+          }}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+        >
           <div
-            role="dialog"
-            aria-modal="true"
-            onClick={() => {
-              setShowUpgradeModal(false);
-              setSelectedItem(null);
-            }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative text-left"
           >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative text-left"
+            <button
+              type="button"
+              onClick={() => {
+                setShowUpgradeModal(false);
+                setSelectedItem(null);
+              }}
+              className="absolute top-4 right-4 rounded-lg p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+              aria-label="Close modal"
             >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-3 pr-8">
+              <div className="h-10 w-10 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+                <Lock className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-white tracking-tight">
+                  Plus Membership Required
+                </h3>
+                <p className="text-xs text-brand-red font-mono font-medium">
+                  {selectedItem.title}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              Access to company-specific preparation guides, interview question patterns, and placement tracks is available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
+            </p>
+
+            <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                <span>Infosys SP/DSE Technical Tracks</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                <span>Company-wise Coding &amp; Interview Guides</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                <span>All 20 DSA Topics, CS Fundamentals &amp; Language Notes</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   setShowUpgradeModal(false);
                   setSelectedItem(null);
                 }}
-                className="absolute top-4 right-4 rounded-lg p-1.5 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
-                aria-label="Close modal"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-mono font-medium transition-colors text-center"
               >
-                <X className="h-4 w-4" />
+                Close
               </button>
-
-              <div className="flex items-center gap-3 pr-8">
-                <div className="h-10 w-10 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
-                  <Lock className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white tracking-tight">
-                    Plus Membership Required
-                  </h3>
-                  <p className="text-xs text-brand-red font-mono font-medium">
-                    {selectedItem.title}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                Access to company-specific preparation guides, interview question patterns, and placement tracks is available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
-              </p>
-
-              <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>Infosys SP/DSE Technical Tracks</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>Company-wise Coding &amp; Interview Guides</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                  <span>All 20 DSA Topics, CS Fundamentals &amp; Language Notes</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowUpgradeModal(false);
-                    setSelectedItem(null);
-                  }}
-                  className="flex-1 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-mono font-medium transition-colors text-center"
-                >
-                  Close
-                </button>
-                <Link
-                  href="/membership"
-                  onClick={() => {
-                    setShowUpgradeModal(false);
-                    setSelectedItem(null);
-                  }}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-all shadow-brand flex items-center justify-center gap-1.5 text-center"
-                >
-                  <span>Upgrade to Plus</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+              <Link
+                href="/membership"
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  setSelectedItem(null);
+                }}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-xs font-mono font-bold transition-all shadow-brand flex items-center justify-center gap-1.5 text-center"
+              >
+                <span>Upgrade to Plus</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 }
