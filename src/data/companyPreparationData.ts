@@ -1574,6 +1574,225 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
       },
     ],
   },
+  {
+    id: "amazon",
+    companyName: "Amazon",
+    order: 13,
+    logo: "/images/companies/amazon.svg",
+    description:
+      "Amazon SDE-1, SDE Internship, and AmazeWow candidate-reported interview experiences (questions only).",
+    items: [
+      // Section 1: SDE-1 Interview Experiences (5 PDFs)
+      {
+        id: "amazon-sde-1-experience-1",
+        title: "Amazon SDE-1 Interview Experience 1",
+        description:
+          "Off-campus (1 yr exp): 3 rounds (Tech 1, Tech 2, Bar Raiser) covering Sliding Window Max, single element in sorted array, Course Schedule, and LP themes — selected (questions only).",
+        pdfFile: "Amazon_SDE_1_Interview_Experience_1.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      {
+        id: "amazon-sde-1-experience-2",
+        title: "Amazon SDE-1 Interview Experience 2",
+        description:
+          "Pune drive (5 rounds): BST, max-1s row, verbatim O(1) NGE ambiguity, frog puzzle, rotated pair search, largest island, merge k arrays & Factory pattern — selected (questions only).",
+        pdfFile: "Amazon_SDE_1_Interview_Experience_2.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      {
+        id: "amazon-sde-1-experience-3",
+        title: "Amazon SDE-1 Interview Experience 3",
+        description:
+          "On-campus HackerRank (90m, 22 Qs) + 4 F2F (Bar Raiser): reverse words sample, 1-pass rotated search, BST even-rank constraint, no-XOR odd element & matrix reachability (questions only).",
+        pdfFile: "Amazon_SDE_1_Interview_Experience_3.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      {
+        id: "amazon-sde-1-experience-4",
+        title: "Amazon SDE-1 Interview Experience 4",
+        description:
+          "Off-campus FTE pipeline: 5-section OA + 3 rounds covering tree node path & turns, streaming min-k follow-up, min platforms, queue via stacks & rotated search — selected (questions only).",
+        pdfFile: "Amazon_SDE_1_Interview_Experience_4.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      {
+        id: "amazon-sde-1-experience-5",
+        title: "Amazon SDE-1 Interview Experience 5",
+        description:
+          "Vel Tech on-campus (90m OA + 3×60m rounds): random-pointer list copy, Validate BST variant, bends path, Next Greater Frequency & SDEM Bar Raiser — FTE offer (questions only).",
+        pdfFile: "Amazon_SDE_1_Interview_Experience_5.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      // Section 2: SDE Internship Interview Experiences (6 PDFs)
+      {
+        id: "amazon-sde-intern-experience-1",
+        title: "Amazon SDE Intern Interview Experience 1",
+        description:
+          "6-month intern (250 to 17 funnel, Chime + LiveCode): Move Zeroes sample in O(n)/O(1), sort linked list, alien language order & min-cost string merges — selected (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_1.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      {
+        id: "amazon-sde-intern-experience-2",
+        title: "Amazon SDE Intern Interview Experience 2",
+        description:
+          "6-month intern (AMCAT ~2.5h, 38 to 15 selected): clone tree w/ random ptr, BST greater-values sum, Rotten Oranges & boundary traversal — selected (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_2.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      {
+        id: "amazon-sde-intern-experience-3",
+        title: "Amazon SDE Intern Interview Experience 3",
+        description:
+          "2-month intern: User Repository OA spec (source contradiction flagged), pair sums divisible by k & Left/Top/Bottom binary tree views — selected (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_3.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      {
+        id: "amazon-sde-intern-experience-4",
+        title: "Amazon SDE Intern Interview Experience 4",
+        description:
+          "6-month intern (AMCAT 200 to 12 funnel): own vs other-set OA problems separated, 60 to 70m graph round & LRU Cache implementation — selected (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_4.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      {
+        id: "amazon-sde-intern-experience-5",
+        title: "Amazon SDE Intern Interview Experience 5",
+        description:
+          "6-month intern (90m OA + 45 to 60m online round): 3 resume projects deep dive and sorted-array target index search — not selected (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_5.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      {
+        id: "amazon-sde-intern-experience-6",
+        title: "Amazon SDE Intern Interview Experience 6",
+        description:
+          "6-month intern (OA1: 40 MCQs + 1 code, OA2: 2 code): exact fruit-harvest matrix (missing rules flagged) & root-to-leaf path sum (questions only).",
+        pdfFile: "Amazon_SDE_Intern_Interview_Experience_6.pdf",
+        group: "SDE Internship Interview Experiences",
+      },
+      // Section 3: AmazeWow Interview Experiences (1 PDF)
+      {
+        id: "amazon-amazewow-experience-1",
+        title: "Amazon AmazeWow Interview Experience 1",
+        description:
+          "FTE + 6-month intern: 28 MCQs + 2 coding + 4 Chime rounds (circle-rectangle path, unique Box Stacking, DNS, ACID & LL word reversal) — offer received (questions only).",
+        pdfFile: "Amazon_AmazeWow_Interview_Experience_1.pdf",
+        group: "AmazeWow Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "zoho",
+    companyName: "Zoho",
+    order: 14,
+    logo: "/images/companies/zoho.svg",
+    description:
+      "Zoho Software Developer, SDE, Member Technical Staff, and general campus/off-campus experiences (questions only).",
+    items: [
+      // Section 1: Software Developer Interview Experiences (5 PDFs)
+      {
+        id: "zoho-software-developer-experience-1",
+        title: "Zoho Software Developer Interview Experience 1",
+        description:
+          "Off-campus 5-round drive: aptitude + Java outputs, Coding 1 (6 Qs), Coding 2 (4 Qs), Web Browser LLD (3 features) & techno-managerial — 3m intern offer (questions only).",
+        pdfFile: "Zoho_Software_Developer_Interview_Experience_1.pdf",
+        group: "Software Developer Interview Experiences",
+      },
+      {
+        id: "zoho-software-developer-experience-2",
+        title: "Zoho Software Developer Interview Experience 2",
+        description:
+          "On-campus drive: written C & aptitude, Goal Parser / Good Pairs / IPO / Pacific Atlantic coding Qs, and console social media app (questions only).",
+        pdfFile: "Zoho_Software_Developer_Interview_Experience_2.pdf",
+        group: "Software Developer Interview Experiences",
+      },
+      {
+        id: "zoho-software-developer-experience-3",
+        title: "Zoho Software Developer Interview Experience 3",
+        description:
+          "Off-campus 5-round drive: 90m written (no MCQs), 90m coding (Goal Parser & Good Pairs samples), 2 to 3h Super Store 4-service LLD & F2F Tech/HR (questions only).",
+        pdfFile: "Zoho_Software_Developer_Interview_Experience_3.pdf",
+        group: "Software Developer Interview Experiences",
+      },
+      {
+        id: "zoho-software-developer-experience-4",
+        title: "Zoho Software Developer Interview Experience 4",
+        description:
+          "Chennai off-campus (2 team attempts, 3000+ funnel): 8-op transactional KV store, HackerRank Rank 2nd, LFU Cache LLD & Tech/HR — selected (questions only).",
+        pdfFile: "Zoho_Software_Developer_Interview_Experience_4.pdf",
+        group: "Software Developer Interview Experiences",
+      },
+      {
+        id: "zoho-software-developer-experience-5",
+        title: "Zoho Software Developer Interview Experience 5",
+        description:
+          "Off-campus C track: 40 fill-blank Qs, full-day linked lists (~14 tasks), Tetris matrix game + BST CRUD & 2 tech interviews — intern offer (questions only).",
+        pdfFile: "Zoho_Software_Developer_Interview_Experience_5.pdf",
+        group: "Software Developer Interview Experiences",
+      },
+      // Section 2: Software Development Engineer Interview Experiences (1 PDF)
+      {
+        id: "zoho-sde-experience-1",
+        title: "Zoho Software Development Engineer Interview Experience 1",
+        description:
+          "In-person pool drive: 30m screen, 5 coding Qs (regex * / +, versions, wave array) & 1.5 to 2h Employee Database LLD with edge cases (questions only).",
+        pdfFile: "Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+        group: "Software Development Engineer Interview Experiences",
+      },
+      // Section 3: Member Technical Staff Interview Experiences (2 PDFs)
+      {
+        id: "zoho-mts-experience-1",
+        title: "Zoho Member Technical Staff Interview Experience 1",
+        description:
+          "Off-campus structural MTS report: 5-round rules, fresher-only aptitude gate, coding threshold (4 of 5 to 6) & 3 to 4h terminal app format (questions only).",
+        pdfFile: "Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+        group: "Member Technical Staff Interview Experiences",
+      },
+      {
+        id: "zoho-mts-experience-2",
+        title: "Zoho Member Technical Staff Interview Experience 2",
+        description:
+          "Off-campus Tenkasi MTS (3000+ funnel): Sudoku/DP coding, Taxpayer console app & 2-week Incubation (Tomcat/Cassandra/MySQL) — selected MTS (questions only).",
+        pdfFile: "Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+        group: "Member Technical Staff Interview Experiences",
+      },
+      // Section 4: General Interview Experiences (4 PDFs)
+      {
+        id: "zoho-general-experience-1",
+        title: "Zoho Interview Experience 1",
+        description:
+          "Pooled off-campus L1 to L5: 30 fill-blank Qs, 5 verbatim L2 coding samples, E-Commerce LLD, wildcard script, gold-bar & ATM reverse-PIN tasks (questions only).",
+        pdfFile: "Zoho_Interview_Experience_1.pdf",
+        group: "General Interview Experiences",
+      },
+      {
+        id: "zoho-general-experience-2",
+        title: "Zoho Interview Experience 2",
+        description:
+          "Off-campus (600 to 9 funnel): 6 R2 coding Qs (a1b10, recursive reverse words), 3h Call Taxi Booking App (A to F, 15 km), Tech 2 & 3 & HR — intern offer (questions only).",
+        pdfFile: "Zoho_Interview_Experience_2.pdf",
+        group: "General Interview Experiences",
+      },
+      {
+        id: "zoho-general-experience-3",
+        title: "Zoho Interview Experience 3",
+        description:
+          "Off-campus 5-round drive: output apti, MSD sort sample, console Train Reservation System (book/cancel/WL) & O(N)/O(1) duplicates prompt (questions only).",
+        pdfFile: "Zoho_Interview_Experience_3.pdf",
+        group: "General Interview Experiences",
+      },
+      {
+        id: "zoho-general-experience-4",
+        title: "Zoho Interview Experience 4",
+        description:
+          "On-campus: 90m written (10 C + 10 apti), 6 coding Qs (3 to 4h, TC/SC checked) & 4h Spreadsheet Engine with 6 required features (questions only).",
+        pdfFile: "Zoho_Interview_Experience_4.pdf",
+        group: "General Interview Experiences",
+      },
+    ],
+  },
 ];
 
 /**

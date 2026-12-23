@@ -316,6 +316,34 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "Deloitte_Technology_Analyst_Interview_Experience_2.pdf": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
   "Deloitte_Technology_Transformation_Interview_Experience_1.pdf": "deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
   "Deloitte_NLA_Interview_Experience_1.pdf": "deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Amazon (5 SDE-1 + 6 SDE Intern + 1 AmazeWow)
+  "Amazon_SDE_1_Interview_Experience_1.pdf": "amazon/Amazon_SDE_1_Interview_Experience_1.pdf",
+  "Amazon_SDE_1_Interview_Experience_2.pdf": "amazon/Amazon_SDE_1_Interview_Experience_2.pdf",
+  "Amazon_SDE_1_Interview_Experience_3.pdf": "amazon/Amazon_SDE_1_Interview_Experience_3.pdf",
+  "Amazon_SDE_1_Interview_Experience_4.pdf": "amazon/Amazon_SDE_1_Interview_Experience_4.pdf",
+  "Amazon_SDE_1_Interview_Experience_5.pdf": "amazon/Amazon_SDE_1_Interview_Experience_5.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_1.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_1.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_2.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_2.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_3.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_3.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_4.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_4.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_5.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_5.pdf",
+  "Amazon_SDE_Intern_Interview_Experience_6.pdf": "amazon/Amazon_SDE_Intern_Interview_Experience_6.pdf",
+  "Amazon_AmazeWow_Interview_Experience_1.pdf": "amazon/Amazon_AmazeWow_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Zoho (5 SD + 1 SDE + 2 MTS + 4 General)
+  "Zoho_Software_Developer_Interview_Experience_1.pdf": "zoho/Zoho_Software_Developer_Interview_Experience_1.pdf",
+  "Zoho_Software_Developer_Interview_Experience_2.pdf": "zoho/Zoho_Software_Developer_Interview_Experience_2.pdf",
+  "Zoho_Software_Developer_Interview_Experience_3.pdf": "zoho/Zoho_Software_Developer_Interview_Experience_3.pdf",
+  "Zoho_Software_Developer_Interview_Experience_4.pdf": "zoho/Zoho_Software_Developer_Interview_Experience_4.pdf",
+  "Zoho_Software_Developer_Interview_Experience_5.pdf": "zoho/Zoho_Software_Developer_Interview_Experience_5.pdf",
+  "Zoho_Software_Development_Engineer_Interview_Experience_1.pdf": "zoho/Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+  "Zoho_Member_Technical_Staff_Interview_Experience_1.pdf": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+  "Zoho_Member_Technical_Staff_Interview_Experience_2.pdf": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+  "Zoho_Interview_Experience_1.pdf": "zoho/Zoho_Interview_Experience_1.pdf",
+  "Zoho_Interview_Experience_2.pdf": "zoho/Zoho_Interview_Experience_2.pdf",
+  "Zoho_Interview_Experience_3.pdf": "zoho/Zoho_Interview_Experience_3.pdf",
+  "Zoho_Interview_Experience_4.pdf": "zoho/Zoho_Interview_Experience_4.pdf",
 };
 
 /**

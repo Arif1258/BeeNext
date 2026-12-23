@@ -133,7 +133,11 @@ function CompanyLogoBadge({
                         ? "TM"
                         : companyId === "deloitte"
                           ? "DEL"
-                          : companyName
+                          : companyId === "amazon"
+                            ? "AMZ"
+                            : companyId === "zoho"
+                              ? "ZH"
+                              : companyName
                 .split(/\s+/)
                 .filter(Boolean)
                 .slice(0, 2)
