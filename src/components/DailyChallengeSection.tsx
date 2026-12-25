@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Flame, CheckCircle2, Clock, Code2 } from "lucide-react";
 import DifficultyBadge from "@/components/DifficultyBadge";
-import SolutionUpgradeModal from "@/components/SolutionUpgradeModal";
 import { useAuth } from "@/context/AuthContext";
 import { DailyChallengeInfo, DailyProblemData } from "@/lib/dailyChallenge";
 import {
@@ -25,7 +24,7 @@ export default function DailyChallengeSection({
   initialMidnightIST,
 }: DailyChallengeSectionProps) {
   const router = useRouter();
-  const { user, isPlusMember } = useAuth();
+  const { user } = useAuth();
   const [navigatingCode, setNavigatingCode] = useState(false);
   const [data, setData] = useState<DailyChallengeInfo | null>(
     initialProblem
@@ -48,11 +47,6 @@ export default function DailyChallengeSection({
     minutes: 0,
     seconds: 0,
   });
-
-  const [upgradeModal, setUpgradeModal] = useState<{
-    isOpen: boolean;
-    type: "Brute Force" | "Optimal";
-  }>({ isOpen: false, type: "Brute Force" });
 
   const hasRolledOverRef = useRef(false);
 
@@ -216,8 +210,8 @@ export default function DailyChallengeSection({
         </div>
       </div>
 
-      {/* Right: Action Buttons (Code | Brute | Optimal) */}
-      <div className="flex items-center gap-2 text-xs font-mono shrink-0 self-start lg:self-center">
+      {/* Right: Action Button (Code) */}
+      <div className="flex items-center text-xs font-mono shrink-0 self-start lg:self-center">
         <Link
           href={`/problem/${problem.slug}/code`}
           prefetch={false}
@@ -228,7 +222,7 @@ export default function DailyChallengeSection({
             setNavigatingCode(true);
             handleBeforeNavigate(problem.category?.id);
           }}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-semibold transition-colors ${
             navigatingCode ? "animate-pulse" : ""
           }`}
           title="Open dedicated Coding Playground for today's Daily Challenge"
@@ -236,74 +230,7 @@ export default function DailyChallengeSection({
           <Code2 className="h-3.5 w-3.5" />
           <span>{navigatingCode ? "Opening..." : "Code"}</span>
         </Link>
-
-        {isPlusMember ? (
-          <Link
-            href={`/problem/${problem.slug}/brute-force`}
-            prefetch={false}
-            onMouseEnter={() =>
-              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`)
-            }
-            onMouseLeave={() =>
-              cancelSelectivePrefetch(`/problem/${problem.slug}/brute-force`)
-            }
-            onFocus={() =>
-              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/brute-force`, true)
-            }
-            onClick={() => handleBeforeNavigate(problem.category?.id)}
-            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
-            title="Open Brute Force solution"
-          >
-            Brute
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setUpgradeModal({ isOpen: true, type: "Brute Force" })}
-            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
-            title="Brute Force solution (Plus required)"
-          >
-            Brute
-          </button>
-        )}
-
-        {isPlusMember ? (
-          <Link
-            href={`/problem/${problem.slug}/optimal`}
-            prefetch={false}
-            onMouseEnter={() =>
-              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`)
-            }
-            onMouseLeave={() =>
-              cancelSelectivePrefetch(`/problem/${problem.slug}/optimal`)
-            }
-            onFocus={() =>
-              scheduleSelectivePrefetch(router, `/problem/${problem.slug}/optimal`, true)
-            }
-            onClick={() => handleBeforeNavigate(problem.category?.id)}
-            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
-            title="Open Optimal solution"
-          >
-            Optimal
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setUpgradeModal({ isOpen: true, type: "Optimal" })}
-            className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-neutral-300 hover:text-white transition-colors font-medium"
-            title="Optimal solution (Plus required)"
-          >
-            Optimal
-          </button>
-        )}
       </div>
-
-      {/* Upgrade Modal for Normal users */}
-      <SolutionUpgradeModal
-        isOpen={upgradeModal.isOpen}
-        solutionType={upgradeModal.type}
-        onClose={() => setUpgradeModal({ isOpen: false, type: "Brute Force" })}
-      />
     </div>
   );
 }
