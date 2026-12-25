@@ -3,6 +3,7 @@ import {
   GetObjectCommand,
   PutObjectCommand,
   HeadObjectCommand,
+  DeleteObjectCommand,
   NoSuchKey,
 } from "@aws-sdk/client-s3";
 import { Readable } from "stream";
@@ -189,6 +190,104 @@ export async function checkPrivateCloudNoteExists(storageKey: string): Promise<b
     );
     return true;
   } catch {
+    return false;
+  }
+}
+
+/**
+ * Fetches an exact object key (no basename fallback) from private R2/S3 storage.
+ * Used for user-scoped assets such as profile avatars.
+ */
+export async function getPrivateCloudObject(
+  storageKey: string
+): Promise<CloudStorageNoteResponse | null> {
+  const client = getS3Client();
+  if (!client) {
+    return null;
+  }
+
+  try {
+    const response = await client.send(
+      new GetObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: storageKey,
+      })
+    );
+
+    if (!response.Body) {
+      return null;
+    }
+
+    let webStream: ReadableStream | Uint8Array;
+    if (typeof (response.Body as any).pipe === "function") {
+      webStream = nodeStreamToWebStream(response.Body as Readable);
+    } else if (typeof (response.Body as any).transformToByteArray === "function") {
+      webStream = await (response.Body as any).transformToByteArray();
+    } else {
+      webStream = response.Body as unknown as ReadableStream;
+    }
+
+    return {
+      stream: webStream,
+      contentLength: response.ContentLength,
+      contentType: response.ContentType || "application/octet-stream",
+      statusCode: 200,
+    };
+  } catch (err: any) {
+    if (err instanceof NoSuchKey || err.name === "NoSuchKey" || err.$metadata?.httpStatusCode === 404) {
+      return null;
+    }
+    console.error(`[CloudStorage] Error fetching exact key "${storageKey}":`, err?.message || err);
+    return null;
+  }
+}
+
+/**
+ * Uploads a private object buffer with optional cache-control header.
+ */
+export async function uploadPrivateCloudObject(
+  storageKey: string,
+  buffer: Buffer,
+  contentType: string,
+  cacheControl?: string
+): Promise<boolean> {
+  const client = getS3Client();
+  if (!client) {
+    throw new Error("Cloud storage is not configured with required credentials.");
+  }
+
+  await client.send(
+    new PutObjectCommand({
+      Bucket: BUCKET_NAME,
+      Key: storageKey,
+      Body: buffer,
+      ContentType: contentType,
+      CacheControl: cacheControl,
+    })
+  );
+  return true;
+}
+
+/**
+ * Deletes a private object from R2/S3 storage. Never throws on missing keys.
+ */
+export async function deletePrivateCloudObject(storageKey: string): Promise<boolean> {
+  const client = getS3Client();
+  if (!client) return false;
+
+  try {
+    await client.send(
+      new DeleteObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: storageKey,
+      })
+    );
+    return true;
+  } catch (err: any) {
+    if (err instanceof NoSuchKey || err.name === "NoSuchKey" || err.$metadata?.httpStatusCode === 404) {
+      return false;
+    }
+    console.error(`[CloudStorage] Error deleting key "${storageKey}":`, err?.message || err);
     return false;
   }
 }

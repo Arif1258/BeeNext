@@ -64,6 +64,7 @@ interface AuthContextType {
   register: (name: string, email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  updateUserLocal: (partial: Partial<User>) => void;
   isPlusMember: boolean;
   hasBundleAccess: boolean;
   hasPdfAccess: boolean;
@@ -93,6 +94,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setLoading(false);
     }
+  }, []);
+
+  const updateUserLocal = useCallback((partial: Partial<User>) => {
+    setUser((prev) => (prev ? { ...prev, ...partial } : prev));
   }, []);
 
   useEffect(() => {
@@ -193,6 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         register,
         logout,
         refreshUser,
+        updateUserLocal,
         isPlusMember,
         hasBundleAccess,
         hasPdfAccess,

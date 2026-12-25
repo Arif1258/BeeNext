@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { isUserActivePlus } from "@/lib/membership";
 import NavbarStreak from "@/components/NavbarStreak";
+import UserAvatar from "@/components/UserAvatar";
 import {
   BookOpen,
   FileText,
@@ -24,14 +25,6 @@ import {
   Award,
   ChevronDown,
 } from "lucide-react";
-
-function getInitials(name?: string | null): string {
-  if (!name) return "U";
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "U";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 export default function Navbar() {
   const { user, loading: authLoading, logout, refreshUser } = useAuth();
@@ -254,15 +247,16 @@ export default function Navbar() {
             >
               {user ? (
                 <>
-                  <span
-                    className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full text-[11px] font-mono font-bold tracking-tight ${
+                  <UserAvatar
+                    name={user.name}
+                    avatar={user.avatar}
+                    className={`h-6 w-6 sm:h-7 sm:w-7 ${
                       isPlusActive
                         ? "bg-brand-red/20 text-brand-red border border-brand-red/35"
                         : "bg-neutral-800 text-white border border-white/[0.08]"
                     }`}
-                  >
-                    {getInitials(user.name)}
-                  </span>
+                    textClassName="text-[11px] font-mono font-bold tracking-tight"
+                  />
                   <ChevronDown
                     className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-150 ${
                       profileDropdownOpen ? "rotate-180 text-white" : ""
