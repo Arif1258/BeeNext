@@ -148,8 +148,14 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    const user = await getCurrentUser();
-    if (!user || user.role !== "ADMIN") {
+    const user = await getCurrentUser(req);
+    if (!user) {
+      return NextResponse.json(
+        { error: "Authentication required." },
+        { status: 401 }
+      );
+    }
+    if (user.role !== "ADMIN") {
       return NextResponse.json(
         { error: "Unauthorized. Administrator privileges required." },
         { status: 403 }
@@ -166,9 +172,15 @@ export async function DELETE(
 
     return NextResponse.json({
       success: true,
-      message: "Job posting removed successfully.",
+      message: "Job alert deleted successfully.",
     });
   } catch (err: any) {
+    if (err?.code === "P2025") {
+      return NextResponse.json(
+        { error: "Job posting not found or already deleted." },
+        { status: 404 }
+      );
+    }
     console.error("Failed to delete job posting:", err);
     return NextResponse.json(
       { error: "Internal server error deleting job posting." },
