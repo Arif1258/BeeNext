@@ -203,31 +203,9 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right: Streak, Premium Membership CTA / Badge, Profile Dropdown, Mobile Menu */}
+        {/* Right: Streak, Profile Dropdown, Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <NavbarStreak />
-
-          {/* Membership Badge (logged-in users only, hidden while auth is loading) */}
-          {!authLoading && user && (
-            isPlusActive ? (
-              <Link
-                href="/membership"
-                title="BeeNext Plus Member"
-                className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-mono font-semibold tracking-wide transition-all duration-150 border bg-gradient-to-b from-neutral-800/90 to-neutral-950 border-brand-red/45 text-white hover:border-brand-red hover:shadow-brand shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                <span>Plus</span>
-              </Link>
-            ) : (
-              <Link
-                href="/membership"
-                title="Normal Member"
-                className="inline-flex items-center h-8 sm:h-9 px-2.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium tracking-wide border border-white/[0.08] bg-white/[0.04] text-neutral-300 hover:text-white hover:border-white/[0.16] transition-colors duration-150 select-none"
-              >
-                <span>Normal</span>
-              </Link>
-            )
-          )}
 
           {/* Profile Avatar + Dropdown Menu */}
           <div ref={dropdownRef} className="relative flex items-center">
