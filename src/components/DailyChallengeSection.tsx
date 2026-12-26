@@ -149,69 +149,71 @@ export default function DailyChallengeSection({
   return (
     <div
       data-testid="daily-challenge-section"
-      className={`w-full rounded-2xl border transition-colors px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
+      className={`w-full rounded-2xl border transition-colors px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 ${
         isCompleted
           ? "border-emerald-500/35 bg-emerald-500/[0.03]"
           : "border-white/[0.08] bg-brand-card/75 hover:border-white/[0.15]"
       }`}
     >
-      {/* Left Group: Daily Challenge Pill + Problem Title + Difficulty + Status + Countdown */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider uppercase shrink-0 leading-none">
-          <Flame className="h-3 w-3 text-amber-400" />
-          <span>Daily Challenge</span>
+      {/* Left Group: Daily Challenge label (top-left), then Problem Title + Timer below */}
+      <div className="flex flex-col items-start gap-2 min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider uppercase shrink-0 leading-none">
+            <Flame className="h-3 w-3 text-amber-400" />
+            <span>Daily Challenge</span>
+          </div>
+          <DifficultyBadge difficulty={problem.difficulty} size="xs" />
         </div>
 
-        <Link
-          href={`/problem/${problem.slug}/code`}
-          prefetch={false}
-          onMouseEnter={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`)}
-          onMouseLeave={() => cancelSelectivePrefetch(`/problem/${problem.slug}/code`)}
-          onFocus={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`, true)}
-          onClick={() => {
-            setNavigatingCode(true);
-            handleBeforeNavigate(problem.category?.id);
-          }}
-          className={`text-sm sm:text-[15px] font-semibold tracking-tight transition-colors truncate max-w-[240px] sm:max-w-md ${
-            navigatingCode
-              ? "text-brand-red animate-pulse"
-              : isCompleted
-                ? "text-neutral-400 line-through decoration-neutral-600 hover:text-white"
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 min-w-0 w-full">
+          <Link
+            href={`/problem/${problem.slug}/code`}
+            prefetch={false}
+            onMouseEnter={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`)}
+            onMouseLeave={() => cancelSelectivePrefetch(`/problem/${problem.slug}/code`)}
+            onFocus={() => scheduleSelectivePrefetch(router, `/problem/${problem.slug}/code`, true)}
+            onClick={() => {
+              setNavigatingCode(true);
+              handleBeforeNavigate(problem.category?.id);
+            }}
+            className={`text-sm sm:text-base font-semibold tracking-tight transition-colors break-words ${
+              navigatingCode
+                ? "text-brand-red animate-pulse"
                 : "text-white hover:text-brand-red"
-          }`}
-          title={`Solve today's challenge: ${problem.title}`}
-        >
-          {problem.title}
-        </Link>
+            }`}
+            title={`Solve today's challenge: ${problem.title}`}
+          >
+            {problem.title}
+          </Link>
 
-        <DifficultyBadge difficulty={problem.difficulty} size="xs" />
+          <div
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-black/60 border border-white/[0.08] text-[11px] font-mono tabular-nums text-neutral-300 shrink-0 leading-none"
+            title="Refreshes automatically at midnight IST (Asia/Kolkata)"
+          >
+            <Clock className="h-3 w-3 text-neutral-400 shrink-0" />
+            <span>
+              {String(timeLeft.hours).padStart(2, "0")}h:
+              {String(timeLeft.minutes).padStart(2, "0")}m:
+              {String(timeLeft.seconds).padStart(2, "0")}s
+            </span>
+          </div>
 
-        {isCompleted ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 shrink-0 leading-none">
-            <CheckCircle2 className="h-3 w-3" />
-            <span>Solved</span>
-          </span>
-        ) : (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-mono font-medium text-neutral-400 bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">
-            Not Solved
-          </span>
-        )}
-
-        <div
-          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-black/60 border border-white/[0.08] text-[10.5px] font-mono tabular-nums text-neutral-300 shrink-0 leading-none"
-          title="Refreshes automatically at midnight IST (Asia/Kolkata)"
-        >
-          <Clock className="h-3 w-3 text-neutral-400" />
-          <span>
-            {String(timeLeft.hours).padStart(2, "0")}h:
-            {String(timeLeft.minutes).padStart(2, "0")}m:
-            {String(timeLeft.seconds).padStart(2, "0")}s
-          </span>
+          {isCompleted && (
+            <span
+              data-testid="daily-challenge-solved-check"
+              role="img"
+              aria-label="Solved"
+              title="Daily Challenge solved"
+              className="inline-flex items-center justify-center shrink-0 text-emerald-400"
+            >
+              <CheckCircle2 className="h-[18px] w-[18px] stroke-[2.25]" />
+            </span>
+          )}
         </div>
       </div>
 
       {/* Right: Action Button (Code) */}
-      <div className="flex items-center text-xs font-mono shrink-0 self-start lg:self-center">
+      <div className="flex items-center text-xs font-mono shrink-0 self-start sm:self-center">
         <Link
           href={`/problem/${problem.slug}/code`}
           prefetch={false}
