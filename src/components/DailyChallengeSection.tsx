@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Flame, CheckCircle2, Clock, Code2 } from "lucide-react";
-import DifficultyBadge from "@/components/DifficultyBadge";
 import { useAuth } from "@/context/AuthContext";
 import { DailyChallengeInfo, DailyProblemData } from "@/lib/dailyChallenge";
 import {
@@ -155,14 +154,24 @@ export default function DailyChallengeSection({
           : "border-white/[0.08] bg-brand-card/75 hover:border-white/[0.15]"
       }`}
     >
-      {/* Left Group: Daily Challenge label (top-left), then Problem Title + Timer below */}
+      {/* Left Group: Daily Challenge label + Timer (top row), then Problem Title + solved tick below */}
       <div className="flex flex-col items-start gap-2 min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider uppercase shrink-0 leading-none">
             <Flame className="h-3 w-3 text-amber-400" />
             <span>Daily Challenge</span>
           </div>
-          <DifficultyBadge difficulty={problem.difficulty} size="xs" />
+          <div
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-black/60 border border-white/[0.08] text-[11px] font-mono tabular-nums text-neutral-300 shrink-0 leading-none"
+            title="Refreshes automatically at midnight IST (Asia/Kolkata)"
+          >
+            <Clock className="h-3 w-3 text-neutral-400 shrink-0" />
+            <span>
+              {String(timeLeft.hours).padStart(2, "0")}h:
+              {String(timeLeft.minutes).padStart(2, "0")}m:
+              {String(timeLeft.seconds).padStart(2, "0")}s
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 min-w-0 w-full">
@@ -185,18 +194,6 @@ export default function DailyChallengeSection({
           >
             {problem.title}
           </Link>
-
-          <div
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-black/60 border border-white/[0.08] text-[11px] font-mono tabular-nums text-neutral-300 shrink-0 leading-none"
-            title="Refreshes automatically at midnight IST (Asia/Kolkata)"
-          >
-            <Clock className="h-3 w-3 text-neutral-400 shrink-0" />
-            <span>
-              {String(timeLeft.hours).padStart(2, "0")}h:
-              {String(timeLeft.minutes).padStart(2, "0")}m:
-              {String(timeLeft.seconds).padStart(2, "0")}s
-            </span>
-          </div>
 
           {isCompleted && (
             <span
