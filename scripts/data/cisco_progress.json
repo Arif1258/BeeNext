@@ -1,0 +1,77 @@
+{
+  "company": "Cisco",
+  "generated": {
+    "Cisco_SWE_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5414,
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 4996,
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5183,
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 5324,
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf"
+    },
+    "Cisco_SDE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5053,
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_1.pdf"
+    },
+    "Cisco_SDE_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5201,
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_2.pdf"
+    },
+    "Cisco_Senior_SE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5235,
+      "r2Key": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Cisco_SWE_Intern_Interview_Experience_1.pdf": {
+      "bytes": 5414,
+      "etag": "\"1e425c52687879578da06a7edf2b4c4a\"",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_2.pdf": {
+      "bytes": 4996,
+      "etag": "\"a3f5a09ab749667b6b5836cfa6824edf\"",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_3.pdf": {
+      "bytes": 5183,
+      "etag": "\"05c8d4e4fa09f1b2c1c4b6a0172e35f7\"",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf"
+    },
+    "Cisco_SWE_Intern_Interview_Experience_4.pdf": {
+      "bytes": 5324,
+      "etag": "\"1ec5e67f242e3c15a6d14213003d1383\"",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf"
+    },
+    "Cisco_SDE_Interview_Experience_1.pdf": {
+      "bytes": 5053,
+      "etag": "\"66b423349dfe31081b0695d72fb00e60\"",
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_1.pdf"
+    },
+    "Cisco_SDE_Interview_Experience_2.pdf": {
+      "bytes": 5201,
+      "etag": "\"62bf583683c1797de9ee1288dfba30ae\"",
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_2.pdf"
+    },
+    "Cisco_Senior_SE_Interview_Experience_1.pdf": {
+      "bytes": 5235,
+      "etag": "\"ee8356ecace2c2b459405ddce9e72811\"",
+      "r2Key": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf"
+    }
+  }
+}

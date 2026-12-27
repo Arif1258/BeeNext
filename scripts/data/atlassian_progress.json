@@ -1,0 +1,27 @@
+{
+  "company": "Atlassian",
+  "generated": {
+    "Atlassian_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6474,
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Atlassian_SDE_2_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5825,
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf"
+    }
+  },
+  "uploaded": {
+    "Atlassian_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 6474,
+      "etag": "\"8f7b1a6c4a4530975e270e34d3ccdf99\"",
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Atlassian_SDE_2_Interview_Experience_2.pdf": {
+      "bytes": 5825,
+      "etag": "\"382d2a38d592ac0c71481dafc204fbe4\"",
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf"
+    }
+  }
+}

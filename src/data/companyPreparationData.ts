@@ -1793,6 +1793,1238 @@ export const COMPANY_PREPARATION_SECTIONS: CompanySection[] = [
       },
     ],
   },
+  {
+    id: "google",
+    companyName: "Google",
+    order: 15,
+    logo: "/images/companies/google.svg",
+    description:
+      "Google L3/SDE-1, L4/SWE-3, SDE-3, SWE Internship, Apprenticeship, and general interview experiences (questions only).",
+    items: [
+      // Section 1: L3 / SDE-1 Interview Experiences (4 PDFs)
+      {
+        id: "google-l3-sde-1-experience-1",
+        title: "Google L3 / SDE-1 Interview Experience 1",
+        description:
+          "Google India L3 (4 rounds, offer accepted): modified Maximum Good Subarray Sum, Googlyness, 2-cut string partition, and 1-removal equal-sum split (questions only).",
+        pdfFile: "Google_L3_SDE_1_Interview_Experience_1.pdf",
+        group: "L3 / SDE-1 Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "google-l3-sde-1-experience-2",
+        title: "Google L3 / SDE-1 Interview Experience 2",
+        description:
+          "Google India L3 (GHA, OA, phone screen, Googlyness): overlapping employee shift interval timeline and 3 behavioral prompts (questions only).",
+        pdfFile: "Google_L3_SDE_1_Interview_Experience_2.pdf",
+        group: "L3 / SDE-1 Interview Experiences",
+      },
+      {
+        id: "google-l3-sde-1-experience-3",
+        title: "Google L3 / SDE-1 Interview Experience 3",
+        description:
+          "Careers portal SDE-1 (phone screen + 3 virtual onsite rounds): binary tree LCA, directory structure design, dependency graph, and DP — not selected (questions only).",
+        pdfFile: "Google_L3_SDE_1_Interview_Experience_3.pdf",
+        group: "L3 / SDE-1 Interview Experiences",
+      },
+      {
+        id: "google-l3-sde-1-experience-4",
+        title: "Google L3 / SDE-1 Interview Experience 4",
+        description:
+          "Bangalore L3 (~3 YOE, 4 onsite rounds, offer): DFS/BFS/hash tables, sliding window/strings, BFS/heaps/matrices, and Googlyness (questions only).",
+        pdfFile: "Google_L3_SDE_1_Interview_Experience_4.pdf",
+        group: "L3 / SDE-1 Interview Experiences",
+      },
+      // Section 2: L4 / SWE-3 Interview Experiences (5 PDFs)
+      {
+        id: "google-l4-swe-3-experience-1",
+        title: "Google L4 / SWE-3 Interview Experience 1",
+        description:
+          "DSA Round 1 (45m): valid binary-tree root in an acyclic graph with 3 progressive coloring and connectivity follow-ups (questions only).",
+        pdfFile: "Google_L4_SWE_3_Interview_Experience_1.pdf",
+        group: "L4 / SWE-3 Interview Experiences",
+      },
+      {
+        id: "google-l4-swe-3-experience-2",
+        title: "Google L4 / SWE-3 Interview Experience 2",
+        description:
+          "Bangalore onsite (4 technical rounds): shortest word transformation, LCA with missing nodes, movie similarity Top-K, and F1 tyre optimization (questions only).",
+        pdfFile: "Google_L4_SWE_3_Interview_Experience_2.pdf",
+        group: "L4 / SWE-3 Interview Experiences",
+      },
+      {
+        id: "google-l4-swe-3-experience-3",
+        title: "Google L4 / SWE-3 Interview Experience 3",
+        description:
+          "Bangalore SWE-III / L4 (3.5 YOE, 4 rounds, rejected): dynamic LIS with updates, Googlyness, two-array pair inequality, and pair sum in range (questions only).",
+        pdfFile: "Google_L4_SWE_3_Interview_Experience_3.pdf",
+        group: "L4 / SWE-3 Interview Experiences",
+      },
+      {
+        id: "google-l4-swe-3-experience-4",
+        title: "Google L4 / SWE-3 Interview Experience 4",
+        description:
+          "Google India L4 (2 virtual rounds, rejected): satellite-image island grid, enclosed-lakes follow-up, and ambiguity handling prompt (questions only).",
+        pdfFile: "Google_L4_SWE_3_Interview_Experience_4.pdf",
+        group: "L4 / SWE-3 Interview Experiences",
+      },
+      {
+        id: "google-l4-swe-3-experience-5",
+        title: "Google L4 / SWE-3 Interview Experience 5",
+        description:
+          "SWE-III phone screen: complete problem spec for minimum moves to reach every node in a power-constrained undirected graph (questions only).",
+        pdfFile: "Google_L4_SWE_3_Interview_Experience_5.pdf",
+        group: "L4 / SWE-3 Interview Experiences",
+      },
+      // Section 3: SDE-3 Interview Experiences (1 PDF)
+      {
+        id: "google-sde-3-experience-1",
+        title: "Google SDE-3 Interview Experience 1",
+        description:
+          "Bengaluru offline coding round: lexicographically smallest cycle path of exact length k in a 2D blocked/free grid (questions only).",
+        pdfFile: "Google_SDE_3_Interview_Experience_1.pdf",
+        group: "SDE-3 Interview Experiences",
+      },
+      // Section 4: SWE Internship Interview Experiences (1 PDF)
+      {
+        id: "google-swe-intern-experience-1",
+        title: "Google SWE Internship Interview Experience 1",
+        description:
+          "Remote SWE Intern (3 rounds, selected): telephonic review, custom string/array filtering, graph traversal, and grid optimization with follow-up (questions only).",
+        pdfFile: "Google_SWE_Intern_Interview_Experience_1.pdf",
+        group: "SWE Internship Interview Experiences",
+      },
+      // Section 5: Apprenticeship Interview Experiences (1 PDF)
+      {
+        id: "google-apprenticeship-experience-1",
+        title: "Google Apprenticeship Interview Experience 1",
+        description:
+          "Software Application & Development Apprentice (selected): 120m OA (3 Qs), HR/product-thinking telephonic round, and 2 live DSA rounds (questions only).",
+        pdfFile: "Google_Apprenticeship_Interview_Experience_1.pdf",
+        group: "Apprenticeship Interview Experiences",
+      },
+      // Section 6: Software Engineer (General) Interview Experiences (1 PDF)
+      {
+        id: "google-swe-general-experience-1",
+        title: "Google Software Engineer Interview Experience 1",
+        description:
+          "Mountain View SWE (not selected): reported interview focus areas and 6 closely related DSA practice problems named by the candidate (questions only).",
+        pdfFile: "Google_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer (General) Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "microsoft",
+    companyName: "Microsoft",
+    order: 16,
+    logo: "/images/companies/microsoft.svg",
+    description:
+      "Microsoft SWE Intern, Software Engineer (L61), and SDE-2 (L62) interview experiences (questions only).",
+    items: [
+      // Section 1: Software Engineer Intern Interview Experiences (1 PDF — FREE)
+      {
+        id: "microsoft-swe-intern-experience-1",
+        title: "Microsoft SWE Intern Interview Experience 1",
+        description:
+          "Campus hiring India (OA + 3 rounds, rejected): grid optimization, Longest Subarray with Consecutive Elements, Reverse LL, Open the Lock, trees, and Gas Station (questions only).",
+        pdfFile: "Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+        group: "Software Engineer Intern Interview Experiences",
+        isFree: true,
+      },
+      // Section 2: Software Engineer Interview Experiences (2 PDFs)
+      {
+        id: "microsoft-swe-experience-1",
+        title: "Microsoft Software Engineer Interview Experience 1",
+        description:
+          "L61 HackerRank live coding (45m, rejected): Alien Dictionary character ordering and invalid-prefix edge case (questions only).",
+        pdfFile: "Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      {
+        id: "microsoft-swe-experience-2",
+        title: "Microsoft Software Engineer Interview Experience 2",
+        description:
+          "4 YOE (OA + DSA + LLD + HLD, cleared waiting HM): Max XOR, Buy Flowers, Chart Intersections, Spotify LLD, and URL Shortener HLD (questions only).",
+        pdfFile: "Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 3: SDE-2 / Software Engineer 2 Interview Experiences (5 PDFs)
+      {
+        id: "microsoft-sde-2-experience-1",
+        title: "Microsoft SDE-2 Interview Experience 1",
+        description:
+          "3+ YOE (3 virtual rounds, rejected): Notification System HLD, RBAC LLD & evaluateAccess, K-distinct substring, and binary tree path directions (questions only).",
+        pdfFile: "Microsoft_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-2 / Software Engineer 2 Interview Experiences",
+      },
+      {
+        id: "microsoft-sde-2-experience-2",
+        title: "Microsoft SDE-2 Interview Experience 2",
+        description:
+          "3+ YOE (HM + OOD + 3 DSA, rejected): Attack Path System OOD, Max Consecutive Ones III, Burn Binary Tree, and K-second message filter (questions only).",
+        pdfFile: "Microsoft_SDE_2_Interview_Experience_2.pdf",
+        group: "SDE-2 / Software Engineer 2 Interview Experiences",
+      },
+      {
+        id: "microsoft-sde-2-experience-3",
+        title: "Microsoft SDE-2 Interview Experience 3",
+        description:
+          "L62 (4 rounds, selected): Decode String, project architecture HLD, database backup retention system, and Combination Sum + behavioral (questions only).",
+        pdfFile: "Microsoft_SDE_2_Interview_Experience_3.pdf",
+        group: "SDE-2 / Software Engineer 2 Interview Experiences",
+      },
+      {
+        id: "microsoft-sde-2-experience-4",
+        title: "Microsoft SDE-2 Interview Experience 4",
+        description:
+          "L62 India (6+ YOE, 4 rounds, positive): LRU Cache LLD, URL Shortener HLD, Data Telemetry System, Car Parking System, DB/SQL, and HM (questions only).",
+        pdfFile: "Microsoft_SDE_2_Interview_Experience_4.pdf",
+        group: "SDE-2 / Software Engineer 2 Interview Experiences",
+      },
+      {
+        id: "microsoft-sde-2-experience-5",
+        title: "Microsoft SDE-2 Interview Experience 5",
+        description:
+          "Virtual 50m round (rejected): Koko Eating Bananas (live run in JS) and Design Chess from scratch including classes, DB, and architecture (questions only).",
+        pdfFile: "Microsoft_SDE_2_Interview_Experience_5.pdf",
+        group: "SDE-2 / Software Engineer 2 Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "adobe",
+    companyName: "Adobe",
+    order: 17,
+    logo: "/images/companies/adobe.svg",
+    description:
+      "Adobe Product Intern, CS1, MTS / MTS-2, and SDE-3 interview experiences (questions only).",
+    items: [
+      // Section 1: Product Intern Interview Experiences (1 PDF — FREE)
+      {
+        id: "adobe-product-intern-experience-1",
+        title: "Adobe Product Intern Interview Experience 1",
+        description:
+          "OA (3 coding + Prob/Stat & aptitude MCQs) and technical round covering project architecture, API design, cycle detection, and merge sorted lists (questions only).",
+        pdfFile: "Adobe_Product_Intern_Interview_Experience_1.pdf",
+        group: "Product Intern Interview Experiences",
+        isFree: true,
+      },
+      // Section 2: CS1 Interview Experiences (2 PDFs)
+      {
+        id: "adobe-cs1-experience-1",
+        title: "Adobe CS1 Interview Experience 1",
+        description:
+          "Bangalore drive (4 rounds, pending): cache design, Count/Asteroid Collisions, idempotency, SQL, behavioral, and Director sales HLD (questions only).",
+        pdfFile: "Adobe_CS1_Interview_Experience_1.pdf",
+        group: "CS1 Interview Experiences",
+      },
+      {
+        id: "adobe-cs1-experience-2",
+        title: "Adobe CS1 Interview Experience 2",
+        description:
+          "CS1 Java Backend (2 rounds): Task Scheduler, Meeting Rooms II, Kafka/HTTP, Longest Self-Contained Substring, and File Processing LLD (questions only).",
+        pdfFile: "Adobe_CS1_Interview_Experience_2.pdf",
+        group: "CS1 Interview Experiences",
+      },
+      // Section 3: MTS Interview Experiences (3 PDFs)
+      {
+        id: "adobe-mts-experience-1",
+        title: "Adobe MTS Interview Experience 1",
+        description:
+          "MTS C++ (3.4 YOE, 2 rounds, rejected): Symmetrical Tree, C++ OOP/memory debugging, 2 puzzles, Singleton, and Smart Pointers LLD (questions only).",
+        pdfFile: "Adobe_MTS_Interview_Experience_1.pdf",
+        group: "MTS Interview Experiences",
+      },
+      {
+        id: "adobe-mts-experience-2",
+        title: "Adobe MTS Interview Experience 2",
+        description:
+          "Remote 50m technical round (medium, no update): Subarray Product Less Than K (questions only).",
+        pdfFile: "Adobe_MTS_Interview_Experience_2.pdf",
+        group: "MTS Interview Experiences",
+      },
+      {
+        id: "adobe-mts-experience-3",
+        title: "Adobe MTS Interview Experience 3",
+        description:
+          "MTS-2 Backend Java (4 rounds, rejected): Merge Intervals, LFU Cache, rate limiter, sparse matrix, Java concurrency, URL Shortener, and BST flip (questions only).",
+        pdfFile: "Adobe_MTS_Interview_Experience_3.pdf",
+        group: "MTS Interview Experiences",
+      },
+      // Section 4: SDE-3 Interview Experiences (1 PDF)
+      {
+        id: "adobe-sde-3-experience-1",
+        title: "Adobe SDE-3 Interview Experience 1",
+        description:
+          "5+ YOE (4 remote rounds, selected): Nested List Weight Sum, Valid Palindrome III, LLD, Better Compression, Compare Version Numbers, and LRU Cache (questions only).",
+        pdfFile: "Adobe_SDE_3_Interview_Experience_1.pdf",
+        group: "SDE-3 Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "flipkart",
+    companyName: "Flipkart",
+    order: 18,
+    logo: "/images/companies/flipkart.svg",
+    description:
+      "Flipkart SDE Intern, SDE-2, and Senior Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: SDE Intern Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "flipkart-sde-intern-experience-1",
+        title: "Flipkart SDE Intern Interview Experience 1",
+        description:
+          "GRiD 8.0 (OA + Tech + TM, not selected): array queries, consecutive duplicates, BST path, heaps/trees, BookMyShow MVP LLD, ACID, and TTL (questions only).",
+        pdfFile: "Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+        group: "SDE Intern Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "flipkart-sde-intern-experience-2",
+        title: "Flipkart SDE Intern Interview Experience 2",
+        description:
+          "India campus (OA + 2 Tech + Final): sliding window max/min, O(1) add/delete/getRandom structure, tree problem, projects, and behavioral (questions only).",
+        pdfFile: "Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+        group: "SDE Intern Interview Experiences",
+      },
+      // Section 2: SDE-2 Interview Experiences (5 PDFs)
+      {
+        id: "flipkart-sde-2-experience-1",
+        title: "Flipkart SDE-2 Interview Experience 1",
+        description:
+          "In-person drive (selected): graph/Trie OA, BNPL machine coding & review, House Robber IV, Zigzag Level Order, and microservice HLD/HM (questions only).",
+        pdfFile: "Flipkart_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      {
+        id: "flipkart-sde-2-experience-2",
+        title: "Flipkart SDE-2 Interview Experience 2",
+        description:
+          "4.3 YOE (5 rounds, selected): full BNPL API spec & concurrency review, Cherry Pickup II, Max Width of BT, Flash Sale HLD, and HM (questions only).",
+        pdfFile: "Flipkart_SDE_2_Interview_Experience_2.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      {
+        id: "flipkart-sde-2-experience-3",
+        title: "Flipkart SDE-2 Interview Experience 3",
+        description:
+          "4 rounds (selected): Online Auction System spec, Trim BST, Trapping Rainwater, Spotify Top Trending LLD+HLD, and HM (questions only).",
+        pdfFile: "Flipkart_SDE_2_Interview_Experience_3.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      {
+        id: "flipkart-sde-2-experience-4",
+        title: "Flipkart SDE-2 Interview Experience 4",
+        description:
+          "4.3 YOE (5 rounds, selected): Zoomcar rental MC & concurrency review, Floyd-Warshall, Binary Subarrays With Sum, Event Ticket Booking HLD, and HM (questions only).",
+        pdfFile: "Flipkart_SDE_2_Interview_Experience_4.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      {
+        id: "flipkart-sde-2-experience-5",
+        title: "Flipkart SDE-2 Interview Experience 5",
+        description:
+          "3-4 YOE (HLD pending): product-specific BNPL machine coding, N Meetings in One Room, and Longest Repeating Character Replacement (questions only).",
+        pdfFile: "Flipkart_SDE_2_Interview_Experience_5.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      // Section 3: Senior Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "flipkart-senior-se-experience-1",
+        title: "Flipkart Senior Software Engineer Interview Experience 1",
+        description:
+          "6 YOE (3 rounds, rejected): Food Delivery Service MC (90m), Course Schedule II, Boundary Traversal of BT, and distributed Rate Limiter HLD (questions only).",
+        pdfFile: "Flipkart_Senior_SE_Interview_Experience_1.pdf",
+        group: "Senior Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "goldman-sachs",
+    companyName: "Goldman Sachs",
+    order: 19,
+    logo: "/images/companies/goldman-sachs.svg",
+    description:
+      "Goldman Sachs Intern / Summer Analyst, Associate, and SWE CoderPad interview experiences (questions only).",
+    items: [
+      // Section 1: Intern / Summer Analyst Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "goldman-sachs-intern-experience-1",
+        title: "Goldman Sachs Intern Interview Experience 1",
+        description:
+          "India fresher intern (PPO): OA (3 coding + 10 MCQs), Parking Lot LLD (Builder), projects/CS/puzzle, and MST weight on paper (questions only).",
+        pdfFile: "Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+        group: "Intern / Summer Analyst Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "goldman-sachs-intern-experience-2",
+        title: "Goldman Sachs Intern Interview Experience 2",
+        description:
+          "Summer Analyst on-campus (Bengaluru): HackerRank OA, Parking Garage, 25 Horses Puzzle, DBMS/SQL vs NoSQL, and Autocomplete (questions only).",
+        pdfFile: "Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+        group: "Intern / Summer Analyst Interview Experiences",
+      },
+      // Section 2: Associate Interview Experiences (8 PDFs)
+      {
+        id: "goldman-sachs-associate-experience-1",
+        title: "Goldman Sachs Associate Interview Experience 1",
+        description:
+          "CoderPad + DSA: Trapping Rain Water, Count Inversions, Expiring Key-Value Store (TTL), and expected powered substations in a tree (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-2",
+        title: "Goldman Sachs Associate Interview Experience 2",
+        description:
+          "Bengaluru (3 rounds, no offer): Trapping Rain Water, LRU Cache, First Missing Positive, OS/CN/OOP, SQL window functions, puzzles, and HR (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-3",
+        title: "Goldman Sachs Associate Interview Experience 3",
+        description:
+          "CoderPad + Superday (not selected): Shortest Path in Binary Matrix, Notification Deduplication design (10k/s), and Min Size Subarray Sum (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-4",
+        title: "Goldman Sachs Associate Interview Experience 4",
+        description:
+          "3.3 YOE (OA + DSA + Superday): pow(base, exp), digit-letter combinations, Elasticsearch internals, Deployment Order, 24h max txns, and Notification HLD (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-5",
+        title: "Goldman Sachs Associate Interview Experience 5",
+        description:
+          "OA (2 string Qs) + CoderPad: Permutations of a String, Lexicographically Smallest String After Reverse II, and Highest Repeated Letters Word (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-6",
+        title: "Goldman Sachs Associate Interview Experience 6",
+        description:
+          "5-round process scope: CoderPad live coding, DSA, practical SE Principles, System Design, and Hiring Manager round (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-7",
+        title: "Goldman Sachs Associate Interview Experience 7",
+        description:
+          "Associate SWE Superday (3 rounds, not selected): Search 2D Matrix, Insert/Delete/GetRandom O(1), Min Path Sum, LFU Cache, and URL Shortener HLD (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+        group: "Associate Interview Experiences",
+      },
+      {
+        id: "goldman-sachs-associate-experience-8",
+        title: "Goldman Sachs Associate Interview Experience 8",
+        description:
+          "Selected (OA + CoderPad + 4-round Superday): Kadane/Jump/Meetings, Median of 2 Sorted, 25 Horses, LRU, Stock Brokerage HLD, H-Index II, and Portfolio HLD (questions only).",
+        pdfFile: "Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+        group: "Associate Interview Experiences",
+      },
+      // Section 3: Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "goldman-sachs-swe-experience-1",
+        title: "Goldman Sachs SWE Interview Experience 1",
+        description:
+          "CoderPad round: First Non-Repeating Character (with example) and Optimal Path — Rock Collection (questions only).",
+        pdfFile: "Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "apple",
+    companyName: "Apple",
+    order: 20,
+    logo: "/images/companies/apple.svg",
+    description:
+      "Apple Internship, SDE-1, Java/Spring Boot, and SDE-3 interview experiences (questions only).",
+    items: [
+      // Section 1: Internship Interview Experiences (3 PDFs — 1st FREE)
+      {
+        id: "apple-intern-experience-1",
+        title: "Apple Intern Interview Experience 1",
+        description:
+          "SWE Intern (2 rounds, offer): Rotated Search, Merge Intervals, Longest Consecutive, Min Stack, OS/CN, and Collaboration/Invention/Results (questions only).",
+        pdfFile: "Apple_Intern_Interview_Experience_1.pdf",
+        group: "Internship Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "apple-intern-experience-2",
+        title: "Apple Intern Interview Experience 2",
+        description:
+          "WTE Cellular Software & ML Intern (on-campus, 45m): Number of 1 Bits, project deep dive, precision/recall, training speed, and Siri product Q (questions only).",
+        pdfFile: "Apple_Intern_Interview_Experience_2.pdf",
+        group: "Internship Interview Experiences",
+      },
+      {
+        id: "apple-intern-experience-3",
+        title: "Apple Intern Interview Experience 3",
+        description:
+          "Reliability Engineering IS&T Intern (2 rounds, selected): Search X, Merge K Lists, Combination Sum, LRU Cache, DNS/CPU caches, and behavioral (questions only).",
+        pdfFile: "Apple_Intern_Interview_Experience_3.pdf",
+        group: "Internship Interview Experiences",
+      },
+      // Section 2: SDE-1 Interview Experiences (1 PDF)
+      {
+        id: "apple-sde-1-experience-1",
+        title: "Apple SDE-1 Interview Experience 1",
+        description:
+          "Fresher SDE-1 (3 rounds, selected): Number of Enclaves, OOP/CN/OS, DBMS/ACID/PostgreSQL, MVC, 35m project dive, and HR (questions only).",
+        pdfFile: "Apple_SDE_1_Interview_Experience_1.pdf",
+        group: "SDE-1 Interview Experiences",
+      },
+      // Section 3: Java / Spring Boot Interview Experiences (1 PDF)
+      {
+        id: "apple-java-sb-experience-1",
+        title: "Apple Java Spring Boot Interview Experience 1",
+        description:
+          "2 rounds completed (3 pending): Time Based Key-Value Store, Spring Boot backend, code review/LLD pattern, and Ticket Booking HLD (questions only).",
+        pdfFile: "Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+        group: "Java / Spring Boot Engineer Interview Experiences",
+      },
+      // Section 4: SDE-3 Interview Experiences (1 PDF)
+      {
+        id: "apple-sde-3-experience-1",
+        title: "Apple SDE-3 Interview Experience 1",
+        description:
+          "Java/Spring Boot/Kafka/Redis (R1 & R2 cleared): 8-test-case Java project, Kafka consumer-down backlog scenario, and Sliding Window Rate Limiter (questions only).",
+        pdfFile: "Apple_SDE_3_Interview_Experience_1.pdf",
+        group: "SDE-3 Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "salesforce",
+    companyName: "Salesforce",
+    order: 21,
+    logo: "/images/companies/salesforce.svg",
+    description:
+      "Salesforce AMTS, MTS, SDE-2, SWE, SMTS / Senior SE, and TSE interview experiences (questions only).",
+    items: [
+      // Section 1: AMTS Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "salesforce-amts-experience-1",
+        title: "Salesforce AMTS Interview Experience 1",
+        description:
+          "Hyderabad (~1 YOE, offer): Shortest Subarray >= K, repo debugging, Merge Intervals, Kth Largest, graphs, Notification LLD, WAL/SQL, and HM (questions only).",
+        pdfFile: "Salesforce_AMTS_Interview_Experience_1.pdf",
+        group: "AMTS Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "salesforce-amts-experience-2",
+        title: "Salesforce AMTS Interview Experience 2",
+        description:
+          "Hyderabad off-campus (selected): HackerRank OA, Binary Search, Heap/PQ, Browser Bookmarking LLD, and Senior Director HM (questions only).",
+        pdfFile: "Salesforce_AMTS_Interview_Experience_2.pdf",
+        group: "AMTS Interview Experiences",
+      },
+      // Section 2: MTS Interview Experiences (4 PDFs)
+      {
+        id: "salesforce-mts-experience-1",
+        title: "Salesforce MTS Interview Experience 1",
+        description:
+          "Bangalore (2 YOE, 3 rounds): sliding window Qs, Merge Intervals, BookMyShow LLD, resume/Kafka/DB choices, and AI usage HM (questions only).",
+        pdfFile: "Salesforce_MTS_Interview_Experience_1.pdf",
+        group: "MTS Interview Experiences",
+      },
+      {
+        id: "salesforce-mts-experience-2",
+        title: "Salesforce MTS Interview Experience 2",
+        description:
+          "5 stages (role closed): Valid Parentheses, 0/1 Knapsack, Max Probability Path, House Robber, LRU Cache, and HM/AI work (questions only).",
+        pdfFile: "Salesforce_MTS_Interview_Experience_2.pdf",
+        group: "MTS Interview Experiences",
+      },
+      {
+        id: "salesforce-mts-experience-3",
+        title: "Salesforce MTS Interview Experience 3",
+        description:
+          "3 YOE (OA + 4 rounds): At Most K Distinct, Min Platforms, Insert Interval, Min Cost Cut Stick, Course Schedule IV, Ludo LLD, and HM (questions only).",
+        pdfFile: "Salesforce_MTS_Interview_Experience_3.pdf",
+        group: "MTS Interview Experiences",
+      },
+      {
+        id: "salesforce-mts-experience-4",
+        title: "Salesforce MTS Interview Experience 4",
+        description:
+          "3.5 YOE (HR next): Trapping Rainwater, Palindrome Permutation, AI-assisted debugging OA, N Meetings, 2D Search, Project LLD, and Monitoring HLD (questions only).",
+        pdfFile: "Salesforce_MTS_Interview_Experience_4.pdf",
+        group: "MTS Interview Experiences",
+      },
+      // Section 3: SDE-2 Interview Experiences (1 PDF)
+      {
+        id: "salesforce-sde-2-experience-1",
+        title: "Salesforce SDE-2 Interview Experience 1",
+        description:
+          "Backend Engineer (5 rounds, selected): Sliding Window/Tree DP OA, Min Window, LRU, Java HashMap, Notification LLD, Job Scheduler HLD, and HM (questions only).",
+        pdfFile: "Salesforce_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+      // Section 4: Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "salesforce-swe-experience-1",
+        title: "Salesforce Software Engineer Interview Experience 1",
+        description:
+          "OA + AI Assessment + 3 rounds: Single Number II, Palindrome Partitioning II, AI bug-fix, 2D Matrix II, Aggressive Cows, Project LLD, and Monitoring HLD (questions only).",
+        pdfFile: "Salesforce_SWE_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 5: SMTS / Senior Software Engineer Interview Experiences (4 PDFs)
+      {
+        id: "salesforce-smts-experience-1",
+        title: "Salesforce SMTS Interview Experience 1",
+        description:
+          "Bangalore (4 rounds, selected): Vertical Order Traversal, Meeting Rooms II, News Alert LLD, Uber HLD, and onsite HM (questions only).",
+        pdfFile: "Salesforce_SMTS_Interview_Experience_1.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "salesforce-smts-experience-2",
+        title: "Salesforce SMTS Interview Experience 2",
+        description:
+          "Senior SE (6y 9m, 5 rounds): bitmask OA, shortest-distance paths, Connect Four LLD, Notification/Kafka HLD, string hashing, and Temporal (questions only).",
+        pdfFile: "Salesforce_SMTS_Interview_Experience_2.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "salesforce-smts-experience-3",
+        title: "Salesforce SMTS Interview Experience 3",
+        description:
+          "5+ YOE (4 rounds): Min Window words, Permutations, Asteroid Collision, Furthest Reachable Mountain, Elevator LLD, and HM (questions only).",
+        pdfFile: "Salesforce_SMTS_Interview_Experience_3.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "salesforce-smts-experience-4",
+        title: "Salesforce SMTS Interview Experience 4",
+        description:
+          "5+ YOE (5 rounds, selected): microservices HLD, Max of Mins, Sliding Window Max, Grafana observability HLD, Inbox/Outbox, and onsite HM (questions only).",
+        pdfFile: "Salesforce_SMTS_Interview_Experience_4.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      // Section 6: Technical Support Engineer Interview Experiences (1 PDF)
+      {
+        id: "salesforce-tse-experience-1",
+        title: "Salesforce TSE Interview Experience 1",
+        description:
+          "Hyderabad in-person drive (2+ YOE, no OA): live Java code review, production failure identification, and missing error-handling implementation (questions only).",
+        pdfFile: "Salesforce_TSE_Interview_Experience_1.pdf",
+        group: "Technical Support Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "oracle",
+    companyName: "Oracle",
+    order: 22,
+    logo: "/images/companies/oracle.svg",
+    description:
+      "Oracle SDE / IC2, IC3, and SMTS / Senior SE (incl. OCI) interview experiences (questions only).",
+    items: [
+      // Section 1: SDE / IC2 Interview Experiences (3 PDFs — 1st FREE)
+      {
+        id: "oracle-sde-experience-1",
+        title: "Oracle SDE Interview Experience 1",
+        description:
+          "4 rounds: Split Array Largest Sum, Aggressive Cows, transactional KV store, Sort 0/1, Two Ropes, Java HashMap keys, 3-VM sharing, and Bar Raiser (questions only).",
+        pdfFile: "Oracle_SDE_Interview_Experience_1.pdf",
+        group: "SDE / IC2 Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "oracle-sde-experience-2",
+        title: "Oracle SDE Interview Experience 2",
+        description:
+          "IC2 OCI (3 YOE, 5 rounds, selected): House Robber, Transactional KV Store (LRU/LFU/TTL), Circular Queue, and task scheduling DP (questions only).",
+        pdfFile: "Oracle_SDE_Interview_Experience_2.pdf",
+        group: "SDE / IC2 Interview Experiences",
+      },
+      {
+        id: "oracle-sde-experience-3",
+        title: "Oracle SDE Interview Experience 3",
+        description:
+          "Software Engineer (5 rounds): CI/CD, Cheapest Flights Within K Stops, Java/SQL, Log Ingestion HLD, JWT/Auth, and microservices (questions only).",
+        pdfFile: "Oracle_SDE_Interview_Experience_3.pdf",
+        group: "SDE / IC2 Interview Experiences",
+      },
+      // Section 2: IC3 Interview Experiences (3 PDFs)
+      {
+        id: "oracle-ic3-experience-1",
+        title: "Oracle IC3 Interview Experience 1",
+        description:
+          "Round 1 coding: build an N-ary tree from a balanced-parentheses string (()()(())) (questions only).",
+        pdfFile: "Oracle_IC3_Interview_Experience_1.pdf",
+        group: "IC3 Interview Experiences",
+      },
+      {
+        id: "oracle-ic3-experience-2",
+        title: "Oracle IC3 Interview Experience 2",
+        description:
+          "5 rounds (no offer): Course Schedule II, Insert Interval, LFU Cache, Design Hit Counter, Browser History, and URL Shortener HLD (questions only).",
+        pdfFile: "Oracle_IC3_Interview_Experience_2.pdf",
+        group: "IC3 Interview Experiences",
+      },
+      {
+        id: "oracle-ic3-experience-3",
+        title: "Oracle IC3 Interview Experience 3",
+        description:
+          "Oracle Health Bangalore (5 YOE, HackerRank screen): Remove Adjacent Duplicates II and consecutive full-attendance days (questions only).",
+        pdfFile: "Oracle_IC3_Interview_Experience_3.pdf",
+        group: "IC3 Interview Experiences",
+      },
+      // Section 3: SMTS / Senior Software Engineer Interview Experiences (5 PDFs)
+      {
+        id: "oracle-smts-experience-1",
+        title: "Oracle SMTS Interview Experience 1",
+        description:
+          "Oracle Cloud Senior SE (6y 8m, 4 rounds): Next Greater Element, Message Scheduler HLD, Bar Raiser, and deep ping/ICMP/Linux HM (questions only).",
+        pdfFile: "Oracle_SMTS_Interview_Experience_1.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "oracle-smts-experience-2",
+        title: "Oracle SMTS Interview Experience 2",
+        description:
+          "IC3 / SMTS Bangalore (5+ YOE, 5 rounds): Kth Smallest BST, repo debugging, Ship Jobs K batches, Thread-Safe Queue, data modeling, and XSS/SQLi (questions only).",
+        pdfFile: "Oracle_SMTS_Interview_Experience_2.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "oracle-smts-experience-3",
+        title: "Oracle SMTS Interview Experience 3",
+        description:
+          "Backend & Data SMTS (4 YOE, 5 rounds): Top K URLs stream, Flink vs Spark, Longest Subarray K, Count Inversions, and error-log monitor HLD (questions only).",
+        pdfFile: "Oracle_SMTS_Interview_Experience_3.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "oracle-smts-experience-4",
+        title: "Oracle SMTS Interview Experience 4",
+        description:
+          "4 YOE (5 stages): Min Window Substring, Java LLD, Banking System LLD, Kafka/streaming HM, and multithreading Bar Raiser (questions only).",
+        pdfFile: "Oracle_SMTS_Interview_Experience_4.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+      {
+        id: "oracle-smts-experience-5",
+        title: "Oracle SMTS Interview Experience 5",
+        description:
+          "OCI (5 stages): two-stack brackets, retail AI chatbot HLD, Unix tail, Course Schedule II, and Disaster Recovery HLD (questions only).",
+        pdfFile: "Oracle_SMTS_Interview_Experience_5.pdf",
+        group: "SMTS / Senior Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "cisco",
+    companyName: "Cisco",
+    order: 23,
+    logo: "/images/companies/cisco.svg",
+    description:
+      "Cisco SWE Internship, SDE-1 / SDE, and Senior Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: SWE Internship Interview Experiences (4 PDFs — 1st FREE)
+      {
+        id: "cisco-swe-intern-experience-1",
+        title: "Cisco SWE Intern Interview Experience 1",
+        description:
+          "Bengaluru campus (6M intern -> PPO): Snake & Ladders OA, Binary Tree LCA (LC 236), data-format transform HLD, and HR/leadership (questions only).",
+        pdfFile: "Cisco_SWE_Intern_Interview_Experience_1.pdf",
+        group: "SWE Internship Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "cisco-swe-intern-experience-2",
+        title: "Cisco SWE Intern Interview Experience 2",
+        description:
+          "New Delhi campus (3 rounds, easy): Detect Linked List Cycle, OS/DBMS/CN/AI basics, managerial, and HR (questions only).",
+        pdfFile: "Cisco_SWE_Intern_Interview_Experience_2.pdf",
+        group: "SWE Internship Interview Experiences",
+      },
+      {
+        id: "cisco-swe-intern-experience-3",
+        title: "Cisco SWE Intern Interview Experience 3",
+        description:
+          "India pre-final year (OA + 2 rounds): 40+ MCQs, Trie, character frequency, OSI/file systems/NIC, and HR/competitors (questions only).",
+        pdfFile: "Cisco_SWE_Intern_Interview_Experience_3.pdf",
+        group: "SWE Internship Interview Experiences",
+      },
+      {
+        id: "cisco-swe-intern-experience-4",
+        title: "Cisco SWE Intern Interview Experience 4",
+        description:
+          "Bangalore campus (selected): 40 MCQs + 2 DSA, XSS/B-Trees/DBMS, project architecture, MCP/RAG/agentic AI, and HR (questions only).",
+        pdfFile: "Cisco_SWE_Intern_Interview_Experience_4.pdf",
+        group: "SWE Internship Interview Experiences",
+      },
+      // Section 2: SDE / SDE-1 Interview Experiences (2 PDFs)
+      {
+        id: "cisco-sde-experience-1",
+        title: "Cisco SDE Interview Experience 1",
+        description:
+          "SDE-1 (1-2 YOE, offer accepted): Longest Substring, Merge Intervals, Number of Islands variation, Computer Networks, and behavioral (questions only).",
+        pdfFile: "Cisco_SDE_Interview_Experience_1.pdf",
+        group: "SDE / SDE-1 Interview Experiences",
+      },
+      {
+        id: "cisco-sde-experience-2",
+        title: "Cisco SDE Interview Experience 2",
+        description:
+          "Go Developer (3+ YOE, 3 rounds, rejected): SSH vs TLS, ACID/JOINs, Max Path Sum, goroutines/channels Fibonacci, and HM (questions only).",
+        pdfFile: "Cisco_SDE_Interview_Experience_2.pdf",
+        group: "SDE / SDE-1 Interview Experiences",
+      },
+      // Section 3: Senior Software Engineer Interview Experiences (1 PDF)
+      {
+        id: "cisco-senior-se-experience-1",
+        title: "Cisco Senior Software Engineer Interview Experience 1",
+        description:
+          "Oranmore (3 rounds, offer declined): Java/OOP/SQL, design patterns, REST/gRPC/GraphQL HLD whiteboard, and IntelliJ code review (questions only).",
+        pdfFile: "Cisco_Senior_SE_Interview_Experience_1.pdf",
+        group: "Senior Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "phonepe",
+    companyName: "PhonePe",
+    order: 24,
+    logo: "/images/companies/phonepe.svg",
+    description:
+      "PhonePe Backend Engineer and SDE-2 / Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: Backend Engineer Interview Experiences (3 PDFs — 1st FREE)
+      {
+        id: "phonepe-backend-experience-1",
+        title: "PhonePe Backend Engineer Interview Experience 1",
+        description:
+          "Referral (2 rounds): Customer Issue Resolution machine coding + concurrency review, Most Similar Path in a Graph, and Majority Element II (questions only).",
+        pdfFile: "PhonePe_Backend_Interview_Experience_1.pdf",
+        group: "Backend Engineer Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "phonepe-backend-experience-2",
+        title: "PhonePe Backend Engineer Interview Experience 2",
+        description:
+          "3-4 YOE (2 rounds, not cleared): 6h Logger Library take-home LLD + live changes, and black-box group testing DSA problem (questions only).",
+        pdfFile: "PhonePe_Backend_Interview_Experience_2.pdf",
+        group: "Backend Engineer Interview Experiences",
+      },
+      {
+        id: "phonepe-backend-experience-3",
+        title: "PhonePe Backend Engineer Interview Experience 3",
+        description:
+          "5 YOE (4 rounds, rejected): Journey Service MC, Kth Smallest in Sorted Matrix, Evaluate Division, Feature Flag HLD, and HM (questions only).",
+        pdfFile: "PhonePe_Backend_Interview_Experience_3.pdf",
+        group: "Backend Engineer Interview Experiences",
+      },
+      // Section 2: SDE-2 / Software Engineer Interview Experiences (4 PDFs)
+      {
+        id: "phonepe-swe-experience-1",
+        title: "PhonePe SWE Interview Experience 1",
+        description:
+          "SDE-2 Backend (4 rounds, rejected): To-Do List MC (no AI), story-based graph/set DSA, Shazam-like HLD, and HM/on-call/CI-CD (questions only).",
+        pdfFile: "PhonePe_SWE_Interview_Experience_1.pdf",
+        group: "SDE-2 / Software Engineer Interview Experiences",
+      },
+      {
+        id: "phonepe-swe-experience-2",
+        title: "PhonePe SWE Interview Experience 2",
+        description:
+          "3 YOE Bangalore (4 rounds, selected): PhonePe Wallet MC, Merge Intervals/K-sorted & Gas Station DSA, Stock Exchange HLD+LLD, and HM (questions only).",
+        pdfFile: "PhonePe_SWE_Interview_Experience_2.pdf",
+        group: "SDE-2 / Software Engineer Interview Experiences",
+      },
+      {
+        id: "phonepe-swe-experience-3",
+        title: "PhonePe SWE Interview Experience 3",
+        description:
+          "6 YOE referral (no AI, waiting): To-Do Task Tracking App MC, Max Sum Non-Adjacent with Gap K, and Min Days for M Bouquets (questions only).",
+        pdfFile: "PhonePe_SWE_Interview_Experience_3.pdf",
+        group: "SDE-2 / Software Engineer Interview Experiences",
+      },
+      {
+        id: "phonepe-swe-experience-4",
+        title: "PhonePe SWE Interview Experience 4",
+        description:
+          "3y4m Bangalore (4 rounds, selected): PhonePe Wallet MC, Min Window Substring variation & Job Sequencing, Ticket System HLD+LLD, and HM (questions only).",
+        pdfFile: "PhonePe_SWE_Interview_Experience_4.pdf",
+        group: "SDE-2 / Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "linkedin",
+    companyName: "LinkedIn",
+    order: 25,
+    logo: "/images/companies/linkedin.svg",
+    description:
+      "LinkedIn IC2 / Software Engineer and Senior / Staff Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: IC2 / Software Engineer Interview Experiences (4 PDFs — 1st FREE)
+      {
+        id: "linkedin-swe-experience-1",
+        title: "LinkedIn SWE Interview Experience 1",
+        description:
+          "IC2 Apps (6 stages, selected): Sqrt(x), Max Subarray/Product, Rotten Oranges, 4-part AI graph coding, Metrics HLD, and Calendaring HLD (questions only).",
+        pdfFile: "LinkedIn_SWE_Interview_Experience_1.pdf",
+        group: "IC2 / Software Engineer Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "linkedin-swe-experience-2",
+        title: "LinkedIn SWE Interview Experience 2",
+        description:
+          "5 rounds (rejected): feature deep dive, CoderPad AI overlapping intervals, behavioral, Hidden Grid path cost, and 1M QPS NoSQL KV HLD (questions only).",
+        pdfFile: "LinkedIn_SWE_Interview_Experience_2.pdf",
+        group: "IC2 / Software Engineer Interview Experiences",
+      },
+      {
+        id: "linkedin-swe-experience-3",
+        title: "LinkedIn SWE Interview Experience 3",
+        description:
+          "Phone screen (rejected): isNumber string validation warm-up and Second Minimum in a Tournament Tree (questions only).",
+        pdfFile: "LinkedIn_SWE_Interview_Experience_3.pdf",
+        group: "IC2 / Software Engineer Interview Experiences",
+      },
+      {
+        id: "linkedin-swe-experience-4",
+        title: "LinkedIn SWE Interview Experience 4",
+        description:
+          "IC2 screening: project discussion, write-back vs write-through cache, process/thread, DB indexing, paging/segmentation, and Unique Paths II (questions only).",
+        pdfFile: "LinkedIn_SWE_Interview_Experience_4.pdf",
+        group: "IC2 / Software Engineer Interview Experiences",
+      },
+      // Section 2: Senior / Staff Software Engineer Interview Experiences (2 PDFs)
+      {
+        id: "linkedin-senior-staff-experience-1",
+        title: "LinkedIn Senior / Staff Interview Experience 1",
+        description:
+          "Staff SE (7 stages): LRU Cache, Max Queue concurrency, 4-part AI data sync, Applied AI / LLM production systems, Rate Limiter HLD, and HM (questions only).",
+        pdfFile: "LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+        group: "Senior / Staff Software Engineer Interview Experiences",
+      },
+      {
+        id: "linkedin-senior-staff-experience-2",
+        title: "LinkedIn Senior / Staff Interview Experience 2",
+        description:
+          "Senior SE (6 rounds, not selected): word-distance/parens, Serialize Tree & Distinct Subsequences, 4-part AI LRU+TTL+metrics, and IP-blocking HLD (questions only).",
+        pdfFile: "LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+        group: "Senior / Staff Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "servicenow",
+    companyName: "ServiceNow",
+    order: 26,
+    logo: "/images/companies/servicenow.svg",
+    description:
+      "ServiceNow SWE Internship and IC2 / IC3 Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: Software Engineer Intern Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "servicenow-intern-experience-1",
+        title: "ServiceNow Intern Interview Experience 1",
+        description:
+          "Fresher (4 rounds, Medium): OA, Longest Consecutive Sequence, OOP/DBMS/SQL (2nd highest salary, joins, indexing), and HR (questions only).",
+        pdfFile: "ServiceNow_Intern_Interview_Experience_1.pdf",
+        group: "Software Engineer Intern Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "servicenow-intern-experience-2",
+        title: "ServiceNow Intern Interview Experience 2",
+        description:
+          "4 rounds (withdrew): CAP theorem HLD, Find Peak Element, Sort 0/1/2, Longest Substring, Min Size Subarray Sum, and Docker/Kubernetes (questions only).",
+        pdfFile: "ServiceNow_Intern_Interview_Experience_2.pdf",
+        group: "Software Engineer Intern Interview Experiences",
+      },
+      // Section 2: IC2 / IC3 Software Engineer Interview Experiences (3 PDFs)
+      {
+        id: "servicenow-ic2-experience-1",
+        title: "ServiceNow IC2 Interview Experience 1",
+        description:
+          "Directed graph OA: Strongly Connected Components (mutually reachable groups) plus terminal destination groups follow-up with example (questions only).",
+        pdfFile: "ServiceNow_IC2_Interview_Experience_1.pdf",
+        group: "IC2 / IC3 Software Engineer Interview Experiences",
+      },
+      {
+        id: "servicenow-ic2-experience-2",
+        title: "ServiceNow IC2 Interview Experience 2",
+        description:
+          "~2 YOE (4-day loop, selected): LRU Cache, sliding window/graph DSA, Food Delivery System LLD (Zomato/Swiggy), and managerial (questions only).",
+        pdfFile: "ServiceNow_IC2_Interview_Experience_2.pdf",
+        group: "IC2 / IC3 Software Engineer Interview Experiences",
+      },
+      {
+        id: "servicenow-ic3-experience-1",
+        title: "ServiceNow IC3 Interview Experience 1",
+        description:
+          "Senior SE Bengaluru (6 YOE, selected): Max Sum Combination variant, Max Consecutive Ones II, LRU Cache concurrency, and AI/managerial (questions only).",
+        pdfFile: "ServiceNow_IC3_Interview_Experience_1.pdf",
+        group: "IC2 / IC3 Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "uber",
+    companyName: "Uber",
+    order: 27,
+    logo: "/images/companies/uber.svg",
+    description:
+      "Uber Software Engineer, Uber Freight SWE3, and SDE-2 / SDE-II interview experiences (questions only).",
+    items: [
+      // Section 1: Software Engineer Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "uber-swe-experience-1",
+        title: "Uber SWE Interview Experience 1",
+        description:
+          "San Francisco (OA + 3 tech + behavioral, accepted): graph-focused DSA loop with related practice problems and behavioral prompt (questions only).",
+        pdfFile: "Uber_SWE_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "uber-freight-swe3-experience-1",
+        title: "Uber Freight SWE3 Interview Experience 1",
+        description:
+          "4.5+ YOE (3 rounds, waiting): O(N) comfortable riders grouping, basic File System LLD (mkdir/ls/touch/cd/pwd/rm), and URL shortener HLD (questions only).",
+        pdfFile: "Uber_Freight_SWE3_Interview_Experience_1.pdf",
+        group: "Software Engineer Interview Experiences",
+      },
+      // Section 2: SDE-2 / SDE-II Interview Experiences (3 PDFs)
+      {
+        id: "uber-sde-2-experience-1",
+        title: "Uber SDE-2 Interview Experience 1",
+        description:
+          "SDE-2 Backend (6 rounds, not cleared): SJF scheduling, Hit Counter variation, Uber Eats real-time tracking HLD, My Calendar III, and behavioral (questions only).",
+        pdfFile: "Uber_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-2 / SDE-II Interview Experiences",
+      },
+      {
+        id: "uber-sde-2-experience-2",
+        title: "Uber SDE-2 Interview Experience 2",
+        description:
+          "SDE-2 referral (6 rounds, rejected): First Unique Number, Hit Counter variation, Gemini-like AI chat HLD, My Calendar I, and behavioral (questions only).",
+        pdfFile: "Uber_SDE_2_Interview_Experience_2.pdf",
+        group: "SDE-2 / SDE-II Interview Experiences",
+      },
+      {
+        id: "uber-sde-2-experience-3",
+        title: "Uber SDE-2 Interview Experience 3",
+        description:
+          "SDE-II LLD round: Design Uber Black (premium cab hailing) with concurrency, changing allocation rules, lifecycle, surge pricing, and 100K scale (questions only).",
+        pdfFile: "Uber_SDE_2_Interview_Experience_3.pdf",
+        group: "SDE-2 / SDE-II Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "zomato",
+    companyName: "Zomato",
+    order: 28,
+    logo: "/images/companies/zomato.svg",
+    description:
+      "Zomato SDE Internship and SDE-1 / SDE (including District by Zomato) interview experiences (questions only).",
+    items: [
+      // Section 1: SDE Intern Interview Experiences (1 PDF — 1st FREE)
+      {
+        id: "zomato-intern-experience-1",
+        title: "Zomato Intern Interview Experience 1",
+        description:
+          "6M SDE Intern (Gurugram, 4 rounds, offer): Max Frequency Stack, Kafka/MVCC/Redis RDB/Go channels, concurrency-safe agent assignment, and VP round (questions only).",
+        pdfFile: "Zomato_Intern_Interview_Experience_1.pdf",
+        group: "SDE Intern Interview Experiences",
+        isFree: true,
+      },
+      // Section 2: SDE-1 / SDE Interview Experiences (4 PDFs)
+      {
+        id: "zomato-sde-1-experience-1",
+        title: "Zomato SDE-1 Interview Experience 1",
+        description:
+          "District by Zomato Backend (Gurugram, 2 rounds, rejected): frequency-capped subarray, PostgreSQL/Kafka/Prometheus, and 3-table paginated API + SQL (questions only).",
+        pdfFile: "Zomato_SDE_1_Interview_Experience_1.pdf",
+        group: "SDE-1 / SDE Interview Experiences",
+      },
+      {
+        id: "zomato-sde-1-experience-2",
+        title: "Zomato SDE-1 Interview Experience 2",
+        description:
+          "SDE-1 referral (4 rounds, selected): Max Frequency Score of Subarray, Kafka/RabbitMQ, food delivery order HLD, AI backend reliability, and VP round (questions only).",
+        pdfFile: "Zomato_SDE_1_Interview_Experience_2.pdf",
+        group: "SDE-1 / SDE Interview Experiences",
+      },
+      {
+        id: "zomato-sde-1-experience-3",
+        title: "Zomato SDE-1 Interview Experience 3",
+        description:
+          "1.5 YOE (4 rounds, offer): Friend Circles & redundant edges, online chess schema, Ad Pacing Service HLD, EM, and VP round (questions only).",
+        pdfFile: "Zomato_SDE_1_Interview_Experience_3.pdf",
+        group: "SDE-1 / SDE Interview Experiences",
+      },
+      {
+        id: "zomato-sde-experience-1",
+        title: "Zomato SDE Interview Experience 1",
+        description:
+          "1-2 YOE (Med-Hard, not selected): deadlock/HTTPS vs WS/OOP/DBMS, Remove K Digits, Food Delivery LLD, and HLD scaling (questions only).",
+        pdfFile: "Zomato_SDE_Interview_Experience_1.pdf",
+        group: "SDE-1 / SDE Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "nvidia",
+    companyName: "NVIDIA",
+    order: 29,
+    logo: "/images/companies/nvidia.svg",
+    description:
+      "NVIDIA Platform Engineer, Software Solution Engineer, and Senior System Software Engineer interview experiences (questions only).",
+    items: [
+      // Section 1: Platform / Solutions Engineer Interview Experiences (2 PDFs — 1st FREE)
+      {
+        id: "nvidia-platform-engineer-experience-1",
+        title: "NVIDIA Platform Engineer Interview Experience 1",
+        description:
+          "10 YOE (5 rounds, selected): Kubernetes architecture/RBAC/OIDC/Vault, multi-cluster Argo CD vs Flux, QoS/eviction troubleshooting, and SRE (questions only).",
+        pdfFile: "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+        group: "Platform / Solutions Engineer Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "nvidia-solutions-engineer-experience-1",
+        title: "NVIDIA Solutions Engineer Interview Experience 1",
+        description:
+          "Pune (Hard, no offer): Golang Matrix Multiplication coding screen plus two hard role-specific technical problem-solving rounds (questions only).",
+        pdfFile: "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+        group: "Platform / Solutions Engineer Interview Experiences",
+      },
+      // Section 2: Senior System Software Engineer Interview Experiences (2 PDFs)
+      {
+        id: "nvidia-senior-sse-experience-1",
+        title: "NVIDIA Senior SSE Interview Experience 1",
+        description:
+          "4 rounds (~1.5 mo): C static/volatile/const, BLE digital key, endianness/malloc/printf, ping/OSI/ISR/spinlock, and Linux driver basics (questions only).",
+        pdfFile: "NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+        group: "Senior System Software Engineer Interview Experiences",
+      },
+      {
+        id: "nvidia-senior-sse-experience-2",
+        title: "NVIDIA Senior SSE Interview Experience 2",
+        description:
+          "Bangalore (4 rounds, Hard): BLE proximity unlock, memcpy overlap, allocator, Nth from end, ISR vs process sync, and full ping <IP> trace (questions only).",
+        pdfFile: "NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+        group: "Senior System Software Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "atlassian",
+    companyName: "Atlassian",
+    order: 30,
+    logo: "/images/companies/atlassian.svg",
+    description:
+      "Atlassian SDE-2 interview experiences covering Karat, DSA, AI-assisted LLD, HLD, Managerial, and Values rounds (questions only).",
+    items: [
+      {
+        id: "atlassian-sde-2-experience-1",
+        title: "Atlassian SDE-2 Interview Experience 1",
+        description:
+          "India (5 YOE, 6 rounds, offer): Karat 4 SD + word wrap, service latency graph, TDD support ratings, Tagging Service HLD, HM, and Values (questions only).",
+        pdfFile: "Atlassian_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-2 Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "atlassian-sde-2-experience-2",
+        title: "Atlassian SDE-2 Interview Experience 2",
+        description:
+          "6 rounds (pending HC): logging DSA+HLD, AI-Agent LLD in large codebase, median/matrix DSA, Top-K HLD & L4/L7 LB, EM, and Values (questions only).",
+        pdfFile: "Atlassian_SDE_2_Interview_Experience_2.pdf",
+        group: "SDE-2 Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "jpmorgan-chase",
+    companyName: "JPMorgan Chase",
+    order: 31,
+    logo: "/images/companies/jpmorgan-chase.svg",
+    description:
+      "JPMorgan Chase SDE-II and Senior Data Engineer interview experiences (questions only).",
+    items: [
+      {
+        id: "jpmorgan-chase-sde-2-experience-1",
+        title: "JPMorgan Chase SDE-II Interview Experience 1",
+        description:
+          "4 rounds (HM/VPs/SVP): DB sharding/partitioning, Python, Kadane's, RAG pipeline/LangGraph/security, K largest, Merge Sort, CAP, and K8s (questions only).",
+        pdfFile: "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+        group: "SDE-II / Data Engineer Interview Experiences",
+        isFree: true,
+      },
+      {
+        id: "jpmorgan-chase-senior-de-experience-1",
+        title: "JPMorgan Chase Senior DE Interview Experience 1",
+        description:
+          "Hyderabad (5.5 YOE, offer accepted): Longest Substring, Spark 100GB cluster sizing, AWS/Databricks/Terraform, SQL, and ETL design (questions only).",
+        pdfFile: "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+        group: "SDE-II / Data Engineer Interview Experiences",
+      },
+    ],
+  },
+  {
+    id: "meta",
+    companyName: "Meta",
+    order: 32,
+    logo: "/images/companies/meta.svg",
+    description:
+      "Meta Data Engineer interview experience covering SQL, data design, and behavioral rounds (questions only).",
+    items: [
+      {
+        id: "meta-data-engineer-experience-1",
+        title: "Meta Data Engineer Interview Experience 1",
+        description:
+          "London referral (4 rounds, no offer): 8 SQL query topics (retention, consecutive logins, ranking, DAU), 2 data design rounds, and behavioral (questions only).",
+        pdfFile: "Meta_Data_Engineer_Interview_Experience_1.pdf",
+        group: "Data Engineer Interview Experiences",
+        isFree: true,
+      },
+    ],
+  },
+  {
+    id: "samsung",
+    companyName: "Samsung",
+    order: 33,
+    logo: "/images/companies/samsung.svg",
+    description:
+      "Samsung SDE-1 on-campus interview experience covering OA, DSA, OS, and DBMS (questions only).",
+    items: [
+      {
+        id: "samsung-sde-1-experience-1",
+        title: "Samsung SDE-1 Interview Experience 1",
+        description:
+          "Bangalore campus (Medium): matrix graph/DP OA, Word Break, Binary Tree LCA II, OS (threads/deadlocks/VM), and DBMS (B+ Tree/ACID/norm) (questions only).",
+        pdfFile: "Samsung_SDE_1_Interview_Experience_1.pdf",
+        group: "SDE-1 Interview Experiences",
+        isFree: true,
+      },
+    ],
+  },
 ];
 
 /**

@@ -1,0 +1,150 @@
+{
+  "company": "Google",
+  "generated": {
+    "Google_L3_SDE_1_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 8324,
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+      "batch": "batch1"
+    },
+    "Google_L3_SDE_1_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6593,
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+      "batch": "batch1"
+    },
+    "Google_L3_SDE_1_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 7294,
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+      "batch": "batch1"
+    },
+    "Google_L3_SDE_1_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 6775,
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+      "batch": "batch1"
+    },
+    "Google_SWE_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6664,
+      "r2Key": "google/Google_SWE_Intern_Interview_Experience_1.pdf",
+      "batch": "batch1"
+    },
+    "Google_Apprenticeship_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 7811,
+      "r2Key": "google/Google_Apprenticeship_Interview_Experience_1.pdf",
+      "batch": "batch1"
+    },
+    "Google_L4_SWE_3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5797,
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    },
+    "Google_L4_SWE_3_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 7142,
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+      "batch": "batch2"
+    },
+    "Google_L4_SWE_3_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 7137,
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+      "batch": "batch2"
+    },
+    "Google_L4_SWE_3_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 6476,
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+      "batch": "batch2"
+    },
+    "Google_L4_SWE_3_Interview_Experience_5.pdf": {
+      "pages": 2,
+      "bytes": 5571,
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+      "batch": "batch2"
+    },
+    "Google_SDE_3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5266,
+      "r2Key": "google/Google_SDE_3_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    },
+    "Google_Software_Engineer_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5797,
+      "r2Key": "google/Google_Software_Engineer_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    }
+  },
+  "uploaded": {
+    "Google_L3_SDE_1_Interview_Experience_1.pdf": {
+      "bytes": 8324,
+      "etag": "\"0423838a9c7dd52c20ebd5c3db7716d6\"",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_1.pdf"
+    },
+    "Google_L3_SDE_1_Interview_Experience_2.pdf": {
+      "bytes": 6593,
+      "etag": "\"0d2a195e459740a4176b71cc31f98ec1\"",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_2.pdf"
+    },
+    "Google_L3_SDE_1_Interview_Experience_3.pdf": {
+      "bytes": 7294,
+      "etag": "\"ab3abe8986c77451a725f915d7b7bded\"",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_3.pdf"
+    },
+    "Google_L3_SDE_1_Interview_Experience_4.pdf": {
+      "bytes": 6775,
+      "etag": "\"82661d3d4e96137b176b3f4aa39ca34c\"",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_4.pdf"
+    },
+    "Google_SWE_Intern_Interview_Experience_1.pdf": {
+      "bytes": 6664,
+      "etag": "\"f11da67ea149121142871b736a7e2fd1\"",
+      "r2Key": "google/Google_SWE_Intern_Interview_Experience_1.pdf"
+    },
+    "Google_Apprenticeship_Interview_Experience_1.pdf": {
+      "bytes": 7811,
+      "etag": "\"c2a001ad967207fd437f85804aa1449c\"",
+      "r2Key": "google/Google_Apprenticeship_Interview_Experience_1.pdf"
+    },
+    "Google_L4_SWE_3_Interview_Experience_1.pdf": {
+      "bytes": 5797,
+      "etag": "\"b45f59e05997d74a12bb3db7e8afe734\"",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_1.pdf"
+    },
+    "Google_L4_SWE_3_Interview_Experience_2.pdf": {
+      "bytes": 7142,
+      "etag": "\"842fa8d9c8961153dd30fa859de778eb\"",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_2.pdf"
+    },
+    "Google_L4_SWE_3_Interview_Experience_3.pdf": {
+      "bytes": 7137,
+      "etag": "\"7cfa41dea450c7a02ecbbf7c1d3c28fa\"",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_3.pdf"
+    },
+    "Google_L4_SWE_3_Interview_Experience_4.pdf": {
+      "bytes": 6476,
+      "etag": "\"688886354ccaf91614564db9b543b65a\"",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_4.pdf"
+    },
+    "Google_L4_SWE_3_Interview_Experience_5.pdf": {
+      "bytes": 5571,
+      "etag": "\"0d1fd70de6f38530c51e7f3a891128b3\"",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_5.pdf"
+    },
+    "Google_SDE_3_Interview_Experience_1.pdf": {
+      "bytes": 5266,
+      "etag": "\"096ea007948f04ec5f7900c61dc33166\"",
+      "r2Key": "google/Google_SDE_3_Interview_Experience_1.pdf"
+    },
+    "Google_Software_Engineer_Interview_Experience_1.pdf": {
+      "bytes": 5797,
+      "etag": "\"41605eb4bbb38ac31d95c24171563a64\"",
+      "r2Key": "google/Google_Software_Engineer_Interview_Experience_1.pdf"
+    }
+  }
+}

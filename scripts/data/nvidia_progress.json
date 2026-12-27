@@ -1,0 +1,47 @@
+{
+  "company": "NVIDIA",
+  "generated": {
+    "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5664,
+      "r2Key": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5161,
+      "r2Key": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5660,
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5913,
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf"
+    }
+  },
+  "uploaded": {
+    "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf": {
+      "bytes": 5664,
+      "etag": "\"e2bfe9f0b62935741a72f31d090f3e3c\"",
+      "r2Key": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf": {
+      "bytes": 5161,
+      "etag": "\"6718cdf38206ba582598711fbde93098\"",
+      "r2Key": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_1.pdf": {
+      "bytes": 5660,
+      "etag": "\"78066c7a73a3e68080896b5bc9f9f6f6\"",
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf"
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_2.pdf": {
+      "bytes": 5913,
+      "etag": "\"0f9259c11ff162e6f520d50c2fa8d313\"",
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf"
+    }
+  }
+}

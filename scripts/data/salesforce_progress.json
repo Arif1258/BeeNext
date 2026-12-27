@@ -1,0 +1,150 @@
+{
+  "company": "Salesforce",
+  "generated": {
+    "Salesforce_AMTS_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6673,
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_AMTS_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5059,
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_MTS_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6213,
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_MTS_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5670,
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_MTS_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5603,
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_MTS_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 5413,
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+      "batch": "batch1"
+    },
+    "Salesforce_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6382,
+      "r2Key": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_SWE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5588,
+      "r2Key": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_SMTS_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5416,
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_SMTS_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6377,
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_SMTS_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5578,
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_SMTS_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 5471,
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+      "batch": "batch2"
+    },
+    "Salesforce_TSE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5229,
+      "r2Key": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+      "batch": "batch2"
+    }
+  },
+  "uploaded": {
+    "Salesforce_AMTS_Interview_Experience_1.pdf": {
+      "bytes": 6673,
+      "etag": "\"00ff766f07392190c132d93889af0680\"",
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf"
+    },
+    "Salesforce_AMTS_Interview_Experience_2.pdf": {
+      "bytes": 5059,
+      "etag": "\"56181b302c5f7fd51cdeb5c83c14da97\"",
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf"
+    },
+    "Salesforce_MTS_Interview_Experience_1.pdf": {
+      "bytes": 6213,
+      "etag": "\"49336cae007d00c97d86ccee6091b818\"",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf"
+    },
+    "Salesforce_MTS_Interview_Experience_2.pdf": {
+      "bytes": 5670,
+      "etag": "\"e4314563e2d7bb662f151c2da3b6a5fa\"",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf"
+    },
+    "Salesforce_MTS_Interview_Experience_3.pdf": {
+      "bytes": 5603,
+      "etag": "\"2c58ba88f4d5faee23d5e578ddc84d3a\"",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf"
+    },
+    "Salesforce_MTS_Interview_Experience_4.pdf": {
+      "bytes": 5413,
+      "etag": "\"0538129002b222c9e07195c2d60798c3\"",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf"
+    },
+    "Salesforce_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 6382,
+      "etag": "\"e0657b1c15e424aa291f4fdea172b39a\"",
+      "r2Key": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Salesforce_SWE_Interview_Experience_1.pdf": {
+      "bytes": 5588,
+      "etag": "\"93356d79e8fcdc4431fdf6808916c02a\"",
+      "r2Key": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf"
+    },
+    "Salesforce_SMTS_Interview_Experience_1.pdf": {
+      "bytes": 5416,
+      "etag": "\"929cec625342b282f3e1292e361d60de\"",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf"
+    },
+    "Salesforce_SMTS_Interview_Experience_2.pdf": {
+      "bytes": 6377,
+      "etag": "\"aa1682ebbc9d2b3201d3a476692bba40\"",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf"
+    },
+    "Salesforce_SMTS_Interview_Experience_3.pdf": {
+      "bytes": 5578,
+      "etag": "\"546ddf813b2be6c6ea7e1c65ffa09d9f\"",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf"
+    },
+    "Salesforce_SMTS_Interview_Experience_4.pdf": {
+      "bytes": 5471,
+      "etag": "\"d5a284d6062242a582a06f770c339114\"",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf"
+    },
+    "Salesforce_TSE_Interview_Experience_1.pdf": {
+      "bytes": 5229,
+      "etag": "\"62a65453762a950512fb87af91bff2cf\"",
+      "r2Key": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf"
+    }
+  }
+}

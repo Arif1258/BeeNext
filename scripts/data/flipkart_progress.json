@@ -1,0 +1,87 @@
+{
+  "company": "Flipkart",
+  "generated": {
+    "Flipkart_SDE_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6427,
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf"
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5590,
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6284,
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 7244,
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 6427,
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 5523,
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_5.pdf": {
+      "pages": 2,
+      "bytes": 4908,
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf"
+    },
+    "Flipkart_Senior_SE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5539,
+      "r2Key": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Flipkart_SDE_Intern_Interview_Experience_1.pdf": {
+      "bytes": 6427,
+      "etag": "\"f80f2187c4a56be331a502c867804abe\"",
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf"
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_2.pdf": {
+      "bytes": 5590,
+      "etag": "\"e9d9e51f5d3fd1c45fa8b63ab11c5cf4\"",
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 6284,
+      "etag": "\"5e51ef853f6968fd3ab31beb8967c36d\"",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_2.pdf": {
+      "bytes": 7244,
+      "etag": "\"0fdf18f84b63dfff6e82d92b7a6c440f\"",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_3.pdf": {
+      "bytes": 6427,
+      "etag": "\"ad50690700d208221d3444878f8af1f1\"",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_4.pdf": {
+      "bytes": 5523,
+      "etag": "\"469b5410fbe0af54fa7a19d05f5337ed\"",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf"
+    },
+    "Flipkart_SDE_2_Interview_Experience_5.pdf": {
+      "bytes": 4908,
+      "etag": "\"948bc3a53c1bc06ebc0209a4702fd31e\"",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf"
+    },
+    "Flipkart_Senior_SE_Interview_Experience_1.pdf": {
+      "bytes": 5539,
+      "etag": "\"442dfb37023d344c040845a2fce6bc01\"",
+      "r2Key": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "company": "Microsoft",
+  "generated": {
+    "Microsoft_SWE_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 7199,
+      "r2Key": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf"
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5258,
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf"
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6423,
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 7194,
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6984,
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 6499,
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 7096,
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_5.pdf": {
+      "pages": 2,
+      "bytes": 6043,
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf"
+    }
+  },
+  "uploaded": {
+    "Microsoft_SWE_Intern_Interview_Experience_1.pdf": {
+      "bytes": 7199,
+      "etag": "\"dda57667771bbcf7e1e2fc8470bc5ac6\"",
+      "r2Key": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf"
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_1.pdf": {
+      "bytes": 5258,
+      "etag": "\"b638bbfa4d61c09fb83da3d9cf574c8f\"",
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf"
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_2.pdf": {
+      "bytes": 6423,
+      "etag": "\"da1ba1753332fcbfdba80a6d6b787fec\"",
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 7194,
+      "etag": "\"584fdef2d3426bf30bc440634c94155d\"",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_2.pdf": {
+      "bytes": 6984,
+      "etag": "\"8e4180fbb5aaf8450d7b416cb9ed4f43\"",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_3.pdf": {
+      "bytes": 6499,
+      "etag": "\"c066bb16a14f9231b1fc32ed118fa645\"",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_4.pdf": {
+      "bytes": 7096,
+      "etag": "\"5ec019807d238b79e1f35526d86a06ce\"",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf"
+    },
+    "Microsoft_SDE_2_Interview_Experience_5.pdf": {
+      "bytes": 6043,
+      "etag": "\"11a85b796a988618142db278f73717fb\"",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "company": "Goldman Sachs",
+  "generated": {
+    "Goldman_Sachs_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6066,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf"
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6571,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6224,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6822,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5617,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 6555,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_5.pdf": {
+      "pages": 2,
+      "bytes": 5068,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_6.pdf": {
+      "pages": 2,
+      "bytes": 5436,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_7.pdf": {
+      "pages": 2,
+      "bytes": 6289,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_8.pdf": {
+      "pages": 2,
+      "bytes": 6390,
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf"
+    },
+    "Goldman_Sachs_SWE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 4863,
+      "r2Key": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Goldman_Sachs_Intern_Interview_Experience_1.pdf": {
+      "bytes": 6066,
+      "etag": "\"eb87dfb83dd4feaefdc45266f77f22a5\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf"
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_2.pdf": {
+      "bytes": 6571,
+      "etag": "\"8ef03a3656661f9b36c346868f92cfbf\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_1.pdf": {
+      "bytes": 6224,
+      "etag": "\"aeb321e2c5957f94ee5a9bd75fc6995c\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_2.pdf": {
+      "bytes": 6822,
+      "etag": "\"1e094034ab850a6ad3f0818e0049fb63\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_3.pdf": {
+      "bytes": 5617,
+      "etag": "\"c0432b5d43e7ad8deaececcd029eefeb\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_4.pdf": {
+      "bytes": 6555,
+      "etag": "\"0e6a8a953ba9573ca3be16b5da424804\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_5.pdf": {
+      "bytes": 5068,
+      "etag": "\"7e8ae357fd155dcd65ba474d31dc1c92\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_6.pdf": {
+      "bytes": 5436,
+      "etag": "\"2e5f9de7dc1dca1a67f7780297283f5b\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_7.pdf": {
+      "bytes": 6289,
+      "etag": "\"e4b84f09b7e7686c7c5ad815bb6b9559\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf"
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_8.pdf": {
+      "bytes": 6390,
+      "etag": "\"0b904bb99b33eb738d0baf31c3776602\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf"
+    },
+    "Goldman_Sachs_SWE_Interview_Experience_1.pdf": {
+      "bytes": 4863,
+      "etag": "\"28968da402c4dbb28a27cd7d685bc853\"",
+      "r2Key": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf"
+    }
+  }
+}

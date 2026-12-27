@@ -1,0 +1,67 @@
+{
+  "company": "Apple",
+  "generated": {
+    "Apple_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6870,
+      "r2Key": "apple/Apple_Intern_Interview_Experience_1.pdf"
+    },
+    "Apple_Intern_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5629,
+      "r2Key": "apple/Apple_Intern_Interview_Experience_2.pdf"
+    },
+    "Apple_Intern_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 6499,
+      "r2Key": "apple/Apple_Intern_Interview_Experience_3.pdf"
+    },
+    "Apple_SDE_1_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6706,
+      "r2Key": "apple/Apple_SDE_1_Interview_Experience_1.pdf"
+    },
+    "Apple_Java_Spring_Boot_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5215,
+      "r2Key": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf"
+    },
+    "Apple_SDE_3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5301,
+      "r2Key": "apple/Apple_SDE_3_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Apple_Intern_Interview_Experience_1.pdf": {
+      "bytes": 6870,
+      "etag": "\"d8adaf57ecc9f671e419aba07881c485\"",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_1.pdf"
+    },
+    "Apple_Intern_Interview_Experience_2.pdf": {
+      "bytes": 5629,
+      "etag": "\"e2dad90957f4c80ab15026bd25a6d75f\"",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_2.pdf"
+    },
+    "Apple_Intern_Interview_Experience_3.pdf": {
+      "bytes": 6499,
+      "etag": "\"0c158769f895ee6b5c4e175c7404c04d\"",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_3.pdf"
+    },
+    "Apple_SDE_1_Interview_Experience_1.pdf": {
+      "bytes": 6706,
+      "etag": "\"c32080ce893686fd280914dd01d627a9\"",
+      "r2Key": "apple/Apple_SDE_1_Interview_Experience_1.pdf"
+    },
+    "Apple_Java_Spring_Boot_Interview_Experience_1.pdf": {
+      "bytes": 5215,
+      "etag": "\"d128e14db7d00e56b56ccc917187a207\"",
+      "r2Key": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf"
+    },
+    "Apple_SDE_3_Interview_Experience_1.pdf": {
+      "bytes": 5301,
+      "etag": "\"b7ee39b00aba8ebc085d2aa20a3e138b\"",
+      "r2Key": "apple/Apple_SDE_3_Interview_Experience_1.pdf"
+    }
+  }
+}

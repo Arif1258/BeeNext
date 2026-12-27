@@ -1,0 +1,67 @@
+{
+  "company": "LinkedIn",
+  "generated": {
+    "LinkedIn_SWE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5939,
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5752,
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5196,
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 5144,
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf"
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6289,
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf"
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6111,
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf"
+    }
+  },
+  "uploaded": {
+    "LinkedIn_SWE_Interview_Experience_1.pdf": {
+      "bytes": 5939,
+      "etag": "\"6bb77b29c72330826fe662f2380fb397\"",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_2.pdf": {
+      "bytes": 5752,
+      "etag": "\"76a88e8377026a4ed0c36f2862791fd4\"",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_3.pdf": {
+      "bytes": 5196,
+      "etag": "\"06033d3642f7dbba8ebe78878d49c1ee\"",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf"
+    },
+    "LinkedIn_SWE_Interview_Experience_4.pdf": {
+      "bytes": 5144,
+      "etag": "\"eb5617fc6cf57bc5171a2316f0eef4c0\"",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf"
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_1.pdf": {
+      "bytes": 6289,
+      "etag": "\"24a2141d66114c7e7561a7d8aca036e8\"",
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf"
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_2.pdf": {
+      "bytes": 6111,
+      "etag": "\"69e9e751c1b55ac9816a1243eb50f41f\"",
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "company": "Uber",
+  "generated": {
+    "Uber_SWE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5291,
+      "r2Key": "uber/Uber_SWE_Interview_Experience_1.pdf"
+    },
+    "Uber_Freight_SWE3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5393,
+      "r2Key": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5940,
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5538,
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5465,
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_3.pdf"
+    }
+  },
+  "uploaded": {
+    "Uber_SWE_Interview_Experience_1.pdf": {
+      "bytes": 5291,
+      "etag": "\"b52bd4139c7bed40c8c563c392f71a8f\"",
+      "r2Key": "uber/Uber_SWE_Interview_Experience_1.pdf"
+    },
+    "Uber_Freight_SWE3_Interview_Experience_1.pdf": {
+      "bytes": 5393,
+      "etag": "\"94f3428a3e5b2786684039b8872b1150\"",
+      "r2Key": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 5940,
+      "etag": "\"a1ba557a0cfe2a071289773049c14ccb\"",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_1.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_2.pdf": {
+      "bytes": 5538,
+      "etag": "\"60d7d682852a1f630ef59d1b6bc99366\"",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_2.pdf"
+    },
+    "Uber_SDE_2_Interview_Experience_3.pdf": {
+      "bytes": 5465,
+      "etag": "\"fea6da45fbf4fffcbe0dc032657f35dc\"",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_3.pdf"
+    }
+  }
+}

@@ -100,6 +100,11 @@ const SQL_INTERVIEW_NOTES: NoteItem[] = [
     pdfFile: "SQL_Interview_Questions.pdf",
     isFree: true,
   },
+  {
+    id: "sql-practice-questions-with-answers",
+    title: "SQL Practice Questions with Answers",
+    pdfFile: "SQL_Practice_Questions_with_Answers.pdf",
+  },
 ];
 
 const SYSTEM_DESIGN_LLD_NOTES: NoteItem[] = [

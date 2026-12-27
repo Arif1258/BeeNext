@@ -1,0 +1,80 @@
+{
+  "company": "Adobe",
+  "skippedPosts": [
+    "adobe-software-development-engineer-2 (compensation-only)"
+  ],
+  "generated": {
+    "Adobe_Product_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6181,
+      "r2Key": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf"
+    },
+    "Adobe_CS1_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6058,
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_1.pdf"
+    },
+    "Adobe_CS1_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 6082,
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_2.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6452,
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_1.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 4852,
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_2.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 6740,
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_3.pdf"
+    },
+    "Adobe_SDE_3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5979,
+      "r2Key": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Adobe_Product_Intern_Interview_Experience_1.pdf": {
+      "bytes": 6181,
+      "etag": "\"a9f7fc32d5c35c74fa15cfec20b46056\"",
+      "r2Key": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf"
+    },
+    "Adobe_CS1_Interview_Experience_1.pdf": {
+      "bytes": 6058,
+      "etag": "\"194e949441c05d8379b9aa3f66a51195\"",
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_1.pdf"
+    },
+    "Adobe_CS1_Interview_Experience_2.pdf": {
+      "bytes": 6082,
+      "etag": "\"19930d0444adad81a62bdfe11e906e7a\"",
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_2.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_1.pdf": {
+      "bytes": 6452,
+      "etag": "\"9fce713b3237b3a584f0ae2ce447fc42\"",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_1.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_2.pdf": {
+      "bytes": 4852,
+      "etag": "\"cac4de733c648bb1179c5dde6cb4e371\"",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_2.pdf"
+    },
+    "Adobe_MTS_Interview_Experience_3.pdf": {
+      "bytes": 6740,
+      "etag": "\"95063cd5a141c0775e0ab24db4dadbe0\"",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_3.pdf"
+    },
+    "Adobe_SDE_3_Interview_Experience_1.pdf": {
+      "bytes": 5979,
+      "etag": "\"7ace1d0cf60f2b5b99e35fd97227a938\"",
+      "r2Key": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf"
+    }
+  }
+}

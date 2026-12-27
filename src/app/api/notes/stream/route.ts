@@ -97,7 +97,9 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
 
   // Section 8: Version Control
   "Git_and_GitHub.pdf": "Git_and_GitHub/Git_and_GitHub.pdf",
+  // Section 9: SQL Interview & Practice
   "SQL_Interview_Questions.pdf": "SQL_Interview_Questions/SQL_Interview_Questions.pdf",
+  "SQL_Practice_Questions_with_Answers.pdf": "sql-practice/SQL_Practice_Questions_with_Answers.pdf",
 
   // System Design
   "System_Design.pdf": "System_Design/System_Design.pdf",
@@ -475,6 +477,166 @@ const ALLOWED_NOTE_PDFS: Record<string, string> = {
   "Zoho_Interview_Experience_2.pdf": "zoho/Zoho_Interview_Experience_2.pdf",
   "Zoho_Interview_Experience_3.pdf": "zoho/Zoho_Interview_Experience_3.pdf",
   "Zoho_Interview_Experience_4.pdf": "zoho/Zoho_Interview_Experience_4.pdf",
+
+  // Company-wise Preparation: Google (13 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Google_L3_SDE_1_Interview_Experience_1.pdf": "google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+  "Google_L3_SDE_1_Interview_Experience_2.pdf": "google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+  "Google_L3_SDE_1_Interview_Experience_3.pdf": "google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+  "Google_L3_SDE_1_Interview_Experience_4.pdf": "google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+  "Google_L4_SWE_3_Interview_Experience_1.pdf": "google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+  "Google_L4_SWE_3_Interview_Experience_2.pdf": "google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+  "Google_L4_SWE_3_Interview_Experience_3.pdf": "google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+  "Google_L4_SWE_3_Interview_Experience_4.pdf": "google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+  "Google_L4_SWE_3_Interview_Experience_5.pdf": "google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+  "Google_SDE_3_Interview_Experience_1.pdf": "google/Google_SDE_3_Interview_Experience_1.pdf",
+  "Google_SWE_Intern_Interview_Experience_1.pdf": "google/Google_SWE_Intern_Interview_Experience_1.pdf",
+  "Google_Apprenticeship_Interview_Experience_1.pdf": "google/Google_Apprenticeship_Interview_Experience_1.pdf",
+  "Google_Software_Engineer_Interview_Experience_1.pdf": "google/Google_Software_Engineer_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Microsoft (8 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Microsoft_SWE_Intern_Interview_Experience_1.pdf": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+  "Microsoft_Software_Engineer_Interview_Experience_1.pdf": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+  "Microsoft_Software_Engineer_Interview_Experience_2.pdf": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+  "Microsoft_SDE_2_Interview_Experience_1.pdf": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf",
+  "Microsoft_SDE_2_Interview_Experience_2.pdf": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf",
+  "Microsoft_SDE_2_Interview_Experience_3.pdf": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf",
+  "Microsoft_SDE_2_Interview_Experience_4.pdf": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf",
+  "Microsoft_SDE_2_Interview_Experience_5.pdf": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: Adobe (7 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Adobe_Product_Intern_Interview_Experience_1.pdf": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf",
+  "Adobe_CS1_Interview_Experience_1.pdf": "adobe/Adobe_CS1_Interview_Experience_1.pdf",
+  "Adobe_CS1_Interview_Experience_2.pdf": "adobe/Adobe_CS1_Interview_Experience_2.pdf",
+  "Adobe_MTS_Interview_Experience_1.pdf": "adobe/Adobe_MTS_Interview_Experience_1.pdf",
+  "Adobe_MTS_Interview_Experience_2.pdf": "adobe/Adobe_MTS_Interview_Experience_2.pdf",
+  "Adobe_MTS_Interview_Experience_3.pdf": "adobe/Adobe_MTS_Interview_Experience_3.pdf",
+  "Adobe_SDE_3_Interview_Experience_1.pdf": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Flipkart (8 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Flipkart_SDE_Intern_Interview_Experience_1.pdf": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+  "Flipkart_SDE_Intern_Interview_Experience_2.pdf": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+  "Flipkart_SDE_2_Interview_Experience_1.pdf": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf",
+  "Flipkart_SDE_2_Interview_Experience_2.pdf": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf",
+  "Flipkart_SDE_2_Interview_Experience_3.pdf": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf",
+  "Flipkart_SDE_2_Interview_Experience_4.pdf": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf",
+  "Flipkart_SDE_2_Interview_Experience_5.pdf": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf",
+  "Flipkart_Senior_SE_Interview_Experience_1.pdf": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Goldman Sachs (11 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Goldman_Sachs_Intern_Interview_Experience_1.pdf": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+  "Goldman_Sachs_Intern_Interview_Experience_2.pdf": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_1.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_2.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_3.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_4.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_5.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_6.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_7.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+  "Goldman_Sachs_Associate_Interview_Experience_8.pdf": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+  "Goldman_Sachs_SWE_Interview_Experience_1.pdf": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Apple (6 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Apple_Intern_Interview_Experience_1.pdf": "apple/Apple_Intern_Interview_Experience_1.pdf",
+  "Apple_Intern_Interview_Experience_2.pdf": "apple/Apple_Intern_Interview_Experience_2.pdf",
+  "Apple_Intern_Interview_Experience_3.pdf": "apple/Apple_Intern_Interview_Experience_3.pdf",
+  "Apple_SDE_1_Interview_Experience_1.pdf": "apple/Apple_SDE_1_Interview_Experience_1.pdf",
+  "Apple_Java_Spring_Boot_Interview_Experience_1.pdf": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+  "Apple_SDE_3_Interview_Experience_1.pdf": "apple/Apple_SDE_3_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Salesforce (13 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Salesforce_AMTS_Interview_Experience_1.pdf": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+  "Salesforce_AMTS_Interview_Experience_2.pdf": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+  "Salesforce_MTS_Interview_Experience_1.pdf": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+  "Salesforce_MTS_Interview_Experience_2.pdf": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+  "Salesforce_MTS_Interview_Experience_3.pdf": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+  "Salesforce_MTS_Interview_Experience_4.pdf": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+  "Salesforce_SDE_2_Interview_Experience_1.pdf": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+  "Salesforce_SWE_Interview_Experience_1.pdf": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+  "Salesforce_SMTS_Interview_Experience_1.pdf": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+  "Salesforce_SMTS_Interview_Experience_2.pdf": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+  "Salesforce_SMTS_Interview_Experience_3.pdf": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+  "Salesforce_SMTS_Interview_Experience_4.pdf": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+  "Salesforce_TSE_Interview_Experience_1.pdf": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Oracle (11 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Oracle_SDE_Interview_Experience_1.pdf": "oracle/Oracle_SDE_Interview_Experience_1.pdf",
+  "Oracle_SDE_Interview_Experience_2.pdf": "oracle/Oracle_SDE_Interview_Experience_2.pdf",
+  "Oracle_SDE_Interview_Experience_3.pdf": "oracle/Oracle_SDE_Interview_Experience_3.pdf",
+  "Oracle_IC3_Interview_Experience_1.pdf": "oracle/Oracle_IC3_Interview_Experience_1.pdf",
+  "Oracle_IC3_Interview_Experience_2.pdf": "oracle/Oracle_IC3_Interview_Experience_2.pdf",
+  "Oracle_IC3_Interview_Experience_3.pdf": "oracle/Oracle_IC3_Interview_Experience_3.pdf",
+  "Oracle_SMTS_Interview_Experience_1.pdf": "oracle/Oracle_SMTS_Interview_Experience_1.pdf",
+  "Oracle_SMTS_Interview_Experience_2.pdf": "oracle/Oracle_SMTS_Interview_Experience_2.pdf",
+  "Oracle_SMTS_Interview_Experience_3.pdf": "oracle/Oracle_SMTS_Interview_Experience_3.pdf",
+  "Oracle_SMTS_Interview_Experience_4.pdf": "oracle/Oracle_SMTS_Interview_Experience_4.pdf",
+  "Oracle_SMTS_Interview_Experience_5.pdf": "oracle/Oracle_SMTS_Interview_Experience_5.pdf",
+
+  // Company-wise Preparation: Cisco (7 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Cisco_SWE_Intern_Interview_Experience_1.pdf": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf",
+  "Cisco_SWE_Intern_Interview_Experience_2.pdf": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf",
+  "Cisco_SWE_Intern_Interview_Experience_3.pdf": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf",
+  "Cisco_SWE_Intern_Interview_Experience_4.pdf": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf",
+  "Cisco_SDE_Interview_Experience_1.pdf": "cisco/Cisco_SDE_Interview_Experience_1.pdf",
+  "Cisco_SDE_Interview_Experience_2.pdf": "cisco/Cisco_SDE_Interview_Experience_2.pdf",
+  "Cisco_Senior_SE_Interview_Experience_1.pdf": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: PhonePe (7 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "PhonePe_Backend_Interview_Experience_1.pdf": "phonepe/PhonePe_Backend_Interview_Experience_1.pdf",
+  "PhonePe_Backend_Interview_Experience_2.pdf": "phonepe/PhonePe_Backend_Interview_Experience_2.pdf",
+  "PhonePe_Backend_Interview_Experience_3.pdf": "phonepe/PhonePe_Backend_Interview_Experience_3.pdf",
+  "PhonePe_SWE_Interview_Experience_1.pdf": "phonepe/PhonePe_SWE_Interview_Experience_1.pdf",
+  "PhonePe_SWE_Interview_Experience_2.pdf": "phonepe/PhonePe_SWE_Interview_Experience_2.pdf",
+  "PhonePe_SWE_Interview_Experience_3.pdf": "phonepe/PhonePe_SWE_Interview_Experience_3.pdf",
+  "PhonePe_SWE_Interview_Experience_4.pdf": "phonepe/PhonePe_SWE_Interview_Experience_4.pdf",
+
+  // Company-wise Preparation: LinkedIn (6 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "LinkedIn_SWE_Interview_Experience_1.pdf": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf",
+  "LinkedIn_SWE_Interview_Experience_2.pdf": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf",
+  "LinkedIn_SWE_Interview_Experience_3.pdf": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf",
+  "LinkedIn_SWE_Interview_Experience_4.pdf": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf",
+  "LinkedIn_Senior_Staff_Interview_Experience_1.pdf": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+  "LinkedIn_Senior_Staff_Interview_Experience_2.pdf": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+
+  // Company-wise Preparation: ServiceNow (5 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "ServiceNow_Intern_Interview_Experience_1.pdf": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf",
+  "ServiceNow_Intern_Interview_Experience_2.pdf": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf",
+  "ServiceNow_IC2_Interview_Experience_1.pdf": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf",
+  "ServiceNow_IC2_Interview_Experience_2.pdf": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf",
+  "ServiceNow_IC3_Interview_Experience_1.pdf": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Uber (5 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Uber_SWE_Interview_Experience_1.pdf": "uber/Uber_SWE_Interview_Experience_1.pdf",
+  "Uber_Freight_SWE3_Interview_Experience_1.pdf": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf",
+  "Uber_SDE_2_Interview_Experience_1.pdf": "uber/Uber_SDE_2_Interview_Experience_1.pdf",
+  "Uber_SDE_2_Interview_Experience_2.pdf": "uber/Uber_SDE_2_Interview_Experience_2.pdf",
+  "Uber_SDE_2_Interview_Experience_3.pdf": "uber/Uber_SDE_2_Interview_Experience_3.pdf",
+
+  // Company-wise Preparation: Zomato (5 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Zomato_Intern_Interview_Experience_1.pdf": "zomato/Zomato_Intern_Interview_Experience_1.pdf",
+  "Zomato_SDE_1_Interview_Experience_1.pdf": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf",
+  "Zomato_SDE_1_Interview_Experience_2.pdf": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf",
+  "Zomato_SDE_1_Interview_Experience_3.pdf": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf",
+  "Zomato_SDE_Interview_Experience_1.pdf": "zomato/Zomato_SDE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: NVIDIA (4 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+  "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+  "NVIDIA_Senior_SSE_Interview_Experience_1.pdf": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+  "NVIDIA_Senior_SSE_Interview_Experience_2.pdf": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+
+  // Company-wise Preparation: Atlassian (2 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Atlassian_SDE_2_Interview_Experience_1.pdf": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf",
+  "Atlassian_SDE_2_Interview_Experience_2.pdf": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf",
+
+  // Company-wise Preparation: JPMorgan Chase (2 PDFs — 1st PDF FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+  "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Meta (1 PDF — FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Meta_Data_Engineer_Interview_Experience_1.pdf": "meta/Meta_Data_Engineer_Interview_Experience_1.pdf",
+
+  // Company-wise Preparation: Samsung (1 PDF — FREE via COMPANY_FIRST_FREE_PDF_FILES)
+  "Samsung_SDE_1_Interview_Experience_1.pdf": "samsung/Samsung_SDE_1_Interview_Experience_1.pdf",
 };
 
 /**

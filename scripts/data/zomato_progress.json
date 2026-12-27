@@ -1,0 +1,57 @@
+{
+  "company": "Zomato",
+  "generated": {
+    "Zomato_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5709,
+      "r2Key": "zomato/Zomato_Intern_Interview_Experience_1.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5623,
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5573,
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5748,
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf"
+    },
+    "Zomato_SDE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5265,
+      "r2Key": "zomato/Zomato_SDE_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "Zomato_Intern_Interview_Experience_1.pdf": {
+      "bytes": 5709,
+      "etag": "\"e2e4479e82aa517dfb5091e1a0151181\"",
+      "r2Key": "zomato/Zomato_Intern_Interview_Experience_1.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_1.pdf": {
+      "bytes": 5623,
+      "etag": "\"64313813253d4ed7fb3e771223005a11\"",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_2.pdf": {
+      "bytes": 5573,
+      "etag": "\"c95d8f87ae2788816f905cd2819d1e71\"",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf"
+    },
+    "Zomato_SDE_1_Interview_Experience_3.pdf": {
+      "bytes": 5748,
+      "etag": "\"d5610dbf68aba67b570cc70a7dc34857\"",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf"
+    },
+    "Zomato_SDE_Interview_Experience_1.pdf": {
+      "bytes": 5265,
+      "etag": "\"d6b20c1413804190c59148689c5795e1\"",
+      "r2Key": "zomato/Zomato_SDE_Interview_Experience_1.pdf"
+    }
+  }
+}

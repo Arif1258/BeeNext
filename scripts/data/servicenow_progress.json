@@ -1,0 +1,57 @@
+{
+  "company": "ServiceNow",
+  "generated": {
+    "ServiceNow_Intern_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5663,
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf"
+    },
+    "ServiceNow_Intern_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5248,
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf"
+    },
+    "ServiceNow_IC2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5239,
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf"
+    },
+    "ServiceNow_IC2_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5624,
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf"
+    },
+    "ServiceNow_IC3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5100,
+      "r2Key": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "ServiceNow_Intern_Interview_Experience_1.pdf": {
+      "bytes": 5663,
+      "etag": "\"4fca2291f030d416117c525cf88aa0e1\"",
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf"
+    },
+    "ServiceNow_Intern_Interview_Experience_2.pdf": {
+      "bytes": 5248,
+      "etag": "\"d4ccef633c56e7da489c85d852a9e42c\"",
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf"
+    },
+    "ServiceNow_IC2_Interview_Experience_1.pdf": {
+      "bytes": 5239,
+      "etag": "\"4a2e12c658c68c190a7fd993e6f971bc\"",
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf"
+    },
+    "ServiceNow_IC2_Interview_Experience_2.pdf": {
+      "bytes": 5624,
+      "etag": "\"7b9590a6d4b1f7897ec600a1b84b0250\"",
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf"
+    },
+    "ServiceNow_IC3_Interview_Experience_1.pdf": {
+      "bytes": 5100,
+      "etag": "\"5fd99f81eabc969c17a8f1402bc78509\"",
+      "r2Key": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf"
+    }
+  }
+}

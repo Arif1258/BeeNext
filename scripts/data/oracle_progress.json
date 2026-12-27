@@ -1,0 +1,117 @@
+{
+  "company": "Oracle",
+  "generated": {
+    "Oracle_SDE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6769,
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_1.pdf"
+    },
+    "Oracle_SDE_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5552,
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_2.pdf"
+    },
+    "Oracle_SDE_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5192,
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_3.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 4703,
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_1.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5457,
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_2.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 4906,
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_3.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5312,
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_1.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_2.pdf": {
+      "pages": 2,
+      "bytes": 5630,
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_2.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_3.pdf": {
+      "pages": 2,
+      "bytes": 5655,
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_3.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_4.pdf": {
+      "pages": 2,
+      "bytes": 4989,
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_4.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_5.pdf": {
+      "pages": 2,
+      "bytes": 5419,
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_5.pdf"
+    }
+  },
+  "uploaded": {
+    "Oracle_SDE_Interview_Experience_1.pdf": {
+      "bytes": 6769,
+      "etag": "\"7278fb74358ebfab32873bd4da389ae6\"",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_1.pdf"
+    },
+    "Oracle_SDE_Interview_Experience_2.pdf": {
+      "bytes": 5552,
+      "etag": "\"9eb056dd72fc4bf153dbdc772b155e53\"",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_2.pdf"
+    },
+    "Oracle_SDE_Interview_Experience_3.pdf": {
+      "bytes": 5192,
+      "etag": "\"18e0365a2e3556a2340643f41c8ba7fd\"",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_3.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_1.pdf": {
+      "bytes": 4703,
+      "etag": "\"45362148d430c07b1663da447f8640d5\"",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_1.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_2.pdf": {
+      "bytes": 5457,
+      "etag": "\"30d201b3712c9ebe4534b3c822517cb6\"",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_2.pdf"
+    },
+    "Oracle_IC3_Interview_Experience_3.pdf": {
+      "bytes": 4906,
+      "etag": "\"e2a36c8a86762747451b349d0d0d96cd\"",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_3.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_1.pdf": {
+      "bytes": 5312,
+      "etag": "\"f24e3812001b64697ce26b7abaad19d5\"",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_1.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_2.pdf": {
+      "bytes": 5630,
+      "etag": "\"0ce4a44656fd863a0c1d28c9236d57b4\"",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_2.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_3.pdf": {
+      "bytes": 5655,
+      "etag": "\"30eff02c32f81a97e4cdc25c706ce533\"",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_3.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_4.pdf": {
+      "bytes": 4989,
+      "etag": "\"eeba0c4653c2f92a25cc0826f9468927\"",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_4.pdf"
+    },
+    "Oracle_SMTS_Interview_Experience_5.pdf": {
+      "bytes": 5419,
+      "etag": "\"9cc728daa1be654ac8fa86bd818e535f\"",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_5.pdf"
+    }
+  }
+}

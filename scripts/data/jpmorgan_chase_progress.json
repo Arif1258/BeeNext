@@ -1,0 +1,27 @@
+{
+  "company": "JPMorgan Chase",
+  "generated": {
+    "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 6072,
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf"
+    },
+    "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf": {
+      "pages": 2,
+      "bytes": 5704,
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf"
+    }
+  },
+  "uploaded": {
+    "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf": {
+      "bytes": 6072,
+      "etag": "\"f1d0fb577181a912c3f3b153cba8edcc\"",
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf"
+    },
+    "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf": {
+      "bytes": 5704,
+      "etag": "\"3d41ffe0838060540697fddc3ac940b8\"",
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf"
+    }
+  }
+}

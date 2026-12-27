@@ -101,12 +101,22 @@ function CompanyLogoBadge({
   companyId,
   companyName,
   logo,
+  size = "md",
 }: {
   companyId: string;
   companyName: string;
   logo?: string;
+  size?: "sm" | "md";
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+
+  const isSmall = size === "sm";
+  const boxClasses = isSmall
+    ? "h-7 w-7 rounded-lg p-1"
+    : "h-11 w-11 rounded-xl p-1.5";
+  const fallbackBoxClasses = isSmall
+    ? "h-7 w-7 rounded-lg text-[10px]"
+    : "h-11 w-11 rounded-xl text-sm";
 
   const monogram =
     companyId === "infosys"
@@ -147,7 +157,7 @@ function CompanyLogoBadge({
   if (logo && !imgFailed) {
     return (
       <div
-        className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white p-1.5 shrink-0 overflow-hidden"
+        className={`flex ${boxClasses} items-center justify-center border border-white/15 bg-white shrink-0 overflow-hidden`}
       >
         <img
           src={logo}
@@ -162,11 +172,13 @@ function CompanyLogoBadge({
 
   return (
     <div
-      className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.1] bg-neutral-950 font-mono font-extrabold text-sm tracking-tight text-white shrink-0"
+      className={`relative flex ${fallbackBoxClasses} items-center justify-center border border-white/[0.1] bg-neutral-950 font-mono font-extrabold tracking-tight text-white shrink-0`}
       aria-hidden="true"
     >
       <span>{monogram}</span>
-      <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-brand-red" />
+      <span
+        className={`absolute ${isSmall ? "top-1 right-1 h-1 w-1" : "top-1.5 right-1.5 h-1.5 w-1.5"} rounded-full bg-brand-red`}
+      />
     </div>
   );
 }
@@ -265,6 +277,7 @@ export default function CompanyPreparationClient() {
   const [selectedItem, setSelectedItem] = useState<CompanyPreparationItem | null>(null);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const viewerContainerRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -299,10 +312,42 @@ export default function CompanyPreparationClient() {
   }, [sortedCompanies, searchQuery]);
 
   useEffect(() => {
-    if (searchOpen) {
-      searchInputRef.current?.focus();
-    }
+    if (!searchOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(e.target as Node)
+      ) {
+        setSearchOpen(false);
+        setSearchQuery("");
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setSearchQuery("");
+        searchInputRef.current?.blur();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [searchOpen]);
+
+  const handleSelectCompany = (companyId: string) => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    const target = document.getElementById(`company-${companyId}`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -380,7 +425,7 @@ export default function CompanyPreparationClient() {
         {/* Top Security & Copyright Warning Banner */}
 
 
-        {/* Back to Notes Navigation Link + Quick Jump Pills + Compact Search */}
+        {/* Back to Notes Navigation Link + Search Dropdown */}
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/notes"
@@ -390,68 +435,89 @@ export default function CompanyPreparationClient() {
             <span>Back to Notes</span>
           </Link>
 
-          <div className="flex items-center gap-2 justify-end min-w-0">
-            {/* Scalable Quick Jump Pills (alphabetical order) */}
-            {sortedCompanies.length > 1 && (
-              <div className="hidden md:flex items-center gap-2 flex-wrap justify-end">
-                {sortedCompanies.map((sec) => (
-                  <a
-                    key={sec.id}
-                    href={`#company-${sec.id}`}
-                    className="px-2.5 py-1 rounded-lg border border-white/[0.08] bg-neutral-950 hover:border-brand-red/50 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
-                  >
-                    {sec.companyName}
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {/* Compact Search Toggle & Input */}
-            {searchOpen ? (
-              <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.15] bg-neutral-950 px-2.5 py-1 focus-within:border-brand-red/60 transition-colors w-44 sm:w-56 shrink-0">
-                <Search className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      setSearchQuery("");
-                      setSearchOpen(false);
-                    }
-                  }}
-                  placeholder="Search companies..."
-                  aria-label="Search companies"
-                  className="w-full bg-transparent text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none"
-                />
+          <div ref={searchContainerRef} className="relative flex items-center justify-end shrink-0">
+            <div
+              className={`flex h-9 w-52 sm:w-72 md:w-80 items-center gap-2 rounded-lg border px-3 transition-colors ${
+                searchOpen
+                  ? "border-brand-red/60 bg-neutral-900"
+                  : "border-white/[0.12] bg-neutral-950 hover:border-white/[0.22]"
+              }`}
+            >
+              <Search className="h-4 w-4 text-neutral-400 shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onFocus={() => setSearchOpen(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (!searchOpen) setSearchOpen(true);
+                }}
+                placeholder="Search companies..."
+                role="combobox"
+                aria-label="Search companies"
+                aria-expanded={searchOpen}
+                aria-controls="company-search-listbox"
+                aria-haspopup="listbox"
+                className="w-full bg-transparent text-xs sm:text-sm font-mono text-white placeholder:text-neutral-500 focus:outline-none"
+              />
+              {searchQuery && (
                 <button
                   type="button"
                   onClick={() => {
-                    if (searchQuery) {
-                      setSearchQuery("");
-                      searchInputRef.current?.focus();
-                    } else {
-                      setSearchOpen(false);
-                    }
+                    setSearchQuery("");
+                    searchInputRef.current?.focus();
                   }}
-                  aria-label={searchQuery ? "Clear search" : "Close search"}
-                  title={searchQuery ? "Clear search" : "Close search"}
+                  aria-label="Clear search"
+                  title="Clear search"
                   className="text-neutral-400 hover:text-white transition-colors shrink-0"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-label="Search companies"
-                title="Search companies"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-neutral-950 text-neutral-300 hover:border-brand-red/50 hover:text-white transition-colors shrink-0"
+              )}
+            </div>
+
+            {searchOpen && (
+              <div
+                role="dialog"
+                aria-label="Search and jump to company"
+                className="absolute right-0 top-full mt-2 z-40 w-full min-w-[260px] max-w-[calc(100vw-2rem)] rounded-xl border border-white/[0.12] bg-neutral-950/95 backdrop-blur-md shadow-2xl overflow-hidden"
               >
-                <Search className="h-3.5 w-3.5" />
-              </button>
+                {/* Scrollable Alphabetical Company List */}
+                <div
+                  id="company-search-listbox"
+                  role="listbox"
+                  aria-label="Companies"
+                  className="max-h-72 overflow-y-auto py-1.5 divide-y divide-white/[0.04]"
+                >
+                  {filteredCompanies.length === 0 ? (
+                    <div className="px-4 py-6 text-center text-xs font-mono text-neutral-400">
+                      No companies found
+                    </div>
+                  ) : (
+                    filteredCompanies.map((sec) => (
+                      <button
+                        type="button"
+                        key={sec.id}
+                        role="option"
+                        aria-selected={false}
+                        onClick={() => handleSelectCompany(sec.id)}
+                        className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-white/[0.06] focus:bg-white/[0.06] focus:outline-none transition-colors group"
+                      >
+                        <CompanyLogoBadge
+                          companyId={sec.id}
+                          companyName={sec.companyName}
+                          logo={sec.logo}
+                          size="sm"
+                        />
+                        <span className="text-xs sm:text-sm font-medium text-neutral-200 group-hover:text-white truncate">
+                          {sec.companyName}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -480,19 +546,14 @@ export default function CompanyPreparationClient() {
 
         {/* SCALABLE COMPANY CARDS */}
         <div className="space-y-6">
-          {filteredCompanies.length === 0 ? (
-            <div className="rounded-2xl border border-white/[0.08] bg-brand-card/70 px-6 py-12 text-center">
-              <p className="text-sm font-mono text-neutral-400">No companies found</p>
-            </div>
-          ) : (
-            filteredCompanies.map((section) => {
-              const groups = groupCompanyItems(section.items);
-              return (
-                <section
-                  id={`company-${section.id}`}
-                  key={section.id}
-                  className="rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
-                >
+          {sortedCompanies.map((section) => {
+            const groups = groupCompanyItems(section.items);
+            return (
+              <section
+                id={`company-${section.id}`}
+                key={section.id}
+                className="scroll-mt-24 rounded-2xl border border-white/[0.08] bg-brand-card/70 overflow-hidden"
+              >
                   {/* Company Card Header */}
                   <div className="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 border-b border-white/[0.07] bg-neutral-950/60">
                     <CompanyLogoBadge
@@ -523,9 +584,8 @@ export default function CompanyPreparationClient() {
                     ))}
                   </div>
                 </section>
-              );
-            })
-          )}
+            );
+          })}
         </div>
       </div>
 
