@@ -439,8 +439,8 @@ export default function MembershipClient({
           <div
             onClick={() => setSelectedPlan("MONTHLY")}
             className={`rounded-2xl border bg-brand-card/90 p-6 flex flex-col justify-between transition-all duration-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] cursor-pointer ${currentPlan === "MONTHLY" || selectedPlan === "MONTHLY"
-                ? "border-brand-red/60"
-                : "border-white/[0.1] hover:border-white/[0.22]"
+              ? "border-brand-red/60"
+              : "border-white/[0.1] hover:border-white/[0.22]"
               }`}
           >
             <div className="space-y-5">
@@ -537,8 +537,8 @@ export default function MembershipClient({
           <div
             onClick={() => setSelectedPlan("YEARLY")}
             className={`rounded-2xl border bg-brand-card p-6 flex flex-col justify-between transition-all duration-150 relative shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] cursor-pointer ${currentPlan === "YEARLY" || selectedPlan === "YEARLY"
-                ? "border-brand-red shadow-brand"
-                : "border-brand-red/45 hover:border-brand-red"
+              ? "border-brand-red shadow-brand"
+              : "border-brand-red/45 hover:border-brand-red"
               }`}
           >
             <div className="space-y-5">
@@ -600,14 +600,7 @@ export default function MembershipClient({
                     <span>{feature}</span>
                   </div>
                 ))}
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                  <span>Full Company-wise Preparation &amp; SQL Notes</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                  <Check className="h-4 w-4 text-brand-red shrink-0 mt-0.5" />
-                  <span>Unlimited Job Alert applications &amp; Certificate</span>
-                </div>
+
               </div>
             </div>
 
