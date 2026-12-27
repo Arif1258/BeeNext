@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
-import { calculateEffectiveStreak } from "@/lib/dailyChallenge";
+import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 import { getDisplayAvatarUrl, isCustomUploadedAvatar } from "@/lib/avatar";
 import { ProgressStatus } from "@prisma/client";
 
@@ -132,11 +132,14 @@ export async function GET(req: Request) {
     }
 
     // Streaks
-    const streakInfo = calculateEffectiveStreak({
-      currentStreak: user.currentStreak,
-      longestStreak: user.longestStreak,
-      lastStreakDate: user.lastStreakDate,
-    });
+    const streakInfo = calculateEffectiveStreak(
+      {
+        currentStreak: user.currentStreak,
+        longestStreak: user.longestStreak,
+        lastStreakDate: user.lastStreakDate,
+      },
+      getTodayISTDateString()
+    );
 
     // Certificate status (exact same 85% + active Plus rule)
     const requiredForCertificate = Math.ceil(totalProblems * CERTIFICATE_COMPLETION_RATIO);

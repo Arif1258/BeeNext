@@ -32,13 +32,18 @@ export function GoogleLogo({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function GoogleOrDivider() {
+export function GoogleOrDivider({
+  label = "or continue with email",
+}: {
+  label?: string;
+}) {
   return (
-    <div className="relative flex items-center justify-center my-1">
-      <div className="border-t border-brand-border w-full" />
-      <span className="bg-brand-card px-3 text-[11px] font-mono text-brand-subtle uppercase tracking-wider absolute">
-        OR
+    <div className="flex items-center gap-3" role="separator" aria-label={label}>
+      <div className="h-px flex-1 bg-white/[0.08]" />
+      <span className="text-xs font-sans text-neutral-500 whitespace-nowrap select-none">
+        {label}
       </span>
+      <div className="h-px flex-1 bg-white/[0.08]" />
     </div>
   );
 }
@@ -63,16 +68,16 @@ export default function GoogleSignInButton({
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className={`w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-brand-border bg-brand-black hover:bg-neutral-900 hover:border-neutral-700 text-white font-mono text-xs font-semibold shadow-sm transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${className}`}
+      className={`w-full h-11 flex items-center justify-center gap-2.5 px-4 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/[0.22] text-white font-sans text-sm font-medium transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${className}`}
     >
       {loading ? (
         <>
-          <Loader2 className="h-4 w-4 animate-spin text-brand-subtle" />
+          <Loader2 className="h-4 w-4 animate-spin text-neutral-400" />
           <span>Connecting to Google...</span>
         </>
       ) : (
         <>
-          <GoogleLogo className="h-4 w-4 flex-shrink-0" />
+          <GoogleLogo className="h-[18px] w-[18px] flex-shrink-0" />
           <span>{text}</span>
         </>
       )}

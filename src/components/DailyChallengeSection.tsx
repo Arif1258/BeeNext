@@ -48,11 +48,12 @@ export default function DailyChallengeSection({
   });
 
   const hasRolledOverRef = useRef(false);
+  const lastUserIdRef = useRef<string | null | undefined>(undefined);
 
   // Fetch Daily Challenge info from API
   const fetchDailyChallenge = async () => {
     try {
-      const res = await fetch("/api/daily-challenge");
+      const res = await fetch("/api/daily-challenge", { cache: "no-store" });
       if (res.ok) {
         const json: DailyChallengeInfo = await res.json();
         setData(json);
@@ -80,6 +81,34 @@ export default function DailyChallengeSection({
       window.removeEventListener("beenext_daily_challenge_completed", handleCompleted);
     };
   }, [initialProblem]);
+
+  // Keep completion status synced with DB whenever user logs in or logs out
+  useEffect(() => {
+    const currentId = user?.id ?? null;
+    if (lastUserIdRef.current === undefined) {
+      lastUserIdRef.current = currentId;
+      if (currentId && initialProblem) {
+        fetchDailyChallenge();
+      }
+      return;
+    }
+    if (lastUserIdRef.current !== currentId) {
+      lastUserIdRef.current = currentId;
+      if (!currentId) {
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                isCompletedToday: false,
+                userStreak: { currentStreak: 0, longestStreak: 0, isCompletedToday: false },
+              }
+            : prev
+        );
+      } else {
+        fetchDailyChallenge();
+      }
+    }
+  }, [user?.id, initialProblem]);
 
   // Countdown timer to midnight IST & rollover sync if ISR crossed midnight IST
   useEffect(() => {

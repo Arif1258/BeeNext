@@ -66,7 +66,15 @@ export async function POST(req: Request) {
     const response = NextResponse.json(
       {
         message: "Account created successfully",
-        user: { ...newUser, purchases: [], bookmarks: [], progress: [] },
+        user: {
+          ...newUser,
+          currentStreak: 0,
+          longestStreak: 0,
+          isDailyChallengeCompletedToday: false,
+          purchases: [],
+          bookmarks: [],
+          progress: [],
+        },
       },
       { status: 201 }
     );

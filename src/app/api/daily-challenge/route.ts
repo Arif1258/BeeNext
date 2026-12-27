@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { verifyToken } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { isUserActivePlus } from "@/lib/membership";
 import {
@@ -39,15 +39,7 @@ export async function GET(req: Request) {
     };
     let allowance = undefined;
 
-    let sessionUserId: string | null = null;
-    const cookieHeader = req.headers.get("cookie");
-    if (cookieHeader) {
-      const match = cookieHeader.match(/(?:^|;\s*)beenext_token=([^;]+)/);
-      if (match) {
-        const decoded = verifyToken(match[1]);
-        if (decoded?.id) sessionUserId = decoded.id;
-      }
-    }
+    const sessionUserId = getTokenSession(req)?.id ?? null;
 
     if (sessionUserId) {
       try {

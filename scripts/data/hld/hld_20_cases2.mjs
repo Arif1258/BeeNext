@@ -1,0 +1,195 @@
+export const HLD_CASE_STUDIES_2 = [
+  // =========================================================================
+  // 20. SYSTEM DESIGN CASE STUDIES - PART 2 (WhatsApp, Instagram, YouTube)
+  // =========================================================================
+  {
+    filename: "HLD_20_Case_Studies_Part_2.pdf",
+    moduleTag: "MODULE 20",
+    title: "System Design Case Studies - Part 2",
+    subtitle: "Illustrative high-level designs for Real-Time Chat (WhatsApp-style), Photo Feed (Instagram-style), and Video Streaming (YouTube-style).",
+    keyOutcomes: [
+      "Chat App: WebSocket gateways, presence heartbeats & wide-column history",
+      "Photo Feed: Hybrid fan-out-on-write vs fan-out-on-read (celebrities!)",
+      "Video Platform: Chunked upload, async transcoding DAG & HLS CDN",
+      "Complete FRs, NFRs, math, APIs, DB design, diagrams & trade-offs",
+    ],
+    tocItems: [
+      { title: "Case 4: Chat (WhatsApp) - Req & DB", sectionId: "c4-req" },
+      { title: "Case 4: Chat (WhatsApp) - Architecture", sectionId: "c4-arch" },
+      { title: "Case 5: Photo Feed (Instagram) - Req", sectionId: "c5-req" },
+      { title: "Case 5: Photo Feed (Instagram) - Arch", sectionId: "c5-arch" },
+      { title: "Case 6: Video (YouTube) - Req & Sizing", sectionId: "c6-req" },
+      { title: "Case 6: Video (YouTube) - Architecture", sectionId: "c6-arch" },
+    ],
+    blocks: [
+      // CASE 4: WHATSAPP
+      { type: "banner", id: "c4-req", title: "Case Study 4: Real-Time Chat App / WhatsApp-Style (Illustrative)", subtitle: "1-on-1 & small group messaging, delivery receipts, online presence, offline storage. (Not company internals.)" },
+      { type: "bullets", items: [
+        "**Functional Requirements:** Send/receive 1:1 & group text/media messages; sent/delivered/read ticks; last-seen & online status; offline message queue.",
+        "**Non-Functional Requirements:** Ultra-low delivery latency (< 200 ms); strict message order per chat; durable history; high availability across regions.",
+      ]},
+      { type: "calc", title: "Capacity Estimation (Text Messages)", steps: [
+        "50M DAU x 40 msgs/day = 2B messages/day",
+        "Avg write QPS = 2B / 86,400 ~= 23,148 msgs/sec (Peak 3x ~= 70k/sec)",
+        "Avg msg size  = 150 bytes -> 300 GB/day (~110 TB/year!)",
+        "Media attachments stored separately in Object Storage + CDN.",
+      ]},
+      { type: "colBreak" },
+      { type: "heading", text: "API & Protocol Design", red: true },
+      { type: "table", headers: ["Channel", "Operation"], colWidths: [1.3, 2.2], rows: [
+        ["WebSocket /ws", "`sendMessage`, `ackDelivered`, `ackRead`, `heartbeat`."],
+        ["GET /v1/chats/{id}/msgs", "Cursor sync `?afterSeq=...` on reconnect."],
+        ["POST /v1/media/presign", "Direct encrypted upload to Object Storage."],
+      ]},
+      { type: "heading", text: "Database Design (Wide-Column NoSQL)", red: true },
+      { type: "table", headers: ["Table", "Keys & Purpose"], colWidths: [1.1, 2.4], rows: [
+        ["messages", "PK: `chat_id`, Sort: `msg_seq_id` (time-ordered!). Sharded evenly by `chat_id`."],
+        ["user_inbox", "Temporary undelivered queue for offline recipients."],
+        ["group_members", "Relational/KV mapping `group_id -> user_ids`."],
+      ]},
+
+      { type: "pageBreak" },
+      { type: "banner", id: "c4-arch", title: "Case Study 4: Chat App - Architecture & Deep Dive", subtitle: "Stateful WebSocket servers mapped via a fast Redis session directory." },
+      { type: "arch", caption: "Illustrative Real-Time Chat System Architecture", fullWidth: true, height: 165,
+        nodes: [
+          { id: "a", x: 15, y: 150, w: 110, h: 190, kind: "client", title: "User A", sub: "WS open" },
+          { id: "b", x: 15, y: 580, w: 110, h: 190, kind: "client", title: "User B", sub: "WS or Offline" },
+          { id: "c1", x: 185, y: 150, w: 145, h: 190, highlight: true, title: "Chat Gateway 1", sub: "Stateful WS" },
+          { id: "c2", x: 185, y: 580, w: 145, h: 190, highlight: true, title: "Chat Gateway 2", sub: "Stateful WS" },
+          { id: "ses", x: 410, y: 120, w: 165, h: 195, kind: "cache", title: "Session Store", sub: "Redis: user -> GW#\n+ Presence TTL" },
+          { id: "rt", x: 410, y: 400, w: 165, h: 200, highlight: true, title: "Chat Router", sub: "Saves + forwards\nAssigns msg_seq" },
+          { id: "ps", x: 410, y: 670, w: 165, h: 170, title: "Push Service", sub: "FCM/APNs if offline" },
+          { id: "db", x: 675, y: 240, w: 165, h: 240, kind: "db", highlight: true, title: "Message Store", sub: "Cassandra / Scylla\n110 TB / yr" },
+          { id: "obj", x: 675, y: 580, w: 165, h: 200, kind: "store", title: "Media Store", sub: "Encrypted blobs" },
+        ],
+        edges: [
+          { from: "a", to: "c1", both: true, label: "WS" },
+          { from: "b", to: "c2", both: true, label: "WS" },
+          { from: "c1", to: "rt", elbow: "midX", highlight: true },
+          { from: "rt", to: "ses", dashed: true, label: "where is B?" },
+          { from: "rt", to: "db", elbow: "midX", label: "persist" },
+          { from: "rt", to: "c2", elbow: "midX", highlight: true, label: "online" },
+          { from: "rt", to: "ps", dashed: true, label: "offline" },
+        ],
+      },
+      { type: "table", fullWidth: true, headers: ["Key Challenge", "How the Design Solves It"], colWidths: [1.55, 4.2], rows: [
+        ["End-to-End Ordering", "Generate monotonic per-chat `msg_seq_id` (Snowflake/logical seq); never trust phone clock timestamps across different users."],
+        ["Online Presence Storms", "Clients send heartbeat every ~30s updating a Redis TTL key; only push status changes to users actively viewing the same chat (avoid broadcasting to 500 friends!)."],
+        ["Scaling WebSockets", "One server holds ~50k to 100k idle TCP sockets easily. Route between gateways via the Redis `userId -> gatewayId` map."],
+      ]},
+
+      // CASE 5: INSTAGRAM
+      { type: "pageBreak" },
+      { type: "banner", id: "c5-req", title: "Case Study 5: Photo Feed App / Instagram-Style (Illustrative)", subtitle: "Photo uploads, follow graph, and personalized home timeline feed with celebrity fan-out balance." },
+      { type: "bullets", items: [
+        "**Functional Requirements:** Upload/edit photos; follow/unfollow users; view home feed of latest posts from followed accounts; like & comment.",
+        "**Non-Functional Requirements:** Extremely read-heavy (100:1); fast feed load (< 300 ms); high availability (eventual consistency OK for likes/counts!).",
+      ]},
+      { type: "calc", title: "Capacity Estimation (Photos & Feed Reads)", steps: [
+        "100M DAU  |  2M new photos/day  -> ~23 uploads/sec (peak ~70/sec)",
+        "Avg photo (resized WebP) = 500 KB -> 1 TB/day (~365 TB/year)",
+        "Feed views = 100M x 5/day = 500M reads/day -> ~5,787 QPS (peak ~18k/sec)",
+        "Separate tiny feed index (post_id + score) in Redis from heavy images on CDN!",
+      ]},
+      { type: "colBreak" },
+      { type: "heading", text: "API Design", red: true },
+      { type: "table", headers: ["Endpoint", "Purpose"], colWidths: [1.5, 2.0], rows: [
+        ["POST /v1/posts", "Upload photo key + caption -> triggers fan-out."],
+        ["GET /v1/feed?cursor=", "Returns 20 ranked post cards + CDN URLs."],
+        ["POST /v1/users/{id}/follow", "Creates edge in social graph."],
+      ]},
+      { type: "heading", text: "Database Design (Polyglot)", red: true },
+      { type: "table", headers: ["Store", "Data Kept"], colWidths: [1.2, 2.3], rows: [
+        ["Posts DB (SQL/NoSQL)", "`post_id`, `author_id`, `media_url`, `caption`, `created_at`."],
+        ["Graph DB / Table", "`follower_id -> followee_id` indexed both directions."],
+        ["Redis Feed Cache", "Per-user list of latest ~200 `post_id`s."],
+      ]},
+
+      { type: "pageBreak" },
+      { type: "banner", id: "c5-arch", title: "Case Study 5: Photo Feed - Hybrid Fan-Out Architecture", subtitle: "Fast pre-computed feeds for normal users + on-read merge for celebrities with 50M followers." },
+      { type: "arch", caption: "Illustrative Hybrid Fan-Out Feed Architecture", fullWidth: true, height: 165,
+        nodes: [
+          { id: "u", x: 15, y: 340, w: 105, h: 250, kind: "client", title: "App Users", sub: "Upload & Scroll" },
+          { id: "up", x: 170, y: 150, w: 145, h: 200, title: "Post Service", sub: "Saves metadata" },
+          { id: "fd", x: 170, y: 550, w: 145, h: 210, highlight: true, title: "Feed Service", sub: "Hydrates cards" },
+          { id: "q", x: 380, y: 150, w: 155, h: 200, kind: "queue", title: "Post Events", sub: "Fan-out queue" },
+          { id: "fo", x: 600, y: 150, w: 165, h: 200, highlight: true, title: "Fan-Out Workers", sub: "Normal: Push to Redis\nCeleb: Skip push!" },
+          { id: "rc", x: 600, y: 470, w: 165, h: 210, kind: "cache", highlight: true, title: "Feed Cache (Redis)", sub: "User timelines\n(List of post_ids)" },
+          { id: "db", x: 815, y: 150, w: 145, h: 220, kind: "db", title: "Posts & Graph", sub: "Sharded DB" },
+          { id: "cdn", x: 815, y: 500, w: 145, h: 230, kind: "store", title: "Object + CDN", sub: "365 TB/yr WebP" },
+        ],
+        edges: [
+          { from: "u", to: "up", elbow: "midX", label: "POST" },
+          { from: "u", to: "fd", elbow: "midX", highlight: true, label: "GET feed" },
+          { from: "up", to: "q" },
+          { from: "q", to: "fo" },
+          { from: "fo", to: "rc", label: "push ID" },
+          { from: "fo", to: "db", dashed: true, label: "followers" },
+          { from: "fd", to: "rc", highlight: true, label: "merge" },
+          { from: "u", to: "cdn", fromSide: "bottom", toSide: "bottom", via: [[67, 860], [887, 860]], label: "fetch images" },
+        ],
+      },
+      { type: "table", fullWidth: true, headers: ["Approach", "Trade-Off Explained"], colWidths: [1.55, 4.2], rows: [
+        ["Fan-Out on Write (Push)", "Instant reads! When normal user posts, write `post_id` into all 300 followers' Redis lists. Fails badly for celebrities (50M writes per single photo!)."],
+        ["Fan-Out on Read (Pull)", "Zero write storm for celebrities—query their latest posts at read time. Slow if used alone for a user following 1,000 accounts."],
+        ["Hybrid Solution (Best)", "Push normal accounts (< ~50k followers) into Redis timelines; pull followed celebrity posts at read time and merge-sort top 20!"],
+      ]},
+
+      // CASE 6: YOUTUBE
+      { type: "pageBreak" },
+      { type: "banner", id: "c6-req", title: "Case Study 6: Video Streaming / YouTube-Style (Illustrative)", subtitle: "Handles large uploads, multi-resolution transcoding, and smooth adaptive playback worldwide." },
+      { type: "bullets", items: [
+        "**Functional Requirements:** Upload large videos; transcode into 360p/720p/1080p HLS chunks; stream with minimal buffering; search titles; views & likes.",
+        "**Non-Functional Requirements:** Extremely read/bandwidth-heavy; smooth playback under variable Wi-Fi; high durability (zero lost uploaded videos).",
+      ]},
+      { type: "calc", title: "Capacity Estimation (Video Scale)", steps: [
+        "100k new videos/day x 50 MB raw avg = 5 TB/day raw upload",
+        "After transcoding (multiple bitrates ~3x) = ~15 TB/day (~5.5 PB/year!)",
+        "Playback: 500M views/day x 5 min avg x ~20 MB/min ~= 50 PB/day egress!",
+        "50 PB/day ~= 579 GB/sec (~4.6 Tbps!) -> Global CDN is mandatory!",
+      ]},
+      { type: "colBreak" },
+      { type: "heading", text: "API Design", red: true },
+      { type: "table", headers: ["Endpoint", "Purpose"], colWidths: [1.55, 1.95], rows: [
+        ["POST /v1/videos/init", "Issues presigned multipart upload URLs."],
+        ["POST /v1/videos/{id}/done", "Marks upload complete -> queues transcoding."],
+        ["GET /v1/videos/{id}/play", "Returns metadata + CDN `.m3u8` manifest URL."],
+      ]},
+      { type: "heading", text: "Storage & Database Split", red: true },
+      { type: "table", headers: ["Store", "Purpose"], colWidths: [1.2, 2.3], rows: [
+        ["Metadata DB", "Title, creator, duration, status, manifest URL."],
+        ["Search Index", "Elasticsearch / OpenSearch for title/tag search."],
+        ["Object Store + CDN", "Raw master + 4s HLS `.ts/.m4s` segments + thumbnails."],
+      ]},
+
+      { type: "pageBreak" },
+      { type: "banner", id: "c6-arch", title: "Case Study 6: Video Platform - Transcoding & Adaptive Streaming", subtitle: "Split videos into tiny 4-second chunks so players switch quality seamlessly when Wi-Fi drops." },
+      { type: "arch", caption: "Illustrative Upload, Transcode DAG & Adaptive CDN Playback", fullWidth: true, height: 165,
+        nodes: [
+          { id: "cr", x: 15, y: 150, w: 115, h: 200, kind: "client", title: "Creator", sub: "Resumable upload" },
+          { id: "vw", x: 15, y: 560, w: 115, h: 200, kind: "client", title: "Viewers", sub: "Adaptive player" },
+          { id: "raw", x: 200, y: 150, w: 145, h: 200, kind: "store", title: "Raw Storage", sub: "Master MP4" },
+          { id: "q", x: 410, y: 150, w: 145, h: 200, kind: "queue", title: "Job Queue", sub: "Transcode tasks" },
+          { id: "tr", x: 615, y: 150, w: 165, h: 210, highlight: true, title: "Encoder Workers", sub: "FFmpeg DAG\n360p/720p/1080p" },
+          { id: "fin", x: 825, y: 310, w: 140, h: 240, kind: "store", highlight: true, title: "Encoded Store", sub: "HLS segments\n+ Thumbnails" },
+          { id: "cdn", x: 440, y: 560, w: 225, h: 210, kind: "cache", highlight: true, title: "Global CDN Edge", sub: "Serves 4s chunks\n~4.6 Tbps egress" },
+          { id: "db", x: 200, y: 560, w: 155, h: 200, kind: "db", title: "Video Meta DB", sub: "Manifest URLs" },
+        ],
+        edges: [
+          { from: "cr", to: "raw", label: "presigned PUT" },
+          { from: "raw", to: "q", label: "event" },
+          { from: "q", to: "tr" },
+          { from: "tr", to: "fin", elbow: "midX", label: "chunks" },
+          { from: "fin", to: "cdn", elbow: "midX", highlight: true, label: "origin pull" },
+          { from: "vw", to: "db", dashed: true, label: "manifest" },
+          { from: "vw", to: "cdn", fromSide: "bottom", toSide: "bottom", via: [[72, 855], [552, 855]], highlight: true, label: "HLS/DASH stream" },
+        ],
+      },
+      { type: "table", fullWidth: true, headers: ["Critical Design Point", "Why It Works"], colWidths: [1.55, 4.2], rows: [
+        ["Adaptive Bitrate (HLS/DASH)", "Player downloads `.m3u8` index listing 4s segments at multiple bitrates and seamlessly drops 1080p -> 480p on slow networks with zero stall."],
+        ["DAG Transcoding Pipeline", "Split long videos into independent GOP chunks so 20 encoder workers process one 1-hour video in parallel in minutes instead of hours!"],
+        ["Hot vs Cold Storage", "Viral videos cache warmly across edge CDN PoPs; old unpopular videos live cheaply in cold object storage tiers."],
+      ]},
+    ],
+  },
+];

@@ -94,14 +94,20 @@ export function getTodayISTDateString(d: Date = new Date()): string {
 }
 
 /**
- * Returns yesterday's date in Asia/Kolkata (IST) timezone in "YYYY-MM-DD" format.
+ * Returns the YYYY-MM-DD date exactly one day before the given YYYY-MM-DD string.
  */
-export function getYesterdayISTDateString(d: Date = new Date()): string {
-  const istDateStr = getTodayISTDateString(d);
-  const [year, month, day] = istDateStr.split("-").map(Number);
+export function getPreviousDateString(dateStr: string): string {
+  const [year, month, day] = dateStr.split("-").map(Number);
   const dateObj = new Date(Date.UTC(year, month - 1, day));
   dateObj.setUTCDate(dateObj.getUTCDate() - 1);
   return dateObj.toISOString().slice(0, 10);
+}
+
+/**
+ * Returns yesterday's date in Asia/Kolkata (IST) timezone in "YYYY-MM-DD" format.
+ */
+export function getYesterdayISTDateString(d: Date = new Date()): string {
+  return getPreviousDateString(getTodayISTDateString(d));
 }
 
 /**
@@ -313,7 +319,7 @@ export function calculateEffectiveStreak(user: {
   const longestStreak = user.longestStreak || 0;
   const lastStreakDate = user.lastStreakDate || null;
 
-  const yesterdayStr = getYesterdayISTDateString();
+  const yesterdayStr = getPreviousDateString(todayStr);
 
   if (lastStreakDate === todayStr) {
     // Completed today
@@ -395,90 +401,75 @@ export async function verifyAndRecordDailySubmission({
   }
 
   // 3. Problem IS today's daily challenge!
-  // Check if user has already completed today's challenge
-  try {
-    const existingStreakRecord = await prisma.userDailyStreak.findUnique({
-      where: {
-        userId_date: {
-          userId,
-          date: todayStr,
-        },
-      },
-    });
+  // Atomically record completion and update User streak in a single PostgreSQL statement
+  // (avoids interactive transaction P2028 timeouts on pooled Neon connections and double-increments).
+  const yesterdayStr = getPreviousDateString(todayStr);
+  const streakId = `uds_${crypto.randomBytes(12).toString("hex")}`;
 
-    if (existingStreakRecord) {
-      // Repeated successful submission on the same day must not increase streak again
-      const userStreak = await getUserStreakSafe(userId);
-      return {
-        isDailyChallenge: true,
-        newlyCompleted: false,
-        currentStreak: userStreak.currentStreak || 1,
-        longestStreak: userStreak.longestStreak || 1,
-        todayDate: todayStr,
-      };
-    }
+  const rows = await prisma.$queryRawUnsafe<
+    Array<{
+      newlyCompleted: boolean;
+      currentStreak: number;
+      longestStreak: number;
+    }>
+  >(
+    `WITH ins AS (
+       INSERT INTO "user_daily_streaks" ("id", "userId", "date", "problemId", "completedAt")
+       VALUES ($1, $2, $3, $4, NOW())
+       ON CONFLICT ("userId", "date") DO NOTHING
+       RETURNING "id"
+     ),
+     upd AS (
+       UPDATE "users" u
+       SET
+         "currentStreak" = CASE
+           WHEN u."lastStreakDate" = $5 THEN u."currentStreak" + 1
+           ELSE 1
+         END,
+         "longestStreak" = GREATEST(
+           u."longestStreak",
+           CASE
+             WHEN u."lastStreakDate" = $5 THEN u."currentStreak" + 1
+             ELSE 1
+           END
+         ),
+         "lastStreakDate" = $3
+       FROM ins
+       WHERE u."id" = $2
+         AND u."lastStreakDate" IS DISTINCT FROM $3
+       RETURNING u."currentStreak", u."longestStreak"
+     )
+     SELECT
+       EXISTS(SELECT 1 FROM upd) AS "newlyCompleted",
+       COALESCE((SELECT "currentStreak" FROM upd), 0) AS "currentStreak",
+       COALESCE((SELECT "longestStreak" FROM upd), 0) AS "longestStreak"`,
+    streakId,
+    userId,
+    todayStr,
+    problemId,
+    yesterdayStr
+  );
 
-    // 4. First time completing today's challenge!
-    // Insert into user_daily_streaks to prevent race conditions via unique index
-    try {
-      await prisma.userDailyStreak.create({
-        data: {
-          userId,
-          date: todayStr,
-          problemId,
-        },
-      });
-    } catch (insertErr) {
-      // Table unmigrated or concurrent duplicate
-      console.warn("user_daily_streaks insert note:", insertErr);
-    }
-
-    // 5. Calculate updated streak
-    const userStreak = await getUserStreakSafe(userId);
-    const yesterdayStr = getYesterdayISTDateString();
-    let newStreak = 1;
-
-    if (userStreak.lastStreakDate === yesterdayStr) {
-      // Consecutive day!
-      newStreak = (userStreak.currentStreak || 0) + 1;
-    } else {
-      // Missed previous day or first time: streak starts at 1
-      newStreak = 1;
-    }
-
-    const newLongest = Math.max(userStreak.longestStreak || 0, newStreak);
-
-    // Persist new streak in User model safely
-    try {
-      await prisma.$executeRawUnsafe(
-        `UPDATE "users" SET "currentStreak" = $1, "longestStreak" = $2, "lastStreakDate" = $3 WHERE id = $4`,
-        newStreak,
-        newLongest,
-        todayStr,
-        userId
-      );
-    } catch (updateErr) {
-      console.warn("users streak update note:", updateErr);
-    }
-
+  if (rows && rows.length > 0 && rows[0].newlyCompleted) {
     return {
       isDailyChallenge: true,
       newlyCompleted: true,
-      currentStreak: newStreak,
-      longestStreak: newLongest,
-      todayDate: todayStr,
-    };
-  } catch (err: any) {
-    console.error("verifyAndRecordDailySubmission error:", err);
-    // Fallback if unique constraint or tables not ready
-    return {
-      isDailyChallenge: true,
-      newlyCompleted: false,
-      currentStreak: 1,
-      longestStreak: 1,
+      currentStreak: Number(rows[0].currentStreak) || 1,
+      longestStreak: Number(rows[0].longestStreak) || 1,
       todayDate: todayStr,
     };
   }
+
+  // Separate statement guarantees a fresh snapshot after any concurrent winner commits
+  const userStreak = await getUserStreakSafe(userId);
+  const effective = calculateEffectiveStreak(userStreak, todayStr);
+  return {
+    isDailyChallenge: true,
+    newlyCompleted: false,
+    currentStreak: effective.currentStreak,
+    longestStreak: effective.longestStreak,
+    todayDate: todayStr,
+  };
 }
 
 /**

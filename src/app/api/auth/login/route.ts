@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { verifyPassword, signToken } from "@/lib/auth";
 import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
+import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 
 export async function POST(req: Request) {
   try {
@@ -71,6 +72,15 @@ export async function POST(req: Request) {
       membershipPlan: effectivePlan,
     });
 
+    const streakInfo = calculateEffectiveStreak(
+      {
+        currentStreak: user.currentStreak,
+        longestStreak: user.longestStreak,
+        lastStreakDate: user.lastStreakDate,
+      },
+      getTodayISTDateString()
+    );
+
     const userPayload = {
       id: user.id,
       name: user.name,
@@ -84,6 +94,9 @@ export async function POST(req: Request) {
       membershipExpiresAt: user.membershipExpiresAt,
       isActivePlus,
       currentPlan,
+      currentStreak: streakInfo.currentStreak,
+      longestStreak: streakInfo.longestStreak,
+      isDailyChallengeCompletedToday: streakInfo.isCompletedToday,
       purchases: user.purchases,
       bookmarks: user.bookmarks,
       progress: user.progress,
@@ -91,7 +104,13 @@ export async function POST(req: Request) {
 
     const response = NextResponse.json(
       { message: "Logged in successfully", user: userPayload },
-      { status: 200 }
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+          Pragma: "no-cache",
+        },
+      }
     );
 
     response.cookies.set({

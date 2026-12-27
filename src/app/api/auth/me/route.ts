@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { verifyToken } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
-import { calculateEffectiveStreak } from "@/lib/dailyChallenge";
+import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 
 export const dynamic = "force-dynamic";
 
@@ -92,11 +92,14 @@ export async function GET() {
       : null;
 
     const streakInfo = user
-      ? calculateEffectiveStreak({
-          currentStreak: user.currentStreak,
-          longestStreak: user.longestStreak,
-          lastStreakDate: user.lastStreakDate,
-        })
+      ? calculateEffectiveStreak(
+          {
+            currentStreak: user.currentStreak,
+            longestStreak: user.longestStreak,
+            lastStreakDate: user.lastStreakDate,
+          },
+          getTodayISTDateString()
+        )
       : { currentStreak: 0, longestStreak: 0, isCompletedToday: false };
 
     return NextResponse.json(

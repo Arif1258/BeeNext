@@ -70,6 +70,36 @@ pre code {
   color: #ffffff;
 }
 
+/* Match dark theme on browser-autofilled authentication inputs */
+.auth-input {
+  color-scheme: dark;
+}
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
+  box-shadow: 0 0 0 1000px #111111 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+.auth-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #111111 inset, 0 0 0 2px rgba(229, 37, 50, 0.2) !important;
+  box-shadow: 0 0 0 1000px #111111 inset, 0 0 0 2px rgba(229, 37, 50, 0.2) !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  border-color: #E52532;
+}
+
+.auth-input:autofill {
+  box-shadow: 0 0 0 1000px #111111 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+}
+
 /* Animated right-pointing arrow for Notes page company preparation */
 @keyframes slideRightGentle {
   0%, 100% {

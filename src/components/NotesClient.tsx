@@ -30,7 +30,7 @@ interface NoteItem {
 }
 
 const DSA_TOPICS_NOTES: NoteItem[] = [
-  { id: "beginner", title: "1. Beginner Problems", pdfFile: "Beginner_Problems.pdf" },
+  { id: "beginner", title: "1. Beginner Problems", pdfFile: "Beginner_Problems.pdf", isFree: true },
   { id: "sorting", title: "2. Sorting Techniques", pdfFile: "Sorting_Algorithms.pdf" },
   { id: "arrays", title: "3. Arrays", pdfFile: "Arrays.pdf" },
   { id: "hashing", title: "4. Hashing", pdfFile: "Hashing.pdf" },
@@ -53,7 +53,7 @@ const DSA_TOPICS_NOTES: NoteItem[] = [
 ];
 
 const CS_FUNDAMENTALS_NOTES: NoteItem[] = [
-  { id: "dbms", title: "DBMS", pdfFile: "DBMS.pdf" },
+  { id: "dbms", title: "DBMS", pdfFile: "DBMS.pdf", isFree: true },
   { id: "os", title: "Operating System", pdfFile: "Operating_Systems.pdf", isFree: true },
   { id: "cn", title: "Computer Networks", pdfFile: "Computer_Networks.pdf" },
   { id: "oops", title: "OOPS", pdfFile: "OOPS.pdf" },
@@ -67,30 +67,30 @@ const PROGRAMMING_LANG_NOTES: NoteItem[] = [
 ];
 
 const FRONTEND_DEV_NOTES: NoteItem[] = [
-  { id: "html", title: "HTML", pdfFile: "HTML.pdf" },
+  { id: "html", title: "HTML", pdfFile: "HTML.pdf", isFree: true },
   { id: "css", title: "CSS", pdfFile: "CSS.pdf" },
   { id: "javascript", title: "JavaScript", pdfFile: "JavaScript.pdf" },
   { id: "react", title: "React", pdfFile: "React.pdf" },
 ];
 
 const BACKEND_DEV_NOTES: NoteItem[] = [
-  { id: "nodejs", title: "Node.js", pdfFile: "Node_js.pdf" },
+  { id: "nodejs", title: "Node.js", pdfFile: "Node_js.pdf", isFree: true },
   { id: "expressjs", title: "Express.js", pdfFile: "Express_js.pdf" },
   { id: "springboot", title: "Spring Boot", pdfFile: "Spring_Boot.pdf" },
 ];
 
 const DATABASE_NOTES: NoteItem[] = [
-  { id: "mysql", title: "MySQL", pdfFile: "MySQL.pdf" },
+  { id: "mysql", title: "MySQL", pdfFile: "MySQL.pdf", isFree: true },
   { id: "mongodb", title: "MongoDB", pdfFile: "MongoDB.pdf" },
 ];
 
 const DEVOPS_NOTES: NoteItem[] = [
-  { id: "docker", title: "Docker", pdfFile: "Docker.pdf" },
+  { id: "docker", title: "Docker", pdfFile: "Docker.pdf", isFree: true },
   { id: "kubernetes", title: "Kubernetes", pdfFile: "Kubernetes.pdf" },
 ];
 
 const VERSION_CONTROL_NOTES: NoteItem[] = [
-  { id: "git-github", title: "Git & GitHub", pdfFile: "Git_and_GitHub.pdf" },
+  { id: "git-github", title: "Git & GitHub", pdfFile: "Git_and_GitHub.pdf", isFree: true },
 ];
 
 const SQL_INTERVIEW_NOTES: NoteItem[] = [
@@ -100,6 +100,127 @@ const SQL_INTERVIEW_NOTES: NoteItem[] = [
     pdfFile: "SQL_Interview_Questions.pdf",
     isFree: true,
   },
+];
+
+const SYSTEM_DESIGN_LLD_NOTES: NoteItem[] = [
+  { id: "lld-01-intro", title: "1. Introduction to LLD", pdfFile: "LLD_01_Introduction_to_LLD.pdf", isFree: true },
+  { id: "lld-02-solid", title: "2. SOLID Principles", pdfFile: "LLD_02_SOLID_Principles.pdf" },
+  { id: "lld-03-uml", title: "3. UML Diagrams", pdfFile: "LLD_03_UML_Diagrams.pdf" },
+  { id: "lld-04-creational", title: "4. Creational Patterns", pdfFile: "LLD_04_Creational_Design_Patterns.pdf" },
+  { id: "lld-05-structural", title: "5. Structural Patterns", pdfFile: "LLD_05_Structural_Design_Patterns.pdf" },
+  { id: "lld-06-behavioural", title: "6. Behavioural Patterns", pdfFile: "LLD_06_Behavioural_Design_Patterns.pdf" },
+  { id: "lld-07-concurrency", title: "7. Concurrency & Threads", pdfFile: "LLD_07_Multithreading_and_Concurrency.pdf" },
+  { id: "lld-08-di", title: "8. Dependency Injection", pdfFile: "LLD_08_Dependency_Injection.pdf" },
+  { id: "lld-09-exceptions", title: "9. Error Handling", pdfFile: "LLD_09_Exceptions_and_Error_Handling.pdf" },
+  { id: "lld-10-best-practices", title: "10. LLD Best Practices", pdfFile: "LLD_10_Best_Practices_in_LLD.pdf" },
+  { id: "lld-11-case-studies-1", title: "11. Case Studies (1)", pdfFile: "LLD_11_Interview_Case_Studies_Part_1.pdf" },
+  { id: "lld-12-case-studies-2", title: "12. Case Studies (2)", pdfFile: "LLD_12_Interview_Case_Studies_Part_2.pdf" },
+];
+
+const SYSTEM_DESIGN_HLD_NOTES: NoteItem[] = [
+  { id: "hld-01-intro", title: "1. Introduction to HLD", pdfFile: "HLD_01_Introduction_to_HLD.pdf", isFree: true },
+  { id: "hld-02-scalability", title: "2. Scalability & Performance", pdfFile: "HLD_02_Scalability_and_Performance.pdf" },
+  { id: "hld-03-networking", title: "3. Networking Fundamentals", pdfFile: "HLD_03_Networking_Fundamentals.pdf" },
+  { id: "hld-04-load-balancing", title: "4. Load Balancing", pdfFile: "HLD_04_Load_Balancing.pdf" },
+  { id: "hld-05-caching", title: "5. Caching", pdfFile: "HLD_05_Caching.pdf" },
+  { id: "hld-06-db-design", title: "6. Database Design", pdfFile: "HLD_06_Database_Design.pdf" },
+  { id: "hld-07-db-scaling", title: "7. Database Scaling", pdfFile: "HLD_07_Database_Scaling.pdf" },
+  { id: "hld-08-distributed", title: "8. Distributed Systems", pdfFile: "HLD_08_Distributed_Systems.pdf" },
+  { id: "hld-09-queues", title: "9. Message Queues", pdfFile: "HLD_09_Message_Queues.pdf" },
+  { id: "hld-10-cdn", title: "10. CDN", pdfFile: "HLD_10_Content_Delivery_Networks.pdf" },
+  { id: "hld-11-api-design", title: "11. API Design", pdfFile: "HLD_11_API_Design.pdf" },
+  { id: "hld-12-microservices", title: "12. Microservices", pdfFile: "HLD_12_Microservices_Architecture.pdf" },
+  { id: "hld-13-rate-limiting", title: "13. Rate Limiting", pdfFile: "HLD_13_Rate_Limiting.pdf" },
+  { id: "hld-14-storage", title: "14. Distributed Storage", pdfFile: "HLD_14_Distributed_Storage.pdf" },
+  { id: "hld-15-reliability", title: "15. Reliability & Fault Tolerance", pdfFile: "HLD_15_Reliability_and_Fault_Tolerance.pdf" },
+  { id: "hld-16-security", title: "16. Security in System Design", pdfFile: "HLD_16_Security_in_System_Design.pdf" },
+  { id: "hld-17-monitoring", title: "17. Monitoring & Observability", pdfFile: "HLD_17_Monitoring_and_Observability.pdf" },
+  { id: "hld-18-estimation", title: "18. System Estimation", pdfFile: "HLD_18_System_Design_Estimation.pdf" },
+  { id: "hld-19-cases-1", title: "19. Case Studies - Part 1", pdfFile: "HLD_19_Case_Studies_Part_1.pdf" },
+  { id: "hld-20-cases-2", title: "20. Case Studies - Part 2", pdfFile: "HLD_20_Case_Studies_Part_2.pdf" },
+  { id: "hld-21-cases-3", title: "21. Case Studies - Part 3", pdfFile: "HLD_21_Case_Studies_Part_3.pdf" },
+];
+
+const QUANTITATIVE_APTITUDE_NOTES: NoteItem[] = [
+  { id: "qa-01-number-system", title: "1. Number System", pdfFile: "QA_01_Number_System.pdf", isFree: true },
+  { id: "qa-02-hcf-and-lcm", title: "2. HCF & LCM", pdfFile: "QA_02_HCF_and_LCM.pdf" },
+  { id: "qa-03-simplification-and-approximation", title: "3. Simplification", pdfFile: "QA_03_Simplification_and_Approximation.pdf" },
+  { id: "qa-04-fractions-and-decimals", title: "4. Fractions & Decimals", pdfFile: "QA_04_Fractions_and_Decimals.pdf" },
+  { id: "qa-05-surds-and-indices", title: "5. Surds & Indices", pdfFile: "QA_05_Surds_and_Indices.pdf" },
+  { id: "qa-06-percentages", title: "6. Percentages", pdfFile: "QA_06_Percentages.pdf" },
+  { id: "qa-07-ratio-and-proportion", title: "7. Ratio & Proportion", pdfFile: "QA_07_Ratio_and_Proportion.pdf" },
+  { id: "qa-08-averages", title: "8. Averages", pdfFile: "QA_08_Averages.pdf" },
+  { id: "qa-09-problems-on-ages", title: "9. Problems on Ages", pdfFile: "QA_09_Problems_on_Ages.pdf" },
+  { id: "qa-10-profit-loss-and-discount", title: "10. Profit & Loss", pdfFile: "QA_10_Profit_Loss_and_Discount.pdf" },
+  { id: "qa-11-simple-and-compound-interest", title: "11. SI & CI", pdfFile: "QA_11_Simple_and_Compound_Interest.pdf" },
+  { id: "qa-12-mixtures-and-alligation", title: "12. Mixtures", pdfFile: "QA_12_Mixtures_and_Alligation.pdf" },
+  { id: "qa-13-partnership", title: "13. Partnership", pdfFile: "QA_13_Partnership.pdf" },
+  { id: "qa-14-time-and-work", title: "14. Time & Work", pdfFile: "QA_14_Time_and_Work.pdf" },
+  { id: "qa-15-pipes-and-cisterns", title: "15. Pipes & Cisterns", pdfFile: "QA_15_Pipes_and_Cisterns.pdf" },
+  { id: "qa-16-time-speed-and-distance", title: "16. Speed & Distance", pdfFile: "QA_16_Time_Speed_and_Distance.pdf" },
+  { id: "qa-17-problems-on-trains", title: "17. Problems on Trains", pdfFile: "QA_17_Problems_on_Trains.pdf" },
+  { id: "qa-18-boats-and-streams", title: "18. Boats & Streams", pdfFile: "QA_18_Boats_and_Streams.pdf" },
+  { id: "qa-19-permutations-and-combinations", title: "19. Perm & Comb", pdfFile: "QA_19_Permutations_and_Combinations.pdf" },
+  { id: "qa-20-probability", title: "20. Probability", pdfFile: "QA_20_Probability.pdf" },
+  { id: "qa-21-mensuration", title: "21. Mensuration", pdfFile: "QA_21_Mensuration.pdf" },
+  { id: "qa-22-algebra", title: "22. Algebra", pdfFile: "QA_22_Algebra.pdf" },
+  { id: "qa-23-geometry", title: "23. Geometry", pdfFile: "QA_23_Geometry.pdf" },
+  { id: "qa-24-progressions-and-series", title: "24. Progressions", pdfFile: "QA_24_Progressions_and_Series.pdf" },
+  { id: "qa-25-data-interpretation", title: "25. Data Interpretation", pdfFile: "QA_25_Data_Interpretation.pdf" },
+  { id: "qa-26-data-sufficiency", title: "26. Data Sufficiency", pdfFile: "QA_26_Data_Sufficiency.pdf" },
+];
+
+const LOGICAL_REASONING_NOTES: NoteItem[] = [
+  { id: "lr-01-number-series", title: "1. Number Series", pdfFile: "LR_01_Number_Series.pdf", isFree: true },
+  { id: "lr-02-alphabet-series", title: "2. Alphabet Series", pdfFile: "LR_02_Alphabet_Series.pdf" },
+  { id: "lr-03-coding-and-decoding", title: "3. Coding & Decoding", pdfFile: "LR_03_Coding_and_Decoding.pdf" },
+  { id: "lr-04-blood-relations", title: "4. Blood Relations", pdfFile: "LR_04_Blood_Relations.pdf" },
+  { id: "lr-05-direction-sense", title: "5. Direction Sense", pdfFile: "LR_05_Direction_Sense.pdf" },
+  { id: "lr-06-order-and-ranking", title: "6. Order & Ranking", pdfFile: "LR_06_Order_and_Ranking.pdf" },
+  { id: "lr-07-analogy-and-classification", title: "7. Analogy & Classif.", pdfFile: "LR_07_Analogy_and_Classification.pdf" },
+  { id: "lr-08-syllogisms", title: "8. Syllogisms", pdfFile: "LR_08_Syllogisms.pdf" },
+  { id: "lr-09-linear-seating-arrangements", title: "9. Linear Seating", pdfFile: "LR_09_Linear_Seating_Arrangements.pdf" },
+  { id: "lr-10-circular-seating-arrangements", title: "10. Circular Seating", pdfFile: "LR_10_Circular_Seating_Arrangements.pdf" },
+  { id: "lr-11-logical-puzzles", title: "11. Logical Puzzles", pdfFile: "LR_11_Logical_Puzzles.pdf" },
+  { id: "lr-12-clocks", title: "12. Clocks", pdfFile: "LR_12_Clocks.pdf" },
+  { id: "lr-13-calendars", title: "13. Calendars", pdfFile: "LR_13_Calendars.pdf" },
+  { id: "lr-14-statement-and-assumptions", title: "14. Assumptions", pdfFile: "LR_14_Statement_and_Assumptions.pdf" },
+  { id: "lr-15-statement-and-conclusions", title: "15. Conclusions", pdfFile: "LR_15_Statement_and_Conclusions.pdf" },
+  { id: "lr-16-statement-and-arguments", title: "16. Arguments", pdfFile: "LR_16_Statement_and_Arguments.pdf" },
+  { id: "lr-17-cause-and-effect", title: "17. Cause & Effect", pdfFile: "LR_17_Cause_and_Effect.pdf" },
+  { id: "lr-18-course-of-action", title: "18. Course of Action", pdfFile: "LR_18_Course_of_Action.pdf" },
+  { id: "lr-19-decision-making", title: "19. Decision Making", pdfFile: "LR_19_Decision_Making.pdf" },
+  { id: "lr-20-logical-venn-diagrams", title: "20. Venn Diagrams", pdfFile: "LR_20_Logical_Venn_Diagrams.pdf" },
+  { id: "lr-21-input-output-reasoning", title: "21. Input-Output", pdfFile: "LR_21_Input_Output_Reasoning.pdf" },
+  { id: "lr-22-inequalities", title: "22. Inequalities", pdfFile: "LR_22_Inequalities.pdf" },
+  { id: "lr-23-non-verbal-reasoning", title: "23. Non-Verbal", pdfFile: "LR_23_Non_Verbal_Reasoning.pdf" },
+  { id: "lr-24-cubes-and-dice", title: "24. Cubes & Dice", pdfFile: "LR_24_Cubes_and_Dice.pdf" },
+  { id: "lr-25-critical-reasoning", title: "25. Critical Reasoning", pdfFile: "LR_25_Critical_Reasoning.pdf" },
+];
+
+const VERBAL_ABILITY_NOTES: NoteItem[] = [
+  { id: "va-01-parts-of-speech", title: "1. Parts of Speech", pdfFile: "VA_01_Parts_of_Speech.pdf", isFree: true },
+  { id: "va-02-tenses", title: "2. Tenses", pdfFile: "VA_02_Tenses.pdf" },
+  { id: "va-03-articles", title: "3. Articles", pdfFile: "VA_03_Articles.pdf" },
+  { id: "va-04-prepositions", title: "4. Prepositions", pdfFile: "VA_04_Prepositions.pdf" },
+  { id: "va-05-subject-verb-agreement", title: "5. Subj-Verb Agr.", pdfFile: "VA_05_Subject_Verb_Agreement.pdf" },
+  { id: "va-06-active-and-passive-voice", title: "6. Active & Passive", pdfFile: "VA_06_Active_and_Passive_Voice.pdf" },
+  { id: "va-07-direct-and-indirect-speech", title: "7. Direct & Indirect", pdfFile: "VA_07_Direct_and_Indirect_Speech.pdf" },
+  { id: "va-08-sentence-correction", title: "8. Sentence Correct.", pdfFile: "VA_08_Sentence_Correction.pdf" },
+  { id: "va-09-error-spotting", title: "9. Error Spotting", pdfFile: "VA_09_Error_Spotting.pdf" },
+  { id: "va-10-sentence-improvement", title: "10. Sent. Improvement", pdfFile: "VA_10_Sentence_Improvement.pdf" },
+  { id: "va-11-fill-in-the-blanks", title: "11. Fill in Blanks", pdfFile: "VA_11_Fill_in_the_Blanks.pdf" },
+  { id: "va-12-synonyms-and-antonyms", title: "12. Synonyms & Ant.", pdfFile: "VA_12_Synonyms_and_Antonyms.pdf" },
+  { id: "va-13-one-word-substitution", title: "13. One-Word Subst.", pdfFile: "VA_13_One_Word_Substitution.pdf" },
+  { id: "va-14-idioms-and-phrases", title: "14. Idioms & Phrases", pdfFile: "VA_14_Idioms_and_Phrases.pdf" },
+  { id: "va-15-vocabulary-and-word-roots", title: "15. Vocab & Roots", pdfFile: "VA_15_Vocabulary_and_Word_Roots.pdf" },
+  { id: "va-16-spelling-correction", title: "16. Spelling Correct.", pdfFile: "VA_16_Spelling_Correction.pdf" },
+  { id: "va-17-para-jumbles", title: "17. Para Jumbles", pdfFile: "VA_17_Para_Jumbles.pdf" },
+  { id: "va-18-sentence-completion", title: "18. Sent. Completion", pdfFile: "VA_18_Sentence_Completion.pdf" },
+  { id: "va-19-cloze-test", title: "19. Cloze Test", pdfFile: "VA_19_Cloze_Test.pdf" },
+  { id: "va-20-reading-comprehension", title: "20. Reading Comp.", pdfFile: "VA_20_Reading_Comprehension.pdf" },
+  { id: "va-21-verbal-analogies", title: "21. Verbal Analogies", pdfFile: "VA_21_Verbal_Analogies.pdf" },
+  { id: "va-22-paragraph-completion", title: "22. Para Completion", pdfFile: "VA_22_Paragraph_Completion.pdf" },
 ];
 
 interface NoteSectionConfig {
@@ -118,6 +239,11 @@ const NOTE_SECTIONS: NoteSectionConfig[] = [
   { num: 7, title: "Section 7: DevOps", rows: [DEVOPS_NOTES] },
   { num: 8, title: "Section 8: Version Control", rows: [VERSION_CONTROL_NOTES] },
   { num: 9, title: "Section 9: SQL Interview Questions", rows: [SQL_INTERVIEW_NOTES] },
+  { num: 10, title: "Section 10: System Design - LLD", rows: [SYSTEM_DESIGN_LLD_NOTES] },
+  { num: 11, title: "Section 11: System Design - HLD", rows: [SYSTEM_DESIGN_HLD_NOTES] },
+  { num: 12, title: "Section 12: Quantitative Aptitude", rows: [QUANTITATIVE_APTITUDE_NOTES] },
+  { num: 13, title: "Section 13: Logical Reasoning", rows: [LOGICAL_REASONING_NOTES] },
+  { num: 14, title: "Section 14: Verbal Ability", rows: [VERBAL_ABILITY_NOTES] },
 ];
 
 // Authentic macOS Finder Style Subtle Dull Red Folder SVG

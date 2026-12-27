@@ -86,7 +86,7 @@ export default function CodingPlayground({
   onSuccess,
 }: CodingPlaygroundProps) {
   const router = useRouter();
-  const { user, loading: authLoading, isPlusMember } = useAuth();
+  const { user, loading: authLoading, isPlusMember, updateUserLocal } = useAuth();
   const allowanceFetchKeyRef = useRef<string | null>(null);
 
   const getTemplateFor = (lang: SupportedLanguage) => {
@@ -354,6 +354,15 @@ export default function CodingPlayground({
 
         if (!isPlusMember && isDaily) {
           setDailyAllowance((prev) => (prev ? { ...prev, freeSubmitsRemaining: 0 } : null));
+        }
+
+        // Keep AuthContext user streak in sync with DB result across navigations
+        if (data.dailyChallenge?.isDailyChallenge) {
+          updateUserLocal({
+            currentStreak: data.dailyChallenge.currentStreak,
+            longestStreak: data.dailyChallenge.longestStreak,
+            isDailyChallengeCompletedToday: true,
+          });
         }
 
         // Check if today's Daily Challenge was completed for the first time
