@@ -77,23 +77,24 @@ export default function NavbarStreak() {
       <button
         type="button"
         onClick={() => setDropdownOpen((prev) => !prev)}
-        className={`flex items-center gap-1.5 h-9 sm:h-10 px-2 sm:px-2.5 rounded-xl border transition-all focus:outline-none select-none ${hasActiveStreak
-          ? "bg-amber-500/10 border-amber-500/30 hover:border-amber-500/50 text-amber-400 shadow-sm"
-          : "bg-neutral-900 border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-neutral-300"
-          }`}
+        className="group flex items-center gap-1.5 h-9 sm:h-10 px-2 rounded-lg bg-transparent hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/20 select-none"
         title={`Daily Challenge Streak: ${localStreak.currentStreak} Days`}
         aria-label="Daily challenge streak information"
         aria-expanded={dropdownOpen}
       >
         <Flame
-          className={`h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:scale-110 ${hasActiveStreak
-            ? "text-orange-500 fill-orange-500 animate-pulse"
-            : "text-neutral-500 fill-neutral-600/40"
-            }`}
+          className={`h-[18px] w-[18px] transition-transform duration-150 group-hover:scale-105 ${
+            hasActiveStreak
+              ? "text-orange-500 fill-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.6)]"
+              : "text-orange-400/80 fill-orange-400/30 drop-shadow-[0_0_4px_rgba(251,146,60,0.35)]"
+          }`}
         />
         <span
-          className={`font-mono text-xs sm:text-sm font-extrabold ${hasActiveStreak ? "text-orange-400" : "text-neutral-400"
-            }`}
+          className={`text-sm font-bold tabular-nums leading-none transition-colors ${
+            hasActiveStreak
+              ? "text-white group-hover:text-orange-100"
+              : "text-neutral-200 group-hover:text-white"
+          }`}
         >
           {localStreak.currentStreak}
         </span>

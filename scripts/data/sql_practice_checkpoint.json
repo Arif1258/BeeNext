@@ -1,0 +1,31 @@
+{
+  "phase": "ALL_91_SQL_PROBLEMS_COMPLETE",
+  "totalProblems": 91,
+  "totalTestCases": 364,
+  "difficulties": {
+    "EASY": 59,
+    "MEDIUM": 29,
+    "HARD": 3
+  },
+  "topics": {
+    "Aggregation & Grouping": 25,
+    "Joins & Relationships": 19,
+    "Window Functions": 14,
+    "Filtering & Sorting": 5,
+    "Set Operations & Merging": 5,
+    "Subqueries & Set Logic": 7,
+    "Conditional Logic & NULL Handling": 5,
+    "CTEs & Recursion": 2,
+    "Data Reshaping": 3,
+    "Date & Time Functions": 2,
+    "String Functions": 2,
+    "Data Modification & Schema": 2
+  },
+  "engine": "OnlineCompiler.io sqlite-3 (1 credit per Run, 1 credit per 4-test Submit)",
+  "dbTablesAdded": [
+    "sql_progress",
+    "sql_submissions"
+  ],
+  "dsaProblemsPreserved": 500,
+  "updatedAt": "2026-12-28T06:01:36.501Z"
+}

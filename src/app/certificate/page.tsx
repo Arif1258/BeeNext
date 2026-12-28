@@ -4,12 +4,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
+  Clock,
   Lock,
   ArrowRight,
   Award,
   Sparkles,
   AlertCircle,
   Download,
+  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { getPlanEffectivePrice } from "@/lib/membership";
@@ -83,6 +85,13 @@ export default function CertificatePage() {
     isActivePlus,
   } = data;
 
+  const safeTotal = totalProblems || 500;
+  const requiredProblems = Math.ceil(safeTotal * 0.85);
+  const remainingProblems = Math.max(0, requiredProblems - completedProblems);
+  const clampedPct = Math.min(100, Math.max(0, completionPercentage));
+  const metCount = (is85Completed ? 1 : 0) + (isActivePlus ? 1 : 0);
+  const isFullyEligible = Boolean(user && is85Completed && isActivePlus);
+
   const handleDownload = async () => {
     setClaimError(null);
     setDownloading(true);
@@ -98,14 +107,18 @@ export default function CertificatePage() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `BeeNext-Certificate-${(user?.name || "achievement")
-        .replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+      a.download = `BeeNext-Certificate-${(user?.name || "achievement").replace(
+        /[^a-zA-Z0-9_-]/g,
+        "_"
+      )}.pdf`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
-      setClaimSuccess("🎉 Your official certificate PDF has been generated and downloaded!");
+      setClaimSuccess(
+        "Your official certificate PDF has been generated and downloaded."
+      );
       import("canvas-confetti")
         .then((mod) => {
           mod.default({
@@ -114,263 +127,390 @@ export default function CertificatePage() {
             origin: { y: 0.6 },
           });
         })
-        .catch(() => {});
+        .catch(() => { });
       await fetchStatus();
     } catch (err: unknown) {
-      setClaimError(err instanceof Error ? err.message : "Error downloading certificate.");
+      setClaimError(
+        err instanceof Error ? err.message : "Error downloading certificate."
+      );
     } finally {
       setDownloading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-brand-black text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
-      <div className="mx-auto max-w-5xl space-y-8">
-        {/* CERTIFICATE HEADING */}
-        <header className="border-b border-neutral-800 pb-6 space-y-2.5">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight uppercase">
-            BEENEXT CERTIFICATE OF ACHIEVEMENT
-          </h1>
+    <div className="min-h-screen bg-brand-black text-white pt-6 sm:pt-8 pb-12 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6">
+        {/* Page Header */}
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-red">
+              <Award className="h-3.5 w-3.5" />
+              <span>Certification</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              CERTIFICATE OF ACHIEVEMENT
+            </h1>
+            <p className="text-xs sm:text-sm text-neutral-400 max-w-2xl leading-relaxed">
+              Complete at least 85% of the DSA Sheet ({requiredProblems} of {safeTotal} problems) with an active BeeNext Plus membership to unlock your verified certificate PDF.
+            </p>
+          </div>
+
+          <div
+            className={`inline-flex items-center gap-2 self-start sm:self-auto rounded-lg border px-3 py-2 text-xs font-semibold shrink-0 ${isFullyEligible
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+              : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+              }`}
+          >
+            {isFullyEligible ? (
+              <>
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <span>2 of 2 Requirements Met</span>
+              </>
+            ) : (
+              <>
+                <Clock className="h-4 w-4 text-amber-400" />
+                <span>{user ? `${metCount} of 2 Requirements Met` : "Sign In to Check Status"}</span>
+              </>
+            )}
+          </div>
         </header>
 
-        {/* Success or Error Banner */}
+        {/* Feedback Banners */}
         {claimSuccess && (
-          <div className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 p-4 text-emerald-300 text-sm">
-            {claimSuccess}
+          <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300">
+            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+            <span>{claimSuccess}</span>
           </div>
         )}
         {claimError && (
-          <div className="rounded-xl border border-brand-red/50 bg-brand-red/10 p-4 text-brand-red text-sm flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-brand-red/40 bg-brand-red/10 px-4 py-3 text-sm font-medium text-red-300">
+            <AlertCircle className="h-4 w-4 text-brand-red shrink-0" />
             <span>{claimError}</span>
           </div>
         )}
 
-        {/* TWO STRICT ELIGIBILITY REQUIREMENTS */}
+        {/* Eligibility Requirements */}
         <section className="space-y-3">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-mono font-bold text-neutral-300 uppercase tracking-wider">
-              Eligibility Requirements:
-            </h2>
-          </div>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-300">
+            Eligibility Requirements
+          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* CRITERION 1: 85% SOLVED */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            {/* Requirement 1: 85% DSA Completion */}
             <div
-              className={`p-5 rounded-2xl border transition-all ${is85Completed
-                ? "bg-neutral-900/90 border-emerald-500/40 shadow-sm"
-                : "bg-neutral-900 border-neutral-800"
+              className={`flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-colors ${is85Completed
+                ? "border-emerald-500/35 bg-brand-card/85"
+                : "border-amber-500/25 bg-brand-card/75"
                 }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-red">
-                  Requirement 1
-                </span>
-                {is85Completed ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    <span>Completed ({completionPercentage}%)</span>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                    Requirement 1
                   </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-neutral-800 text-neutral-400 border border-neutral-700">
-                    <Lock className="h-3 w-3" />
-                    <span>Pending ({completionPercentage}% / 85%)</span>
-                  </span>
-                )}
+                  {is85Completed ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>Completed</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                      <Clock className="h-3.5 w-3.5" />
+                      <span>Pending</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
+                    Complete at least 85% of the DSA Sheet
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                    Solve at least {requiredProblems} of the {safeTotal} published DSA problems across {data.totalCategories || 21} categories.
+                  </p>
+                </div>
+
+                {/* Progress Bar with 85% target marker */}
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <span className="text-neutral-300 font-medium">
+                      <span className="text-white font-bold tabular-nums">{completedProblems}</span>{" "}
+                      / <span className="tabular-nums">{safeTotal}</span> problems solved
+                    </span>
+                    <span
+                      className={`font-bold tabular-nums ${is85Completed ? "text-emerald-400" : "text-amber-300"
+                        }`}
+                    >
+                      {clampedPct}% / 85%
+                    </span>
+                  </div>
+                  <div className="relative h-2.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${is85Completed ? "bg-emerald-500" : "bg-amber-400"
+                        }`}
+                      style={{ width: `${clampedPct}%` }}
+                    />
+                    <span
+                      title="85% completion target"
+                      aria-hidden="true"
+                      className="absolute top-0 bottom-0 w-0.5 bg-white/60"
+                      style={{ left: "85%" }}
+                    />
+                  </div>
+                </div>
               </div>
 
-              <h3 className="text-base font-bold text-white mb-1">
-                Complete &ge;85% of DSA Sheet
-              </h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Solve and mark at least {Math.ceil((data.totalProblems || 500) * 0.85)} of the {data.totalProblems || 500} problems across all {data.totalCategories || 21} categories.
-              </p>
-              <div className="mt-3 pt-3 border-t border-neutral-800/80 text-[11px] font-mono text-neutral-400">
-                Current progress: <strong className="text-white">{completedProblems}</strong> / {totalProblems} questions solved.
+              <div className="mt-5 pt-3.5 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
+                {is85Completed ? (
+                  <span className="font-medium text-emerald-400">
+                    Target reached. You qualify on DSA progress.
+                  </span>
+                ) : (
+                  <>
+                    <span className="text-neutral-400">
+                      <span className="text-amber-300 font-semibold tabular-nums">{remainingProblems}</span>{" "}
+                      more {remainingProblems === 1 ? "problem" : "problems"} needed
+                    </span>
+                    <Link
+                      href="/topics"
+                      className="inline-flex items-center gap-1 font-semibold text-white hover:text-brand-red transition-colors"
+                    >
+                      <span>Solve DSA</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
 
-            {/* CRITERION 2: ACTIVE PLUS MEMBERSHIP */}
+            {/* Requirement 2: Active Plus Membership */}
             <div
-              className={`p-5 rounded-2xl border transition-all ${isActivePlus
-                ? "bg-neutral-900/90 border-emerald-500/40 shadow-sm"
-                : "bg-neutral-900 border-neutral-800"
+              className={`flex flex-col justify-between rounded-2xl border p-5 sm:p-6 transition-colors ${isActivePlus
+                ? "border-emerald-500/35 bg-brand-card/85"
+                : "border-amber-500/25 bg-brand-card/75"
                 }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-red">
-                  Requirement 2
-                </span>
-                {isActivePlus ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    <span>Active Plus Member</span>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                    Requirement 2
                   </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-neutral-800 text-neutral-400 border border-neutral-700">
-                    <Lock className="h-3 w-3" />
-                    <span>Plus Required</span>
-                  </span>
-                )}
+                  {isActivePlus ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>Completed</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                      <Clock className="h-3.5 w-3.5" />
+                      <span>Pending</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
+                    Active BeeNext Plus Membership
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                    Hold an active Monthly or Yearly BeeNext Plus subscription at the time of certificate generation and download.
+                  </p>
+                </div>
+
+                {/* Membership status bar */}
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-neutral-300 font-medium">Membership status</span>
+                    <span
+                      className={`font-bold ${isActivePlus ? "text-emerald-400" : "text-amber-300"
+                        }`}
+                    >
+                      {isActivePlus ? "Active Plus" : "Not Active"}
+                    </span>
+                  </div>
+                  <div className="h-2.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${isActivePlus ? "bg-emerald-500 w-full" : "bg-amber-400/50 w-0"
+                        }`}
+                    />
+                  </div>
+                </div>
               </div>
 
-              <h3 className="text-base font-bold text-white mb-1">
-                Active BeeNext Plus Membership
-              </h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                Hold an active Monthly or Yearly BeeNext Plus membership at the time of certificate issuance.
-              </p>
-              <div className="mt-3 pt-3 border-t border-neutral-800/80 text-[11px] font-mono text-neutral-400">
+              <div className="mt-5 pt-3.5 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
                 {isActivePlus ? (
-                  <span className="text-emerald-400">Active Plus subscription verified.</span>
+                  <span className="font-medium text-emerald-400">
+                    Active Plus subscription verified.
+                  </span>
                 ) : (
-                  <Link href="/membership" className="text-brand-red hover:underline font-semibold">
-                    Upgrade to Plus (from ₹{getPlanEffectivePrice("MONTHLY")}) &rarr;
-                  </Link>
+                  <>
+                    <span className="text-neutral-400">
+                      Plans start from{" "}
+                      <span className="text-white font-semibold">
+                        ₹{getPlanEffectivePrice("MONTHLY")}
+                      </span>
+                    </span>
+                    <Link
+                      href="/membership"
+                      className="inline-flex items-center gap-1 font-semibold text-brand-red hover:text-red-400 transition-colors"
+                    >
+                      <span>Upgrade to Plus</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </>
                 )}
               </div>
             </div>
           </div>
         </section>
 
-        {/* DOWNLOAD CERTIFICATE ACTION SECTION */}
-        <section className="rounded-2xl border border-brand-border bg-brand-card p-6 sm:p-8 space-y-5 text-center shadow-card">
+        {/* Certificate Download Section */}
+        <section className="rounded-2xl border border-white/[0.09] bg-brand-card/85 p-6 sm:p-8 shadow-card">
           {!user ? (
-            <div className="space-y-4">
-              <button
-                type="button"
-                disabled
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider bg-neutral-800 text-neutral-500 border border-neutral-700/80 cursor-not-allowed opacity-60"
-              >
-                <Lock className="h-4 w-4" />
-                <span>Download Certificate (Disabled)</span>
-              </button>
-              <div className="space-y-2">
-                <p className="text-xs text-neutral-400 font-mono">
-                  Please log in to your account to verify qualification and download your certificate.
-                </p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-neutral-300 shrink-0">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
+                    Sign in to access your certificate
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 max-w-xl leading-relaxed">
+                    Log in to your BeeNext account to view live eligibility progress and download your verified certificate PDF once qualified.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/login?redirect=/certificate"
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-brand-red hover:bg-brand-redHover text-white shadow-brand transition-all"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red hover:bg-red-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors"
                 >
                   <span>Log In to Account</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
           ) : is85Completed && isActivePlus ? (
-            <div className="space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400">
-                <Award className="h-6 w-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-white">
-                  🎉 You are Fully Qualified!
-                </h3>
-                <p className="text-xs text-neutral-300 max-w-xl mx-auto">
-                  Both requirements satisfied: &ge;85% of DSA sheet solved and active Plus membership. Download your official verified certificate PDF below.
-                </p>
-              </div>
-
-              {data.certificateOrder && (
-                <div className="inline-flex items-center gap-2 p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-300">
-                  <span>Serial: #{data.certificateOrder.orderNumber}</span>
-                  <span className="text-neutral-600">•</span>
-                  <span className="text-emerald-400 font-semibold uppercase">
-                    {data.certificateOrder.deliveryStatus}
-                  </span>
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 shrink-0">
+                  <Award className="h-6 w-6" />
                 </div>
-              )}
+                <div className="space-y-1.5">
+                  <h3 className="text-lg font-bold text-white">
+                    You are fully qualified
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl leading-relaxed">
+                    Both requirements are complete. Download your official verified certificate PDF with a unique serial number at no extra cost.
+                  </p>
+                  {data.certificateOrder && (
+                    <div className="inline-flex flex-wrap items-center gap-2 pt-1 text-xs text-neutral-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-white/[0.04] px-2.5 py-1">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                        <span>Serial #{data.certificateOrder.orderNumber}</span>
+                      </span>
+                      <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-semibold uppercase text-emerald-300">
+                        {data.certificateOrder.deliveryStatus}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
 
-              <div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                 <button
                   type="button"
                   disabled={downloading}
                   onClick={handleDownload}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-brand transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 px-6 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
                 >
                   <Download className="h-4 w-4" />
-                  <span>{downloading ? "Generating PDF..." : "Download Certificate (PDF)"}</span>
+                  <span>
+                    {downloading ? "Generating PDF..." : "Download Certificate (PDF)"}
+                  </span>
                 </button>
               </div>
-              <p className="text-[11px] text-neutral-500 font-mono">
-                Official credential verified with unique serial number • 100% Free
-              </p>
             </div>
           ) : (
-            <div className="space-y-4">
-              <div>
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex items-start gap-4 min-w-0">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 shrink-0">
+                  <Lock className="h-5 w-5" />
+                </div>
+                <div className="space-y-2 min-w-0">
+                  <h3 className="text-base sm:text-lg font-bold text-white">
+                    Certificate download is locked
+                  </h3>
+
+                  {!is85Completed && !isActivePlus ? (
+                    <div className="space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-300">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          Complete 85% of the DSA Sheet ({completedProblems}/{safeTotal}) and activate BeeNext Plus membership.
+                        </span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-neutral-400">
+                        Finish both requirements above to enable your verified PDF certificate download.
+                      </p>
+                    </div>
+                  ) : !is85Completed ? (
+                    <div className="space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-300">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          {remainingProblems} more DSA {remainingProblems === 1 ? "problem" : "problems"} needed to reach 85% ({completedProblems}/{safeTotal} solved).
+                        </span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-neutral-400">
+                        Your Plus membership is active. Keep solving DSA problems to unlock your download.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-300">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>Active BeeNext Plus membership required.</span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-neutral-400">
+                        You have already reached 85% DSA completion. Upgrade to Plus to unlock your verified certificate.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                {!is85Completed && (
+                  <Link
+                    href="/topics"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                  >
+                    <span>Continue Solving Problems</span>
+                    <ArrowRight className="h-4 w-4 text-brand-red" />
+                  </Link>
+                )}
+                {!isActivePlus && (
+                  <Link
+                    href="/membership"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red hover:bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>Upgrade to Plus</span>
+                  </Link>
+                )}
                 <button
                   type="button"
                   disabled
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider bg-neutral-800 text-neutral-500 border border-neutral-700/80 cursor-not-allowed opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-neutral-500 cursor-not-allowed"
                 >
-                  <Lock className="h-4 w-4" />
-                  <span>Download Certificate (Disabled)</span>
+                  <Download className="h-4 w-4" />
+                  <span>Download PDF</span>
                 </button>
               </div>
-
-              {/* Requirement Missing indicator */}
-              {!is85Completed && !isActivePlus ? (
-                <div className="space-y-3">
-                  <div className="inline-block px-3 py-1.5 rounded-lg bg-brand-red/10 border border-brand-red/30 text-xs font-mono text-brand-red">
-                    Missing: 85% DSA sheet completion ({completedProblems}/{totalProblems} solved) AND Active Plus membership
-                  </div>
-                  <p className="text-xs text-neutral-400 font-mono">
-                    Solve problems in DSA Topics and activate Plus membership to unlock your certificate.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-3">
-                    <Link
-                      href="/topics"
-                      className="py-2.5 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-mono text-xs font-semibold"
-                    >
-                      Solve DSA Topics
-                    </Link>
-                    <Link
-                      href="/membership"
-                      className="py-2.5 px-5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono text-xs font-bold shadow-brand"
-                    >
-                      Upgrade to Plus
-                    </Link>
-                  </div>
-                </div>
-              ) : !is85Completed ? (
-                <div className="space-y-3">
-                  <div className="inline-block px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-400">
-                    Missing: Complete at least 85% of DSA sheet ({completedProblems}/{totalProblems} solved, {Math.max(0, Math.ceil(totalProblems * 0.85) - completedProblems)} more needed)
-                  </div>
-                  <p className="text-xs text-neutral-400 font-mono">
-                    You have active Plus! Complete the remaining questions to reach 85% and unlock download.
-                  </p>
-                  <div>
-                    <Link
-                      href="/topics"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-mono text-xs font-semibold"
-                    >
-                      <span>Continue Solving Problems</span>
-                      <ArrowRight className="h-4 w-4 text-brand-red" />
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <div className="inline-block px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-400">
-                    Missing: Active BeeNext Plus membership required
-                  </div>
-                  <p className="text-xs text-neutral-400 font-mono">
-                    You have solved 85% of the DSA sheet! Activate Plus membership to unlock certificate download.
-                  </p>
-                  <div>
-                    <Link
-                      href="/membership"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-8 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-mono text-xs sm:text-sm font-bold shadow-brand"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      <span>Activate Plus Membership (from ₹{getPlanEffectivePrice("MONTHLY")})</span>
-                    </Link>
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </section>

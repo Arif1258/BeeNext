@@ -1,0 +1,213 @@
+{
+  "builtAt": "2026-12-28T06:01:16.839Z",
+  "count": 86,
+  "totalTests": 344,
+  "mismatches": [
+    {
+      "num": 7,
+      "slug": "query-quality-analysis",
+      "title": "Query Quality Analysis",
+      "sqliteCols": [
+        "query_name",
+        "quality",
+        "poor_query_percentage"
+      ],
+      "sqliteRows": [
+        [
+          "Cat",
+          0.66,
+          33.33
+        ],
+        [
+          "Dog",
+          2.5,
+          33.33
+        ]
+      ],
+      "srcCols": [
+        "query_name",
+        "quality",
+        "poor_query_percentage"
+      ],
+      "srcRows": [
+        [
+          "Dog",
+          "2.50",
+          "33.33"
+        ],
+        [
+          "Cat",
+          "0.66",
+          "33.33"
+        ]
+      ]
+    },
+    {
+      "num": 18,
+      "slug": "immediate-first-orders-percentage",
+      "title": "Immediate First Orders Percentage",
+      "sqliteCols": [
+        "immediate_percentage"
+      ],
+      "sqliteRows": [
+        [
+          50
+        ]
+      ],
+      "srcCols": [
+        "immediate_percentage"
+      ],
+      "srcRows": [
+        [
+          "50.00"
+        ]
+      ]
+    },
+    {
+      "num": 23,
+      "slug": "average-experience-by-project",
+      "title": "Average Experience by Project",
+      "sqliteCols": [
+        "project_id",
+        "average_years"
+      ],
+      "sqliteRows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2.5
+        ]
+      ],
+      "srcCols": [
+        "project_id",
+        "average_years"
+      ],
+      "srcRows": [
+        [
+          1,
+          "2.00"
+        ],
+        [
+          2,
+          "2.50"
+        ]
+      ]
+    },
+    {
+      "num": 26,
+      "slug": "product-selling-price-report",
+      "title": "Product Selling Price Report",
+      "sqliteCols": [
+        "product_id",
+        "average_price"
+      ],
+      "sqliteRows": [
+        [
+          1,
+          6.96
+        ],
+        [
+          2,
+          16.96
+        ]
+      ],
+      "srcCols": [
+        "product_id",
+        "average_price"
+      ],
+      "srcRows": [
+        [
+          1,
+          "6.96"
+        ],
+        [
+          2,
+          "16.96"
+        ]
+      ]
+    },
+    {
+      "num": 28,
+      "slug": "restaurant-payment-trends",
+      "title": "Restaurant Payment Trends",
+      "sqliteCols": [
+        "visited_on",
+        "amount",
+        "average_amount"
+      ],
+      "sqliteRows": [
+        [
+          "2019-01-07",
+          860,
+          122.86
+        ],
+        [
+          "2019-01-08",
+          840,
+          120
+        ],
+        [
+          "2019-01-09",
+          840,
+          120
+        ],
+        [
+          "2019-01-10",
+          1000,
+          142.86
+        ]
+      ],
+      "srcCols": [
+        "visited_on",
+        "amount",
+        "average_amount"
+      ],
+      "srcRows": [
+        [
+          "2019-01-07",
+          860,
+          "122.86"
+        ],
+        [
+          "2019-01-08",
+          840,
+          "120.00"
+        ],
+        [
+          "2019-01-09",
+          840,
+          "120.00"
+        ],
+        [
+          "2019-01-10",
+          1000,
+          "142.86"
+        ]
+      ]
+    },
+    {
+      "num": 29,
+      "slug": "instant-food-delivery",
+      "title": "Instant Food Delivery",
+      "sqliteCols": [
+        "immediate_percentage"
+      ],
+      "sqliteRows": [
+        [
+          33.33
+        ]
+      ],
+      "srcCols": [
+        "immediate_percentage"
+      ],
+      "srcRows": [
+        [
+          "33.33"
+        ]
+      ]
+    }
+  ]
+}

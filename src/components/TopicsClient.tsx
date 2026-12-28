@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import VerticalTopicAccordion, { TopicItem } from "@/components/VerticalTopicAccordion";
+import SqlPracticeSection from "@/components/SqlPracticeSection";
 import DailyChallengeSection from "@/components/DailyChallengeSection";
 import CodingActivityHeatmap from "@/components/CodingActivityHeatmap";
 import { useAuth } from "@/context/AuthContext";
@@ -312,7 +313,7 @@ export default function TopicsClient({
             </h1>
 
             <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed max-w-2xl">
-              A curated DSA Sheet with {totalProblemsCount} coding problems for college students and professionals to prepare and practice with notes, optimal solutions, and an interactive coding playground.
+              Master {totalProblemsCount} DSA and 91 SQL problems with comprehensive notes, optimal solutions, interactive coding playgrounds, company-wise interview experiences, and placement preparation resources.
             </p>
             {offerActive && (
               <Link
@@ -425,6 +426,11 @@ export default function TopicsClient({
             No topics available.
           </div>
         )}
+
+        {/* SQL Practice (tracked separately from the 500 DSA problems & certificate) */}
+        <div className="border-t border-white/[0.08] pt-4 sm:pt-5">
+          <SqlPracticeSection user={user} />
+        </div>
       </div>
     </div>
   );
