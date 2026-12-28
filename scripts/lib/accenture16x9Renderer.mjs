@@ -1,3 +1,4 @@
+import { sanitizePdfConfig } from "./sanitizePdfConfig.mjs";
 import { PDFDocument } from "pdf-lib";
 import {
   PAGE_W,
@@ -400,7 +401,7 @@ function drawAccentureCover(page, fonts, cfg, tocPageRefs) {
     ry -= rowH + rowGap;
   }
 
-  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Verified Public Sources Only", {
+  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Interview Preparation Track", {
     x: rightX + 16,
     y: frameY + 28,
     size: 6.9,
@@ -989,6 +990,7 @@ class AccentureFlow {
 }
 
 export async function createAccenturePdf(docCfg) {
+  docCfg = sanitizePdfConfig(docCfg);
   const renderPass = async (pageRefsIn) => {
     const pdfDoc = await PDFDocument.create();
     pdfDoc.setTitle(docCfg.title);

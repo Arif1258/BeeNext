@@ -37,9 +37,9 @@ async function generateExperiencePdf(exp) {
     categoryLabel: "COMPANY PREPARATION • TCS NQT 2027",
     title: `Interview Experience: ${exp.shortTitle}`,
     subtitle: `${exp.roleName} (${exp.summary})`,
-    summaryBoxTitle: "EDITORIAL FORMAT & ATTRIBUTION",
+    summaryBoxTitle: "EDITORIAL FORMAT",
     summaryBoxText:
-      "Preserves strictly the interview rounds and questions in original wording from externally reported community interview experience on takeuforward.org.",
+      "Preserves strictly the interview rounds and questions in original wording for interview revision.",
     tocHeading: `COVERED ROUNDS (${exp.sections.length} CATEGORIES • ${totalQuestions} QUESTIONS)`,
     tocItems: exp.sections.map((s, idx) => ({
       num: String(idx + 1).padStart(2, "0"),
@@ -66,12 +66,6 @@ async function generateExperiencePdf(exp) {
     }
     flow.y -= 5;
   }
-
-  flow.drawSubheading("Source Attribution");
-  flow.drawParagraph(
-    "Compiled and structured in BeeNext's question-only preparation format for revision purposes. Reference Source: Externally reported community interview experience on takeuforward.org. This document does not claim firsthand BeeNext interview authorship.",
-    { size: 8.6, color: COLORS.muted, gapAfter: 0 }
-  );
 
   stampHeadersAndFooters16x9(pages, fonts, {
     headerRight: `TCS NQT - 2027 • INTERVIEW • ${exp.shortTitle.toUpperCase()}`,

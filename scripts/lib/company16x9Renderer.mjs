@@ -1,3 +1,4 @@
+import { sanitizePdfConfig } from "./sanitizePdfConfig.mjs";
 import { PDFDocument } from "pdf-lib";
 import {
   PAGE_W,
@@ -340,7 +341,7 @@ function drawCompanyCover(page, fonts, cfg, tocPageRefs) {
   }
 
   // Right-bottom footer line clearly left of Page 1 of N pill (x>=860)
-  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Verified Public Sources Only", {
+  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Interview Preparation Track", {
     x: rightX + 16,
     y: frameY + 28,
     size: 6.9,
@@ -973,6 +974,7 @@ class CompanyFlow {
 }
 
 export async function createCompanyPdf(cfg) {
+  cfg = sanitizePdfConfig(cfg);
   const renderPass = async (pageRefsIn) => {
     const pdfDoc = await PDFDocument.create();
     pdfDoc.setTitle(cfg.title);

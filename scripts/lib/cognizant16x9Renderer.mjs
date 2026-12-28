@@ -1,3 +1,4 @@
+import { sanitizePdfConfig } from "./sanitizePdfConfig.mjs";
 import { PDFDocument } from "pdf-lib";
 import {
   PAGE_W,
@@ -403,7 +404,7 @@ function drawCognizantCover(page, fonts, cfg, tocPageRefs) {
   }
 
   // Cleared well left of the stamped "Page 1 of N" pill (x >= 860)
-  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Verified Public Sources Only", {
+  page.drawText("BEENEXT  |  Red, Black & White Minimal Standard  |  16:9 Landscape  |  Interview Preparation Track", {
     x: rightX + 16,
     y: frameY + 28,
     size: 6.9,
@@ -987,6 +988,7 @@ class CognizantFlow {
 }
 
 export async function createCognizantPdf(docCfg) {
+  docCfg = sanitizePdfConfig(docCfg);
   const renderPass = async (pageRefsIn) => {
     const pdfDoc = await PDFDocument.create();
     pdfDoc.setTitle(docCfg.title);

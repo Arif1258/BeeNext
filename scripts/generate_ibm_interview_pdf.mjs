@@ -165,9 +165,9 @@ async function generateIbmPdf(exp) {
     categoryLabel: "COMPANY PREPARATION SERIES • IBM",
     title: exp.title,
     subtitle: `${exp.roleName} (${exp.summary})`,
-    summaryBoxTitle: "EDITORIAL FORMAT & ATTRIBUTION",
+    summaryBoxTitle: "EDITORIAL FORMAT",
     summaryBoxText:
-      "Compiled in original wording preserving factual round structure, interview questions, and candidate takeaways from externally reported community experience on takeuforward.org.",
+      "Compiled in original wording preserving factual round structure, interview questions, and candidate takeaways for interview revision.",
     tocHeading: `INTERVIEW SECTIONS (${exp.sections.length} ROUNDS • ${totalItems} ITEMS)`,
     tocItems: exp.sections.map((s, idx) => ({
       num: String(idx + 1).padStart(2, "0"),
@@ -194,12 +194,6 @@ async function generateIbmPdf(exp) {
     }
     flow.y -= 5;
   }
-
-  flow.drawSubheading("Source Attribution");
-  flow.drawParagraph(
-    "Compiled and structured in BeeNext's preparation format using original wording for interview revision. Reference Source: Externally reported community interview experience on takeuforward.org. This document does not claim firsthand BeeNext interview authorship.",
-    { size: 8.6, color: COLORS.muted, gapAfter: 0 }
-  );
 
   stampHeadersAndFooters16x9(pages, fonts, {
     headerRight: "IBM • ASSOCIATE SYSTEM ENGINEER • EXPERIENCE 1",

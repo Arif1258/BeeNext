@@ -85,7 +85,7 @@ const EXPERIENCES = [
     experienceNum: 21,
     subtitle: "November 2026 | Live Coding, Operating Systems, AWS & DevOps (Anonymized)",
     aboutText:
-      "Compiles candidate-reported details from the November 2026 DSE/SP onsite interview (AI-anonymized and lightly edited secondary report via Interview Query / PracHub #36701), covering a 25-minute live medium-hard coding round, AWS CV questions, Operating Systems, and DevOps.",
+      "Compiles candidate-reported details from the November 2026 DSE/SP onsite interview, covering a 25-minute live medium-hard coding round, AWS CV questions, Operating Systems, and DevOps.",
     sections: [
       {
         secNum: "1",
@@ -94,7 +94,7 @@ const EXPERIENCES = [
         entries: [
           {
             type: "note",
-            text: "Reported Nov 2026 (Secondary Report via PracHub #36701 | Source: Interview Query, AI-anonymized & lightly edited) | Outcome: Rejected | Screening: Cleared ~2 online questions.",
+            text: "Reported Nov 2026 | Outcome: Rejected | Screening: Cleared ~2 online questions.",
           },
           "Live Coding Format: Given two LeetCode medium-hard live coding problems involving multiple data structures on the browser portal; asked to solve one within 25 minutes (~15 minutes lost to slow portal loading).",
           "Note: The exact live coding problem statements were not disclosed in the anonymized report.",

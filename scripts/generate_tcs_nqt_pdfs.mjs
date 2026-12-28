@@ -133,7 +133,7 @@ async function generateTopicPdf(topic) {
       borderWidth: 0.75,
     });
     cover.drawRectangle({ x: 42, y: 66, width: 3, height: 76, color: cRed });
-    cover.drawText("SOURCE ATTRIBUTION & STUDY GUIDE", {
+    cover.drawText("STUDY GUIDE & FORMAT", {
       x: 52,
       y: 126,
       size: 8.0,
@@ -141,7 +141,7 @@ async function generateTopicPdf(topic) {
       color: cRed,
     });
     const attrLines = wrapText(
-      "Reference Source: takeuforward.org for public topic order and curriculum reference. All problem specs and complete standalone Java solutions are authored for BeeNext.",
+      "All problem specs and complete standalone Java solutions are authored and organized for BeeNext revision.",
       fontRegular,
       7.9,
       320

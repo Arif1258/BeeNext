@@ -1,0 +1,4043 @@
+{
+  "startedAt": "2026-12-28T05:00:37.164Z",
+  "updatedAt": "2026-12-28T05:08:40.246Z",
+  "backupDir": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup",
+  "totalDiscovered": 497,
+  "totalAffectedTarget": 310,
+  "modified": {
+    "Google_Apprenticeship_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_Apprenticeship_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_Apprenticeship_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_Apprenticeship_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 7159,
+      "chars": 2813
+    },
+    "Wipro_Elite_Interview_Experience_1.pdf": {
+      "localRel": "wipro/Wipro_Elite_Interview_Experience_1.pdf",
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Elite_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 13273,
+      "chars": 5441
+    },
+    "TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+      "pages": 19,
+      "bytes": 44328,
+      "chars": 20598
+    },
+    "Google_L3_SDE_1_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 7308,
+      "chars": 3348
+    },
+    "Google_L3_SDE_1_Interview_Experience_2.pdf": {
+      "localRel": "google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5996,
+      "chars": 2403
+    },
+    "Google_L3_SDE_1_Interview_Experience_3.pdf": {
+      "localRel": "google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 6433,
+      "chars": 3180
+    },
+    "Google_L3_SDE_1_Interview_Experience_4.pdf": {
+      "localRel": "google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 5758,
+      "chars": 2591
+    },
+    "Google_SWE_Intern_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_SWE_Intern_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_SWE_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_SWE_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6060,
+      "chars": 2726
+    },
+    "Google_L4_SWE_3_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5155,
+      "chars": 2245
+    },
+    "Google_L4_SWE_3_Interview_Experience_2.pdf": {
+      "localRel": "google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 6585,
+      "chars": 3247
+    },
+    "Google_L4_SWE_3_Interview_Experience_3.pdf": {
+      "localRel": "google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 6536,
+      "chars": 3093
+    },
+    "Google_L4_SWE_3_Interview_Experience_4.pdf": {
+      "localRel": "google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 5628,
+      "chars": 2335
+    },
+    "Google_L4_SWE_3_Interview_Experience_5.pdf": {
+      "localRel": "google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 4889,
+      "chars": 2296
+    },
+    "Google_SDE_3_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_SDE_3_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_SDE_3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_SDE_3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4662,
+      "chars": 1941
+    },
+    "Google_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "google/Google_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "google/Google_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/google/Google_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5028,
+      "chars": 1750
+    },
+    "Microsoft_SWE_Intern_Interview_Experience_1.pdf": {
+      "localRel": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+      "r2Key": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6630,
+      "chars": 2567
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4586,
+      "chars": 1543
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_2.pdf": {
+      "localRel": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5815,
+      "chars": 2324
+    },
+    "Microsoft_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6647,
+      "chars": 3066
+    },
+    "Microsoft_SDE_2_Interview_Experience_2.pdf": {
+      "localRel": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 6121,
+      "chars": 2826
+    },
+    "Microsoft_SDE_2_Interview_Experience_3.pdf": {
+      "localRel": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5929,
+      "chars": 2849
+    },
+    "Microsoft_SDE_2_Interview_Experience_4.pdf": {
+      "localRel": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 6196,
+      "chars": 3043
+    },
+    "Microsoft_SDE_2_Interview_Experience_5.pdf": {
+      "localRel": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf",
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 5444,
+      "chars": 1839
+    },
+    "Adobe_Product_Intern_Interview_Experience_1.pdf": {
+      "localRel": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf",
+      "r2Key": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_Product_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5592,
+      "chars": 2091
+    },
+    "Adobe_CS1_Interview_Experience_1.pdf": {
+      "localRel": "adobe/Adobe_CS1_Interview_Experience_1.pdf",
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_CS1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5458,
+      "chars": 2053
+    },
+    "Adobe_CS1_Interview_Experience_2.pdf": {
+      "localRel": "adobe/Adobe_CS1_Interview_Experience_2.pdf",
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_CS1_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5505,
+      "chars": 2270
+    },
+    "Adobe_MTS_Interview_Experience_1.pdf": {
+      "localRel": "adobe/Adobe_MTS_Interview_Experience_1.pdf",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_MTS_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5836,
+      "chars": 2240
+    },
+    "Adobe_MTS_Interview_Experience_2.pdf": {
+      "localRel": "adobe/Adobe_MTS_Interview_Experience_2.pdf",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_MTS_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4261,
+      "chars": 1235
+    },
+    "Adobe_MTS_Interview_Experience_3.pdf": {
+      "localRel": "adobe/Adobe_MTS_Interview_Experience_3.pdf",
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_MTS_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 6172,
+      "chars": 2591
+    },
+    "Adobe_SDE_3_Interview_Experience_1.pdf": {
+      "localRel": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf",
+      "r2Key": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/adobe/Adobe_SDE_3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5382,
+      "chars": 1802
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_1.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5752,
+      "chars": 2113
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_2.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4969,
+      "chars": 1930
+    },
+    "Flipkart_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5666,
+      "chars": 2375
+    },
+    "Flipkart_SDE_2_Interview_Experience_2.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 6651,
+      "chars": 2844
+    },
+    "Flipkart_SDE_2_Interview_Experience_3.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5835,
+      "chars": 2705
+    },
+    "Flipkart_SDE_2_Interview_Experience_4.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4874,
+      "chars": 1760
+    },
+    "Flipkart_SDE_2_Interview_Experience_5.pdf": {
+      "localRel": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf",
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 4284,
+      "chars": 1303
+    },
+    "Flipkart_Senior_SE_Interview_Experience_1.pdf": {
+      "localRel": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf",
+      "r2Key": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4926,
+      "chars": 1777
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_1.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5473,
+      "chars": 2082
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_2.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5981,
+      "chars": 2419
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_1.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5609,
+      "chars": 2455
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_2.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 6247,
+      "chars": 2236
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_3.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5008,
+      "chars": 1924
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_4.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 5977,
+      "chars": 2614
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_5.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 4355,
+      "chars": 1319
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_6.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+      "pages": 2,
+      "bytes": 4828,
+      "chars": 1721
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_7.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+      "pages": 2,
+      "bytes": 5688,
+      "chars": 2229
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_8.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+      "pages": 2,
+      "bytes": 5754,
+      "chars": 2175
+    },
+    "Goldman_Sachs_SWE_Interview_Experience_1.pdf": {
+      "localRel": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+      "r2Key": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4256,
+      "chars": 1280
+    },
+    "Apple_Intern_Interview_Experience_1.pdf": {
+      "localRel": "apple/Apple_Intern_Interview_Experience_1.pdf",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6302,
+      "chars": 2548
+    },
+    "Apple_Intern_Interview_Experience_2.pdf": {
+      "localRel": "apple/Apple_Intern_Interview_Experience_2.pdf",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5023,
+      "chars": 1758
+    },
+    "Apple_Intern_Interview_Experience_3.pdf": {
+      "localRel": "apple/Apple_Intern_Interview_Experience_3.pdf",
+      "r2Key": "apple/Apple_Intern_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_Intern_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5865,
+      "chars": 2144
+    },
+    "Apple_SDE_1_Interview_Experience_1.pdf": {
+      "localRel": "apple/Apple_SDE_1_Interview_Experience_1.pdf",
+      "r2Key": "apple/Apple_SDE_1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_SDE_1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6093,
+      "chars": 2579
+    },
+    "Apple_Java_Spring_Boot_Interview_Experience_1.pdf": {
+      "localRel": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+      "r2Key": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4609,
+      "chars": 1609
+    },
+    "Apple_SDE_3_Interview_Experience_1.pdf": {
+      "localRel": "apple/Apple_SDE_3_Interview_Experience_1.pdf",
+      "r2Key": "apple/Apple_SDE_3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/apple/Apple_SDE_3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4658,
+      "chars": 1652
+    },
+    "Salesforce_AMTS_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6112,
+      "chars": 2563
+    },
+    "Salesforce_AMTS_Interview_Experience_2.pdf": {
+      "localRel": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4424,
+      "chars": 1428
+    },
+    "Salesforce_MTS_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5598,
+      "chars": 2100
+    },
+    "Salesforce_MTS_Interview_Experience_2.pdf": {
+      "localRel": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5068,
+      "chars": 1724
+    },
+    "Salesforce_MTS_Interview_Experience_3.pdf": {
+      "localRel": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4997,
+      "chars": 1713
+    },
+    "Salesforce_MTS_Interview_Experience_4.pdf": {
+      "localRel": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4781,
+      "chars": 1659
+    },
+    "Salesforce_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5784,
+      "chars": 2389
+    },
+    "Salesforce_SWE_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4904,
+      "chars": 1739
+    },
+    "Salesforce_SMTS_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4785,
+      "chars": 1742
+    },
+    "Salesforce_SMTS_Interview_Experience_2.pdf": {
+      "localRel": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5781,
+      "chars": 2507
+    },
+    "Salesforce_SMTS_Interview_Experience_3.pdf": {
+      "localRel": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4973,
+      "chars": 1924
+    },
+    "Salesforce_SMTS_Interview_Experience_4.pdf": {
+      "localRel": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4797,
+      "chars": 1693
+    },
+    "Salesforce_TSE_Interview_Experience_1.pdf": {
+      "localRel": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+      "r2Key": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4590,
+      "chars": 1503
+    },
+    "Oracle_SDE_Interview_Experience_1.pdf": {
+      "localRel": "oracle/Oracle_SDE_Interview_Experience_1.pdf",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SDE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6174,
+      "chars": 2819
+    },
+    "Oracle_SDE_Interview_Experience_2.pdf": {
+      "localRel": "oracle/Oracle_SDE_Interview_Experience_2.pdf",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SDE_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4946,
+      "chars": 1788
+    },
+    "Oracle_SDE_Interview_Experience_3.pdf": {
+      "localRel": "oracle/Oracle_SDE_Interview_Experience_3.pdf",
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SDE_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4598,
+      "chars": 1580
+    },
+    "Oracle_IC3_Interview_Experience_1.pdf": {
+      "localRel": "oracle/Oracle_IC3_Interview_Experience_1.pdf",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_IC3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4087,
+      "chars": 1255
+    },
+    "Oracle_IC3_Interview_Experience_2.pdf": {
+      "localRel": "oracle/Oracle_IC3_Interview_Experience_2.pdf",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_IC3_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4855,
+      "chars": 1717
+    },
+    "Oracle_IC3_Interview_Experience_3.pdf": {
+      "localRel": "oracle/Oracle_IC3_Interview_Experience_3.pdf",
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_IC3_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4230,
+      "chars": 1294
+    },
+    "Oracle_SMTS_Interview_Experience_1.pdf": {
+      "localRel": "oracle/Oracle_SMTS_Interview_Experience_1.pdf",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SMTS_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4658,
+      "chars": 1595
+    },
+    "Oracle_SMTS_Interview_Experience_2.pdf": {
+      "localRel": "oracle/Oracle_SMTS_Interview_Experience_2.pdf",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SMTS_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4983,
+      "chars": 1847
+    },
+    "Oracle_SMTS_Interview_Experience_3.pdf": {
+      "localRel": "oracle/Oracle_SMTS_Interview_Experience_3.pdf",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SMTS_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5045,
+      "chars": 1910
+    },
+    "Oracle_SMTS_Interview_Experience_4.pdf": {
+      "localRel": "oracle/Oracle_SMTS_Interview_Experience_4.pdf",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SMTS_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4374,
+      "chars": 1394
+    },
+    "Oracle_SMTS_Interview_Experience_5.pdf": {
+      "localRel": "oracle/Oracle_SMTS_Interview_Experience_5.pdf",
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/oracle/Oracle_SMTS_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 4794,
+      "chars": 1663
+    },
+    "Cisco_SWE_Intern_Interview_Experience_1.pdf": {
+      "localRel": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4835,
+      "chars": 1739
+    },
+    "Cisco_SWE_Intern_Interview_Experience_2.pdf": {
+      "localRel": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4326,
+      "chars": 1301
+    },
+    "Cisco_SWE_Intern_Interview_Experience_3.pdf": {
+      "localRel": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4565,
+      "chars": 1530
+    },
+    "Cisco_SWE_Intern_Interview_Experience_4.pdf": {
+      "localRel": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf",
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4721,
+      "chars": 1655
+    },
+    "Cisco_SDE_Interview_Experience_1.pdf": {
+      "localRel": "cisco/Cisco_SDE_Interview_Experience_1.pdf",
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SDE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4458,
+      "chars": 1375
+    },
+    "Cisco_SDE_Interview_Experience_2.pdf": {
+      "localRel": "cisco/Cisco_SDE_Interview_Experience_2.pdf",
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_SDE_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4577,
+      "chars": 1508
+    },
+    "Cisco_Senior_SE_Interview_Experience_1.pdf": {
+      "localRel": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf",
+      "r2Key": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cisco/Cisco_Senior_SE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4606,
+      "chars": 1515
+    },
+    "PhonePe_Backend_Interview_Experience_1.pdf": {
+      "localRel": "phonepe/PhonePe_Backend_Interview_Experience_1.pdf",
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_Backend_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4632,
+      "chars": 1644
+    },
+    "PhonePe_Backend_Interview_Experience_2.pdf": {
+      "localRel": "phonepe/PhonePe_Backend_Interview_Experience_2.pdf",
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_Backend_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4687,
+      "chars": 1754
+    },
+    "PhonePe_Backend_Interview_Experience_3.pdf": {
+      "localRel": "phonepe/PhonePe_Backend_Interview_Experience_3.pdf",
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_Backend_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4687,
+      "chars": 1635
+    },
+    "PhonePe_SWE_Interview_Experience_1.pdf": {
+      "localRel": "phonepe/PhonePe_SWE_Interview_Experience_1.pdf",
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_SWE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5039,
+      "chars": 2008
+    },
+    "PhonePe_SWE_Interview_Experience_2.pdf": {
+      "localRel": "phonepe/PhonePe_SWE_Interview_Experience_2.pdf",
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_SWE_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4869,
+      "chars": 1797
+    },
+    "PhonePe_SWE_Interview_Experience_3.pdf": {
+      "localRel": "phonepe/PhonePe_SWE_Interview_Experience_3.pdf",
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_SWE_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4767,
+      "chars": 1770
+    },
+    "PhonePe_SWE_Interview_Experience_4.pdf": {
+      "localRel": "phonepe/PhonePe_SWE_Interview_Experience_4.pdf",
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/phonepe/PhonePe_SWE_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4853,
+      "chars": 1808
+    },
+    "LinkedIn_SWE_Interview_Experience_1.pdf": {
+      "localRel": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_SWE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5340,
+      "chars": 2129
+    },
+    "LinkedIn_SWE_Interview_Experience_2.pdf": {
+      "localRel": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_SWE_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5162,
+      "chars": 2015
+    },
+    "LinkedIn_SWE_Interview_Experience_3.pdf": {
+      "localRel": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_SWE_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4585,
+      "chars": 1654
+    },
+    "LinkedIn_SWE_Interview_Experience_4.pdf": {
+      "localRel": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf",
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_SWE_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 4560,
+      "chars": 1518
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_1.pdf": {
+      "localRel": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5665,
+      "chars": 2600
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_2.pdf": {
+      "localRel": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5481,
+      "chars": 2285
+    },
+    "ServiceNow_Intern_Interview_Experience_1.pdf": {
+      "localRel": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf",
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/servicenow/ServiceNow_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5072,
+      "chars": 2052
+    },
+    "ServiceNow_Intern_Interview_Experience_2.pdf": {
+      "localRel": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf",
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/servicenow/ServiceNow_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4629,
+      "chars": 1657
+    },
+    "ServiceNow_IC2_Interview_Experience_1.pdf": {
+      "localRel": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf",
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/servicenow/ServiceNow_IC2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4608,
+      "chars": 1680
+    },
+    "ServiceNow_IC2_Interview_Experience_2.pdf": {
+      "localRel": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf",
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/servicenow/ServiceNow_IC2_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4992,
+      "chars": 2125
+    },
+    "ServiceNow_IC3_Interview_Experience_1.pdf": {
+      "localRel": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf",
+      "r2Key": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/servicenow/ServiceNow_IC3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4454,
+      "chars": 1432
+    },
+    "Uber_SWE_Interview_Experience_1.pdf": {
+      "localRel": "uber/Uber_SWE_Interview_Experience_1.pdf",
+      "r2Key": "uber/Uber_SWE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/uber/Uber_SWE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4674,
+      "chars": 1635
+    },
+    "Uber_Freight_SWE3_Interview_Experience_1.pdf": {
+      "localRel": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf",
+      "r2Key": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/uber/Uber_Freight_SWE3_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4781,
+      "chars": 1881
+    },
+    "Uber_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "uber/Uber_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/uber/Uber_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5342,
+      "chars": 2197
+    },
+    "Uber_SDE_2_Interview_Experience_2.pdf": {
+      "localRel": "uber/Uber_SDE_2_Interview_Experience_2.pdf",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/uber/Uber_SDE_2_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4926,
+      "chars": 1766
+    },
+    "Uber_SDE_2_Interview_Experience_3.pdf": {
+      "localRel": "uber/Uber_SDE_2_Interview_Experience_3.pdf",
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/uber/Uber_SDE_2_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 4836,
+      "chars": 1843
+    },
+    "Zomato_Intern_Interview_Experience_1.pdf": {
+      "localRel": "zomato/Zomato_Intern_Interview_Experience_1.pdf",
+      "r2Key": "zomato/Zomato_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zomato/Zomato_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5078,
+      "chars": 2076
+    },
+    "Zomato_SDE_1_Interview_Experience_1.pdf": {
+      "localRel": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zomato/Zomato_SDE_1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4996,
+      "chars": 2025
+    },
+    "Zomato_SDE_1_Interview_Experience_2.pdf": {
+      "localRel": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zomato/Zomato_SDE_1_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 4985,
+      "chars": 1996
+    },
+    "Zomato_SDE_1_Interview_Experience_3.pdf": {
+      "localRel": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf",
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zomato/Zomato_SDE_1_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 5109,
+      "chars": 2077
+    },
+    "Zomato_SDE_Interview_Experience_1.pdf": {
+      "localRel": "zomato/Zomato_SDE_Interview_Experience_1.pdf",
+      "r2Key": "zomato/Zomato_SDE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zomato/Zomato_SDE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4677,
+      "chars": 1698
+    },
+    "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4989,
+      "chars": 1904
+    },
+    "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4528,
+      "chars": 1541
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_1.pdf": {
+      "localRel": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5010,
+      "chars": 1942
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_2.pdf": {
+      "localRel": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5269,
+      "chars": 2210
+    },
+    "Atlassian_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5890,
+      "chars": 2818
+    },
+    "Atlassian_SDE_2_Interview_Experience_2.pdf": {
+      "localRel": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf",
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5148,
+      "chars": 2154
+    },
+    "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf": {
+      "localRel": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5460,
+      "chars": 2444
+    },
+    "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf": {
+      "localRel": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5075,
+      "chars": 2145
+    },
+    "Meta_Data_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "meta/Meta_Data_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "meta/Meta_Data_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/meta/Meta_Data_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4653,
+      "chars": 1666
+    },
+    "Samsung_SDE_1_Interview_Experience_1.pdf": {
+      "localRel": "samsung/Samsung_SDE_1_Interview_Experience_1.pdf",
+      "r2Key": "samsung/Samsung_SDE_1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/samsung/Samsung_SDE_1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 4659,
+      "chars": 1668
+    },
+    "Accenture_ASE_Interview_Experience_1.pdf": {
+      "localRel": "accenture/Accenture_ASE_Interview_Experience_1.pdf",
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_ASE_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 17478,
+      "chars": 9152
+    },
+    "Accenture_ASE_Interview_Experience_2.pdf": {
+      "localRel": "accenture/Accenture_ASE_Interview_Experience_2.pdf",
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_ASE_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 16236,
+      "chars": 8296
+    },
+    "Accenture_ASE_Interview_Experience_4.pdf": {
+      "localRel": "accenture/Accenture_ASE_Interview_Experience_4.pdf",
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_ASE_Interview_Experience_4.pdf",
+      "pages": 5,
+      "bytes": 18312,
+      "chars": 9123
+    },
+    "Accenture_ASE_Interview_Experience_5.pdf": {
+      "localRel": "accenture/Accenture_ASE_Interview_Experience_5.pdf",
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_ASE_Interview_Experience_5.pdf",
+      "pages": 4,
+      "bytes": 15522,
+      "chars": 7596
+    },
+    "Accenture_AASE_Interview_Experience_1.pdf": {
+      "localRel": "accenture/Accenture_AASE_Interview_Experience_1.pdf",
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_AASE_Interview_Experience_1.pdf",
+      "pages": 5,
+      "bytes": 19137,
+      "chars": 9443
+    },
+    "Accenture_AASE_Interview_Experience_4.pdf": {
+      "localRel": "accenture/Accenture_AASE_Interview_Experience_4.pdf",
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_AASE_Interview_Experience_4.pdf",
+      "pages": 5,
+      "bytes": 17230,
+      "chars": 8122
+    },
+    "Amazon_SDE_1_Interview_Experience_5.pdf": {
+      "localRel": "amazon/Amazon_SDE_1_Interview_Experience_5.pdf",
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_1_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 6170,
+      "chars": 2529
+    },
+    "Amazon_SDE_Intern_Interview_Experience_1.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_1.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6792,
+      "chars": 2807
+    },
+    "Amazon_SDE_Intern_Interview_Experience_2.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_2.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 5413,
+      "chars": 1958
+    },
+    "Amazon_SDE_Intern_Interview_Experience_3.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_3.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 6609,
+      "chars": 2882
+    },
+    "Amazon_SDE_Intern_Interview_Experience_4.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_4.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 5972,
+      "chars": 2355
+    },
+    "Amazon_SDE_Intern_Interview_Experience_5.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_5.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 5874,
+      "chars": 2325
+    },
+    "Amazon_SDE_Intern_Interview_Experience_6.pdf": {
+      "localRel": "amazon/Amazon_SDE_Intern_Interview_Experience_6.pdf",
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_Intern_Interview_Experience_6.pdf",
+      "pages": 2,
+      "bytes": 5803,
+      "chars": 2396
+    },
+    "Amazon_AmazeWow_Interview_Experience_1.pdf": {
+      "localRel": "amazon/Amazon_AmazeWow_Interview_Experience_1.pdf",
+      "r2Key": "amazon/Amazon_AmazeWow_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_AmazeWow_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 9113,
+      "chars": 3712
+    },
+    "Amazon_SDE_1_Interview_Experience_1.pdf": {
+      "localRel": "amazon/Amazon_SDE_1_Interview_Experience_1.pdf",
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_1_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 7709,
+      "chars": 3487
+    },
+    "Amazon_SDE_1_Interview_Experience_2.pdf": {
+      "localRel": "amazon/Amazon_SDE_1_Interview_Experience_2.pdf",
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_1_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 7186,
+      "chars": 3130
+    },
+    "Amazon_SDE_1_Interview_Experience_3.pdf": {
+      "localRel": "amazon/Amazon_SDE_1_Interview_Experience_3.pdf",
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_1_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 9192,
+      "chars": 4443
+    },
+    "Amazon_SDE_1_Interview_Experience_4.pdf": {
+      "localRel": "amazon/Amazon_SDE_1_Interview_Experience_4.pdf",
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/amazon/Amazon_SDE_1_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 6220,
+      "chars": 2565
+    },
+    "Capgemini_Exceller_Interview_Experience_1.pdf": {
+      "localRel": "capgemini/Capgemini_Exceller_Interview_Experience_1.pdf",
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Exceller_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 14284,
+      "chars": 6732
+    },
+    "Capgemini_Exceller_Interview_Experience_2.pdf": {
+      "localRel": "capgemini/Capgemini_Exceller_Interview_Experience_2.pdf",
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Exceller_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 14081,
+      "chars": 6448
+    },
+    "Capgemini_Exceller_Interview_Experience_3.pdf": {
+      "localRel": "capgemini/Capgemini_Exceller_Interview_Experience_3.pdf",
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Exceller_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 12595,
+      "chars": 5998
+    },
+    "Capgemini_Exceller_Interview_Experience_4.pdf": {
+      "localRel": "capgemini/Capgemini_Exceller_Interview_Experience_4.pdf",
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Exceller_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 12044,
+      "chars": 5397
+    },
+    "Capgemini_Exceller_Interview_Experience_5.pdf": {
+      "localRel": "capgemini/Capgemini_Exceller_Interview_Experience_5.pdf",
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Exceller_Interview_Experience_5.pdf",
+      "pages": 4,
+      "bytes": 12652,
+      "chars": 5546
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "capgemini/Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 13905,
+      "chars": 6593
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_2.pdf": {
+      "localRel": "capgemini/Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 11482,
+      "chars": 5453
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_4.pdf": {
+      "localRel": "capgemini/Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 11790,
+      "chars": 5085
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_5.pdf": {
+      "localRel": "capgemini/Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 10722,
+      "chars": 4866
+    },
+    "Cognizant_GenC_Interview_Experience_1.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Interview_Experience_1.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 16636,
+      "chars": 8127
+    },
+    "Cognizant_GenC_Interview_Experience_2.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Interview_Experience_2.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 15933,
+      "chars": 7695
+    },
+    "Cognizant_GenC_Pro_Interview_Experience_1.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+      "pages": 6,
+      "bytes": 19732,
+      "chars": 9350
+    },
+    "Cognizant_GenC_Next_Interview_Experience_1.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Next_Interview_Experience_1.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Next_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 14640,
+      "chars": 6872
+    },
+    "Cognizant_GenC_Next_Interview_Experience_2.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Next_Interview_Experience_2.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Next_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 15452,
+      "chars": 6963
+    },
+    "Cognizant_GenC_Next_Interview_Experience_3.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Next_Interview_Experience_3.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Next_Interview_Experience_3.pdf",
+      "pages": 5,
+      "bytes": 17928,
+      "chars": 9219
+    },
+    "Cognizant_GenC_Next_Interview_Experience_4.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Next_Interview_Experience_4.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Next_Interview_Experience_4.pdf",
+      "pages": 4,
+      "bytes": 15644,
+      "chars": 7510
+    },
+    "Cognizant_GenC_Next_Interview_Experience_5.pdf": {
+      "localRel": "cognizant/Cognizant_GenC_Next_Interview_Experience_5.pdf",
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/cognizant/Cognizant_GenC_Next_Interview_Experience_5.pdf",
+      "pages": 4,
+      "bytes": 16487,
+      "chars": 8372
+    },
+    "Deloitte_Analyst_Interview_Experience_1.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_1.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 10317,
+      "chars": 4114
+    },
+    "Deloitte_Analyst_Interview_Experience_2.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_2.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 9314,
+      "chars": 3473
+    },
+    "Deloitte_Analyst_Interview_Experience_3.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_3.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 9604,
+      "chars": 3593
+    },
+    "Deloitte_Analyst_Interview_Experience_4.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_4.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 8317,
+      "chars": 3086
+    },
+    "Deloitte_Analyst_Interview_Experience_5.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_5.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 8316,
+      "chars": 3250
+    },
+    "Deloitte_Analyst_Interview_Experience_6.pdf": {
+      "localRel": "deloitte/Deloitte_Analyst_Interview_Experience_6.pdf",
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Analyst_Interview_Experience_6.pdf",
+      "pages": 3,
+      "bytes": 7815,
+      "chars": 2874
+    },
+    "Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf": {
+      "localRel": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+      "r2Key": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 9900,
+      "chars": 4027
+    },
+    "Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf": {
+      "localRel": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+      "r2Key": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 7885,
+      "chars": 2962
+    },
+    "Deloitte_Technology_Analyst_Interview_Experience_1.pdf": {
+      "localRel": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+      "r2Key": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 8337,
+      "chars": 3143
+    },
+    "Deloitte_Technology_Analyst_Interview_Experience_2.pdf": {
+      "localRel": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+      "r2Key": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 7333,
+      "chars": 2613
+    },
+    "Deloitte_Technology_Transformation_Interview_Experience_1.pdf": {
+      "localRel": "deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+      "r2Key": "deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 8115,
+      "chars": 2999
+    },
+    "Deloitte_NLA_Interview_Experience_1.pdf": {
+      "localRel": "deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
+      "r2Key": "deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 8291,
+      "chars": 2995
+    },
+    "HCLTech_GET_Interview_Experience_1.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_1.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 11230,
+      "chars": 5022
+    },
+    "HCLTech_GET_Interview_Experience_2.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_2.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 10990,
+      "chars": 4935
+    },
+    "HCLTech_GET_Interview_Experience_3.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_3.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 10422,
+      "chars": 4302
+    },
+    "HCLTech_GET_Interview_Experience_4.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_4.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 10526,
+      "chars": 4766
+    },
+    "HCLTech_GET_Interview_Experience_5.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_5.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 9861,
+      "chars": 4192
+    },
+    "HCLTech_GET_Interview_Experience_6.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_6.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_6.pdf",
+      "pages": 3,
+      "bytes": 10825,
+      "chars": 4300
+    },
+    "HCLTech_GET_Interview_Experience_7.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_7.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_7.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_7.pdf",
+      "pages": 3,
+      "bytes": 10157,
+      "chars": 4867
+    },
+    "HCLTech_GET_Interview_Experience_8.pdf": {
+      "localRel": "hcltech/HCLTech_GET_Interview_Experience_8.pdf",
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_8.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_GET_Interview_Experience_8.pdf",
+      "pages": 3,
+      "bytes": 9814,
+      "chars": 4178
+    },
+    "HCLTech_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "hcltech/HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "hcltech/HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 11034,
+      "chars": 4816
+    },
+    "HCLTech_Off_Campus_Interview_Experience_1.pdf": {
+      "localRel": "hcltech/HCLTech_Off_Campus_Interview_Experience_1.pdf",
+      "r2Key": "hcltech/HCLTech_Off_Campus_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/hcltech/HCLTech_Off_Campus_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 14717,
+      "chars": 6461
+    },
+    "LTIMindtree_GET_Interview_Experience_1.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_1.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 10687,
+      "chars": 4631
+    },
+    "LTIMindtree_GET_Interview_Experience_2.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_2.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 11004,
+      "chars": 4221
+    },
+    "LTIMindtree_GET_Interview_Experience_3.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_3.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 11012,
+      "chars": 4135
+    },
+    "LTIMindtree_GET_Interview_Experience_4.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_4.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 10963,
+      "chars": 4140
+    },
+    "LTIMindtree_GET_Interview_Experience_5.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_5.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 11028,
+      "chars": 4634
+    },
+    "LTIMindtree_GET_Interview_Experience_6.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_6.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_6.pdf",
+      "pages": 3,
+      "bytes": 10520,
+      "chars": 4276
+    },
+    "LTIMindtree_GET_Interview_Experience_7.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_7.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_7.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_7.pdf",
+      "pages": 3,
+      "bytes": 10559,
+      "chars": 4226
+    },
+    "LTIMindtree_GET_Interview_Experience_8.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_8.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_8.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_8.pdf",
+      "pages": 3,
+      "bytes": 9902,
+      "chars": 4240
+    },
+    "LTIMindtree_GET_Interview_Experience_9.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_GET_Interview_Experience_9.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_9.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_GET_Interview_Experience_9.pdf",
+      "pages": 3,
+      "bytes": 10792,
+      "chars": 4324
+    },
+    "LTIMindtree_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 13086,
+      "chars": 5222
+    },
+    "LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 11340,
+      "chars": 4906
+    },
+    "LTIMindtree_Fresher_Interview_Experience_1.pdf": {
+      "localRel": "ltimindtree/LTIMindtree_Fresher_Interview_Experience_1.pdf",
+      "r2Key": "ltimindtree/LTIMindtree_Fresher_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ltimindtree/LTIMindtree_Fresher_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 13205,
+      "chars": 5562
+    },
+    "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 11548,
+      "chars": 4893
+    },
+    "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 10924,
+      "chars": 4457
+    },
+    "Tech_Mahindra_Supercoder_Interview_Experience_1.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 11520,
+      "chars": 5037
+    },
+    "Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 10982,
+      "chars": 4513
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_1.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 10405,
+      "chars": 4262
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_2.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 11694,
+      "chars": 5023
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_3.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 11400,
+      "chars": 4500
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_4.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 9253,
+      "chars": 3508
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_5.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 9108,
+      "chars": 3388
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_6.pdf": {
+      "localRel": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+      "pages": 3,
+      "bytes": 9898,
+      "chars": 3920
+    },
+    "Wipro_Elite_Interview_Experience_2.pdf": {
+      "localRel": "wipro/Wipro_Elite_Interview_Experience_2.pdf",
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Elite_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 10868,
+      "chars": 4267
+    },
+    "Wipro_Elite_Interview_Experience_3.pdf": {
+      "localRel": "wipro/Wipro_Elite_Interview_Experience_3.pdf",
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Elite_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 11277,
+      "chars": 4650
+    },
+    "Wipro_Elite_Interview_Experience_4.pdf": {
+      "localRel": "wipro/Wipro_Elite_Interview_Experience_4.pdf",
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Elite_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 11529,
+      "chars": 4483
+    },
+    "Wipro_Elite_Interview_Experience_5.pdf": {
+      "localRel": "wipro/Wipro_Elite_Interview_Experience_5.pdf",
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Elite_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 10555,
+      "chars": 3664
+    },
+    "Wipro_Turbo_Interview_Experience_1.pdf": {
+      "localRel": "wipro/Wipro_Turbo_Interview_Experience_1.pdf",
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Turbo_Interview_Experience_1.pdf",
+      "pages": 4,
+      "bytes": 12846,
+      "chars": 4782
+    },
+    "Wipro_Turbo_Interview_Experience_2.pdf": {
+      "localRel": "wipro/Wipro_Turbo_Interview_Experience_2.pdf",
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Turbo_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 10327,
+      "chars": 3812
+    },
+    "Wipro_Turbo_Interview_Experience_3.pdf": {
+      "localRel": "wipro/Wipro_Turbo_Interview_Experience_3.pdf",
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Turbo_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 10079,
+      "chars": 3654
+    },
+    "Wipro_Turbo_Interview_Experience_4.pdf": {
+      "localRel": "wipro/Wipro_Turbo_Interview_Experience_4.pdf",
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Turbo_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 12389,
+      "chars": 4774
+    },
+    "Wipro_Turbo_Interview_Experience_5.pdf": {
+      "localRel": "wipro/Wipro_Turbo_Interview_Experience_5.pdf",
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_Turbo_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 10883,
+      "chars": 4125
+    },
+    "Wipro_WILP_Interview_Experience_1.pdf": {
+      "localRel": "wipro/Wipro_WILP_Interview_Experience_1.pdf",
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_WILP_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 9597,
+      "chars": 3474
+    },
+    "Wipro_WILP_Interview_Experience_2.pdf": {
+      "localRel": "wipro/Wipro_WILP_Interview_Experience_2.pdf",
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_WILP_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 10725,
+      "chars": 4039
+    },
+    "Wipro_WILP_Interview_Experience_3.pdf": {
+      "localRel": "wipro/Wipro_WILP_Interview_Experience_3.pdf",
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_WILP_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 9343,
+      "chars": 3323
+    },
+    "Wipro_WILP_Interview_Experience_4.pdf": {
+      "localRel": "wipro/Wipro_WILP_Interview_Experience_4.pdf",
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_WILP_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 9275,
+      "chars": 3444
+    },
+    "Wipro_WILP_Interview_Experience_5.pdf": {
+      "localRel": "wipro/Wipro_WILP_Interview_Experience_5.pdf",
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/wipro/Wipro_WILP_Interview_Experience_5.pdf",
+      "pages": 3,
+      "bytes": 8430,
+      "chars": 2780
+    },
+    "Zoho_Interview_Experience_1.pdf": {
+      "localRel": "zoho/Zoho_Interview_Experience_1.pdf",
+      "r2Key": "zoho/Zoho_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 9266,
+      "chars": 3514
+    },
+    "Zoho_Interview_Experience_2.pdf": {
+      "localRel": "zoho/Zoho_Interview_Experience_2.pdf",
+      "r2Key": "zoho/Zoho_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Interview_Experience_2.pdf",
+      "pages": 3,
+      "bytes": 9252,
+      "chars": 3466
+    },
+    "Zoho_Interview_Experience_3.pdf": {
+      "localRel": "zoho/Zoho_Interview_Experience_3.pdf",
+      "r2Key": "zoho/Zoho_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Interview_Experience_3.pdf",
+      "pages": 2,
+      "bytes": 6618,
+      "chars": 2460
+    },
+    "Zoho_Interview_Experience_4.pdf": {
+      "localRel": "zoho/Zoho_Interview_Experience_4.pdf",
+      "r2Key": "zoho/Zoho_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Interview_Experience_4.pdf",
+      "pages": 2,
+      "bytes": 6766,
+      "chars": 2663
+    },
+    "Zoho_Software_Developer_Interview_Experience_5.pdf": {
+      "localRel": "zoho/Zoho_Software_Developer_Interview_Experience_5.pdf",
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Developer_Interview_Experience_5.pdf",
+      "pages": 2,
+      "bytes": 7269,
+      "chars": 2954
+    },
+    "Zoho_Software_Development_Engineer_Interview_Experience_1.pdf": {
+      "localRel": "zoho/Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+      "r2Key": "zoho/Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 6753,
+      "chars": 2666
+    },
+    "Zoho_Member_Technical_Staff_Interview_Experience_1.pdf": {
+      "localRel": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+      "r2Key": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+      "pages": 2,
+      "bytes": 5717,
+      "chars": 2115
+    },
+    "Zoho_Member_Technical_Staff_Interview_Experience_2.pdf": {
+      "localRel": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+      "r2Key": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 7356,
+      "chars": 2885
+    },
+    "Zoho_Software_Developer_Interview_Experience_1.pdf": {
+      "localRel": "zoho/Zoho_Software_Developer_Interview_Experience_1.pdf",
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Developer_Interview_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 10034,
+      "chars": 4027
+    },
+    "Zoho_Software_Developer_Interview_Experience_2.pdf": {
+      "localRel": "zoho/Zoho_Software_Developer_Interview_Experience_2.pdf",
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Developer_Interview_Experience_2.pdf",
+      "pages": 2,
+      "bytes": 7712,
+      "chars": 3119
+    },
+    "Zoho_Software_Developer_Interview_Experience_3.pdf": {
+      "localRel": "zoho/Zoho_Software_Developer_Interview_Experience_3.pdf",
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Developer_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 9903,
+      "chars": 3549
+    },
+    "Zoho_Software_Developer_Interview_Experience_4.pdf": {
+      "localRel": "zoho/Zoho_Software_Developer_Interview_Experience_4.pdf",
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/zoho/Zoho_Software_Developer_Interview_Experience_4.pdf",
+      "pages": 3,
+      "bytes": 9190,
+      "chars": 3564
+    },
+    "Juspay_SDE_Interview_Experience_1.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_1.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_1.pdf",
+      "pages": 5,
+      "bytes": 19345,
+      "chars": 10202
+    },
+    "Juspay_SDE_Interview_Experience_4.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_4.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_4.pdf",
+      "pages": 4,
+      "bytes": 15093,
+      "chars": 7819
+    },
+    "Juspay_SDE_Interview_Experience_5.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_5.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_5.pdf",
+      "pages": 4,
+      "bytes": 14676,
+      "chars": 7469
+    },
+    "Juspay_SDE_Interview_Experience_6.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_6.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_6.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_6.pdf",
+      "pages": 4,
+      "bytes": 14180,
+      "chars": 6740
+    },
+    "Juspay_SRE_Interview_Experience_1.pdf": {
+      "localRel": "juspay/Juspay_SRE_Interview_Experience_1.pdf",
+      "r2Key": "juspay/Juspay_SRE_Interview_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SRE_Interview_Experience_1.pdf",
+      "pages": 5,
+      "bytes": 22142,
+      "chars": 12783
+    },
+    "Juspay_SRE_Interview_Experience_2.pdf": {
+      "localRel": "juspay/Juspay_SRE_Interview_Experience_2.pdf",
+      "r2Key": "juspay/Juspay_SRE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SRE_Interview_Experience_2.pdf",
+      "pages": 6,
+      "bytes": 23339,
+      "chars": 13785
+    },
+    "Juspay_SRE_Experience_3.pdf": {
+      "localRel": "juspay/Juspay_SRE_Experience_3.pdf",
+      "r2Key": "juspay/Juspay_SRE_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SRE_Experience_3.pdf",
+      "pages": 5,
+      "bytes": 19919,
+      "chars": 11333
+    },
+    "IBM_Associate_System_Engineer_Experience_1.pdf": {
+      "localRel": "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+      "r2Key": "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+      "pages": 3,
+      "bytes": 9397,
+      "chars": 5187
+    },
+    "Infosys_SP_DSE_Interview_Experience_21.pdf": {
+      "localRel": "company/Infosys_SP_DSE_Interview_Experience_21.pdf",
+      "r2Key": "company/Infosys_SP_DSE_Interview_Experience_21.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/company/Infosys_SP_DSE_Interview_Experience_21.pdf",
+      "pages": 2,
+      "bytes": 4312,
+      "chars": 1772
+    },
+    "TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf",
+      "pages": 7,
+      "bytes": 15950,
+      "chars": 6664
+    },
+    "TCS_NQT_03_Arrays_and_Rearrangement.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_03_Arrays_and_Rearrangement.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_03_Arrays_and_Rearrangement.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_03_Arrays_and_Rearrangement.pdf",
+      "pages": 18,
+      "bytes": 45192,
+      "chars": 24112
+    },
+    "TCS_NQT_04_Frequency_Counting_and_Hashing.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_04_Frequency_Counting_and_Hashing.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_04_Frequency_Counting_and_Hashing.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_04_Frequency_Counting_and_Hashing.pdf",
+      "pages": 11,
+      "bytes": 27567,
+      "chars": 13562
+    },
+    "TCS_NQT_06_Sorting_and_Binary_search.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_06_Sorting_and_Binary_search.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_06_Sorting_and_Binary_search.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_06_Sorting_and_Binary_search.pdf",
+      "pages": 15,
+      "bytes": 38077,
+      "chars": 19692
+    },
+    "TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf",
+      "pages": 19,
+      "bytes": 47117,
+      "chars": 24244
+    },
+    "TCS_NQT_08_Matrices.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_08_Matrices.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_08_Matrices.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_08_Matrices.pdf",
+      "pages": 8,
+      "bytes": 21771,
+      "chars": 10538
+    },
+    "TCS_NQT_09_Scenario_based_Implementation.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_09_Scenario_based_Implementation.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_09_Scenario_based_Implementation.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_09_Scenario_based_Implementation.pdf",
+      "pages": 4,
+      "bytes": 10530,
+      "chars": 4454
+    },
+    "TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf",
+      "pages": 6,
+      "bytes": 15316,
+      "chars": 6972
+    },
+    "TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf",
+      "pages": 6,
+      "bytes": 15659,
+      "chars": 7523
+    },
+    "TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf",
+      "pages": 18,
+      "bytes": 45087,
+      "chars": 22628
+    },
+    "TCS_NQT_13_Graph_and_Grid_traversal.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_13_Graph_and_Grid_traversal.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_13_Graph_and_Grid_traversal.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_13_Graph_and_Grid_traversal.pdf",
+      "pages": 7,
+      "bytes": 19638,
+      "chars": 10065
+    },
+    "Juspay_SDE_Interview_Experience_7.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_7.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_7.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_7.pdf",
+      "pages": 3,
+      "bytes": 12754,
+      "chars": 6161
+    },
+    "Juspay_SRE_Experience_4.pdf": {
+      "localRel": "juspay/Juspay_SRE_Experience_4.pdf",
+      "r2Key": "juspay/Juspay_SRE_Experience_4.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SRE_Experience_4.pdf",
+      "pages": 6,
+      "bytes": 22923,
+      "chars": 12570
+    },
+    "TCS_NQT_05_Strings_and_Text_processing.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_05_Strings_and_Text_processing.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_05_Strings_and_Text_processing.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_05_Strings_and_Text_processing.pdf",
+      "pages": 22,
+      "bytes": 54963,
+      "chars": 27756
+    },
+    "TCS_NQT_Interview_Experience_1_Ninja.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Interview_Experience_1_Ninja.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_1_Ninja.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Interview_Experience_1_Ninja.pdf",
+      "pages": 2,
+      "bytes": 13302,
+      "chars": 3432
+    },
+    "TCS_NQT_Interview_Experience_2_Digital.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Interview_Experience_2_Digital.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_2_Digital.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Interview_Experience_2_Digital.pdf",
+      "pages": 2,
+      "bytes": 11347,
+      "chars": 2958
+    },
+    "TCS_NQT_Interview_Experience_3_Prime.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Interview_Experience_3_Prime.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_3_Prime.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Interview_Experience_3_Prime.pdf",
+      "pages": 3,
+      "bytes": 15508,
+      "chars": 4430
+    },
+    "TCS_NQT_Logical_01_Clocks.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_01_Clocks.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_01_Clocks.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_01_Clocks.pdf",
+      "pages": 3,
+      "bytes": 9059,
+      "chars": 3783
+    },
+    "TCS_NQT_Logical_02_Calendar.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_02_Calendar.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_02_Calendar.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_02_Calendar.pdf",
+      "pages": 2,
+      "bytes": 7774,
+      "chars": 3416
+    },
+    "TCS_NQT_Logical_03_Blood_Relations.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_03_Blood_Relations.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_03_Blood_Relations.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_03_Blood_Relations.pdf",
+      "pages": 3,
+      "bytes": 9140,
+      "chars": 4134
+    },
+    "TCS_NQT_Logical_04_Analogy.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_04_Analogy.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_04_Analogy.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_04_Analogy.pdf",
+      "pages": 2,
+      "bytes": 6900,
+      "chars": 2412
+    },
+    "TCS_NQT_Logical_05_Coding_and_Decoding.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_05_Coding_and_Decoding.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_05_Coding_and_Decoding.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_05_Coding_and_Decoding.pdf",
+      "pages": 3,
+      "bytes": 8382,
+      "chars": 3442
+    },
+    "TCS_NQT_Logical_06_Puzzles.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_06_Puzzles.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_06_Puzzles.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_06_Puzzles.pdf",
+      "pages": 3,
+      "bytes": 8987,
+      "chars": 4150
+    },
+    "TCS_NQT_Logical_07_Dice.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_07_Dice.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_07_Dice.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_07_Dice.pdf",
+      "pages": 3,
+      "bytes": 8852,
+      "chars": 3719
+    },
+    "TCS_NQT_Logical_08_Alphanumeric_Series.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_08_Alphanumeric_Series.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_08_Alphanumeric_Series.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_08_Alphanumeric_Series.pdf",
+      "pages": 2,
+      "bytes": 7368,
+      "chars": 2861
+    },
+    "TCS_NQT_Logical_09_Syllogism.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_09_Syllogism.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_09_Syllogism.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_09_Syllogism.pdf",
+      "pages": 3,
+      "bytes": 9543,
+      "chars": 4343
+    },
+    "TCS_NQT_Logical_10_Data_Sufficiency.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_10_Data_Sufficiency.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_10_Data_Sufficiency.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_10_Data_Sufficiency.pdf",
+      "pages": 2,
+      "bytes": 7970,
+      "chars": 3728
+    },
+    "TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf",
+      "pages": 3,
+      "bytes": 8710,
+      "chars": 4416
+    },
+    "TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf",
+      "pages": 3,
+      "bytes": 8107,
+      "chars": 3184
+    },
+    "TCS_NQT_Logical_13_Direction_Sense.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_13_Direction_Sense.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_13_Direction_Sense.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_13_Direction_Sense.pdf",
+      "pages": 3,
+      "bytes": 8916,
+      "chars": 3789
+    },
+    "TCS_NQT_Logical_14_Seating_Arrangement.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Logical_14_Seating_Arrangement.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_14_Seating_Arrangement.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Logical_14_Seating_Arrangement.pdf",
+      "pages": 3,
+      "bytes": 9644,
+      "chars": 4592
+    },
+    "TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf",
+      "pages": 3,
+      "bytes": 9625,
+      "chars": 4646
+    },
+    "TCS_NQT_Quant_02_Number_System.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_02_Number_System.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_02_Number_System.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_02_Number_System.pdf",
+      "pages": 3,
+      "bytes": 8608,
+      "chars": 3615
+    },
+    "TCS_NQT_Quant_03_HCF_and_LCM.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_03_HCF_and_LCM.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_03_HCF_and_LCM.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_03_HCF_and_LCM.pdf",
+      "pages": 3,
+      "bytes": 8683,
+      "chars": 3664
+    },
+    "TCS_NQT_Quant_04_Time_and_Work.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_04_Time_and_Work.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_04_Time_and_Work.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_04_Time_and_Work.pdf",
+      "pages": 3,
+      "bytes": 8897,
+      "chars": 4074
+    },
+    "TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf",
+      "pages": 3,
+      "bytes": 8885,
+      "chars": 4299
+    },
+    "TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf",
+      "pages": 3,
+      "bytes": 9181,
+      "chars": 4015
+    },
+    "TCS_NQT_Quant_07_Permutations_and_Combinations.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_07_Permutations_and_Combinations.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_07_Permutations_and_Combinations.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_07_Permutations_and_Combinations.pdf",
+      "pages": 3,
+      "bytes": 8853,
+      "chars": 3818
+    },
+    "TCS_NQT_Quant_08_Probability.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_08_Probability.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_08_Probability.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_08_Probability.pdf",
+      "pages": 3,
+      "bytes": 8545,
+      "chars": 3591
+    },
+    "TCS_NQT_Quant_09_Geometry.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_09_Geometry.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_09_Geometry.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_09_Geometry.pdf",
+      "pages": 3,
+      "bytes": 8877,
+      "chars": 3678
+    },
+    "TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf",
+      "pages": 3,
+      "bytes": 9139,
+      "chars": 3901
+    },
+    "TCS_NQT_Quant_11_Algebra.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_11_Algebra.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_11_Algebra.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_11_Algebra.pdf",
+      "pages": 2,
+      "bytes": 7565,
+      "chars": 3022
+    },
+    "TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf",
+      "pages": 3,
+      "bytes": 8908,
+      "chars": 3684
+    },
+    "TCS_NQT_Quant_13_Progressions.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_13_Progressions.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_13_Progressions.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_13_Progressions.pdf",
+      "pages": 2,
+      "bytes": 7623,
+      "chars": 3034
+    },
+    "TCS_NQT_Quant_14_Ages.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_14_Ages.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_14_Ages.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_14_Ages.pdf",
+      "pages": 3,
+      "bytes": 8307,
+      "chars": 3685
+    },
+    "TCS_NQT_Quant_15_Profit_and_Loss.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_15_Profit_and_Loss.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_15_Profit_and_Loss.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_15_Profit_and_Loss.pdf",
+      "pages": 2,
+      "bytes": 7502,
+      "chars": 3057
+    },
+    "TCS_NQT_Quant_16_Simplification.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_16_Simplification.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_16_Simplification.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_16_Simplification.pdf",
+      "pages": 2,
+      "bytes": 7479,
+      "chars": 2705
+    },
+    "TCS_NQT_Quant_17_Simple_Interest.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_17_Simple_Interest.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_17_Simple_Interest.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_17_Simple_Interest.pdf",
+      "pages": 2,
+      "bytes": 7663,
+      "chars": 3230
+    },
+    "TCS_NQT_Quant_18_Compound_Interest.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_18_Compound_Interest.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_18_Compound_Interest.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_18_Compound_Interest.pdf",
+      "pages": 2,
+      "bytes": 7478,
+      "chars": 3071
+    },
+    "TCS_NQT_Quant_19_Averages.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_19_Averages.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_19_Averages.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_19_Averages.pdf",
+      "pages": 2,
+      "bytes": 7820,
+      "chars": 3327
+    },
+    "TCS_NQT_Quant_20_Ratio_and_Proportion.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_20_Ratio_and_Proportion.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_20_Ratio_and_Proportion.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_20_Ratio_and_Proportion.pdf",
+      "pages": 2,
+      "bytes": 7647,
+      "chars": 3007
+    },
+    "TCS_NQT_Quant_21_Mensuration.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_21_Mensuration.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_21_Mensuration.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_21_Mensuration.pdf",
+      "pages": 3,
+      "bytes": 8888,
+      "chars": 3732
+    },
+    "TCS_NQT_Quant_22_Partnership.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_22_Partnership.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_22_Partnership.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_22_Partnership.pdf",
+      "pages": 3,
+      "bytes": 8006,
+      "chars": 3563
+    },
+    "TCS_NQT_Quant_23_Logarithms.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_23_Logarithms.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_23_Logarithms.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_23_Logarithms.pdf",
+      "pages": 2,
+      "bytes": 7268,
+      "chars": 2551
+    },
+    "TCS_NQT_Quant_24_Percentages.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_24_Percentages.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_24_Percentages.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_24_Percentages.pdf",
+      "pages": 2,
+      "bytes": 7807,
+      "chars": 3329
+    },
+    "TCS_NQT_Quant_25_Statistics.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Quant_25_Statistics.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_25_Statistics.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Quant_25_Statistics.pdf",
+      "pages": 3,
+      "bytes": 8907,
+      "chars": 3656
+    },
+    "TCS_NQT_Verbal_01_Word_Order.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_01_Word_Order.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_01_Word_Order.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_01_Word_Order.pdf",
+      "pages": 2,
+      "bytes": 7857,
+      "chars": 3797
+    },
+    "TCS_NQT_Verbal_02_Sentence_Ordering.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_02_Sentence_Ordering.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_02_Sentence_Ordering.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_02_Sentence_Ordering.pdf",
+      "pages": 3,
+      "bytes": 9362,
+      "chars": 4792
+    },
+    "TCS_NQT_Verbal_03_Spotting_Errors.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_03_Spotting_Errors.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_03_Spotting_Errors.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_03_Spotting_Errors.pdf",
+      "pages": 2,
+      "bytes": 8207,
+      "chars": 3781
+    },
+    "TCS_NQT_Verbal_04_One_Word_Substitution.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_04_One_Word_Substitution.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_04_One_Word_Substitution.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_04_One_Word_Substitution.pdf",
+      "pages": 2,
+      "bytes": 6597,
+      "chars": 2349
+    },
+    "TCS_NQT_Verbal_05_Sentence_Correction.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_05_Sentence_Correction.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_05_Sentence_Correction.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_05_Sentence_Correction.pdf",
+      "pages": 2,
+      "bytes": 7581,
+      "chars": 3558
+    },
+    "TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf",
+      "pages": 2,
+      "bytes": 6830,
+      "chars": 2698
+    },
+    "TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf",
+      "pages": 2,
+      "bytes": 7270,
+      "chars": 2950
+    },
+    "TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf": {
+      "localRel": "tcs-nqt/TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf",
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/tcs-nqt/TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf",
+      "pages": 2,
+      "bytes": 6986,
+      "chars": 2803
+    },
+    "Accenture_ASE_Interview_Experience_3.pdf": {
+      "localRel": "accenture/Accenture_ASE_Interview_Experience_3.pdf",
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_ASE_Interview_Experience_3.pdf",
+      "pages": 5,
+      "bytes": 17922,
+      "chars": 9132
+    },
+    "Accenture_AASE_Interview_Experience_2.pdf": {
+      "localRel": "accenture/Accenture_AASE_Interview_Experience_2.pdf",
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_AASE_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 13220,
+      "chars": 6110
+    },
+    "Accenture_AASE_Interview_Experience_3.pdf": {
+      "localRel": "accenture/Accenture_AASE_Interview_Experience_3.pdf",
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_AASE_Interview_Experience_3.pdf",
+      "pages": 4,
+      "bytes": 15582,
+      "chars": 7537
+    },
+    "Accenture_AASE_Interview_Experience_5.pdf": {
+      "localRel": "accenture/Accenture_AASE_Interview_Experience_5.pdf",
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_5.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/accenture/Accenture_AASE_Interview_Experience_5.pdf",
+      "pages": 4,
+      "bytes": 15882,
+      "chars": 8165
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_3.pdf": {
+      "localRel": "capgemini/Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/capgemini/Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+      "pages": 3,
+      "bytes": 11466,
+      "chars": 5017
+    },
+    "Juspay_SDE_Interview_Experience_2.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_2.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_2.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_2.pdf",
+      "pages": 4,
+      "bytes": 17470,
+      "chars": 9809
+    },
+    "Juspay_SDE_Interview_Experience_3.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_3.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_3.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_3.pdf",
+      "pages": 4,
+      "bytes": 15901,
+      "chars": 7835
+    },
+    "Juspay_SDE_Interview_Experience_8.pdf": {
+      "localRel": "juspay/Juspay_SDE_Interview_Experience_8.pdf",
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_8.pdf",
+      "backupPath": "/Users/skarifahmed/Documents/Files/codes/beenext/scripts/backups/pre_ref_cleanup/juspay/Juspay_SDE_Interview_Experience_8.pdf",
+      "pages": 4,
+      "bytes": 14744,
+      "chars": 7227
+    }
+  },
+  "uploaded": {
+    "Google_L3_SDE_1_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_1.pdf",
+      "bytes": 7308,
+      "etag": "\"4cf2d9f6cf0bf65c0b3e1db1e45741ff\""
+    },
+    "Google_L3_SDE_1_Interview_Experience_2.pdf": {
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_2.pdf",
+      "bytes": 5996,
+      "etag": "\"b0b6588e1aafbec499c8f248ad71c91c\""
+    },
+    "Google_L3_SDE_1_Interview_Experience_3.pdf": {
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_3.pdf",
+      "bytes": 6433,
+      "etag": "\"b63a1cff9c2a0dd4f7abdc729a20423e\""
+    },
+    "Google_L3_SDE_1_Interview_Experience_4.pdf": {
+      "r2Key": "google/Google_L3_SDE_1_Interview_Experience_4.pdf",
+      "bytes": 5758,
+      "etag": "\"08cc5df1eb765518ddce3e9062af93f1\""
+    },
+    "Google_SWE_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_SWE_Intern_Interview_Experience_1.pdf",
+      "bytes": 6060,
+      "etag": "\"28437287dd8d7b5953f611e11c7be860\""
+    },
+    "Google_Apprenticeship_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_Apprenticeship_Interview_Experience_1.pdf",
+      "bytes": 7159,
+      "etag": "\"a4446202ddd1a1194a19126ff8f9a819\""
+    },
+    "Google_L4_SWE_3_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_1.pdf",
+      "bytes": 5155,
+      "etag": "\"98c5b638d5db26b2dd356a705348e29e\""
+    },
+    "Google_L4_SWE_3_Interview_Experience_2.pdf": {
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_2.pdf",
+      "bytes": 6585,
+      "etag": "\"4f0839a19b5542f8474121569adc5358\""
+    },
+    "Google_L4_SWE_3_Interview_Experience_3.pdf": {
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_3.pdf",
+      "bytes": 6536,
+      "etag": "\"3057162e176ad55bf83a2cb6ae3dd344\""
+    },
+    "Google_L4_SWE_3_Interview_Experience_4.pdf": {
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_4.pdf",
+      "bytes": 5628,
+      "etag": "\"3ff397cfa5a5d7db83ad9fe3529a0e57\""
+    },
+    "Google_L4_SWE_3_Interview_Experience_5.pdf": {
+      "r2Key": "google/Google_L4_SWE_3_Interview_Experience_5.pdf",
+      "bytes": 4889,
+      "etag": "\"974199eb1bbd7ae6db3cc68c2bd81bb2\""
+    },
+    "Google_SDE_3_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_SDE_3_Interview_Experience_1.pdf",
+      "bytes": 4662,
+      "etag": "\"567b9000e342994f596db675ab912445\""
+    },
+    "Google_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "google/Google_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 5028,
+      "etag": "\"33baee41fb93921dd34cb0ec411ba7ad\""
+    },
+    "Microsoft_SWE_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "microsoft/Microsoft_SWE_Intern_Interview_Experience_1.pdf",
+      "bytes": 6630,
+      "etag": "\"0dbf747896e31debd5d2a700eb67c4ac\""
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 4586,
+      "etag": "\"7141ee4b2403971835360f5bfcec107c\""
+    },
+    "Microsoft_Software_Engineer_Interview_Experience_2.pdf": {
+      "r2Key": "microsoft/Microsoft_Software_Engineer_Interview_Experience_2.pdf",
+      "bytes": 5815,
+      "etag": "\"1184e0d20a914d6e43047915d1d103e0\""
+    },
+    "Microsoft_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 6647,
+      "etag": "\"87c73b36f2c59247b5cdbdcb474d956d\""
+    },
+    "Microsoft_SDE_2_Interview_Experience_2.pdf": {
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_2.pdf",
+      "bytes": 6121,
+      "etag": "\"fec0d5f5f965d4f3c5ea2a4121604ac4\""
+    },
+    "Microsoft_SDE_2_Interview_Experience_3.pdf": {
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_3.pdf",
+      "bytes": 5929,
+      "etag": "\"43148ab03700d4da6387d5f51d89dabd\""
+    },
+    "Microsoft_SDE_2_Interview_Experience_4.pdf": {
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_4.pdf",
+      "bytes": 6196,
+      "etag": "\"984f6441e5c49829fcdddf7e1ef951d9\""
+    },
+    "Microsoft_SDE_2_Interview_Experience_5.pdf": {
+      "r2Key": "microsoft/Microsoft_SDE_2_Interview_Experience_5.pdf",
+      "bytes": 5444,
+      "etag": "\"82a785bbbde96b64a2af2be1ebe4f0a0\""
+    },
+    "Adobe_Product_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "adobe/Adobe_Product_Intern_Interview_Experience_1.pdf",
+      "bytes": 5592,
+      "etag": "\"b547d62675c9d66194025747ccd79b80\""
+    },
+    "Adobe_CS1_Interview_Experience_1.pdf": {
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_1.pdf",
+      "bytes": 5458,
+      "etag": "\"76772ff3649d6ff71ddb18607c3c951f\""
+    },
+    "Adobe_CS1_Interview_Experience_2.pdf": {
+      "r2Key": "adobe/Adobe_CS1_Interview_Experience_2.pdf",
+      "bytes": 5505,
+      "etag": "\"19b8c7e64c73cb2d2321336a20ac8206\""
+    },
+    "Adobe_MTS_Interview_Experience_1.pdf": {
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_1.pdf",
+      "bytes": 5836,
+      "etag": "\"b081c8e00058c6dd9d9f53aa4f3859dc\""
+    },
+    "Adobe_MTS_Interview_Experience_2.pdf": {
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_2.pdf",
+      "bytes": 4261,
+      "etag": "\"5018b2f5b108c6b58306e3e5dc33e10b\""
+    },
+    "Adobe_MTS_Interview_Experience_3.pdf": {
+      "r2Key": "adobe/Adobe_MTS_Interview_Experience_3.pdf",
+      "bytes": 6172,
+      "etag": "\"379ffab33a89f5d6577c499027088ab2\""
+    },
+    "Adobe_SDE_3_Interview_Experience_1.pdf": {
+      "r2Key": "adobe/Adobe_SDE_3_Interview_Experience_1.pdf",
+      "bytes": 5382,
+      "etag": "\"dc05a12426854dee7a55b1726e65b15b\""
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_1.pdf",
+      "bytes": 5752,
+      "etag": "\"8915c9b9896ef19766224faf8d7138de\""
+    },
+    "Flipkart_SDE_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_Intern_Interview_Experience_2.pdf",
+      "bytes": 4969,
+      "etag": "\"2ed0f6479ff07ca28665780b5095f211\""
+    },
+    "Flipkart_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 5666,
+      "etag": "\"3f820f58e68486fc60bd82e0db989614\""
+    },
+    "Flipkart_SDE_2_Interview_Experience_2.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_2.pdf",
+      "bytes": 6651,
+      "etag": "\"ecaa4e7cc67a8bc7a9213dd8fddef2ee\""
+    },
+    "Flipkart_SDE_2_Interview_Experience_3.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_3.pdf",
+      "bytes": 5835,
+      "etag": "\"c3ad54bcbdf06becd692f4a76c4a72c9\""
+    },
+    "Flipkart_SDE_2_Interview_Experience_4.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_4.pdf",
+      "bytes": 4874,
+      "etag": "\"a5ccff13cd0ca8c8d227cd6ce68f25ac\""
+    },
+    "Flipkart_SDE_2_Interview_Experience_5.pdf": {
+      "r2Key": "flipkart/Flipkart_SDE_2_Interview_Experience_5.pdf",
+      "bytes": 4284,
+      "etag": "\"35baf4dc47398f3f36cd2c31d56a1ae5\""
+    },
+    "Flipkart_Senior_SE_Interview_Experience_1.pdf": {
+      "r2Key": "flipkart/Flipkart_Senior_SE_Interview_Experience_1.pdf",
+      "bytes": 4926,
+      "etag": "\"a10a5fe0581a38f9b51bd7e3cd802124\""
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_1.pdf",
+      "bytes": 5473,
+      "etag": "\"89cd6f78d017cf6944c5e55b79495b50\""
+    },
+    "Goldman_Sachs_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Intern_Interview_Experience_2.pdf",
+      "bytes": 5981,
+      "etag": "\"f28205089e4fc1bd5ce5f6d58ec4ea82\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_1.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_1.pdf",
+      "bytes": 5609,
+      "etag": "\"0d12a1b105f2cb436a21781d65e76bdb\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_2.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_2.pdf",
+      "bytes": 6247,
+      "etag": "\"3ad75dfbb49cc072af8ca5ed4a8a780b\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_3.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_3.pdf",
+      "bytes": 5008,
+      "etag": "\"c4e448098018fbbf0160f57e7bca8f46\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_4.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_4.pdf",
+      "bytes": 5977,
+      "etag": "\"04b6d9414903d0a35edeabd676fe427d\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_5.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_5.pdf",
+      "bytes": 4355,
+      "etag": "\"6786fb664ad0b80ff5c31998b91f96b4\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_6.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_6.pdf",
+      "bytes": 4828,
+      "etag": "\"780d20a016e97c6d12240d91082a4b14\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_7.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_7.pdf",
+      "bytes": 5688,
+      "etag": "\"839ad7a631f536ab87704ec727db6aef\""
+    },
+    "Goldman_Sachs_Associate_Interview_Experience_8.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_Associate_Interview_Experience_8.pdf",
+      "bytes": 5754,
+      "etag": "\"b312df14b7804d9eb1d22d99ee8085d9\""
+    },
+    "Goldman_Sachs_SWE_Interview_Experience_1.pdf": {
+      "r2Key": "goldman-sachs/Goldman_Sachs_SWE_Interview_Experience_1.pdf",
+      "bytes": 4256,
+      "etag": "\"4b058d8587834641ec2f120840b24d5a\""
+    },
+    "Apple_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "apple/Apple_Intern_Interview_Experience_1.pdf",
+      "bytes": 6302,
+      "etag": "\"1af88c2603483fd184fc0800611d5fe2\""
+    },
+    "Apple_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "apple/Apple_Intern_Interview_Experience_2.pdf",
+      "bytes": 5023,
+      "etag": "\"2325b2451e8ab1fc9e82aea727257896\""
+    },
+    "Apple_Intern_Interview_Experience_3.pdf": {
+      "r2Key": "apple/Apple_Intern_Interview_Experience_3.pdf",
+      "bytes": 5865,
+      "etag": "\"c19ad1e0960589cee81f437fc65c7ad7\""
+    },
+    "Apple_SDE_1_Interview_Experience_1.pdf": {
+      "r2Key": "apple/Apple_SDE_1_Interview_Experience_1.pdf",
+      "bytes": 6093,
+      "etag": "\"7e3d021682a2eadc76ac680e5f930dca\""
+    },
+    "Apple_Java_Spring_Boot_Interview_Experience_1.pdf": {
+      "r2Key": "apple/Apple_Java_Spring_Boot_Interview_Experience_1.pdf",
+      "bytes": 4609,
+      "etag": "\"78a820c8f916246916a42e7e75b19bd1\""
+    },
+    "Apple_SDE_3_Interview_Experience_1.pdf": {
+      "r2Key": "apple/Apple_SDE_3_Interview_Experience_1.pdf",
+      "bytes": 4658,
+      "etag": "\"e444480acf2433f021f983ae956c49a4\""
+    },
+    "Salesforce_AMTS_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_1.pdf",
+      "bytes": 6112,
+      "etag": "\"9a57a90d1b370b447b1ab8dd35ed3a25\""
+    },
+    "Salesforce_AMTS_Interview_Experience_2.pdf": {
+      "r2Key": "salesforce/Salesforce_AMTS_Interview_Experience_2.pdf",
+      "bytes": 4424,
+      "etag": "\"30499db01907a00ebe2b9925373ba7e4\""
+    },
+    "Salesforce_MTS_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_1.pdf",
+      "bytes": 5598,
+      "etag": "\"d38aac42c297340e9a13a08dc0bedc80\""
+    },
+    "Salesforce_MTS_Interview_Experience_2.pdf": {
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_2.pdf",
+      "bytes": 5068,
+      "etag": "\"329bd4ca3e56d11d72a24290859de8cf\""
+    },
+    "Salesforce_MTS_Interview_Experience_3.pdf": {
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_3.pdf",
+      "bytes": 4997,
+      "etag": "\"b08bdd11720d5ab04a0b8e9024047e06\""
+    },
+    "Salesforce_MTS_Interview_Experience_4.pdf": {
+      "r2Key": "salesforce/Salesforce_MTS_Interview_Experience_4.pdf",
+      "bytes": 4781,
+      "etag": "\"66abcc37c0400660c217f3965ac683b4\""
+    },
+    "Salesforce_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 5784,
+      "etag": "\"86f485337bdeaa2f9cc200d017d4b109\""
+    },
+    "Salesforce_SWE_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_SWE_Interview_Experience_1.pdf",
+      "bytes": 4904,
+      "etag": "\"4c5d5ecd9b95baed513880a5e482f8da\""
+    },
+    "Salesforce_SMTS_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_1.pdf",
+      "bytes": 4785,
+      "etag": "\"cc91a508c89b324a9f16f0c8f05fb27a\""
+    },
+    "Salesforce_SMTS_Interview_Experience_2.pdf": {
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_2.pdf",
+      "bytes": 5781,
+      "etag": "\"79f010f6d326e2813d54124ea007a8c6\""
+    },
+    "Salesforce_SMTS_Interview_Experience_3.pdf": {
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_3.pdf",
+      "bytes": 4973,
+      "etag": "\"3f7aac0dbc446e6a2d68a22129321baa\""
+    },
+    "Salesforce_SMTS_Interview_Experience_4.pdf": {
+      "r2Key": "salesforce/Salesforce_SMTS_Interview_Experience_4.pdf",
+      "bytes": 4797,
+      "etag": "\"3d082c9841ce8f985cb949ebe7161abe\""
+    },
+    "Salesforce_TSE_Interview_Experience_1.pdf": {
+      "r2Key": "salesforce/Salesforce_TSE_Interview_Experience_1.pdf",
+      "bytes": 4590,
+      "etag": "\"3c2d1b8b22713876e7818d34f695118e\""
+    },
+    "Oracle_SDE_Interview_Experience_1.pdf": {
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_1.pdf",
+      "bytes": 6174,
+      "etag": "\"2311fdff852a4de6ed0179c3eea23f7a\""
+    },
+    "Oracle_SDE_Interview_Experience_2.pdf": {
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_2.pdf",
+      "bytes": 4946,
+      "etag": "\"44aebf9bae26f20421f0db79b6d61d46\""
+    },
+    "Oracle_SDE_Interview_Experience_3.pdf": {
+      "r2Key": "oracle/Oracle_SDE_Interview_Experience_3.pdf",
+      "bytes": 4598,
+      "etag": "\"bfc41565f136f577c5f3b9098e62454d\""
+    },
+    "Oracle_IC3_Interview_Experience_1.pdf": {
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_1.pdf",
+      "bytes": 4087,
+      "etag": "\"5eee6489c49ec96828e0c4c976d3b597\""
+    },
+    "Oracle_IC3_Interview_Experience_2.pdf": {
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_2.pdf",
+      "bytes": 4855,
+      "etag": "\"cc7d41d8337c5d5c28e8ddb4b29b7fb0\""
+    },
+    "Oracle_IC3_Interview_Experience_3.pdf": {
+      "r2Key": "oracle/Oracle_IC3_Interview_Experience_3.pdf",
+      "bytes": 4230,
+      "etag": "\"50a9a0a2beb323f8d0f422f086fae439\""
+    },
+    "Oracle_SMTS_Interview_Experience_1.pdf": {
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_1.pdf",
+      "bytes": 4658,
+      "etag": "\"1dc3f0f97cc4ab313a7f9e5cc8b3438a\""
+    },
+    "Oracle_SMTS_Interview_Experience_2.pdf": {
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_2.pdf",
+      "bytes": 4983,
+      "etag": "\"8099f8d1399f48586f4a3559a88db5a1\""
+    },
+    "Oracle_SMTS_Interview_Experience_3.pdf": {
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_3.pdf",
+      "bytes": 5045,
+      "etag": "\"133e748bb29493e6e7b09e5ef5cffa76\""
+    },
+    "Oracle_SMTS_Interview_Experience_4.pdf": {
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_4.pdf",
+      "bytes": 4374,
+      "etag": "\"8d4b248399c2f8d475d82c00c666a247\""
+    },
+    "Oracle_SMTS_Interview_Experience_5.pdf": {
+      "r2Key": "oracle/Oracle_SMTS_Interview_Experience_5.pdf",
+      "bytes": 4794,
+      "etag": "\"3331aba4a6147ec4d2588fcf3bbc5b9e\""
+    },
+    "Cisco_SWE_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_1.pdf",
+      "bytes": 4835,
+      "etag": "\"85b5261e7bd81ff6defe1001689b42a9\""
+    },
+    "Cisco_SWE_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_2.pdf",
+      "bytes": 4326,
+      "etag": "\"5f0141b3256b777de41e6ae67cc2e034\""
+    },
+    "Cisco_SWE_Intern_Interview_Experience_3.pdf": {
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_3.pdf",
+      "bytes": 4565,
+      "etag": "\"dd584a3ec04fd5274745515609e13964\""
+    },
+    "Cisco_SWE_Intern_Interview_Experience_4.pdf": {
+      "r2Key": "cisco/Cisco_SWE_Intern_Interview_Experience_4.pdf",
+      "bytes": 4721,
+      "etag": "\"6a1e25198deaffd3b96e9eb7a3fcda6d\""
+    },
+    "Cisco_SDE_Interview_Experience_1.pdf": {
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_1.pdf",
+      "bytes": 4458,
+      "etag": "\"759c1f3dd131356b5c23ef528601c4dd\""
+    },
+    "Cisco_SDE_Interview_Experience_2.pdf": {
+      "r2Key": "cisco/Cisco_SDE_Interview_Experience_2.pdf",
+      "bytes": 4577,
+      "etag": "\"5582401beaec0e10473e71d7002193ac\""
+    },
+    "Cisco_Senior_SE_Interview_Experience_1.pdf": {
+      "r2Key": "cisco/Cisco_Senior_SE_Interview_Experience_1.pdf",
+      "bytes": 4606,
+      "etag": "\"442aa3c6a022c4a01319301f6fbddb32\""
+    },
+    "PhonePe_Backend_Interview_Experience_1.pdf": {
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_1.pdf",
+      "bytes": 4632,
+      "etag": "\"56b33c2bf57cda3e453b4807faee64b1\""
+    },
+    "PhonePe_Backend_Interview_Experience_2.pdf": {
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_2.pdf",
+      "bytes": 4687,
+      "etag": "\"36831f21b831f2fe26ae43ac202089d3\""
+    },
+    "PhonePe_Backend_Interview_Experience_3.pdf": {
+      "r2Key": "phonepe/PhonePe_Backend_Interview_Experience_3.pdf",
+      "bytes": 4687,
+      "etag": "\"d803e46ae49dc7ba04ffed373c4c0977\""
+    },
+    "PhonePe_SWE_Interview_Experience_1.pdf": {
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_1.pdf",
+      "bytes": 5039,
+      "etag": "\"a1d1130bb0d60b0251c18687d0dbf25e\""
+    },
+    "PhonePe_SWE_Interview_Experience_2.pdf": {
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_2.pdf",
+      "bytes": 4869,
+      "etag": "\"1b9378ff569b73f6bd9946f92659ecdb\""
+    },
+    "PhonePe_SWE_Interview_Experience_3.pdf": {
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_3.pdf",
+      "bytes": 4767,
+      "etag": "\"95803fa95007ca8390e82daf2ea89945\""
+    },
+    "PhonePe_SWE_Interview_Experience_4.pdf": {
+      "r2Key": "phonepe/PhonePe_SWE_Interview_Experience_4.pdf",
+      "bytes": 4853,
+      "etag": "\"472276e595f898917e3aa585fbb6376e\""
+    },
+    "LinkedIn_SWE_Interview_Experience_1.pdf": {
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_1.pdf",
+      "bytes": 5340,
+      "etag": "\"55ac3f8d2d3c2d6336beac9c5e855f3b\""
+    },
+    "LinkedIn_SWE_Interview_Experience_2.pdf": {
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_2.pdf",
+      "bytes": 5162,
+      "etag": "\"40ebda050300d77902178bae9c1b0d2e\""
+    },
+    "LinkedIn_SWE_Interview_Experience_3.pdf": {
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_3.pdf",
+      "bytes": 4585,
+      "etag": "\"e6d866c40779ecda0e74d3980c78ec55\""
+    },
+    "LinkedIn_SWE_Interview_Experience_4.pdf": {
+      "r2Key": "linkedin/LinkedIn_SWE_Interview_Experience_4.pdf",
+      "bytes": 4560,
+      "etag": "\"b84ae3339b72fc781e7e8fb60fbd7b69\""
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_1.pdf": {
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_1.pdf",
+      "bytes": 5665,
+      "etag": "\"08502f61df71f58d70fb378109072f17\""
+    },
+    "LinkedIn_Senior_Staff_Interview_Experience_2.pdf": {
+      "r2Key": "linkedin/LinkedIn_Senior_Staff_Interview_Experience_2.pdf",
+      "bytes": 5481,
+      "etag": "\"7d6ba65fe2b79ddfd21b14e681d2de43\""
+    },
+    "ServiceNow_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_1.pdf",
+      "bytes": 5072,
+      "etag": "\"9b560325999ecaa708c01dc0ecd40ba8\""
+    },
+    "ServiceNow_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "servicenow/ServiceNow_Intern_Interview_Experience_2.pdf",
+      "bytes": 4629,
+      "etag": "\"9a4b0b0e9ec6a2d09d3fa5158d9ae9fb\""
+    },
+    "ServiceNow_IC2_Interview_Experience_1.pdf": {
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_1.pdf",
+      "bytes": 4608,
+      "etag": "\"5de66542b78e366f6bdb626264d52639\""
+    },
+    "ServiceNow_IC2_Interview_Experience_2.pdf": {
+      "r2Key": "servicenow/ServiceNow_IC2_Interview_Experience_2.pdf",
+      "bytes": 4992,
+      "etag": "\"20ff5eb56e2f225e47b421dff595d229\""
+    },
+    "ServiceNow_IC3_Interview_Experience_1.pdf": {
+      "r2Key": "servicenow/ServiceNow_IC3_Interview_Experience_1.pdf",
+      "bytes": 4454,
+      "etag": "\"0ac46f311604c858a120a5344fa12f80\""
+    },
+    "Uber_SWE_Interview_Experience_1.pdf": {
+      "r2Key": "uber/Uber_SWE_Interview_Experience_1.pdf",
+      "bytes": 4674,
+      "etag": "\"23a16b29c976712a0d7ff2dd92ba8222\""
+    },
+    "Uber_Freight_SWE3_Interview_Experience_1.pdf": {
+      "r2Key": "uber/Uber_Freight_SWE3_Interview_Experience_1.pdf",
+      "bytes": 4781,
+      "etag": "\"38d862fd9dcf5ae31500ce0ab3c10357\""
+    },
+    "Uber_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 5342,
+      "etag": "\"17c7822c47e1a35150f3675777e93f6d\""
+    },
+    "Uber_SDE_2_Interview_Experience_2.pdf": {
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_2.pdf",
+      "bytes": 4926,
+      "etag": "\"e7c0b10fb37e7ea2f57778827e583d31\""
+    },
+    "Uber_SDE_2_Interview_Experience_3.pdf": {
+      "r2Key": "uber/Uber_SDE_2_Interview_Experience_3.pdf",
+      "bytes": 4836,
+      "etag": "\"2ad68db60814e8bc7bbf84e0c3ac68e8\""
+    },
+    "Zomato_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "zomato/Zomato_Intern_Interview_Experience_1.pdf",
+      "bytes": 5078,
+      "etag": "\"98a1f930edbd661b1e6f0add8a7dee95\""
+    },
+    "Zomato_SDE_1_Interview_Experience_1.pdf": {
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_1.pdf",
+      "bytes": 4996,
+      "etag": "\"af456e8ce19a007a52c70cf1b351485d\""
+    },
+    "Zomato_SDE_1_Interview_Experience_2.pdf": {
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_2.pdf",
+      "bytes": 4985,
+      "etag": "\"e608d054a0bafcb06ffee812fabb01c2\""
+    },
+    "Zomato_SDE_1_Interview_Experience_3.pdf": {
+      "r2Key": "zomato/Zomato_SDE_1_Interview_Experience_3.pdf",
+      "bytes": 5109,
+      "etag": "\"14dd4785a1dd1ccdebb9cb3268fbb273\""
+    },
+    "Zomato_SDE_Interview_Experience_1.pdf": {
+      "r2Key": "zomato/Zomato_SDE_Interview_Experience_1.pdf",
+      "bytes": 4677,
+      "etag": "\"012f2815acf9d9bbff00b2b2e684d6c3\""
+    },
+    "NVIDIA_Platform_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "nvidia/NVIDIA_Platform_Engineer_Interview_Experience_1.pdf",
+      "bytes": 4989,
+      "etag": "\"09deb092b9587a74786169ec4ea49e80\""
+    },
+    "NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "nvidia/NVIDIA_Solutions_Engineer_Interview_Experience_1.pdf",
+      "bytes": 4528,
+      "etag": "\"a5be39215bab6430d42c6a71f20f5da8\""
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_1.pdf": {
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_1.pdf",
+      "bytes": 5010,
+      "etag": "\"b65e5e061e611825d4df32a42100476f\""
+    },
+    "NVIDIA_Senior_SSE_Interview_Experience_2.pdf": {
+      "r2Key": "nvidia/NVIDIA_Senior_SSE_Interview_Experience_2.pdf",
+      "bytes": 5269,
+      "etag": "\"9afc6e596689ef6c5a8ae35bfdd63c83\""
+    },
+    "Atlassian_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 5890,
+      "etag": "\"3c5fe2f77c66ecee3511f86cdb3b73c7\""
+    },
+    "Atlassian_SDE_2_Interview_Experience_2.pdf": {
+      "r2Key": "atlassian/Atlassian_SDE_2_Interview_Experience_2.pdf",
+      "bytes": 5148,
+      "etag": "\"3100c8e95a32e4faab2eeadcb158eb1c\""
+    },
+    "JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf": {
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_SDE_2_Interview_Experience_1.pdf",
+      "bytes": 5460,
+      "etag": "\"79a1d3bca4cf5498b08348c290daac14\""
+    },
+    "JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf": {
+      "r2Key": "jpmorgan-chase/JPMorgan_Chase_Senior_DE_Interview_Experience_1.pdf",
+      "bytes": 5075,
+      "etag": "\"e652c708d1726562cd01c881b0084ea4\""
+    },
+    "Meta_Data_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "meta/Meta_Data_Engineer_Interview_Experience_1.pdf",
+      "bytes": 4653,
+      "etag": "\"16c440a32bb2064c15847a45938a98c8\""
+    },
+    "Samsung_SDE_1_Interview_Experience_1.pdf": {
+      "r2Key": "samsung/Samsung_SDE_1_Interview_Experience_1.pdf",
+      "bytes": 4659,
+      "etag": "\"5040458e465820dc762b76fd33c229e2\""
+    },
+    "Accenture_ASE_Interview_Experience_1.pdf": {
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_1.pdf",
+      "bytes": 17478,
+      "etag": "\"137e566882ee6ff4be113821b8b279a6\""
+    },
+    "Accenture_ASE_Interview_Experience_2.pdf": {
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_2.pdf",
+      "bytes": 16236,
+      "etag": "\"ea8ef27cbbde74fd572c563095b7bf84\""
+    },
+    "Accenture_ASE_Interview_Experience_4.pdf": {
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_4.pdf",
+      "bytes": 18312,
+      "etag": "\"174c694271f836201736abbfaee11d40\""
+    },
+    "Accenture_ASE_Interview_Experience_5.pdf": {
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_5.pdf",
+      "bytes": 15522,
+      "etag": "\"dc6c0a7e0a7491e408f6acd86288e3e3\""
+    },
+    "Accenture_AASE_Interview_Experience_1.pdf": {
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_1.pdf",
+      "bytes": 19137,
+      "etag": "\"b80ba7871e56c5e8b0861535ce1d70d3\""
+    },
+    "Accenture_AASE_Interview_Experience_4.pdf": {
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_4.pdf",
+      "bytes": 17230,
+      "etag": "\"d7e4196936a240a56501fd889e91f8ea\""
+    },
+    "Amazon_SDE_1_Interview_Experience_5.pdf": {
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_5.pdf",
+      "bytes": 6170,
+      "etag": "\"0871a32aad5574098dd307ae99d4b180\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_1.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_1.pdf",
+      "bytes": 6792,
+      "etag": "\"e6fccf9f022ce619fe9ed89459f01d04\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_2.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_2.pdf",
+      "bytes": 5413,
+      "etag": "\"8fc4d0390df11822dc6144d644528664\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_3.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_3.pdf",
+      "bytes": 6609,
+      "etag": "\"71f0d308efad514395242fe910979a25\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_4.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_4.pdf",
+      "bytes": 5972,
+      "etag": "\"de27c4d2028edf2b1fc8230e11391c40\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_5.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_5.pdf",
+      "bytes": 5874,
+      "etag": "\"02ae22af15e23faa394234affa9ed300\""
+    },
+    "Amazon_SDE_Intern_Interview_Experience_6.pdf": {
+      "r2Key": "amazon/Amazon_SDE_Intern_Interview_Experience_6.pdf",
+      "bytes": 5803,
+      "etag": "\"7bce1dfd80dcae722677a6fab98776bf\""
+    },
+    "Amazon_AmazeWow_Interview_Experience_1.pdf": {
+      "r2Key": "amazon/Amazon_AmazeWow_Interview_Experience_1.pdf",
+      "bytes": 9113,
+      "etag": "\"f135122a97da8fb87c2c758108bf41f9\""
+    },
+    "Amazon_SDE_1_Interview_Experience_1.pdf": {
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_1.pdf",
+      "bytes": 7709,
+      "etag": "\"28b804e140ba5f8977b5744841aaad2a\""
+    },
+    "Amazon_SDE_1_Interview_Experience_2.pdf": {
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_2.pdf",
+      "bytes": 7186,
+      "etag": "\"08d175a0c86f5d03e1cefefaa6d223c5\""
+    },
+    "Amazon_SDE_1_Interview_Experience_3.pdf": {
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_3.pdf",
+      "bytes": 9192,
+      "etag": "\"4a83d3a3b30f88a487adff07d2c829b0\""
+    },
+    "Amazon_SDE_1_Interview_Experience_4.pdf": {
+      "r2Key": "amazon/Amazon_SDE_1_Interview_Experience_4.pdf",
+      "bytes": 6220,
+      "etag": "\"3cdc07f36d7eaaa5f377aa4efe7a3b3c\""
+    },
+    "Capgemini_Exceller_Interview_Experience_1.pdf": {
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_1.pdf",
+      "bytes": 14284,
+      "etag": "\"d458b039f27996722c7797feddf76561\""
+    },
+    "Capgemini_Exceller_Interview_Experience_2.pdf": {
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_2.pdf",
+      "bytes": 14081,
+      "etag": "\"cadf26fb72b507431c5e99801ab5addf\""
+    },
+    "Capgemini_Exceller_Interview_Experience_3.pdf": {
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_3.pdf",
+      "bytes": 12595,
+      "etag": "\"d16b5c516d4fa6b2ffbd5a19725c28d9\""
+    },
+    "Capgemini_Exceller_Interview_Experience_4.pdf": {
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_4.pdf",
+      "bytes": 12044,
+      "etag": "\"79caeb6cf8d9b02ce31e424b4b404af5\""
+    },
+    "Capgemini_Exceller_Interview_Experience_5.pdf": {
+      "r2Key": "capgemini/Capgemini_Exceller_Interview_Experience_5.pdf",
+      "bytes": 12652,
+      "etag": "\"26704fc4ef9cb393410d7587d11085d8\""
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 13905,
+      "etag": "\"82adfd45d5fef747e6bd7ef3609701a2\""
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_2.pdf": {
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_2.pdf",
+      "bytes": 11482,
+      "etag": "\"3572a2d29ddaca30159adaa3c8f1ec7f\""
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_4.pdf": {
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_4.pdf",
+      "bytes": 11790,
+      "etag": "\"5c28baa814da26843421ea91f23cc5e6\""
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_5.pdf": {
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_5.pdf",
+      "bytes": 10722,
+      "etag": "\"07f1e80470c1089c295465e009680621\""
+    },
+    "Cognizant_GenC_Interview_Experience_1.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Interview_Experience_1.pdf",
+      "bytes": 16636,
+      "etag": "\"f25ddfae11c0bb52c26f336aeee718c1\""
+    },
+    "Cognizant_GenC_Interview_Experience_2.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Interview_Experience_2.pdf",
+      "bytes": 15933,
+      "etag": "\"110e8bd4c2376be96d9ddf0d62911f0e\""
+    },
+    "Cognizant_GenC_Pro_Interview_Experience_1.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Pro_Interview_Experience_1.pdf",
+      "bytes": 19732,
+      "etag": "\"b868de6ad6a31baffd0df114e5ebc767\""
+    },
+    "Cognizant_GenC_Next_Interview_Experience_1.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_1.pdf",
+      "bytes": 14640,
+      "etag": "\"e1f09b6cd904bc0308f9bedbeca074df\""
+    },
+    "Cognizant_GenC_Next_Interview_Experience_2.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_2.pdf",
+      "bytes": 15452,
+      "etag": "\"587bed9189b2fe9caa20a32fb9d23c95\""
+    },
+    "Cognizant_GenC_Next_Interview_Experience_3.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_3.pdf",
+      "bytes": 17928,
+      "etag": "\"2827be96f28aae2fdb6a9da854701410\""
+    },
+    "Cognizant_GenC_Next_Interview_Experience_4.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_4.pdf",
+      "bytes": 15644,
+      "etag": "\"b531d75df0cf5899ed68a266b83d4578\""
+    },
+    "Cognizant_GenC_Next_Interview_Experience_5.pdf": {
+      "r2Key": "cognizant/Cognizant_GenC_Next_Interview_Experience_5.pdf",
+      "bytes": 16487,
+      "etag": "\"8ba3c6d9a66d4abb687ba0e4afdc8197\""
+    },
+    "Deloitte_Analyst_Interview_Experience_1.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_1.pdf",
+      "bytes": 10317,
+      "etag": "\"79e47031275bbb4ee545915589e3e7e6\""
+    },
+    "Deloitte_Analyst_Interview_Experience_2.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_2.pdf",
+      "bytes": 9314,
+      "etag": "\"368961afff25912b4213aa5b52536195\""
+    },
+    "Deloitte_Analyst_Interview_Experience_3.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_3.pdf",
+      "bytes": 9604,
+      "etag": "\"209305adbd160eca5f65242e747ec2f1\""
+    },
+    "Deloitte_Analyst_Interview_Experience_4.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_4.pdf",
+      "bytes": 8317,
+      "etag": "\"bb09ffe0ac3d30a640841b572e6c83e6\""
+    },
+    "Deloitte_Analyst_Interview_Experience_5.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_5.pdf",
+      "bytes": 8316,
+      "etag": "\"e23b55d3708d2c308d546a8a580ed775\""
+    },
+    "Deloitte_Analyst_Interview_Experience_6.pdf": {
+      "r2Key": "deloitte/Deloitte_Analyst_Interview_Experience_6.pdf",
+      "bytes": 7815,
+      "etag": "\"900948280ce8cf7b5e5a1d6cfcec1b97\""
+    },
+    "Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf": {
+      "r2Key": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_1.pdf",
+      "bytes": 9900,
+      "etag": "\"f735989e54da9f12e130793bb50b182d\""
+    },
+    "Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf": {
+      "r2Key": "deloitte/Deloitte_Business_Technology_Analyst_Interview_Experience_2.pdf",
+      "bytes": 7885,
+      "etag": "\"73054ce9f62642ab901d88e954b9a64d\""
+    },
+    "Deloitte_Technology_Analyst_Interview_Experience_1.pdf": {
+      "r2Key": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_1.pdf",
+      "bytes": 8337,
+      "etag": "\"d6047904ea4c41e216029057ecee4adf\""
+    },
+    "Deloitte_Technology_Analyst_Interview_Experience_2.pdf": {
+      "r2Key": "deloitte/Deloitte_Technology_Analyst_Interview_Experience_2.pdf",
+      "bytes": 7333,
+      "etag": "\"63ce8b8b6c8beb32f7ed7257f880eaaf\""
+    },
+    "Deloitte_Technology_Transformation_Interview_Experience_1.pdf": {
+      "r2Key": "deloitte/Deloitte_Technology_Transformation_Interview_Experience_1.pdf",
+      "bytes": 8115,
+      "etag": "\"e411735806ec5a3fda66efd937e37c3b\""
+    },
+    "Deloitte_NLA_Interview_Experience_1.pdf": {
+      "r2Key": "deloitte/Deloitte_NLA_Interview_Experience_1.pdf",
+      "bytes": 8291,
+      "etag": "\"cc9b5458dc3650496241339e91409d02\""
+    },
+    "HCLTech_GET_Interview_Experience_1.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_1.pdf",
+      "bytes": 11230,
+      "etag": "\"4829382afc82d1ddf5d965342ac616be\""
+    },
+    "HCLTech_GET_Interview_Experience_2.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_2.pdf",
+      "bytes": 10990,
+      "etag": "\"77ef628d9f7edbe9190b983916be0024\""
+    },
+    "HCLTech_GET_Interview_Experience_3.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_3.pdf",
+      "bytes": 10422,
+      "etag": "\"36a7b0a3df7ec9d0be93da038d9d3d4e\""
+    },
+    "HCLTech_GET_Interview_Experience_4.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_4.pdf",
+      "bytes": 10526,
+      "etag": "\"5966f49fb755ea88a14959d41ae7ece6\""
+    },
+    "HCLTech_GET_Interview_Experience_5.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_5.pdf",
+      "bytes": 9861,
+      "etag": "\"3f2567772a3964e50da7efc6b17ec7c8\""
+    },
+    "HCLTech_GET_Interview_Experience_6.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_6.pdf",
+      "bytes": 10825,
+      "etag": "\"c9bde0cbeaf80424258f65c5eda2f682\""
+    },
+    "HCLTech_GET_Interview_Experience_7.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_7.pdf",
+      "bytes": 10157,
+      "etag": "\"58a24a31c7479dfd09b7c538cfe0fc25\""
+    },
+    "HCLTech_GET_Interview_Experience_8.pdf": {
+      "r2Key": "hcltech/HCLTech_GET_Interview_Experience_8.pdf",
+      "bytes": 9814,
+      "etag": "\"a77e05648ba11ef0f81b389d0db2d5eb\""
+    },
+    "HCLTech_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "hcltech/HCLTech_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 11034,
+      "etag": "\"ce81011bc2ecf43cdde212c3bd168662\""
+    },
+    "HCLTech_Off_Campus_Interview_Experience_1.pdf": {
+      "r2Key": "hcltech/HCLTech_Off_Campus_Interview_Experience_1.pdf",
+      "bytes": 14717,
+      "etag": "\"9f4fedaefd6eb5f6753cf276113f4bc0\""
+    },
+    "LTIMindtree_GET_Interview_Experience_1.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_1.pdf",
+      "bytes": 10687,
+      "etag": "\"5668cad7e13f0dc81f8ece02bd7e44fd\""
+    },
+    "LTIMindtree_GET_Interview_Experience_2.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_2.pdf",
+      "bytes": 11004,
+      "etag": "\"6678d6ba207e32eb025778aacc1abef6\""
+    },
+    "LTIMindtree_GET_Interview_Experience_3.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_3.pdf",
+      "bytes": 11012,
+      "etag": "\"8a1668ade442300142911c54acb6f2a7\""
+    },
+    "LTIMindtree_GET_Interview_Experience_4.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_4.pdf",
+      "bytes": 10963,
+      "etag": "\"c75020ae9d5354e5df4a3661a3da3d4a\""
+    },
+    "LTIMindtree_GET_Interview_Experience_5.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_5.pdf",
+      "bytes": 11028,
+      "etag": "\"e48930374a1c595a674df6c646b1ab0d\""
+    },
+    "LTIMindtree_GET_Interview_Experience_6.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_6.pdf",
+      "bytes": 10520,
+      "etag": "\"18862e5508bc707c58fec15b0c2a0edd\""
+    },
+    "LTIMindtree_GET_Interview_Experience_7.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_7.pdf",
+      "bytes": 10559,
+      "etag": "\"7f26ac5ac29153437989fbb23f56e80c\""
+    },
+    "LTIMindtree_GET_Interview_Experience_8.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_8.pdf",
+      "bytes": 9902,
+      "etag": "\"cdbafc7c24870971e35953bf7e580c58\""
+    },
+    "LTIMindtree_GET_Interview_Experience_9.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_GET_Interview_Experience_9.pdf",
+      "bytes": 10792,
+      "etag": "\"6d2d03547fc127c1e7ff8fd4401fe22a\""
+    },
+    "LTIMindtree_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 13086,
+      "etag": "\"4508775b3ed47dc0b874184029dc2f4f\""
+    },
+    "LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_Java_Developer_Trainee_Interview_Experience_1.pdf",
+      "bytes": 11340,
+      "etag": "\"3a044c024597dbf503295d1d5a1a0104\""
+    },
+    "LTIMindtree_Fresher_Interview_Experience_1.pdf": {
+      "r2Key": "ltimindtree/LTIMindtree_Fresher_Interview_Experience_1.pdf",
+      "bytes": 13205,
+      "etag": "\"8b2162d4d02c44aef42ce51bbb9080d6\""
+    },
+    "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 11548,
+      "etag": "\"b321683b089a2ec48513697d8557a329\""
+    },
+    "Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_Associate_Software_Engineer_Interview_Experience_2.pdf",
+      "bytes": 10924,
+      "etag": "\"b618a8638d9df175f0367941ce1e5196\""
+    },
+    "Tech_Mahindra_Supercoder_Interview_Experience_1.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_Supercoder_Interview_Experience_1.pdf",
+      "bytes": 11520,
+      "etag": "\"3217004317ef4c84add6e0a0916671fe\""
+    },
+    "Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_Software_Engineer_Interview_Experience_1.pdf",
+      "bytes": 10982,
+      "etag": "\"76ab036269c2f48264d2a68b4ddc04b5\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_1.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_1.pdf",
+      "bytes": 10405,
+      "etag": "\"da5245896b0a94dc9c9208ec779243c9\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_2.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_2.pdf",
+      "bytes": 11694,
+      "etag": "\"4b561ba5fcfc730935bfa4b632b07930\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_3.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_3.pdf",
+      "bytes": 11400,
+      "etag": "\"82b675cb4c7f99aa418014b35303cf0d\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_4.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_4.pdf",
+      "bytes": 9253,
+      "etag": "\"40ce53c1f4e57a2acc2bec25938d862e\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_5.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_5.pdf",
+      "bytes": 9108,
+      "etag": "\"de22b90691ca731230c64821b4683383\""
+    },
+    "Tech_Mahindra_On_Campus_Interview_Experience_6.pdf": {
+      "r2Key": "tech-mahindra/Tech_Mahindra_On_Campus_Interview_Experience_6.pdf",
+      "bytes": 9898,
+      "etag": "\"bd92188346b5502034357db4319c9af7\""
+    },
+    "Wipro_Elite_Interview_Experience_1.pdf": {
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_1.pdf",
+      "bytes": 13273,
+      "etag": "\"795e1def7a0a7229f195d97697442303\""
+    },
+    "Wipro_Elite_Interview_Experience_2.pdf": {
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_2.pdf",
+      "bytes": 10868,
+      "etag": "\"b7c0a2b263d89a663f091d4c5c6369ae\""
+    },
+    "Wipro_Elite_Interview_Experience_3.pdf": {
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_3.pdf",
+      "bytes": 11277,
+      "etag": "\"9bec5c77ec61a4d4ff731529af95d95d\""
+    },
+    "Wipro_Elite_Interview_Experience_4.pdf": {
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_4.pdf",
+      "bytes": 11529,
+      "etag": "\"399238222813bd18a57c5ec3a80c99f4\""
+    },
+    "Wipro_Elite_Interview_Experience_5.pdf": {
+      "r2Key": "wipro/Wipro_Elite_Interview_Experience_5.pdf",
+      "bytes": 10555,
+      "etag": "\"defc74369f7e10ef146c254588189236\""
+    },
+    "Wipro_Turbo_Interview_Experience_1.pdf": {
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_1.pdf",
+      "bytes": 12846,
+      "etag": "\"359ed4c3576a25c7e1f17720056cbf88\""
+    },
+    "Wipro_Turbo_Interview_Experience_2.pdf": {
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_2.pdf",
+      "bytes": 10327,
+      "etag": "\"144f65bb3a8a75e5be68c6dcf182d500\""
+    },
+    "Wipro_Turbo_Interview_Experience_3.pdf": {
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_3.pdf",
+      "bytes": 10079,
+      "etag": "\"3ccfe7b7b778b578124e6002cfc69224\""
+    },
+    "Wipro_Turbo_Interview_Experience_4.pdf": {
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_4.pdf",
+      "bytes": 12389,
+      "etag": "\"f5d968c0694ae0aed32e4f384a70c7dd\""
+    },
+    "Wipro_Turbo_Interview_Experience_5.pdf": {
+      "r2Key": "wipro/Wipro_Turbo_Interview_Experience_5.pdf",
+      "bytes": 10883,
+      "etag": "\"49a5ba4ef590b619be0af05c2d507003\""
+    },
+    "Wipro_WILP_Interview_Experience_1.pdf": {
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_1.pdf",
+      "bytes": 9597,
+      "etag": "\"46817a8aec200a4d8a2ef6d77d475a5b\""
+    },
+    "Wipro_WILP_Interview_Experience_2.pdf": {
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_2.pdf",
+      "bytes": 10725,
+      "etag": "\"96719689161a0b40032efc51a344aefd\""
+    },
+    "Wipro_WILP_Interview_Experience_3.pdf": {
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_3.pdf",
+      "bytes": 9343,
+      "etag": "\"46f1f21acde872a32259c4abbb935c11\""
+    },
+    "Wipro_WILP_Interview_Experience_4.pdf": {
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_4.pdf",
+      "bytes": 9275,
+      "etag": "\"dfc2011dfc62c1649cc3c66cb92fec66\""
+    },
+    "Wipro_WILP_Interview_Experience_5.pdf": {
+      "r2Key": "wipro/Wipro_WILP_Interview_Experience_5.pdf",
+      "bytes": 8430,
+      "etag": "\"058a93c1e95ab51767afae10312daf94\""
+    },
+    "Zoho_Interview_Experience_1.pdf": {
+      "r2Key": "zoho/Zoho_Interview_Experience_1.pdf",
+      "bytes": 9266,
+      "etag": "\"1ba5fad9240b15ace523dd12e812aca2\""
+    },
+    "Zoho_Interview_Experience_2.pdf": {
+      "r2Key": "zoho/Zoho_Interview_Experience_2.pdf",
+      "bytes": 9252,
+      "etag": "\"05afd241830b0ec19bbb374be4a01ea7\""
+    },
+    "Zoho_Interview_Experience_3.pdf": {
+      "r2Key": "zoho/Zoho_Interview_Experience_3.pdf",
+      "bytes": 6618,
+      "etag": "\"eb4ef3c79c608c72877895a980ed4ddf\""
+    },
+    "Zoho_Interview_Experience_4.pdf": {
+      "r2Key": "zoho/Zoho_Interview_Experience_4.pdf",
+      "bytes": 6766,
+      "etag": "\"c99dd35c9dafa2cc703cb7f6eeda1132\""
+    },
+    "Zoho_Software_Developer_Interview_Experience_5.pdf": {
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_5.pdf",
+      "bytes": 7269,
+      "etag": "\"f33578169f29353f5aff233f93fa43e6\""
+    },
+    "Zoho_Software_Development_Engineer_Interview_Experience_1.pdf": {
+      "r2Key": "zoho/Zoho_Software_Development_Engineer_Interview_Experience_1.pdf",
+      "bytes": 6753,
+      "etag": "\"7db1497bd2835fbf36b9d1c182850db8\""
+    },
+    "Zoho_Member_Technical_Staff_Interview_Experience_1.pdf": {
+      "r2Key": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_1.pdf",
+      "bytes": 5717,
+      "etag": "\"5c53f2b99fb2c963971892e22a455eac\""
+    },
+    "Zoho_Member_Technical_Staff_Interview_Experience_2.pdf": {
+      "r2Key": "zoho/Zoho_Member_Technical_Staff_Interview_Experience_2.pdf",
+      "bytes": 7356,
+      "etag": "\"f634510367181ef0d8452ee0c7c4cd73\""
+    },
+    "Zoho_Software_Developer_Interview_Experience_1.pdf": {
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_1.pdf",
+      "bytes": 10034,
+      "etag": "\"c3f39077e16c444afb20f1234a28db7a\""
+    },
+    "Zoho_Software_Developer_Interview_Experience_2.pdf": {
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_2.pdf",
+      "bytes": 7712,
+      "etag": "\"dfbdb716c021c2fd4a5c44ec35367990\""
+    },
+    "Zoho_Software_Developer_Interview_Experience_3.pdf": {
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_3.pdf",
+      "bytes": 9903,
+      "etag": "\"dc5d370b66a644a286c900e51912846f\""
+    },
+    "Zoho_Software_Developer_Interview_Experience_4.pdf": {
+      "r2Key": "zoho/Zoho_Software_Developer_Interview_Experience_4.pdf",
+      "bytes": 9190,
+      "etag": "\"e5ed11ac045dec3c3274aa6eb4e9a975\""
+    },
+    "Juspay_SDE_Interview_Experience_1.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_1.pdf",
+      "bytes": 19345,
+      "etag": "\"2d0b0a674da9c9f2a89a12675a9638dc\""
+    },
+    "Juspay_SDE_Interview_Experience_4.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_4.pdf",
+      "bytes": 15093,
+      "etag": "\"602dc49de8aa8e345ad1193c24b8a24d\""
+    },
+    "Juspay_SDE_Interview_Experience_5.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_5.pdf",
+      "bytes": 14676,
+      "etag": "\"b01fd7604b73142a06c7707833f1025f\""
+    },
+    "Juspay_SDE_Interview_Experience_6.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_6.pdf",
+      "bytes": 14180,
+      "etag": "\"438b3e95197f8626940602d164969c64\""
+    },
+    "Juspay_SRE_Interview_Experience_1.pdf": {
+      "r2Key": "juspay/Juspay_SRE_Interview_Experience_1.pdf",
+      "bytes": 22142,
+      "etag": "\"d2e47d8f1785eb778bd6c2be905d13a9\""
+    },
+    "Juspay_SRE_Interview_Experience_2.pdf": {
+      "r2Key": "juspay/Juspay_SRE_Interview_Experience_2.pdf",
+      "bytes": 23339,
+      "etag": "\"2c1aedd701f3144d20f3d325b146bd61\""
+    },
+    "Juspay_SRE_Experience_3.pdf": {
+      "r2Key": "juspay/Juspay_SRE_Experience_3.pdf",
+      "bytes": 19919,
+      "etag": "\"34260957ceb2dc258657238421635956\""
+    },
+    "IBM_Associate_System_Engineer_Experience_1.pdf": {
+      "r2Key": "ibm/IBM_Associate_System_Engineer_Experience_1.pdf",
+      "bytes": 9397,
+      "etag": "\"1f5d2f86bd578dd4abacc922f9a1b661\""
+    },
+    "Infosys_SP_DSE_Interview_Experience_21.pdf": {
+      "r2Key": "company/Infosys_SP_DSE_Interview_Experience_21.pdf",
+      "bytes": 4312,
+      "etag": "\"82dad107966d9273239a6353b476eda0\""
+    },
+    "TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_01_Number_Logic_and_Prime_Numbers.pdf",
+      "bytes": 44328,
+      "etag": "\"97914e8941ff755f2ef207fedd04ed10\""
+    },
+    "TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_02_Number_Representation_and_Bit_Manipulation.pdf",
+      "bytes": 15950,
+      "etag": "\"48bc100a0b1ae7b046201a011fbaa00a\""
+    },
+    "TCS_NQT_03_Arrays_and_Rearrangement.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_03_Arrays_and_Rearrangement.pdf",
+      "bytes": 45192,
+      "etag": "\"a5b83a8691df11f2ec6210a48f4ccd3f\""
+    },
+    "TCS_NQT_04_Frequency_Counting_and_Hashing.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_04_Frequency_Counting_and_Hashing.pdf",
+      "bytes": 27567,
+      "etag": "\"d8211309c8e5b3cf18a9d9a874486218\""
+    },
+    "TCS_NQT_06_Sorting_and_Binary_search.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_06_Sorting_and_Binary_search.pdf",
+      "bytes": 38077,
+      "etag": "\"8c7244f21abc8daeff98faeec54e59cd\""
+    },
+    "TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_07_Prefix_sums_and_Sliding_Windows.pdf",
+      "bytes": 47117,
+      "etag": "\"aba12a7df5e628c84d34f4c0e8de4c0d\""
+    },
+    "TCS_NQT_08_Matrices.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_08_Matrices.pdf",
+      "bytes": 21771,
+      "etag": "\"e2acd3dd701159710d5728a8e42a1d3c\""
+    },
+    "TCS_NQT_09_Scenario_based_Implementation.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_09_Scenario_based_Implementation.pdf",
+      "bytes": 10530,
+      "etag": "\"d7ecb5d7848132a94d976f32ec23de23\""
+    },
+    "TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_10_Parentheses_and_Monotonic_Stacks.pdf",
+      "bytes": 15316,
+      "etag": "\"0d8fda2a04c31ba01d484880f4ed3d28\""
+    },
+    "TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_11_Greedy_selection_Intervals_and_Heaps.pdf",
+      "bytes": 15659,
+      "etag": "\"09eda26a15ef8e85acd8aa9ba146c648\""
+    },
+    "TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_12_Dynamic_programming_and_Backtracking.pdf",
+      "bytes": 45087,
+      "etag": "\"a2cc89da5e715259c5b9e29aec0ce77e\""
+    },
+    "TCS_NQT_13_Graph_and_Grid_traversal.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_13_Graph_and_Grid_traversal.pdf",
+      "bytes": 19638,
+      "etag": "\"78e7726b330c9a50f0831f1ecaaf3e78\""
+    },
+    "Juspay_SDE_Interview_Experience_7.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_7.pdf",
+      "bytes": 12754,
+      "etag": "\"582e2e4cc50ce5d07dbb8a014897c05f\""
+    },
+    "Juspay_SRE_Experience_4.pdf": {
+      "r2Key": "juspay/Juspay_SRE_Experience_4.pdf",
+      "bytes": 22923,
+      "etag": "\"904868b014b12b3cd4141960d44f690c\""
+    },
+    "TCS_NQT_05_Strings_and_Text_processing.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_05_Strings_and_Text_processing.pdf",
+      "bytes": 54963,
+      "etag": "\"444ffd448460dd91607759d6bb996f4b\""
+    },
+    "TCS_NQT_Interview_Experience_1_Ninja.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_1_Ninja.pdf",
+      "bytes": 13302,
+      "etag": "\"3f0e97ac4ac108342477ad93c7f5de8d\""
+    },
+    "TCS_NQT_Interview_Experience_2_Digital.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_2_Digital.pdf",
+      "bytes": 11347,
+      "etag": "\"53745bf1a0a7bc72fce6b3a07b0fd8fa\""
+    },
+    "TCS_NQT_Interview_Experience_3_Prime.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Interview_Experience_3_Prime.pdf",
+      "bytes": 15508,
+      "etag": "\"d4a6c4ad152feb37f6ecb4feed674329\""
+    },
+    "TCS_NQT_Logical_01_Clocks.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_01_Clocks.pdf",
+      "bytes": 9059,
+      "etag": "\"f68c6b314a1bae88bd235f213b0cc161\""
+    },
+    "TCS_NQT_Logical_02_Calendar.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_02_Calendar.pdf",
+      "bytes": 7774,
+      "etag": "\"8084ff647057f20bbffb8dd088fdf2e1\""
+    },
+    "TCS_NQT_Logical_03_Blood_Relations.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_03_Blood_Relations.pdf",
+      "bytes": 9140,
+      "etag": "\"baf20dce528a9cab46be9948c85e56b7\""
+    },
+    "TCS_NQT_Logical_04_Analogy.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_04_Analogy.pdf",
+      "bytes": 6900,
+      "etag": "\"9e67b509f4a83f7d78deaf852c1650f4\""
+    },
+    "TCS_NQT_Logical_05_Coding_and_Decoding.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_05_Coding_and_Decoding.pdf",
+      "bytes": 8382,
+      "etag": "\"500ba4a7dbb9c56565929004566d6133\""
+    },
+    "TCS_NQT_Logical_06_Puzzles.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_06_Puzzles.pdf",
+      "bytes": 8987,
+      "etag": "\"d92c0b130fb5ec42b5f1d30751c00ac1\""
+    },
+    "TCS_NQT_Logical_07_Dice.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_07_Dice.pdf",
+      "bytes": 8852,
+      "etag": "\"e31ca37634b618b4d8b83afbb00a942e\""
+    },
+    "TCS_NQT_Logical_08_Alphanumeric_Series.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_08_Alphanumeric_Series.pdf",
+      "bytes": 7368,
+      "etag": "\"8547d5281868d23f4e57c8b25e496063\""
+    },
+    "TCS_NQT_Logical_09_Syllogism.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_09_Syllogism.pdf",
+      "bytes": 9543,
+      "etag": "\"a53494d36e7ef25dfe8ca8dda39a8d7d\""
+    },
+    "TCS_NQT_Logical_10_Data_Sufficiency.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_10_Data_Sufficiency.pdf",
+      "bytes": 7970,
+      "etag": "\"8162aae7540d8edf2ff0314629074e97\""
+    },
+    "TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_11_Assumptions_Conclusions_and_Courses_of_Action.pdf",
+      "bytes": 8710,
+      "etag": "\"a6bc49c145899d6d2e22ecaea6a87b0f\""
+    },
+    "TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_12_Cubes_and_Cuboids.pdf",
+      "bytes": 8107,
+      "etag": "\"a094413ed5e6fea580314a272e87ba3c\""
+    },
+    "TCS_NQT_Logical_13_Direction_Sense.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_13_Direction_Sense.pdf",
+      "bytes": 8916,
+      "etag": "\"6b1fac46b276fe4f4be31a47852a0a49\""
+    },
+    "TCS_NQT_Logical_14_Seating_Arrangement.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Logical_14_Seating_Arrangement.pdf",
+      "bytes": 9644,
+      "etag": "\"98f70b74c7721c6cf8a3ff481c2cb5d9\""
+    },
+    "TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_01_Speed_Time_and_Distance.pdf",
+      "bytes": 9625,
+      "etag": "\"38f68f779e519254568fd54ded66efb6\""
+    },
+    "TCS_NQT_Quant_02_Number_System.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_02_Number_System.pdf",
+      "bytes": 8608,
+      "etag": "\"a4369b3596cd575029663a29aba396ea\""
+    },
+    "TCS_NQT_Quant_03_HCF_and_LCM.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_03_HCF_and_LCM.pdf",
+      "bytes": 8683,
+      "etag": "\"2122097cd4f19f84c16261a3eff73373\""
+    },
+    "TCS_NQT_Quant_04_Time_and_Work.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_04_Time_and_Work.pdf",
+      "bytes": 8897,
+      "etag": "\"cde4973cc53ba8c90a52e38970ff29ed\""
+    },
+    "TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_05_Pipes_and_Cisterns.pdf",
+      "bytes": 8885,
+      "etag": "\"e603a30d69cb1a7cdd9f68bd1bb3a5cb\""
+    },
+    "TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_06_Trains_Boats_and_Streams.pdf",
+      "bytes": 9181,
+      "etag": "\"e4cbc259c459cdf82c43e744515e4bb2\""
+    },
+    "TCS_NQT_Quant_07_Permutations_and_Combinations.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_07_Permutations_and_Combinations.pdf",
+      "bytes": 8853,
+      "etag": "\"d7c79edbd34ecad89893c25ab34918e6\""
+    },
+    "TCS_NQT_Quant_08_Probability.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_08_Probability.pdf",
+      "bytes": 8545,
+      "etag": "\"42fbfd643da58b78ac5dbdb7e8eb1c34\""
+    },
+    "TCS_NQT_Quant_09_Geometry.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_09_Geometry.pdf",
+      "bytes": 8877,
+      "etag": "\"fc3e8cc17f41cc230f9e399c2558d8c3\""
+    },
+    "TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_10_Mixtures_and_Alligation.pdf",
+      "bytes": 9139,
+      "etag": "\"d8a2cb6ebb758da3cc41efcecc301433\""
+    },
+    "TCS_NQT_Quant_11_Algebra.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_11_Algebra.pdf",
+      "bytes": 7565,
+      "etag": "\"9a8a10bde4041eb33d49ed6cceb859c5\""
+    },
+    "TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_12_Trigonometry_Heights_and_Distances.pdf",
+      "bytes": 8908,
+      "etag": "\"006efe64805a512884f41644555d3329\""
+    },
+    "TCS_NQT_Quant_13_Progressions.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_13_Progressions.pdf",
+      "bytes": 7623,
+      "etag": "\"8406e041d57ee43771a59db2fa66dd0e\""
+    },
+    "TCS_NQT_Quant_14_Ages.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_14_Ages.pdf",
+      "bytes": 8307,
+      "etag": "\"510a630f7e3d3c549f066c0ad77d56e0\""
+    },
+    "TCS_NQT_Quant_15_Profit_and_Loss.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_15_Profit_and_Loss.pdf",
+      "bytes": 7502,
+      "etag": "\"00fa325aebe59a129919f8ddced14c56\""
+    },
+    "TCS_NQT_Quant_16_Simplification.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_16_Simplification.pdf",
+      "bytes": 7479,
+      "etag": "\"3124ec740be7e65359ccd4f4e634d976\""
+    },
+    "TCS_NQT_Quant_17_Simple_Interest.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_17_Simple_Interest.pdf",
+      "bytes": 7663,
+      "etag": "\"b6f80977a586bcb4994eccac1cb3a960\""
+    },
+    "TCS_NQT_Quant_18_Compound_Interest.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_18_Compound_Interest.pdf",
+      "bytes": 7478,
+      "etag": "\"ec7dc950d77b643564053eaa4fecb61a\""
+    },
+    "TCS_NQT_Quant_19_Averages.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_19_Averages.pdf",
+      "bytes": 7820,
+      "etag": "\"ebc7fd1228f01bdbf6153bb9047352bc\""
+    },
+    "TCS_NQT_Quant_20_Ratio_and_Proportion.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_20_Ratio_and_Proportion.pdf",
+      "bytes": 7647,
+      "etag": "\"ebfe2e397a35940c5c84850075cab9db\""
+    },
+    "TCS_NQT_Quant_21_Mensuration.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_21_Mensuration.pdf",
+      "bytes": 8888,
+      "etag": "\"5a97da0eb21a7094983303ce7d9759cc\""
+    },
+    "TCS_NQT_Quant_22_Partnership.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_22_Partnership.pdf",
+      "bytes": 8006,
+      "etag": "\"e987da1614e44e5bb7f80685c6f1899a\""
+    },
+    "TCS_NQT_Quant_23_Logarithms.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_23_Logarithms.pdf",
+      "bytes": 7268,
+      "etag": "\"0c95f641b15260fd421729439ce63ca9\""
+    },
+    "TCS_NQT_Quant_24_Percentages.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_24_Percentages.pdf",
+      "bytes": 7807,
+      "etag": "\"330e5f8c368f8edadda19d61144cc158\""
+    },
+    "TCS_NQT_Quant_25_Statistics.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Quant_25_Statistics.pdf",
+      "bytes": 8907,
+      "etag": "\"8dc8a6ee37a8709dae8621fcb8271db5\""
+    },
+    "TCS_NQT_Verbal_01_Word_Order.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_01_Word_Order.pdf",
+      "bytes": 7857,
+      "etag": "\"2d14473150a0cf2bdfdb15eaad8a9a79\""
+    },
+    "TCS_NQT_Verbal_02_Sentence_Ordering.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_02_Sentence_Ordering.pdf",
+      "bytes": 9362,
+      "etag": "\"7d86220492f509773ad38fd5d72477bf\""
+    },
+    "TCS_NQT_Verbal_03_Spotting_Errors.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_03_Spotting_Errors.pdf",
+      "bytes": 8207,
+      "etag": "\"63e6b87cdedcc9b65a3159c830f8ead6\""
+    },
+    "TCS_NQT_Verbal_04_One_Word_Substitution.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_04_One_Word_Substitution.pdf",
+      "bytes": 6597,
+      "etag": "\"890c0346e2a393e1bf997809d902f99d\""
+    },
+    "TCS_NQT_Verbal_05_Sentence_Correction.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_05_Sentence_Correction.pdf",
+      "bytes": 7581,
+      "etag": "\"cfddea52b60b6094a9f8e8f49e727905\""
+    },
+    "TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_06_Synonyms_and_Antonyms.pdf",
+      "bytes": 6830,
+      "etag": "\"7003ae07652fc318909da0ca05d6b779\""
+    },
+    "TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_07_Fill_in_the_Blanks.pdf",
+      "bytes": 7270,
+      "etag": "\"1466bf157b0e3abb8d47effddaa6460b\""
+    },
+    "TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf": {
+      "r2Key": "tcs-nqt/TCS_NQT_Verbal_08_Idioms_and_Phrases.pdf",
+      "bytes": 6986,
+      "etag": "\"466bce85065b090eaad64f000b4ebec5\""
+    },
+    "Accenture_ASE_Interview_Experience_3.pdf": {
+      "r2Key": "accenture/Accenture_ASE_Interview_Experience_3.pdf",
+      "bytes": 17922,
+      "etag": "\"eabf80bcef019ab2d2770d98dea5fcaf\""
+    },
+    "Accenture_AASE_Interview_Experience_2.pdf": {
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_2.pdf",
+      "bytes": 13220,
+      "etag": "\"7e7b68509cd7b0bca9c9af41dbb16c5d\""
+    },
+    "Accenture_AASE_Interview_Experience_3.pdf": {
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_3.pdf",
+      "bytes": 15582,
+      "etag": "\"1124bda0daeed2c1a606f36f63f55ba3\""
+    },
+    "Accenture_AASE_Interview_Experience_5.pdf": {
+      "r2Key": "accenture/Accenture_AASE_Interview_Experience_5.pdf",
+      "bytes": 15882,
+      "etag": "\"054ec37529c69315b53d34e2fc310006\""
+    },
+    "Capgemini_Software_Engineer_Interview_Experience_3.pdf": {
+      "r2Key": "capgemini/Capgemini_Software_Engineer_Interview_Experience_3.pdf",
+      "bytes": 11466,
+      "etag": "\"61427cdb3bfc3e86a6fa927aa1c062b1\""
+    },
+    "Juspay_SDE_Interview_Experience_2.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_2.pdf",
+      "bytes": 17470,
+      "etag": "\"3e807b85de90603a842832b7ab2e54a3\""
+    },
+    "Juspay_SDE_Interview_Experience_3.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_3.pdf",
+      "bytes": 15901,
+      "etag": "\"8dff54a0d48128e4f50d3dd8e68d9eec\""
+    },
+    "Juspay_SDE_Interview_Experience_8.pdf": {
+      "r2Key": "juspay/Juspay_SDE_Interview_Experience_8.pdf",
+      "bytes": 14744,
+      "etag": "\"a993f294b5b14773ffaba169e9711ae7\""
+    }
+  },
+  "failed": {},
+  "manualReview": {}
+}

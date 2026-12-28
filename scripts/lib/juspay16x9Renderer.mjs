@@ -1,3 +1,4 @@
+import { sanitizePdfConfig } from "./sanitizePdfConfig.mjs";
 import { PDFDocument, rgb } from "pdf-lib";
 import {
   PAGE_W,
@@ -1311,6 +1312,7 @@ class JuspayFlow {
  * Two-pass builder so the Cover Page TOC shows EXACT real page numbers!
  */
 export async function createJuspaySrePdf(docCfg) {
+  docCfg = sanitizePdfConfig(docCfg);
   const renderPass = async (pageRefsIn) => {
     const pdfDoc = await PDFDocument.create();
     pdfDoc.setTitle(docCfg.title);

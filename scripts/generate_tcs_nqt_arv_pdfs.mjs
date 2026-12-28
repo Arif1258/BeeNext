@@ -271,9 +271,9 @@ async function generateArvPdf(topic) {
     categoryLabel: `TCS NQT - 2027  |  ${topic.section.toUpperCase()}`,
     title: topic.title,
     subtitle: `${topic.section}  |  Topic ${topic.order}  |  ${topic.questions.length} Solved Questions & Formulas`,
-    summaryBoxTitle: "SOURCE ATTRIBUTION & PREPARATION GUIDE",
+    summaryBoxTitle: "PREPARATION GUIDE & FORMAT",
     summaryBoxText:
-      "Syllabus Scope: Based on public syllabus topic lessons reference (takeuforward.org). Rules, formulas, worked examples, and step-by-step practice questions tailored for BeeNext.",
+      "Rules, formulas, worked examples, and step-by-step practice questions tailored for BeeNext revision.",
     tocHeading: "LESSON COVERAGE",
     tocItems: [
       ...topic.concepts.map((c) => ({ label: c.heading, meta: "Concept" })),
