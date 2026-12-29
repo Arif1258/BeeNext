@@ -461,7 +461,7 @@ export async function GET() {
 
     // 8. Certificate Description Citation
     const p1 =
-      "For successfully completing at least 85% of BeeNext's Infinity DSA Sheet, demonstrating dedication,";
+      "For successfully completing at least 85% of BEENEXT's Infinity DSA Sheet, demonstrating dedication,";
     const p2 =
       "proficiency in Data Structures and Algorithms, and a strong commitment to problem-solving excellence.";
     const pSize = 12.5;
@@ -574,7 +574,7 @@ export async function GET() {
     const prodDomain =
       rawAppUrl && !rawAppUrl.includes("localhost") && !rawAppUrl.includes("127.0.0.1")
         ? rawAppUrl
-        : "https://beenext-seven.vercel.app";
+        : "https://beenext.runs-on.dev";
     const verificationUrl = `${prodDomain}/certificate`;
 
     page.drawText(`Official Verification: ${verificationUrl}`, {
@@ -613,7 +613,7 @@ export async function GET() {
     });
 
     // Authority Titles
-    const auth1 = "BeeNext Academic Board";
+    const auth1 = "BEENEXT Academic Board";
     const auth1Size = 10.5;
     const auth1W = helveticaBold.widthOfTextAtSize(auth1, auth1Size);
     page.drawText(auth1, {
@@ -635,7 +635,7 @@ export async function GET() {
       color: cMidGray,
     });
 
-    const auth3 = "BeeNext Learning Technologies";
+    const auth3 = "BEENEXT Learning Technologies";
     const auth3Size = 7;
     const auth3W = helvetica.widthOfTextAtSize(auth3, auth3Size);
     page.drawText(auth3, {
