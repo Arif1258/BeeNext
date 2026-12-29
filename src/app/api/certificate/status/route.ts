@@ -255,6 +255,7 @@ export async function POST(req: Request) {
       prisma.certificateOrder.create({
         data: {
           userId: user.id,
+          certificateUserKey: user.id,
           orderNumber,
           customerName,
           customerEmail: user.email,

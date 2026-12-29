@@ -86,17 +86,36 @@ export async function GET() {
       const orderNumber = `BN-CERT-${Date.now().toString().slice(-6)}-${Math.floor(
         100 + Math.random() * 900
       )}`;
+      const permanentName = (user.name || "BeeNext Scholar").trim();
 
-      certOrder = await prisma.certificateOrder.create({
-        data: {
-          userId: user.id,
-          orderNumber,
-          customerName: user.name,
-          customerEmail: user.email,
-          status: "CONFIRMED",
-          deliveryStatus: "ISSUED",
-        },
-      });
+      try {
+        certOrder = await prisma.certificateOrder.create({
+          data: {
+            userId: user.id,
+            certificateUserKey: user.id,
+            orderNumber,
+            customerName: permanentName,
+            customerEmail: user.email,
+            status: "CONFIRMED",
+            deliveryStatus: "ISSUED",
+          },
+        });
+      } catch (createErr: unknown) {
+        // Handle concurrent first-download race condition using the unique certificateUserKey
+        const code = (createErr as { code?: string })?.code;
+        if (code === "P2002") {
+          certOrder = await prisma.certificateOrder.findFirst({
+            where: {
+              userId: user.id,
+              status: "CONFIRMED",
+            },
+            orderBy: { createdAt: "desc" },
+          });
+        }
+        if (!certOrder) {
+          throw createErr;
+        }
+      }
 
       if (!user.certificateClaimedAt) {
         await prisma.user.update({
@@ -106,15 +125,19 @@ export async function GET() {
       }
     }
 
-    // Preserve the original issue date from the certificate record
+    // Use the permanently stored certificate recipient name, certificate ID, and original issue date
+    // (never overwrite a previously issued certificate with the user's mutable live profile name)
+    const recipientName =
+      certOrder.customerName.trim() || user.name?.trim() || "BeeNext Scholar";
+
     const pdfBytes = await generateBeeNextCertificatePdf({
-      recipientName: user.name || "Software Engineer",
+      recipientName,
       certificateId: certOrder.orderNumber,
       issuedAt: certOrder.createdAt,
       verificationBaseUrl: process.env.NEXT_PUBLIC_APP_URL,
     });
 
-    const safeFilename = `BeeNext-Certificate-${(user.name || "achievement")
+    const safeFilename = `BeeNext-Certificate-${recipientName
       .replace(/[^a-zA-Z0-9_-]/g, "_")
       .slice(0, 30)}.pdf`;
 
