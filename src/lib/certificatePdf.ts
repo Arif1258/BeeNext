@@ -3,14 +3,13 @@
  *
  * - A4 Landscape (842 × 595 pt), single-page print-ready vector PDF
  * - Palette: Crisp White, Obsidian Black, Signature BeeNext Red, Subtle Metallic Gold
- * - Embedded fonts: Standard PDF vector fonts (Helvetica, Times Roman) + subset-embedded
- *   OFL Great Vibes cursive font for the founder-approved stylised typographic signature
+ * - Embedded fonts: Standard PDF vector fonts (Helvetica, Times Roman)
+ * - Embedded founder signature PNG (transparent RGBA, original aspect ratio)
  * - Vector QR code (drawn via pdf-lib rectangles) linking to official verification page
  * - All text remains selectable; handles long recipient names gracefully without clipping
  */
 import fs from "node:fs";
 import path from "node:path";
-import fontkit from "@pdf-lib/fontkit";
 import QRCode from "qrcode";
 import {
   PDFDocument,
@@ -32,23 +31,23 @@ export interface CertificatePdfParams {
   verificationBaseUrl?: string;
 }
 
-const FONT_RELATIVE_PATHS = [
-  "src/assets/fonts/GreatVibes-Regular.ttf",
-  "public/fonts/GreatVibes-Regular.ttf",
+const SIGNATURE_PNG_PATHS = [
+  "src/assets/images/founder-signature.png",
+  "public/images/founder-signature.png",
 ];
 
-let cachedSignatureFontBytes: Uint8Array | null = null;
+let cachedSignaturePngBytes: Uint8Array | null = null;
 
-function loadSignatureFontBytes(): Uint8Array | null {
-  if (cachedSignatureFontBytes) return cachedSignatureFontBytes;
-  for (const rel of FONT_RELATIVE_PATHS) {
+function loadSignaturePngBytes(): Uint8Array {
+  if (cachedSignaturePngBytes) return cachedSignaturePngBytes;
+  for (const rel of SIGNATURE_PNG_PATHS) {
     const abs = path.join(process.cwd(), rel);
     if (fs.existsSync(abs)) {
-      cachedSignatureFontBytes = new Uint8Array(fs.readFileSync(abs));
-      return cachedSignatureFontBytes;
+      cachedSignaturePngBytes = new Uint8Array(fs.readFileSync(abs));
+      return cachedSignaturePngBytes;
     }
   }
-  return null;
+  throw new Error("Founder signature image not found at src/assets/images/founder-signature.png");
 }
 
 /** Resolve canonical production domain — never leak localhost or outdated *.vercel.app URLs. */
@@ -274,7 +273,6 @@ export async function generateBeeNextCertificatePdf(
   const { recipientName, certificateId, issuedAt, verificationBaseUrl } = params;
 
   const pdfDoc = await PDFDocument.create();
-  pdfDoc.registerFontkit(fontkit);
 
   const cleanName = (recipientName || "Software Engineer").replace(/\s+/g, " ").trim();
   const baseUrl = resolveVerificationBaseUrl(verificationBaseUrl);
@@ -297,20 +295,14 @@ export async function generateBeeNextCertificatePdf(
   const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
   const timesBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
-  const timesItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
 
-  // Subset-embed Great Vibes OFL cursive font for the founder-approved typographic signature
-  let signatureFont: PDFFont = timesItalic;
-  const sigBytes = loadSignatureFontBytes();
-  if (sigBytes) {
-    signatureFont = await pdfDoc.embedFont(sigBytes, { subset: true });
-  }
+  // Embed founder handwritten signature PNG (transparent RGBA, preserved dark blue ink)
+  const signatureImage = await pdfDoc.embedPng(loadSignaturePngBytes());
 
   // Luxury Brand Palette: Pure White, Obsidian Black, Signature Red, Subtle Metallic Gold
   const cWhite = rgb(1, 1, 1);
   const cIvory = rgb(0.992, 0.988, 0.978);
   const cBlack = rgb(0.067, 0.071, 0.086); // #111216
-  const cInkBlue = rgb(0.063, 0.125, 0.227); // #10203A refined signature ink
   const cSlate = rgb(0.2, 0.215, 0.255);
   const cMuted = rgb(0.41, 0.43, 0.475);
   const cRed = rgb(0.89, 0.141, 0.173); // #E3242B
@@ -656,23 +648,28 @@ export async function generateBeeNextCertificatePdf(
   drawStar(page, sealX, sealY - 17, 3.2, 1.4, cWhite);
   drawStar(page, sealX + 8, sealY - 17, 2.5, 1.1, cGoldSoft);
 
-  // --- RIGHT ZONE: Founder Stylised Typographic Signature ---
+  // --- RIGHT ZONE: Founder Handwritten Signature PNG ---
   const sigRightX = width - 64;
   const sigLineW = 198;
   const sigStartX = sigRightX - sigLineW;
   const sigCenterX = sigStartX + sigLineW / 2;
   const sigLineY = 114;
 
-  // Flowing handwritten-style typographic signature (founder-approved)
-  const sigText = "Sk Arif Ahmed";
-  const sigFontSize = sigBytes ? 31 : 21;
-  const sigTextW = signatureFont.widthOfTextAtSize(sigText, sigFontSize);
-  page.drawText(sigText, {
-    x: sigCenterX - sigTextW / 2,
-    y: sigLineY + 11,
-    size: sigFontSize,
-    font: signatureFont,
-    color: cInkBlue,
+  // Preserve exact original aspect ratio without stretching or clipping
+  const sigMaxW = 166;
+  const sigMaxH = 56;
+  const natRatio = signatureImage.width / signatureImage.height;
+  let sigDrawW = sigMaxW;
+  let sigDrawH = sigDrawW / natRatio;
+  if (sigDrawH > sigMaxH) {
+    sigDrawH = sigMaxH;
+    sigDrawW = sigDrawH * natRatio;
+  }
+  page.drawImage(signatureImage, {
+    x: sigCenterX - sigDrawW / 2,
+    y: sigLineY + 5,
+    width: sigDrawW,
+    height: sigDrawH,
   });
 
   // Signature baseline with gold end caps
