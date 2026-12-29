@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { verifyPassword, signToken } from "@/lib/auth";
-import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
+import { isUserActivePlus, isUserLifetimePlus, determineUserCurrentPlan } from "@/lib/membership";
 import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 
 export async function POST(req: Request) {
@@ -65,7 +65,9 @@ export async function POST(req: Request) {
       role: user.role,
     });
 
-    const effectivePlan = user.role === "ADMIN" ? "LIFETIME_PLUS" : (user.membershipPlan || null);
+    const effectivePlan = isUserLifetimePlus(user)
+      ? "LIFETIME_PLUS"
+      : (user.membershipPlan || null);
     const isActivePlus = isUserActivePlus(user);
     const currentPlan = determineUserCurrentPlan({
       ...user,

@@ -112,10 +112,25 @@ export function isUserActivePlus(
   return new Date(user.membershipExpiresAt).getTime() > Date.now();
 }
 
+export function isUserLifetimePlus(
+  user:
+    | {
+        role?: string | null;
+        membershipType?: string | null;
+        membershipExpiresAt?: Date | string | null;
+      }
+    | null
+    | undefined
+): boolean {
+  if (!user) return false;
+  if (user.role === "ADMIN") return true;
+  return user.membershipType === "PLUS" && !user.membershipExpiresAt;
+}
+
 /**
  * Determine the user's active membership plan:
  * - Returns null for logged-out users.
- * - Returns "LIFETIME_PLUS" for administrator accounts (permanent complimentary access).
+ * - Returns "LIFETIME_PLUS" for admins and complimentary PLUS accounts with no expiration date.
  * - Returns "NORMAL" if user has NORMAL membership or if a PLUS membership has expired.
  * - Returns "MONTHLY" if user has an active Monthly Plus membership.
  * - Returns "YEARLY" if user has an active Yearly Plus membership.
@@ -133,7 +148,7 @@ export function determineUserCurrentPlan(
 ): CurrentMembershipPlan | null {
   if (!user) return null;
 
-  if (user.role === "ADMIN") {
+  if (isUserLifetimePlus(user)) {
     return "LIFETIME_PLUS";
   }
 

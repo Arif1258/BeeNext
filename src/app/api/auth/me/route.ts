@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifyToken } from "@/lib/auth";
 import prisma from "@/lib/prisma";
-import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
+import { isUserActivePlus, isUserLifetimePlus, determineUserCurrentPlan } from "@/lib/membership";
 import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 
 export const dynamic = "force-dynamic";
@@ -79,10 +79,10 @@ export async function GET() {
     ]);
 
     const membershipOrders = latestMembershipOrder ? [latestMembershipOrder] : [];
-    const effectivePlan =
-      user?.role === "ADMIN"
-        ? "LIFETIME_PLUS"
-        : user?.membershipPlan || membershipOrders[0]?.plan || null;
+    const isLifetimePlus = isUserLifetimePlus(user);
+    const effectivePlan = isLifetimePlus
+      ? "LIFETIME_PLUS"
+      : user?.membershipPlan || membershipOrders[0]?.plan || null;
     const isActivePlus = isUserActivePlus(user);
     const currentPlan = user
       ? determineUserCurrentPlan({

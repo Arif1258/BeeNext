@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { isUserActivePlus, determineUserCurrentPlan } from "@/lib/membership";
+import { isUserActivePlus, isUserLifetimePlus, determineUserCurrentPlan } from "@/lib/membership";
 import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
 import { getDisplayAvatarUrl, isCustomUploadedAvatar } from "@/lib/avatar";
 import { ProgressStatus } from "@prisma/client";
@@ -115,10 +115,10 @@ export async function GET(req: Request) {
       totalProblems > 0 ? Math.round((totalSolved / totalProblems) * 100) : 0;
 
     // Membership details
-    const effectivePlan =
-      user.role === "ADMIN"
-        ? "LIFETIME_PLUS"
-        : user.membershipPlan || latestMembershipOrder?.plan || null;
+    const isLifetimePlus = isUserLifetimePlus(user);
+    const effectivePlan = isLifetimePlus
+      ? "LIFETIME_PLUS"
+      : user.membershipPlan || latestMembershipOrder?.plan || null;
     const isActivePlus = isUserActivePlus(user);
     const currentPlan = determineUserCurrentPlan({
       ...user,
@@ -126,7 +126,7 @@ export async function GET(req: Request) {
     });
 
     let membershipDaysRemaining: number | null = null;
-    if (user.role !== "ADMIN" && isActivePlus && user.membershipExpiresAt) {
+    if (!isLifetimePlus && isActivePlus && user.membershipExpiresAt) {
       const diffMs = user.membershipExpiresAt.getTime() - Date.now();
       membershipDaysRemaining = diffMs > 0 ? Math.ceil(diffMs / 86_400_000) : 0;
     }
@@ -187,7 +187,7 @@ export async function GET(req: Request) {
           currentPlan,
           membershipPlan: effectivePlan,
           isActivePlus,
-          isLifetimePlus: user.role === "ADMIN",
+          isLifetimePlus,
           startedAt: user.membershipStartedAt ? user.membershipStartedAt.toISOString() : null,
           expiresAt: user.membershipExpiresAt ? user.membershipExpiresAt.toISOString() : null,
           daysRemaining: membershipDaysRemaining,
