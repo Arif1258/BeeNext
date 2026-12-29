@@ -23,7 +23,7 @@ export default function DailyChallengeSection({
   initialMidnightIST,
 }: DailyChallengeSectionProps) {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [navigatingCode, setNavigatingCode] = useState(false);
   const [data, setData] = useState<DailyChallengeInfo | null>(
     initialProblem
@@ -49,14 +49,18 @@ export default function DailyChallengeSection({
 
   const hasRolledOverRef = useRef(false);
   const lastUserIdRef = useRef<string | null | undefined>(undefined);
+  const hasSyncedCompletionForUserRef = useRef<string | null>(null);
 
   // Fetch Daily Challenge info from API
-  const fetchDailyChallenge = async () => {
+  const fetchDailyChallenge = async (expectedUserId?: string | null) => {
     try {
       const res = await fetch("/api/daily-challenge", { cache: "no-store" });
       if (res.ok) {
         const json: DailyChallengeInfo = await res.json();
         setData(json);
+        if (expectedUserId !== undefined) {
+          hasSyncedCompletionForUserRef.current = expectedUserId;
+        }
       }
     } catch (err) {
       console.error("Failed to fetch daily challenge:", err);
@@ -68,19 +72,19 @@ export default function DailyChallengeSection({
   useEffect(() => {
     // Skip redundant mount API call when SSR already supplied today's challenge
     if (!initialProblem) {
-      fetchDailyChallenge();
+      fetchDailyChallenge(user?.id ?? null);
     }
 
     const handleCompleted = () => {
       setData((prev) => (prev ? { ...prev, isCompletedToday: true } : prev));
-      fetchDailyChallenge();
+      fetchDailyChallenge(user?.id ?? null);
     };
 
     window.addEventListener("beenext_daily_challenge_completed", handleCompleted);
     return () => {
       window.removeEventListener("beenext_daily_challenge_completed", handleCompleted);
     };
-  }, [initialProblem]);
+  }, [initialProblem, user?.id]);
 
   // Keep completion status synced with DB whenever user logs in or logs out
   useEffect(() => {
@@ -88,12 +92,13 @@ export default function DailyChallengeSection({
     if (lastUserIdRef.current === undefined) {
       lastUserIdRef.current = currentId;
       if (currentId && initialProblem) {
-        fetchDailyChallenge();
+        fetchDailyChallenge(currentId);
       }
       return;
     }
     if (lastUserIdRef.current !== currentId) {
       lastUserIdRef.current = currentId;
+      hasSyncedCompletionForUserRef.current = null;
       if (!currentId) {
         setData((prev) =>
           prev
@@ -105,7 +110,7 @@ export default function DailyChallengeSection({
             : prev
         );
       } else {
-        fetchDailyChallenge();
+        fetchDailyChallenge(currentId);
       }
     }
   }, [user?.id, initialProblem]);
@@ -123,7 +128,22 @@ export default function DailyChallengeSection({
       if (diff <= 0) {
         if (!hasRolledOverRef.current) {
           hasRolledOverRef.current = true;
-          fetchDailyChallenge();
+          setData((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  isCompletedToday: false,
+                  userStreak: {
+                    ...prev.userStreak,
+                    isCompletedToday: false,
+                  },
+                }
+              : prev
+          );
+          fetchDailyChallenge(user?.id ?? null);
+          if (user?.id) {
+            refreshUser();
+          }
         }
         return;
       }
@@ -139,7 +159,7 @@ export default function DailyChallengeSection({
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
-  }, [data?.midnightIST]);
+  }, [data?.midnightIST, user?.id, refreshUser]);
 
   const handleBeforeNavigate = (categoryId?: string) => {
     if (typeof window === "undefined") return;
@@ -167,11 +187,15 @@ export default function DailyChallengeSection({
   }
 
   const problem = data.problem;
+  // Daily Challenge completion tracks ONLY today's Daily Challenge submission status
+  // (never general DSA Topics progress). Once /api/daily-challenge responds for the
+  // active user, treat data.isCompletedToday as the single source of truth so midnight
+  // IST rollover clears the tick immediately without waiting on cached AuthContext state.
   const isCompleted = Boolean(
-    data.isCompletedToday ||
-      user?.isDailyChallengeCompletedToday ||
-      (user?.progress &&
-        user.progress.some((p: any) => p.problemId === problem.id && p.status === "COMPLETED"))
+    user &&
+      (hasSyncedCompletionForUserRef.current === user.id
+        ? data.isCompletedToday
+        : data.isCompletedToday || user.isDailyChallengeCompletedToday)
   );
 
   return (
