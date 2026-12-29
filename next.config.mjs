@@ -14,6 +14,9 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    outputFileTracingIncludes: {
+      "/api/certificate/download": ["./src/assets/images/founder-signature.png"],
+    },
   },
   images: {
     formats: ["image/avif", "image/webp"],

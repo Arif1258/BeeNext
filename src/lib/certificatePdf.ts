@@ -31,23 +31,20 @@ export interface CertificatePdfParams {
   verificationBaseUrl?: string;
 }
 
-const SIGNATURE_PNG_PATHS = [
-  "src/assets/images/founder-signature.png",
-  "public/images/founder-signature.png",
-];
+const SIGNATURE_PNG_PATH = path.resolve(
+  process.cwd(),
+  "src/assets/images/founder-signature.png"
+);
 
 let cachedSignaturePngBytes: Uint8Array | null = null;
 
 function loadSignaturePngBytes(): Uint8Array {
   if (cachedSignaturePngBytes) return cachedSignaturePngBytes;
-  for (const rel of SIGNATURE_PNG_PATHS) {
-    const abs = path.join(process.cwd(), rel);
-    if (fs.existsSync(abs)) {
-      cachedSignaturePngBytes = new Uint8Array(fs.readFileSync(abs));
-      return cachedSignaturePngBytes;
-    }
+  if (!fs.existsSync(SIGNATURE_PNG_PATH)) {
+    throw new Error(`Founder signature image not found at ${SIGNATURE_PNG_PATH}`);
   }
-  throw new Error("Founder signature image not found at src/assets/images/founder-signature.png");
+  cachedSignaturePngBytes = new Uint8Array(fs.readFileSync(SIGNATURE_PNG_PATH));
+  return cachedSignaturePngBytes;
 }
 
 /** Resolve canonical production domain — never leak localhost or outdated *.vercel.app URLs. */
@@ -551,7 +548,8 @@ export async function generateBeeNextCertificatePdf(
   addClickableLink(pdfDoc, page, [qrX, qrY, qrX + qrSize, qrY + qrSize], verificationUrl);
 
   const metaX = qrX + qrSize + 13;
-  const issueDateStr = issuedAt.toLocaleDateString("en-US", {
+  const issueDateObj = issuedAt instanceof Date ? issuedAt : new Date(issuedAt);
+  const issueDateStr = issueDateObj.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",

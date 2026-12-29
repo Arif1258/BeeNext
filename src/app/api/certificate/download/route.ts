@@ -122,6 +122,7 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
+        "Content-Length": String(pdfBytes.byteLength),
         "Content-Disposition": `attachment; filename="${safeFilename}"`,
         "Cache-Control": "private, no-cache, no-store, must-revalidate",
         Pragma: "no-cache",
