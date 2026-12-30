@@ -75,7 +75,7 @@ export async function GET() {
         return NextResponse.json(
           {
             error:
-              "Criterion 2 incomplete: An active BeeNext Plus membership is required to download your completion certificate.",
+              "Criterion 2 incomplete: An active BEENEXT> Plus membership is required to download your completion certificate.",
           },
           { status: 403 }
         );
@@ -86,7 +86,7 @@ export async function GET() {
       const orderNumber = `BN-CERT-${Date.now().toString().slice(-6)}-${Math.floor(
         100 + Math.random() * 900
       )}`;
-      const permanentName = (user.name || "BeeNext Scholar").trim();
+      const permanentName = (user.name || "BEENEXT> Scholar").trim();
 
       try {
         certOrder = await prisma.certificateOrder.create({
@@ -128,7 +128,7 @@ export async function GET() {
     // Use the permanently stored certificate recipient name, certificate ID, and original issue date
     // (never overwrite a previously issued certificate with the user's mutable live profile name)
     const recipientName =
-      certOrder.customerName.trim() || user.name?.trim() || "BeeNext Scholar";
+      certOrder.customerName.trim() || user.name?.trim() || "BEENEXT> Scholar";
 
     const pdfBytes = await generateBeeNextCertificatePdf({
       recipientName,

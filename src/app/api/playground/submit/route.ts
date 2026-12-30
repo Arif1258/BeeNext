@@ -107,7 +107,7 @@ export async function POST(req: Request) {
       if (!dailyProblem || dailyProblem.id !== problemId) {
         return NextResponse.json(
           {
-            error: "BeeNext Plus membership is required to submit code.",
+            error: "BEENEXT> Plus membership is required to submit code.",
             code: "PLUS_REQUIRED",
             requiresUpgrade: true,
           },
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
       if (!reservation.success) {
         return NextResponse.json(
           {
-            error: "You have used your 1 free Submit for today's Daily Challenge. Upgrade to BeeNext Plus for unlimited submissions.",
+            error: "You have used your 1 free Submit for today's Daily Challenge. Upgrade to BEENEXT> Plus for unlimited submissions.",
             code: "DAILY_FREE_SUBMIT_EXHAUSTED",
             requiresUpgrade: true,
           },

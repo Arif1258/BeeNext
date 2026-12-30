@@ -452,7 +452,7 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
                     <div className="inline-flex items-center gap-1.5 rounded-md border border-brand-red/40 bg-brand-red/10 px-2.5 py-1">
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                       <span className="text-[11px] font-mono font-bold tracking-wide text-white">
-                        <span className="text-brand-red">365</span> Points = Exclusive BeeNext Goodies
+                        <span className="text-brand-red">365</span> Points = Exclusive BEENEXT<span className="text-brand-red">&gt;</span> Goodies
                       </span>
                     </div>
 
@@ -490,13 +490,13 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
                           <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-brand-red text-white font-mono font-bold text-[11px]">
                             365
                           </span>{" "}
-                          unlock the opportunity to claim exclusive BeeNext goodies.
+                          unlock the opportunity to claim exclusive BEENEXT<span className="text-brand-red">&gt;</span> goodies.
                         </span>
                       </li>
                       <li className="flex items-start gap-2 text-xs text-neutral-200 leading-relaxed">
                         <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                         <span>
-                          Eligible students will receive an <strong className="font-semibold text-white">Order Goodies</strong> option, allowing them to claim BeeNext goodies delivered to their provided address.
+                          Eligible students will receive an <strong className="font-semibold text-white">Order Goodies</strong> option, allowing them to claim BEENEXT<span className="text-brand-red">&gt;</span> goodies delivered to their provided address.
                         </span>
                       </li>
                     </ul>

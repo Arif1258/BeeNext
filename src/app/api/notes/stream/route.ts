@@ -781,7 +781,7 @@ export async function GET(req: Request) {
       if (!isPlus) {
         return NextResponse.json(
           {
-            error: "Active BeeNext Plus membership is required to access premium notes.",
+            error: "Active BEENEXT> Plus membership is required to access premium notes.",
             code: "PLUS_REQUIRED",
           },
           { status: 403 }

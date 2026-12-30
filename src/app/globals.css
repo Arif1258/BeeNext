@@ -123,3 +123,41 @@ pre code {
     opacity: 1;
   }
 }
+
+/* Smooth entrance animations for mobile-only welcome popup */
+@keyframes mobileWelcomeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobileWelcomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-mobile-welcome-fade {
+  animation: mobileWelcomeFadeIn 180ms ease-out forwards;
+}
+
+.animate-mobile-welcome-card {
+  animation: mobileWelcomeCardIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mobile-welcome-fade,
+  .animate-mobile-welcome-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

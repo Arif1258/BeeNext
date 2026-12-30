@@ -41,7 +41,7 @@ export default async function MyOrdersPage() {
               My Orders
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400 font-mono">
-              Please sign in to your BeeNext account to view your physical notes order history.
+              Please sign in to your BEENEXT<span className="text-brand-red">&gt;</span> account to view your physical notes order history.
             </p>
           </div>
 

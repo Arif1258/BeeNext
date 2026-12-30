@@ -89,10 +89,10 @@ export async function lookupPublicCertificate(
   return {
     verified: true,
     certificateId: record.orderNumber,
-    recipientName: (record.customerName || record.user?.name || "BeeNext Scholar").trim(),
+    recipientName: (record.customerName || record.user?.name || "BEENEXT> Scholar").trim(),
     achievementTitle: "Certificate of Achievement — Infinity DSA Sheet (85%+ Completed)",
     issuedAt: record.createdAt.toISOString(),
-    issuer: "BEENEXT",
+    issuer: "BEENEXT>",
     status: "VERIFIED",
   };
 }

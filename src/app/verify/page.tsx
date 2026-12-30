@@ -29,7 +29,7 @@ export default function VerifyIndexPage() {
             <span>Public Verification</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Verify a BEENEXT Certificate
+            Verify a BEENEXT<span className="text-brand-red">&gt;</span> Certificate
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400">
             Enter the unique Certificate ID printed on the certificate to confirm its authenticity. No login required.

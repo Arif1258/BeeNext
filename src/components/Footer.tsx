@@ -59,14 +59,14 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-9 sm:py-10">
         {/* Main Footer Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* 1. BeeNext */}
+          {/* 1. BEENEXT> */}
           <div className="lg:col-span-4 space-y-3">
             <Link href="/topics" className="inline-flex items-center space-x-2.5 group">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-red text-white font-mono font-bold text-xs shadow-brand transition-transform duration-150 group-hover:scale-105">
                 B&gt;
               </span>
               <span className="text-lg font-extrabold text-white tracking-tight">
-                BEE<span className="text-brand-red">NEXT</span>
+                BEE<span className="text-brand-red">NEXT&gt;</span>
               </span>
             </Link>
             <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed max-w-sm">
@@ -158,7 +158,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-8 pt-5 border-t border-brand-border/60 flex items-center justify-between text-neutral-500 font-mono text-xs">
-          <p>&copy; {currentYear} BeeNext. All rights reserved.</p>
+          <p>&copy; {currentYear} BEENEXT<span className="text-brand-red">&gt;</span>. All rights reserved.</p>
         </div>
       </div>
     </footer>

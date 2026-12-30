@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Sparkles, ArrowLeft, Terminal } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Coding Playground - BeeNext DSA",
+  title: "Coding Playground - BEENEXT> DSA",
   description:
     "Interactive coding playground supporting Java, C++, Python, and JavaScript with instant test execution and submission verdicts.",
 };
@@ -30,7 +30,7 @@ export default function PlaygroundPage() {
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
               <Terminal className="h-7 w-7 text-brand-red" />
-              <span>BeeNext Coding Playground</span>
+              <span>BEENEXT<span className="text-brand-red">&gt;</span> Coding Playground</span>
             </h1>
           </div>
 

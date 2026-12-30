@@ -216,8 +216,8 @@ export default function SqlPlaygroundClient({
     if (!isPlusMember && user.role !== "ADMIN") {
       setUpgradeMsg(
         mode === "run"
-          ? "BeeNext Plus membership is required to execute SQL queries."
-          : "BeeNext Plus membership is required to submit SQL solutions."
+          ? "BEENEXT> Plus membership is required to execute SQL queries."
+          : "BEENEXT> Plus membership is required to submit SQL solutions."
       );
       return;
     }
@@ -238,7 +238,7 @@ export default function SqlPlaygroundClient({
         return;
       }
       if (res.status === 403) {
-        setUpgradeMsg(data.error || "BeeNext Plus membership is required.");
+        setUpgradeMsg(data.error || "BEENEXT> Plus membership is required.");
         return;
       }
       setResult(data);
@@ -438,9 +438,9 @@ export default function SqlPlaygroundClient({
                 {solutionError === "PLUS_REQUIRED" ? (
                   <div className="rounded-xl border border-brand-red/30 bg-brand-red/5 p-5 text-center space-y-3">
                     <Lock className="w-7 h-7 text-brand-red mx-auto" />
-                    <h3 className="text-sm font-bold text-white">BeeNext Plus Required</h3>
+                    <h3 className="text-sm font-bold text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus Required</h3>
                     <p className="text-xs text-neutral-300">
-                      Upgrade to BeeNext Plus to unlock verified SQL solutions and unlimited query execution.
+                      Upgrade to BEENEXT<span className="text-brand-red">&gt;</span> Plus to unlock verified SQL solutions and unlimited query execution.
                     </p>
                     <Link
                       href="/membership"
@@ -675,7 +675,7 @@ export default function SqlPlaygroundClient({
           <div className="w-full max-w-sm rounded-xl border border-white/[0.12] bg-brand-card p-5 space-y-4 shadow-2xl">
             <div className="flex items-start justify-between gap-2">
               <h3 className="text-base font-bold text-white">
-                {upgradeMsg === "SIGN_IN" ? "Sign In Required" : "Upgrade to BeeNext Plus"}
+                {upgradeMsg === "SIGN_IN" ? "Sign In Required" : <>Upgrade to BEENEXT<span className="text-brand-red">&gt;</span> Plus</>}
               </h3>
               <button
                 type="button"

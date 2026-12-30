@@ -5,9 +5,9 @@ import { getPublishedDsaCounts } from "@/lib/dsaCounts";
 import MembershipClient from "@/components/MembershipClient";
 
 export const metadata: Metadata = {
-  title: "BeeNext Plus Membership - Unlock Execution, Solutions & Notes",
+  title: "BEENEXT> Plus Membership - Unlock Execution, Solutions & Notes",
   description:
-    "Upgrade to BeeNext Plus for live code execution in Monaco editor, hidden test case submissions, complete Brute Force and Optimal solutions, and all 5 CS notes libraries.",
+    "Upgrade to BEENEXT> Plus for live code execution in Monaco editor, hidden test case submissions, complete Brute Force and Optimal solutions, and all 5 CS notes libraries.",
 };
 
 // Static/ISR shell enables instant Next.js Link prefetching in Navbar;

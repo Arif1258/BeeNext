@@ -236,7 +236,7 @@ export default function CodingPlayground({
     if (!isPlusMember && !hasFreeRun) {
       setUpgradeModalMessage(
         isDaily
-          ? "You have used your 1 free Run for today's Daily Challenge. Upgrade to BeeNext Plus for unlimited executions across all problems."
+          ? "You have used your 1 free Run for today's Daily Challenge. Upgrade to BEENEXT> Plus for unlimited executions across all problems."
           : null
       );
       setShowUpgradeModal(true);
@@ -307,7 +307,7 @@ export default function CodingPlayground({
     if (!isPlusMember && !hasFreeSubmit) {
       setUpgradeModalMessage(
         isDaily
-          ? "You have used your 1 free Submit for today's Daily Challenge. Upgrade to BeeNext Plus for unlimited submissions across all problems."
+          ? "You have used your 1 free Submit for today's Daily Challenge. Upgrade to BEENEXT> Plus for unlimited submissions across all problems."
           : null
       );
       setShowUpgradeModal(true);
@@ -826,7 +826,7 @@ export default function CodingPlayground({
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Upgrade to BeeNext Plus</h3>
+                <h3 className="text-base font-bold text-white">Upgrade to BEENEXT<span className="text-brand-red">&gt;</span> Plus</h3>
                 <p className="text-xs text-neutral-400">Unlock Cloud Execution &amp; Submissions</p>
               </div>
             </div>
@@ -834,7 +834,7 @@ export default function CodingPlayground({
             <p className="text-xs text-neutral-300 leading-relaxed">
               {upgradeModalMessage || (
                 <>
-                  Normal members can write and edit code freely in our Monaco editor. To execute programs in the cloud, test submissions against hidden test cases, and see instant verdicts, upgrade to <strong className="text-white">BeeNext Plus</strong>.
+                  Normal members can write and edit code freely in our Monaco editor. To execute programs in the cloud, test submissions against hidden test cases, and see instant verdicts, upgrade to <strong className="text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</strong>.
                 </>
               )}
             </p>

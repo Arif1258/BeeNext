@@ -22,10 +22,10 @@ export async function generateMetadata({
 }: ProblemCodePageProps): Promise<Metadata> {
   const problem = await getProblemForCodePage(params.slug);
   if (!problem) {
-    return { title: "Coding Playground - BeeNext" };
+    return { title: "Coding Playground - BEENEXT>" };
   }
   return {
-    title: `Solve ${problem.title} - BeeNext Coding Playground`,
+    title: `Solve ${problem.title} - BEENEXT> Coding Playground`,
     description: `Write, execute, and submit code for ${problem.title} in Java, C++, Python, and JavaScript.`,
   };
 }

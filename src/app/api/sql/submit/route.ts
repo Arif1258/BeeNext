@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     if (!isPlus) {
       return NextResponse.json(
         {
-          error: "BeeNext Plus membership is required to submit SQL solutions.",
+          error: "BEENEXT> Plus membership is required to submit SQL solutions.",
           code: "PLUS_REQUIRED",
           requiresUpgrade: true,
         },

@@ -32,7 +32,7 @@ export async function GET(req: Request) {
     if (!user || (user.role !== "ADMIN" && !isUserActivePlus(user))) {
       return NextResponse.json(
         {
-          error: "BeeNext Plus membership is required to view verified SQL solutions.",
+          error: "BEENEXT> Plus membership is required to view verified SQL solutions.",
           code: "PLUS_REQUIRED",
           requiresUpgrade: true,
         },

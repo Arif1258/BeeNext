@@ -158,7 +158,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-lg font-extrabold tracking-tight text-white leading-none">
-                BEE<span className="text-brand-red">NEXT</span>
+                BEE<span className="text-brand-red">NEXT&gt;</span>
               </span>
               <span className="text-[9.5px] uppercase tracking-[0.16em] text-neutral-400 font-mono leading-none mt-1">
                 DSA Sheet

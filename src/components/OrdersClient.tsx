@@ -109,7 +109,7 @@ export default function OrdersClient({ initialOrders, user }: OrdersClientProps)
               </h1>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400">
-              Track physical printed notes and book orders from BeeNext for {user.name} ({user.email}).
+              Track physical printed notes and book orders from BEENEXT<span className="text-brand-red">&gt;</span> for {user.name} ({user.email}).
             </p>
           </div>
 

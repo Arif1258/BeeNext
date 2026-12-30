@@ -70,7 +70,7 @@ export async function GET(req: Request) {
         customerName: mUser?.name || "Subscriber",
         customerEmail: mUser?.email || "N/A",
         membershipPlan: m.plan, // "YEARLY" | "MONTHLY"
-        productTitle: m.plan === "YEARLY" ? "BeeNext Plus (Yearly Plan)" : "BeeNext Plus (Monthly Plan)",
+        productTitle: m.plan === "YEARLY" ? "BEENEXT> Plus (Yearly Plan)" : "BEENEXT> Plus (Monthly Plan)",
         totalAmount: m.amount,
         paymentStatus,
         paymentMethod: (m.razorpayOrderId || m.razorpayPaymentId) ? "Razorpay" : "Admin Granted",

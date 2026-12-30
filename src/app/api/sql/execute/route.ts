@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     if (!isPlus) {
       return NextResponse.json(
         {
-          error: "BeeNext Plus membership is required to run SQL queries in the playground.",
+          error: "BEENEXT> Plus membership is required to run SQL queries in the playground.",
           code: "PLUS_REQUIRED",
           requiresUpgrade: true,
         },

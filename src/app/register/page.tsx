@@ -200,7 +200,7 @@ export default function RegisterPage() {
             B&gt;
           </div>
           <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight leading-tight">
-            Create Bee<span className="text-brand-red">Next</span> Account
+            Create BEENEXT<span className="text-brand-red">&gt;</span> Account
           </h1>
           <p className="text-sm text-neutral-400 font-sans leading-relaxed [text-wrap:balance] mx-auto">
             Create your free account to track progress and prepare for placements.

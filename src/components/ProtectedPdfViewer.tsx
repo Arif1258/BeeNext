@@ -178,10 +178,10 @@ export default function ProtectedPdfViewer({
 
         if (!res.ok) {
           if (res.status === 401) {
-            throw new Error("Please log in to your BeeNext account to access premium notes.");
+            throw new Error("Please log in to your BEENEXT> account to access premium notes.");
           }
           if (res.status === 403) {
-            throw new Error("Active BeeNext Plus membership is required to access this note guide.");
+            throw new Error("Active BEENEXT> Plus membership is required to access this note guide.");
           }
           if (res.status === 404) {
             throw new Error("This note guide is currently being prepared and will be available soon.");
@@ -651,7 +651,7 @@ export default function ProtectedPdfViewer({
                       {userEmail || "Licensed Member"}
                     </div>
                     <div className="text-[8px] sm:text-[9px] font-semibold text-neutral-700 uppercase tracking-widest">
-                      BEENEXT
+                      BEENEXT&gt;
                     </div>
                   </div>
                 ))}

@@ -223,7 +223,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            "Criterion 2 not met: Active BeeNext Plus membership is required to claim your completion certificate.",
+            "Criterion 2 not met: Active BEENEXT> Plus membership is required to claim your completion certificate.",
         },
         { status: 400 }
       );
@@ -245,7 +245,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => ({}));
-    const customerName = body.fullName?.trim() || user.name || "BeeNext Scholar";
+    const customerName = body.fullName?.trim() || user.name || "BEENEXT> Scholar";
 
     const orderNumber = `BN-CERT-${Date.now().toString().slice(-6)}-${Math.floor(
       100 + Math.random() * 900

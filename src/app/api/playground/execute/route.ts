@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       if (!problemId) {
         return NextResponse.json(
           {
-            error: "BeeNext Plus membership is required to execute code in custom scratchpad mode.",
+            error: "BEENEXT> Plus membership is required to execute code in custom scratchpad mode.",
             code: "PLUS_REQUIRED",
             requiresUpgrade: true,
           },
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
       if (!dailyProblem || dailyProblem.id !== problemId) {
         return NextResponse.json(
           {
-            error: "BeeNext Plus membership is required to execute code for this problem.",
+            error: "BEENEXT> Plus membership is required to execute code for this problem.",
             code: "PLUS_REQUIRED",
             requiresUpgrade: true,
           },
@@ -91,7 +91,7 @@ export async function POST(req: Request) {
       if (stdin && typeof stdin === "string" && stdin.trim()) {
         return NextResponse.json(
           {
-            error: "Custom Input execution requires BeeNext Plus membership.",
+            error: "Custom Input execution requires BEENEXT> Plus membership.",
             code: "PLUS_REQUIRED",
             requiresUpgrade: true,
           },
@@ -104,7 +104,7 @@ export async function POST(req: Request) {
       if (!reservation.success) {
         return NextResponse.json(
           {
-            error: "You have used your 1 free Run for today's Daily Challenge. Upgrade to BeeNext Plus for unlimited executions.",
+            error: "You have used your 1 free Run for today's Daily Challenge. Upgrade to BEENEXT> Plus for unlimited executions.",
             code: "DAILY_FREE_RUN_EXHAUSTED",
             requiresUpgrade: true,
           },

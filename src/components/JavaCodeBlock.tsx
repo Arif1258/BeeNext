@@ -34,9 +34,9 @@ export default function JavaCodeBlock({
           <Lock className="h-6 w-6" />
         </div>
         <div className="space-y-1">
-          <h4 className="text-base font-bold text-white">Solution Locked with BeeNext Plus</h4>
+          <h4 className="text-base font-bold text-white">Solution Locked with BEENEXT<span className="text-brand-red">&gt;</span> Plus</h4>
           <p className="text-xs text-neutral-400 max-w-md mx-auto">
-            Brute Force &amp; Optimal computer-written solutions with complexity breakdowns are exclusive to BeeNext Plus members.
+            Brute Force &amp; Optimal computer-written solutions with complexity breakdowns are exclusive to BEENEXT<span className="text-brand-red">&gt;</span> Plus members.
           </p>
         </div>
         <div className="pt-2">

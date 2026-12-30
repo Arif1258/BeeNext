@@ -4,7 +4,6 @@ import { getCurrentUser } from "@/lib/auth";
 import { createRazorpayOrder } from "@/lib/razorpay";
 import {
   getPlanEffectivePrice,
-  isYearEndOfferActive,
   PlanType,
   REGULAR_MEMBERSHIP_PRICES,
 } from "@/lib/membership";
@@ -32,14 +31,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const now = Date.now();
-    const offerActive = isYearEndOfferActive(now);
-    const amount = getPlanEffectivePrice(plan as PlanType, now);
+    // Server-authoritative standard pricing (never trusts client-provided amounts)
+    const amount = getPlanEffectivePrice(plan as PlanType);
     const regularPrice = REGULAR_MEMBERSHIP_PRICES[plan as PlanType];
 
     const receipt = `mem_${session.id.slice(0, 8)}_${Date.now()}`.slice(0, 40);
 
-    // Create Razorpay order using server-verified time-bound amount
     const orderResult = await createRazorpayOrder({
       amountInRupees: amount,
       receipt,
@@ -48,11 +45,9 @@ export async function POST(req: Request) {
         userEmail: session.email,
         plan,
         type: "MEMBERSHIP",
-        offerApplied: offerActive ? "YEAR_END_50_OFF" : "REGULAR",
       },
     });
 
-    // Save pending membership order
     const membershipOrder = await prisma.membershipOrder.create({
       data: {
         userId: session.id,
@@ -70,7 +65,7 @@ export async function POST(req: Request) {
       membershipOrderId: membershipOrder.id,
       amount: orderResult.amount,
       regularPrice,
-      offerActive,
+      offerActive: false,
       currency: orderResult.currency,
       keyId: orderResult.keyId,
       isMock: orderResult.isMock,

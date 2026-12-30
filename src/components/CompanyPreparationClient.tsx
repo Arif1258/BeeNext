@@ -698,7 +698,7 @@ export default function CompanyPreparationClient() {
             </div>
 
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Access to company-specific preparation guides, interview question patterns, and placement tracks is available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
+              Access to company-specific preparation guides, interview question patterns, and placement tracks is available exclusively to <strong className="text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</strong> members.
             </p>
 
             <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">

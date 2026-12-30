@@ -44,8 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { totalProblems, totalCategories } = await getPublishedDsaCounts();
   const companyCount = COMPANY_PREPARATION_SECTIONS.length;
   return {
-    title: "About BeeNext | Coding & Placement Preparation Platform",
-    description: `Learn. Code. Grow. Explore BeeNext: ${totalProblems} curated DSA problems across ${totalCategories} topics, ${companyCount} company preparation tracks, ${LANGUAGE_COUNT}-language coding playground, daily challenges, daily learning, study notes, job alerts, membership, and certification.`,
+    title: "About BEENEXT> | Coding & Placement Preparation Platform",
+    description: `Learn. Code. Grow. Explore BEENEXT>: ${totalProblems} curated DSA problems across ${totalCategories} topics, ${companyCount} company preparation tracks, ${LANGUAGE_COUNT}-language coding playground, daily challenges, daily learning, study notes, job alerts, membership, and certification.`,
   };
 }
 
@@ -185,7 +185,7 @@ export default async function AboutPage() {
       icon: Briefcase,
     },
     {
-      title: "BeeNext Plus",
+      title: "BEENEXT> Plus",
       description:
         "Unlock full PDF libraries, custom-input and expanded code execution, Brute Force and Optimal solutions, unlimited job application links and certificate eligibility.",
       href: "/membership",
@@ -195,7 +195,7 @@ export default async function AboutPage() {
     {
       title: "Certificate of Achievement",
       description:
-        "Earn a verifiable BeeNext completion certificate by meeting the DSA completion and active Plus membership eligibility requirements.",
+        "Earn a verifiable BEENEXT> completion certificate by meeting the DSA completion and active Plus membership eligibility requirements.",
       href: "/certificate",
       buttonLabel: "Check Eligibility",
       icon: Award,
@@ -222,7 +222,7 @@ export default async function AboutPage() {
   const certificatePoints = [
     `Minimum ${CERTIFICATE_COMPLETION_PERCENT}% DSA Sheet completion`,
     `At least ${requiredForCert} solved problems out of ${totalProblems}`,
-    "Active BeeNext Plus membership",
+    "Active BEENEXT> Plus membership",
     "Unique verification credential ID",
     "Downloadable PDF certificate",
   ];
@@ -238,7 +238,7 @@ export default async function AboutPage() {
           />
           <div className="relative max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-widest text-brand-redLight">
-              About BeeNext
+              About BEENEXT<span className="text-brand-red">&gt;</span>
             </span>
 
             <div className="space-y-2">
@@ -251,7 +251,7 @@ export default async function AboutPage() {
             </div>
 
             <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl">
-              BeeNext brings structured DSA practice, interactive coding, technical learning,
+              BEENEXT<span className="text-brand-red">&gt;</span> brings structured DSA practice, interactive coding, technical learning,
               company-specific preparation and career opportunities into one unified platform.
             </p>
 
@@ -308,12 +308,12 @@ export default async function AboutPage() {
                 Platform Overview
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                About BeeNext
+                About BEENEXT<span className="text-brand-red">&gt;</span>
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
               <p>
-                BeeNext is a comprehensive coding and technical interview preparation platform
+                BEENEXT<span className="text-brand-red">&gt;</span> is a comprehensive coding and technical interview preparation platform
                 built for students, fresh graduates and aspiring software engineers. It combines
                 structured learning, hands-on coding practice, interview preparation and career
                 resources to help learners build technical confidence and prepare effectively for
@@ -465,7 +465,7 @@ export default async function AboutPage() {
               Built for Consistency
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Why BeeNext?
+              Why BEENEXT<span className="text-brand-red">&gt;</span>?
             </h2>
           </div>
 
@@ -510,15 +510,6 @@ export default async function AboutPage() {
             </Link>
           </div>
 
-          {pricing.offerActive && (
-            <div className="rounded-xl border border-amber-400/40 bg-amber-300/15 px-4 py-3 text-xs sm:text-sm text-amber-200 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-semibold">{pricing.offerTitle}</span>
-              <span className="text-amber-100/90 text-xs">
-                Valid until 31 December 2026 — regular pricing resumes at ₹{pricing.MONTHLY.originalPrice} / ₹{pricing.YEARLY.originalPrice}.
-              </span>
-            </div>
-          )}
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {/* Normal Tier */}
             <div className="rounded-2xl border border-brand-border bg-brand-card p-6 space-y-5">
@@ -547,7 +538,7 @@ export default async function AboutPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
                 <div>
                   <div className="inline-flex items-center gap-1.5">
-                    <h3 className="text-lg font-bold text-white">BeeNext Plus</h3>
+                    <h3 className="text-lg font-bold text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</h3>
                     <span className="rounded-md bg-brand-red/15 border border-brand-red/30 px-2 py-0.5 text-[10px] font-mono font-bold uppercase text-brand-redLight">
                       Plus
                     </span>
@@ -560,22 +551,12 @@ export default async function AboutPage() {
                   <div className="rounded-lg border border-brand-border bg-brand-black px-3 py-1.5">
                     <span className="text-neutral-400 block text-[10px]">Monthly ({pricing.MONTHLY.durationDays} days)</span>
                     <span className="inline-flex items-baseline gap-1.5">
-                      {pricing.MONTHLY.isDiscounted && (
-                        <span className="text-neutral-500 line-through">
-                          ₹{pricing.MONTHLY.originalPrice}
-                        </span>
-                      )}
                       <strong className="text-white text-sm">₹{pricing.MONTHLY.price}</strong>
                     </span>
                   </div>
                   <div className="rounded-lg border border-brand-red/30 bg-brand-red/10 px-3 py-1.5">
                     <span className="text-brand-redLight block text-[10px]">Yearly ({pricing.YEARLY.durationDays} days)</span>
                     <span className="inline-flex items-baseline gap-1.5">
-                      {pricing.YEARLY.isDiscounted && (
-                        <span className="text-neutral-400 line-through">
-                          ₹{pricing.YEARLY.originalPrice}
-                        </span>
-                      )}
                       <strong className="text-white text-sm">₹{pricing.YEARLY.price}</strong>
                     </span>
                   </div>
@@ -606,7 +587,7 @@ export default async function AboutPage() {
                   Certificate of Achievement
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                  Demonstrate your consistent problem-solving progress with a downloadable BeeNext
+                  Demonstrate your consistent problem-solving progress with a downloadable BEENEXT<span className="text-brand-red">&gt;</span>
                   completion certificate once you satisfy the eligibility criteria.
                 </p>
               </div>
@@ -621,7 +602,7 @@ export default async function AboutPage() {
               </ul>
 
               <p className="text-[11px] sm:text-xs text-neutral-500 leading-relaxed">
-                This is a platform completion certificate issued by BeeNext and is not an
+                This is a platform completion certificate issued by BEENEXT<span className="text-brand-red">&gt;</span> and is not an
                 accredited academic or professional qualification.
               </p>
 
@@ -642,7 +623,7 @@ export default async function AboutPage() {
                   <div className="flex items-center gap-2">
                     <GraduationCap className="h-5 w-5 text-brand-red" />
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-                      BeeNext Certificate
+                      BEENEXT<span className="text-brand-red">&gt;</span> Certificate
                     </span>
                   </div>
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
@@ -718,7 +699,7 @@ export default async function AboutPage() {
                 </div>
                 <h3 className="text-base font-bold text-white">LinkedIn</h3>
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  Follow BeeNext for platform updates and career preparation resources.
+                  Follow BEENEXT<span className="text-brand-red">&gt;</span> for platform updates and career preparation resources.
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-brand-redLight">
@@ -759,7 +740,7 @@ export default async function AboutPage() {
             </h2>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
               Build your skills, strengthen your fundamentals and take the next step in your
-              software engineering journey with BeeNext.
+              software engineering journey with BEENEXT<span className="text-brand-red">&gt;</span>.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -774,7 +755,7 @@ export default async function AboutPage() {
               href="/membership"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-black hover:border-brand-borderHover hover:bg-brand-cardHover px-5 py-2.5 text-sm font-semibold text-neutral-200 hover:text-white transition-colors"
             >
-              <span>Explore BeeNext Plus</span>
+              <span>Explore BEENEXT<span className="text-brand-red">&gt;</span> Plus</span>
             </Link>
           </div>
         </section>

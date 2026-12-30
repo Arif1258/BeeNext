@@ -347,7 +347,7 @@ export default function ProblemDetailClient({
                 ) : (
                   <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-500 font-mono flex items-center gap-2">
                     <Lock className="h-3.5 w-3.5 text-neutral-500" />
-                    <span>Time &amp; Space Complexity locked with BeeNext Plus</span>
+                    <span>Time &amp; Space Complexity locked with BEENEXT<span className="text-brand-red">&gt;</span> Plus</span>
                   </div>
                 )}
               </div>
@@ -374,7 +374,7 @@ export default function ProblemDetailClient({
                 ) : (
                   <div className="p-3 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-500 font-mono flex items-center gap-2">
                     <Lock className="h-3.5 w-3.5 text-neutral-500" />
-                    <span>Time &amp; Space Complexity locked with BeeNext Plus</span>
+                    <span>Time &amp; Space Complexity locked with BEENEXT<span className="text-brand-red">&gt;</span> Plus</span>
                   </div>
                 )}
               </div>

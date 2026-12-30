@@ -4,7 +4,7 @@ import JobAlertsClient, { PublicJob } from "@/components/JobAlertsClient";
 import { getCachedPublicJobListings } from "@/lib/jobStorage";
 
 export const metadata: Metadata = {
-  title: "Job Alerts & Tech Careers | BeeNext",
+  title: "Job Alerts & Tech Careers | BEENEXT>",
   description:
     "Explore curated software engineering jobs, internships, and off-campus recruitment drives. Apply directly through official verified company portals.",
 };

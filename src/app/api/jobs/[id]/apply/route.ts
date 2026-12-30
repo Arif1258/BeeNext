@@ -117,7 +117,7 @@ export async function GET(
         {
           success: false,
           error:
-            "You have used your free job application. Upgrade to BeeNext Plus to unlock unlimited job applications.",
+            "You have used your free job application. Upgrade to BEENEXT> Plus to unlock unlimited job applications.",
           code: "FREE_JOB_LIMIT_REACHED",
           requiresUpgrade: true,
           freeJobAppliedId: dbUser.freeJobAppliedId,
@@ -178,7 +178,7 @@ export async function GET(
       {
         success: false,
         error:
-          "You have used your free job application. Upgrade to BeeNext Plus to unlock unlimited job applications.",
+          "You have used your free job application. Upgrade to BEENEXT> Plus to unlock unlimited job applications.",
         code: "FREE_JOB_LIMIT_REACHED",
         requiresUpgrade: true,
         freeJobAppliedId: freshUser?.freeJobAppliedId ?? null,

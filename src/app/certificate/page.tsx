@@ -152,7 +152,7 @@ export default function CertificatePage() {
               CERTIFICATE OF ACHIEVEMENT
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-2xl leading-relaxed">
-              Complete at least 85% of the DSA Sheet ({requiredProblems} of {safeTotal} problems) with an active BeeNext Plus membership to unlock your verified certificate PDF.
+              Complete at least 85% of the DSA Sheet ({requiredProblems} of {safeTotal} problems) with an active BEENEXT<span className="text-brand-red">&gt;</span> Plus membership to unlock your verified certificate PDF.
             </p>
           </div>
 
@@ -311,10 +311,10 @@ export default function CertificatePage() {
 
                 <div className="space-y-1.5">
                   <h3 className="text-base sm:text-lg font-bold text-white">
-                    Active BeeNext Plus Membership
+                    Active BEENEXT<span className="text-brand-red">&gt;</span> Plus Membership
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                    Hold an active Monthly or Yearly BeeNext Plus subscription at the time of certificate generation and download.
+                    Hold an active Monthly or Yearly BEENEXT<span className="text-brand-red">&gt;</span> Plus subscription at the time of certificate generation and download.
                   </p>
                 </div>
 
@@ -378,7 +378,7 @@ export default function CertificatePage() {
                     Sign in to access your certificate
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-400 max-w-xl leading-relaxed">
-                    Log in to your BeeNext account to view live eligibility progress and download your verified certificate PDF once qualified.
+                    Log in to your BEENEXT<span className="text-brand-red">&gt;</span> account to view live eligibility progress and download your verified certificate PDF once qualified.
                   </p>
                 </div>
               </div>
@@ -450,7 +450,7 @@ export default function CertificatePage() {
                       <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-300">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                         <span>
-                          Complete 85% of the DSA Sheet ({completedProblems}/{safeTotal}) and activate BeeNext Plus membership.
+                          Complete 85% of the DSA Sheet ({completedProblems}/{safeTotal}) and activate BEENEXT<span className="text-brand-red">&gt;</span> Plus membership.
                         </span>
                       </p>
                       <p className="text-xs sm:text-sm text-neutral-400">
@@ -473,7 +473,7 @@ export default function CertificatePage() {
                     <div className="space-y-1.5">
                       <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-300">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                        <span>Active BeeNext Plus membership required.</span>
+                        <span>Active BEENEXT<span className="text-brand-red">&gt;</span> Plus membership required.</span>
                       </p>
                       <p className="text-xs sm:text-sm text-neutral-400">
                         You have already reached 85% DSA completion. Upgrade to Plus to unlock your verified certificate.

@@ -5,6 +5,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileWelcomePopup from "@/components/MobileWelcomePopup";
 import { Analytics } from "@vercel/analytics/react";
 
 const geistSans = localFont({
@@ -19,11 +20,11 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "BeeNext - DSA Sheet",
+  title: "BEENEXT> - DSA Sheet",
   description:
     "Master Data Structures and Algorithms with clean computer-written Java solutions, Brute Force and Optimal approaches, time and space complexity analysis, and LeetCode references. Free Sorting track included.",
   keywords: [
-    "BeeNext",
+    "BEENEXT>",
     "DSA Sheet",
     "DSA Notes",
     "Computer-Written DSA",
@@ -47,13 +48,13 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "BeeNext - DSA Sheet",
+    title: "BEENEXT> - DSA Sheet",
     description:
       "Master Data Structures and Algorithms with clean computer-written Java solutions, Brute Force and Optimal approaches, time and space complexity analysis, and LeetCode references.",
-    siteName: "BeeNext - DSA Sheet",
+    siteName: "BEENEXT> - DSA Sheet",
   },
   twitter: {
-    title: "BeeNext - DSA Sheet",
+    title: "BEENEXT> - DSA Sheet",
     description:
       "Master Data Structures and Algorithms with clean computer-written Java solutions, Brute Force and Optimal approaches, time and space complexity analysis, and LeetCode references.",
   },
@@ -79,6 +80,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1 flex flex-col min-h-0">{children}</main>
           <Footer />
+          <MobileWelcomePopup />
         </AuthProvider>
         <Analytics />
       </body>

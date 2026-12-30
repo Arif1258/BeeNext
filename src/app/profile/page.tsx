@@ -1279,7 +1279,7 @@ export default function ProfilePage() {
                 <div>
                   <h3 className="text-sm font-bold text-white">Sign Out</h3>
                   <p className="text-xs text-neutral-400">
-                    End your current BeeNext session on this device.
+                    End your current BEENEXT<span className="text-brand-red">&gt;</span> session on this device.
                   </p>
                 </div>
                 <button

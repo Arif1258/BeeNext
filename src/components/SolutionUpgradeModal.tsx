@@ -62,14 +62,14 @@ export default function SolutionUpgradeModal({
               {solutionType} Locked
             </h3>
             <p className="text-xs text-brand-red font-mono font-medium">
-              BeeNext Plus Exclusive
+              BEENEXT<span className="text-brand-red">&gt;</span> Plus Exclusive
             </p>
           </div>
         </div>
 
         {/* Explanatory Message */}
         <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-          Detailed <strong className="text-white">{solutionType}</strong> code solutions, approach explanations, and Time &amp; Space complexity analyses are available exclusively to <strong className="text-white">BeeNext Plus</strong> members.
+          Detailed <strong className="text-white">{solutionType}</strong> code solutions, approach explanations, and Time &amp; Space complexity analyses are available exclusively to <strong className="text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</strong> members.
         </p>
 
         {/* Feature Highlights */}

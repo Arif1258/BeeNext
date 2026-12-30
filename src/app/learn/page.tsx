@@ -4,9 +4,9 @@ import { getDailyLearningForUser } from "@/lib/dailyLearning";
 import DailyLearningClient from "@/components/DailyLearningClient";
 
 export const metadata: Metadata = {
-  title: "Daily Learning | BeeNext",
+  title: "Daily Learning | BEENEXT>",
   description:
-    "Strengthen your core CS and full-stack interview fundamentals with one focused theoretical concept every day on BeeNext.",
+    "Strengthen your core CS and full-stack interview fundamentals with one focused theoretical concept every day on BEENEXT>.",
 };
 
 // Public daily question is cached via ISR for instant route prefetch & navigation;

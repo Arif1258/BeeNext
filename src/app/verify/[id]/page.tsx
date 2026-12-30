@@ -50,7 +50,7 @@ export default async function VerifyCertificateDetailPage({
             <span>Official Credential Verification</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            BEENEXT Certificate Verification
+            BEENEXT<span className="text-brand-red">&gt;</span> Certificate Verification
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400">
             Public verification record — no login or membership required.
@@ -79,7 +79,7 @@ export default async function VerifyCertificateDetailPage({
                     Verified Certificate
                   </p>
                   <p className="text-[11px] text-emerald-200/80">
-                    This credential is authentic and recorded by BEENEXT.
+                    This credential is authentic and recorded by BEENEXT<span className="text-brand-red">&gt;</span>.
                   </p>
                 </div>
               </div>
@@ -132,7 +132,7 @@ export default async function VerifyCertificateDetailPage({
 
               <div className="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
                 <span>
-                  Issued by <strong className="text-white">Sk Arif Ahmed</strong>, Founder, BEENEXT
+                  Issued by <strong className="text-white">Sk Arif Ahmed</strong>, Founder, BEENEXT<span className="text-brand-red">&gt;</span>
                 </span>
                 <span className="text-[11px] text-neutral-500">
                   Private account details are never shown publicly.

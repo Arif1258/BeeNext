@@ -276,11 +276,11 @@ export async function generateBeeNextCertificatePdf(
   const cleanCertId = certificateId.trim().replace(/^#+/, "").toUpperCase();
   const verificationUrl = `${baseUrl}/verify/${encodeURIComponent(cleanCertId)}`;
 
-  pdfDoc.setTitle(`BeeNext Certificate of Achievement - ${cleanName}`);
-  pdfDoc.setAuthor("BEENEXT");
+  pdfDoc.setTitle(`BEENEXT> Certificate of Achievement - ${cleanName}`);
+  pdfDoc.setAuthor("BEENEXT>");
   pdfDoc.setSubject(`Certificate ID #${certificateId}`);
-  pdfDoc.setKeywords(["BEENEXT", "Certificate of Achievement", "Infinity DSA Sheet", certificateId]);
-  pdfDoc.setCreator("BEENEXT Certification Engine");
+  pdfDoc.setKeywords(["BEENEXT>", "Certificate of Achievement", "Infinity DSA Sheet", certificateId]);
+  pdfDoc.setCreator("BEENEXT> Certification Engine");
 
   // A4 Landscape (842 × 595 pt)
   const page = pdfDoc.addPage([842, 595]);
@@ -331,7 +331,7 @@ export async function generateBeeNextCertificatePdf(
       opacity: 0.55,
     });
   }
-  drawTrackedText(page, "BEENEXT", cx, wmY - 18, 60, helveticaBold, rgb(0.958, 0.953, 0.942), 8);
+  drawTrackedText(page, "BEENEXT>", cx, wmY - 18, 60, helveticaBold, rgb(0.958, 0.953, 0.942), 8);
   drawTrackedText(page, "HERO TO INFINITY", cx, wmY - 35, 9.5, helveticaBold, rgb(0.962, 0.956, 0.942), 4.0);
 
   // 3. Distinctive Decorative Border & Refined Corner Motifs
@@ -366,7 +366,7 @@ export async function generateBeeNextCertificatePdf(
 
   drawDiamond(page, cx - 100, fy + 6.5, 2.2, cGold);
   drawDiamond(page, cx + 100, fy + 6.5, 2.2, cGold);
-  drawTrackedText(page, "BEENEXT  \u2022  HERO TO INFINITY", cx, fy + 4, 6.0, helveticaBold, cMuted, 1.8);
+  drawTrackedText(page, "BEENEXT>  \u2022  HERO TO INFINITY", cx, fy + 4, 6.0, helveticaBold, cMuted, 1.8);
 
   // Subtle side mid-point ruby accents
   drawDiamond(page, fx + 6.5, height / 2, 3.0, cRed);
@@ -381,8 +381,8 @@ export async function generateBeeNextCertificatePdf(
   // 4. BeeNext Logo Header + "Hero to Infinity" Tagline
   const headerY = 507;
   const badgeSize = 26;
-  const beeStr = "BEE";
-  const nextStr = "NEXT";
+  const beeStr = "BEENEXT";
+  const nextStr = ">";
   const wordSize = 23.5;
   const wBee = helveticaBold.widthOfTextAtSize(beeStr, wordSize);
   const wNext = helveticaBold.widthOfTextAtSize(nextStr, wordSize);
@@ -503,7 +503,7 @@ export async function generateBeeNextCertificatePdf(
 
   // 7. Achievement Citation
   const line1 =
-    "For successfully completing at least 85% of the BeeNext Infinity DSA Sheet, demonstrating";
+    "For successfully completing at least 85% of the BEENEXT> Infinity DSA Sheet, demonstrating";
   const line2 =
     "strong command of Data Structures & Algorithms and dedication to problem-solving excellence.";
   const citeSize = 12.6;
@@ -634,7 +634,7 @@ export async function generateBeeNextCertificatePdf(
 
   // Seal interior crest
   drawStar(page, sealX, sealY + 14.5, 6.2, 2.7, cGoldSoft);
-  drawTrackedText(page, "BEENEXT", sealX, sealY + 2.5, 7.6, helveticaBold, cWhite, 1.0);
+  drawTrackedText(page, "BEENEXT>", sealX, sealY + 2.5, 7.6, helveticaBold, cWhite, 1.0);
   page.drawLine({
     start: { x: sealX - 16, y: sealY - 1.5 },
     end: { x: sealX + 16, y: sealY - 1.5 },
@@ -691,7 +691,7 @@ export async function generateBeeNextCertificatePdf(
     color: cBlack,
   });
 
-  const f2 = "Founder, BEENEXT";
+  const f2 = "Founder, BEENEXT>";
   const f2W = helveticaBold.widthOfTextAtSize(f2, 8.1);
   page.drawText(f2, {
     x: sigCenterX - f2W / 2,

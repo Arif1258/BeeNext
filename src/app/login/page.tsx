@@ -176,7 +176,7 @@ export default function LoginPage() {
             B&gt;
           </div>
           <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight leading-tight">
-            Welcome to Bee<span className="text-brand-red">Next</span>
+            Welcome to BEENEXT<span className="text-brand-red">&gt;</span>
           </h1>
           <p className="text-sm text-neutral-400 font-sans leading-relaxed [text-wrap:balance] mx-auto">
             Sign in to continue your coding and placement preparation journey.
