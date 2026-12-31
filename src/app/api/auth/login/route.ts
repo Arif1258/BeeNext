@@ -74,13 +74,14 @@ export async function POST(req: Request) {
       membershipPlan: effectivePlan,
     });
 
+    const todayIST = getTodayISTDateString();
     const streakInfo = calculateEffectiveStreak(
       {
         currentStreak: user.currentStreak,
         longestStreak: user.longestStreak,
         lastStreakDate: user.lastStreakDate,
       },
-      getTodayISTDateString()
+      todayIST
     );
 
     const userPayload = {
@@ -99,6 +100,9 @@ export async function POST(req: Request) {
       currentStreak: streakInfo.currentStreak,
       longestStreak: streakInfo.longestStreak,
       isDailyChallengeCompletedToday: streakInfo.isCompletedToday,
+      learningScore: user.learningScore ?? 0,
+      isDailyLearningReadToday: Boolean(user.lastLearnDate && user.lastLearnDate === todayIST),
+      dailyLearningDate: todayIST,
       purchases: user.purchases,
       bookmarks: user.bookmarks,
       progress: user.progress,

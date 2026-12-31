@@ -48,6 +48,8 @@ export async function GET() {
           currentStreak: true,
           longestStreak: true,
           lastStreakDate: true,
+          learningScore: true,
+          lastLearnDate: true,
           createdAt: true,
         },
       }),
@@ -91,6 +93,7 @@ export async function GET() {
         })
       : null;
 
+    const todayIST = getTodayISTDateString();
     const streakInfo = user
       ? calculateEffectiveStreak(
           {
@@ -98,7 +101,7 @@ export async function GET() {
             longestStreak: user.longestStreak,
             lastStreakDate: user.lastStreakDate,
           },
-          getTodayISTDateString()
+          todayIST
         )
       : { currentStreak: 0, longestStreak: 0, isCompletedToday: false };
 
@@ -117,6 +120,11 @@ export async function GET() {
               currentStreak: streakInfo.currentStreak,
               longestStreak: streakInfo.longestStreak,
               isDailyChallengeCompletedToday: streakInfo.isCompletedToday,
+              learningScore: user.learningScore ?? 0,
+              isDailyLearningReadToday: Boolean(
+                user.lastLearnDate && user.lastLearnDate === todayIST
+              ),
+              dailyLearningDate: todayIST,
             }
           : null,
       },

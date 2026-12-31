@@ -1,20 +1,28 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import { markDailyLearningAsRead } from "@/lib/dailyLearning";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
-    const user = await getCurrentUser(req);
-    if (!user?.id) {
+    // Pure JWT check eliminates an extra DB round-trip; the atomic SQL CTE verifies user existence
+    const session = getTokenSession(req);
+    if (!session?.id) {
       return NextResponse.json(
         { error: "Please sign in to save your learning progress." },
         { status: 401 }
       );
     }
 
-    const result = await markDailyLearningAsRead(user.id);
+    const result = await markDailyLearningAsRead(session.id);
+    if (!result) {
+      return NextResponse.json(
+        { error: "Please sign in to save your learning progress." },
+        { status: 401 }
+      );
+    }
+
     return NextResponse.json(result, {
       headers: {
         "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",

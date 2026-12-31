@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { getJobById } from "@/lib/jobStorage";
+import { getTokenSession } from "@/lib/auth";
+import { getCachedPublicJobListings, getJobById } from "@/lib/jobStorage";
 import prisma from "@/lib/prisma";
 import { isUserActivePlus } from "@/lib/membership";
 
@@ -11,14 +11,24 @@ const PRIVATE_NO_CACHE_HEADERS = {
   Pragma: "no-cache",
 };
 
+function isValidHttpUrl(raw?: string | null): boolean {
+  if (!raw) return false;
+  try {
+    const parsed = new URL(raw.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export async function GET(
   req: Request,
   { params }: { params: { id: string } }
 ) {
   try {
-    // 1. Enforce server-side authentication
-    const sessionUser = await getCurrentUser(req);
-    if (!sessionUser) {
+    // 1. Pure local JWT verification (eliminates redundant DB round-trip from getCurrentUser)
+    const session = getTokenSession(req);
+    if (!session?.id) {
       return NextResponse.json(
         {
           success: false,
@@ -29,17 +39,29 @@ export async function GET(
       );
     }
 
-    // 2. Fetch fresh user membership & free job application state from database
-    const dbUser = await prisma.user.findUnique({
-      where: { id: sessionUser.id },
-      select: {
-        id: true,
-        role: true,
-        membershipType: true,
-        membershipExpiresAt: true,
-        freeJobAppliedId: true,
-      },
-    });
+    const jobId = params.id;
+    if (!jobId) {
+      return NextResponse.json(
+        { success: false, error: "Invalid job identifier." },
+        { status: 400, headers: PRIVATE_NO_CACHE_HEADERS }
+      );
+    }
+
+    // 2. Fetch fresh user membership state AND cached public job listing IN PARALLEL
+    //    (1 DB round-trip instead of 3 sequential queries: getCurrentUser + findUnique + getJobById)
+    const [dbUser, cachedJobs] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: session.id },
+        select: {
+          id: true,
+          role: true,
+          membershipType: true,
+          membershipExpiresAt: true,
+          freeJobAppliedId: true,
+        },
+      }),
+      getCachedPublicJobListings().catch(() => null),
+    ]);
 
     if (!dbUser) {
       return NextResponse.json(
@@ -52,20 +74,23 @@ export async function GET(
       );
     }
 
-    // 3. Validate job ID and retrieve listing BEFORE claiming any free slot
-    const jobId = params.id;
-    if (!jobId) {
-      return NextResponse.json(
-        { success: false, error: "Invalid job identifier." },
-        { status: 400, headers: PRIVATE_NO_CACHE_HEADERS }
-      );
+    // 3. Resolve job from cache (0 DB query on hit); fall back to direct DB lookup if not found
+    let job = cachedJobs?.find((j) => j.id === jobId) ?? null;
+    if (!job) {
+      job = await getJobById(jobId);
     }
 
-    const job = await getJobById(jobId);
     if (!job || !job.isPublished) {
       return NextResponse.json(
         { success: false, error: "This job listing is no longer available." },
         { status: 404, headers: PRIVATE_NO_CACHE_HEADERS }
+      );
+    }
+
+    if (!isValidHttpUrl(job.applyUrl)) {
+      return NextResponse.json(
+        { success: false, error: "The application link for this job is invalid or unavailable." },
+        { status: 422, headers: PRIVATE_NO_CACHE_HEADERS }
       );
     }
 
@@ -80,12 +105,14 @@ export async function GET(
       }
     }
 
+    const safeApplyUrl = job.applyUrl.trim();
+
     // 5. Plus members and Admins have unlimited access with no restrictions
     if (isUserActivePlus(dbUser)) {
       return NextResponse.json(
         {
           success: true,
-          applyUrl: job.applyUrl,
+          applyUrl: safeApplyUrl,
           role: job.role,
           companyName: job.companyName,
           isPlusMember: true,
@@ -100,7 +127,7 @@ export async function GET(
       return NextResponse.json(
         {
           success: true,
-          applyUrl: job.applyUrl,
+          applyUrl: safeApplyUrl,
           role: job.role,
           companyName: job.companyName,
           isFreeApplication: true,
@@ -142,7 +169,7 @@ export async function GET(
       return NextResponse.json(
         {
           success: true,
-          applyUrl: job.applyUrl,
+          applyUrl: safeApplyUrl,
           role: job.role,
           companyName: job.companyName,
           isFreeApplication: true,
@@ -163,7 +190,7 @@ export async function GET(
       return NextResponse.json(
         {
           success: true,
-          applyUrl: job.applyUrl,
+          applyUrl: safeApplyUrl,
           role: job.role,
           companyName: job.companyName,
           isFreeApplication: true,
@@ -185,7 +212,7 @@ export async function GET(
       },
       { status: 403, headers: PRIVATE_NO_CACHE_HEADERS }
     );
-  } catch (err: any) {
+  } catch (err) {
     console.error("Apply job authorization failed:", err);
     return NextResponse.json(
       { success: false, error: "Unable to process job application request." },

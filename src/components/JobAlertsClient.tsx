@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import CompanyLogoBadge from "@/components/CompanyLogoBadge";
 import {
   Briefcase,
   MapPin,
@@ -63,7 +64,7 @@ interface JobAlertsClientProps {
 }
 
 export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
-  const { user, loading: authLoading, isPlusMember, refreshUser } = useAuth();
+  const { user, loading: authLoading, isPlusMember, updateUserLocal } = useAuth();
 
   const [jobs, setJobs] = useState<PublicJob[]>(initialJobs ?? []);
   const [loading, setLoading] = useState(initialJobs === undefined);
@@ -81,9 +82,10 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [targetJobForModal, setTargetJobForModal] = useState<PublicJob | null>(null);
 
-  // Applying state per job
+  // Applying state per job (ref guard prevents duplicate rapid clicks before re-render)
   const [applyingJobId, setApplyingJobId] = useState<string | null>(null);
   const [applyError, setApplyError] = useState<string | null>(null);
+  const isApplyingRef = useRef(false);
 
   // Admin-only delete state
   const isAdmin = !authLoading && user?.role === "ADMIN";
@@ -191,7 +193,18 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
     fetchJobs();
   }, [initialJobs]);
 
+  const isSafeHttpUrl = (raw?: string | null): boolean => {
+    if (!raw) return false;
+    try {
+      const parsed = new URL(raw.trim());
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  };
+
   const handleApplyClick = async (job: PublicJob) => {
+    if (isApplyingRef.current) return;
     setApplyError(null);
 
     if (!authLoading) {
@@ -208,12 +221,42 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
       }
     }
 
+    // Reserve a blank tab synchronously inside the click gesture so Safari/Chrome
+    // popup blockers do not block the redirect after server-side authorisation completes.
+    let pendingPopup: Window | null = null;
+    try {
+      pendingPopup = window.open("about:blank", "_blank");
+      if (pendingPopup) {
+        pendingPopup.opener = null;
+        pendingPopup.document.title = `Opening ${job.companyName}...`;
+        pendingPopup.document.body.innerHTML =
+          '<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#111;color:#e5e7eb;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:14px;">Verifying access and redirecting to official application portal...</div>';
+      }
+    } catch {
+      pendingPopup = null;
+    }
+
+    const closePendingPopup = () => {
+      if (pendingPopup && !pendingPopup.closed) {
+        try {
+          pendingPopup.close();
+        } catch {
+          // ignore cross-origin close errors
+        }
+      }
+      pendingPopup = null;
+    };
+
+    isApplyingRef.current = true;
     setApplyingJobId(job.id);
     try {
-      const res = await fetch(`/api/jobs/${job.id}/apply`);
-      const data = await res.json();
+      const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}/apply`, {
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => ({}));
 
       if (res.status === 401 || data.requiresAuth) {
+        closePendingPopup();
         setTargetJobForModal(job);
         setShowLoginModal(true);
         return;
@@ -225,36 +268,46 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
         data.code === "FREE_JOB_LIMIT_REACHED" ||
         data.code === "PLUS_REQUIRED"
       ) {
+        closePendingPopup();
         if (data.freeJobAppliedId) {
           setUnlockedFreeJobId(data.freeJobAppliedId);
+          updateUserLocal({ freeJobAppliedId: data.freeJobAppliedId });
         }
         setTargetJobForModal(job);
         setShowUpgradeModal(true);
-        void refreshUser();
         return;
       }
 
       if (!res.ok) {
+        closePendingPopup();
         setApplyError(data.error || "Unable to proceed with application.");
         return;
       }
 
       if (data.freeJobAppliedId) {
         setUnlockedFreeJobId(data.freeJobAppliedId);
-      }
-      if (data.freeApplicationUnlockedNow) {
-        void refreshUser();
+        if (data.freeApplicationUnlockedNow) {
+          updateUserLocal({ freeJobAppliedId: data.freeJobAppliedId });
+        }
       }
 
-      if (data.applyUrl) {
-        window.open(data.applyUrl, "_blank", "noopener,noreferrer");
+      if (isSafeHttpUrl(data.applyUrl)) {
+        const targetUrl = data.applyUrl.trim();
+        if (pendingPopup && !pendingPopup.closed) {
+          pendingPopup.location.replace(targetUrl);
+        } else {
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
       } else {
-        setApplyError("Application link is currently unavailable.");
+        closePendingPopup();
+        setApplyError("Application link is currently unavailable or invalid.");
       }
     } catch (err) {
+      closePendingPopup();
       console.error("Apply error:", err);
       setApplyError("Network error. Please try clicking Apply again.");
     } finally {
+      isApplyingRef.current = false;
       setApplyingJobId(null);
     }
   };
@@ -371,15 +424,23 @@ export default function JobAlertsClient({ initialJobs }: JobAlertsClientProps) {
                   className="group flex flex-col justify-between h-full rounded-2xl border border-white/[0.08] bg-brand-card p-4 sm:p-5 hover:border-white/[0.18] transition-colors duration-150"
                 >
                   <div className="space-y-3">
-                    {/* Card Header: Company + Role (+ Admin Delete) */}
+                    {/* Card Header: Logo + Company + Role (+ Admin Delete) */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <p className="text-xs font-semibold text-brand-red truncate">
-                          {job.companyName}
-                        </p>
-                        <h2 className="text-[15px] sm:text-base font-bold text-white leading-snug line-clamp-2">
-                          {job.role}
-                        </h2>
+                      <div className="flex items-start gap-3 min-w-0 flex-1">
+                        <CompanyLogoBadge
+                          companyName={job.companyName}
+                          logo={job.companyLogo}
+                          size="md"
+                          className="mt-0.5"
+                        />
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <p className="text-xs font-semibold text-brand-red truncate">
+                            {job.companyName}
+                          </p>
+                          <h2 className="text-[15px] sm:text-base font-bold text-white leading-snug line-clamp-2">
+                            {job.role}
+                          </h2>
+                        </div>
                       </div>
 
                       {isAdmin && (

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useAuth } from "@/context/AuthContext";
+import CompanyLogoBadge from "@/components/CompanyLogoBadge";
 import {
   Lock,
   Sparkles,
@@ -95,93 +96,6 @@ const MacFolderIcon = ({
     )}
   </div>
 );
-
-// Uniform square company logo box with high-res official logo and monogram fallback
-function CompanyLogoBadge({
-  companyId,
-  companyName,
-  logo,
-  size = "md",
-}: {
-  companyId: string;
-  companyName: string;
-  logo?: string;
-  size?: "sm" | "md";
-}) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  const isSmall = size === "sm";
-  const boxClasses = isSmall
-    ? "h-7 w-7 rounded-lg p-1"
-    : "h-11 w-11 rounded-xl p-1.5";
-  const fallbackBoxClasses = isSmall
-    ? "h-7 w-7 rounded-lg text-[10px]"
-    : "h-11 w-11 rounded-xl text-sm";
-
-  const monogram =
-    companyId === "infosys"
-      ? "IN"
-      : companyId.startsWith("tcs")
-        ? "TCS"
-        : companyId === "ibm"
-          ? "IBM"
-          : companyId === "juspay"
-            ? "JP"
-            : companyId === "accenture"
-            ? "ACC"
-            : companyId === "cognizant"
-              ? "CG"
-              : companyId === "capgemini"
-                ? "CAP"
-                : companyId === "wipro"
-                  ? "WP"
-                  : companyId === "hcltech"
-                    ? "HCL"
-                    : companyId === "ltimindtree"
-                      ? "LTI"
-                      : companyId === "tech-mahindra"
-                        ? "TM"
-                        : companyId === "deloitte"
-                          ? "DEL"
-                          : companyId === "amazon"
-                            ? "AMZ"
-                            : companyId === "zoho"
-                              ? "ZH"
-                              : companyName
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((w) => w[0]?.toUpperCase() || "")
-                .join("");
-
-  if (logo && !imgFailed) {
-    return (
-      <div
-        className={`flex ${boxClasses} items-center justify-center border border-white/15 bg-white shrink-0 overflow-hidden`}
-      >
-        <img
-          src={logo}
-          alt={`${companyName} logo`}
-          className="h-full w-full object-contain"
-          loading="lazy"
-          onError={() => setImgFailed(true)}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={`relative flex ${fallbackBoxClasses} items-center justify-center border border-white/[0.1] bg-neutral-950 font-mono font-extrabold tracking-tight text-white shrink-0`}
-      aria-hidden="true"
-    >
-      <span>{monogram}</span>
-      <span
-        className={`absolute ${isSmall ? "top-1 right-1 h-1 w-1" : "top-1.5 right-1.5 h-1.5 w-1.5"} rounded-full bg-brand-red`}
-      />
-    </div>
-  );
-}
 
 // Categorize each company's preparation items cleanly while preserving exact ordering
 function groupCompanyItems(items: CompanyPreparationItem[]) {
@@ -560,6 +474,7 @@ export default function CompanyPreparationClient() {
                       companyId={section.id}
                       companyName={section.companyName}
                       logo={section.logo}
+                      size="lg"
                     />
                     <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
                       {section.companyName}

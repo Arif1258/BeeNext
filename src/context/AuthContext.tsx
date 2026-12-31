@@ -26,6 +26,9 @@ export interface User {
   currentStreak?: number;
   longestStreak?: number;
   isDailyChallengeCompletedToday?: boolean;
+  learningScore?: number;
+  isDailyLearningReadToday?: boolean;
+  dailyLearningDate?: string;
   membershipType?: "NORMAL" | "PLUS";
   membershipPlan?: "MONTHLY" | "YEARLY" | "LIFETIME_PLUS" | string | null;
   membershipStartedAt?: string | null;

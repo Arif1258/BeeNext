@@ -39,17 +39,14 @@ function formatISTDisplayDate(dateStr?: string): string | null {
 }
 
 export default function DailyLearningClient({ initialData }: DailyLearningClientProps) {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, updateUserLocal } = useAuth();
   const [data, setData] = useState<DailyLearningPayload>(initialData);
   const [submitting, setSubmitting] = useState(false);
   const [authNotice, setAuthNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rulesExpanded, setRulesExpanded] = useState(false);
-  const hasSkippedInitialSyncRef = useRef(false);
-
-  useEffect(() => {
-    setData(initialData);
-  }, [initialData]);
+  const hasHydratedForUserRef = useRef<string | null>(null);
+  const isSubmittingRef = useRef(false);
 
   const fetchLatestDailyLearning = useCallback(async () => {
     try {
@@ -57,25 +54,70 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
       if (res.ok) {
         const json: DailyLearningPayload = await res.json();
         setData(json);
+        if (json.isAuthenticated) {
+          updateUserLocal({
+            learningScore: json.learningScore,
+            isDailyLearningReadToday: json.isReadToday,
+            dailyLearningDate: json.todayDate,
+          });
+        }
       }
     } catch (err) {
       console.error("Failed to refresh daily learning:", err);
     }
-  }, []);
+  }, [updateUserLocal]);
 
-  // Sync learning score and read state only when auth session changes post-SSR
+  // Hydrate Learning Score & read state directly from AuthContext (zero extra API call / DB query!)
+  // Falls back to GET /api/daily-learning only if AuthContext doesn't have fresh data for today's IST date.
   useEffect(() => {
     if (authLoading) return;
     setAuthNotice(false);
-    if (!hasSkippedInitialSyncRef.current) {
-      hasSkippedInitialSyncRef.current = true;
-      // SSR already fetched with this session state; avoid redundant mount DB call
-      if (Boolean(user?.id) === initialData.isAuthenticated) {
-        return;
-      }
+
+    const currentUserId = user?.id ?? null;
+
+    if (!currentUserId) {
+      hasHydratedForUserRef.current = null;
+      setData((prev) =>
+        prev.isAuthenticated || prev.isReadToday || prev.learningScore !== 0
+          ? { ...prev, isAuthenticated: false, isReadToday: false, learningScore: 0 }
+          : prev
+      );
+      return;
     }
+
+    if (
+      typeof user?.learningScore === "number" &&
+      typeof user?.isDailyLearningReadToday === "boolean" &&
+      user?.dailyLearningDate === data.todayDate
+    ) {
+      hasHydratedForUserRef.current = currentUserId;
+      setData((prev) =>
+        prev.isAuthenticated &&
+        prev.learningScore === user.learningScore &&
+        prev.isReadToday === user.isDailyLearningReadToday
+          ? prev
+          : {
+              ...prev,
+              isAuthenticated: true,
+              learningScore: user.learningScore!,
+              isReadToday: user.isDailyLearningReadToday!,
+            }
+      );
+      return;
+    }
+
+    if (hasHydratedForUserRef.current === currentUserId) return;
+    hasHydratedForUserRef.current = currentUserId;
     fetchLatestDailyLearning();
-  }, [user?.id, authLoading, initialData.isAuthenticated, fetchLatestDailyLearning]);
+  }, [
+    user?.id,
+    user?.learningScore,
+    user?.isDailyLearningReadToday,
+    user?.dailyLearningDate,
+    authLoading,
+    data.todayDate,
+    fetchLatestDailyLearning,
+  ]);
 
   // Automatically roll over to the new question right after midnight IST
   // and re-check if the browser tab wakes up past midnight IST
@@ -121,16 +163,35 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
   }, [data.midnightIST, data.todayDate, fetchLatestDailyLearning]);
 
   const handleMarkAsRead = async () => {
-    if (data.isReadToday || submitting) return;
+    if (data.isReadToday || isSubmittingRef.current) return;
 
     if (!user) {
       setAuthNotice(true);
       return;
     }
 
+    // Snapshot for instant rollback if server request fails
+    const prevIsReadToday = data.isReadToday;
+    const prevLearningScore = data.learningScore;
+    const optimisticScore = prevLearningScore + 1;
+
+    isSubmittingRef.current = true;
     setSubmitting(true);
     setError(null);
     setAuthNotice(false);
+
+    // Optimistic UI update: immediately mark as read & increment score
+    setData((prev) => ({
+      ...prev,
+      isReadToday: true,
+      learningScore: optimisticScore,
+      isAuthenticated: true,
+    }));
+    updateUserLocal({
+      learningScore: optimisticScore,
+      isDailyLearningReadToday: true,
+      dailyLearningDate: data.todayDate,
+    });
 
     try {
       const res = await fetch("/api/daily-learning/read", {
@@ -138,12 +199,34 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
       });
 
       if (res.status === 401) {
+        // Roll back optimistic state
+        setData((prev) => ({
+          ...prev,
+          isReadToday: prevIsReadToday,
+          learningScore: prevLearningScore,
+        }));
+        updateUserLocal({
+          learningScore: prevLearningScore,
+          isDailyLearningReadToday: prevIsReadToday,
+          dailyLearningDate: data.todayDate,
+        });
         setAuthNotice(true);
         return;
       }
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
+        // Roll back optimistic state
+        setData((prev) => ({
+          ...prev,
+          isReadToday: prevIsReadToday,
+          learningScore: prevLearningScore,
+        }));
+        updateUserLocal({
+          learningScore: prevLearningScore,
+          isDailyLearningReadToday: prevIsReadToday,
+          dailyLearningDate: data.todayDate,
+        });
         setError(body.error || "Could not update learning progress. Please try again.");
         return;
       }
@@ -152,19 +235,24 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
         isReadToday: boolean;
         learningScore: number;
         awarded?: boolean;
+        todayDate?: string;
       } = await res.json();
-      const scoreIncreased = Boolean(
-        result.awarded || result.learningScore > data.learningScore
-      );
 
+      // Reconcile to authoritative server state (handles cross-tab already-read cleanly)
       setData((prev) => ({
         ...prev,
         isReadToday: result.isReadToday,
         learningScore: result.learningScore,
+        todayDate: result.todayDate || prev.todayDate,
         isAuthenticated: true,
       }));
+      updateUserLocal({
+        learningScore: result.learningScore,
+        isDailyLearningReadToday: result.isReadToday,
+        dailyLearningDate: result.todayDate || data.todayDate,
+      });
 
-      if (scoreIncreased) {
+      if (result.awarded) {
         import("canvas-confetti")
           .then((mod) => {
             mod.default({
@@ -178,8 +266,20 @@ export default function DailyLearningClient({ initialData }: DailyLearningClient
       }
     } catch (err) {
       console.error("Error marking daily learning as read:", err);
+      // Roll back optimistic state on network failure
+      setData((prev) => ({
+        ...prev,
+        isReadToday: prevIsReadToday,
+        learningScore: prevLearningScore,
+      }));
+      updateUserLocal({
+        learningScore: prevLearningScore,
+        isDailyLearningReadToday: prevIsReadToday,
+        dailyLearningDate: data.todayDate,
+      });
       setError("Network error while saving progress. Please try again.");
     } finally {
+      isSubmittingRef.current = false;
       setSubmitting(false);
     }
   };

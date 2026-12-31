@@ -84,14 +84,21 @@ function buildBalancedCycleDeck(cycleIndex: number): DailyLearningQuestion[] {
   return deck;
 }
 
+let cachedDailyQuestion: { dateStr: string; question: DailyLearningQuestion } | null = null;
+
 /**
  * Deterministically selects today's theoretical question in Asia/Kolkata (IST).
  * - Identical question for all students on any given IST date.
  * - Switches automatically at midnight IST.
  * - Exhausts every question in the static bank before repeating, with balanced subject rotation.
+ * - Cached in memory per IST date to avoid repeating SHA-256 deck shuffles on every request.
  */
 export function getDailyLearningQuestion(dateStr?: string): DailyLearningQuestion {
   const todayStr = dateStr || getTodayISTDateString();
+  if (cachedDailyQuestion && cachedDailyQuestion.dateStr === todayStr) {
+    return cachedDailyQuestion.question;
+  }
+
   const [year, month, day] = todayStr.split("-").map(Number);
   const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000) - CYCLE_ANCHOR_DAY;
   const bankSize = DAILY_LEARNING_BANK.length;
@@ -99,7 +106,9 @@ export function getDailyLearningQuestion(dateStr?: string): DailyLearningQuestio
   const posInCycle = ((dayNumber % bankSize) + bankSize) % bankSize;
 
   const deck = buildBalancedCycleDeck(cycleIndex);
-  return deck[posInCycle];
+  const question = deck[posInCycle];
+  cachedDailyQuestion = { dateStr: todayStr, question };
+  return question;
 }
 
 /**
@@ -155,43 +164,72 @@ export async function getDailyLearningForUser(
 
 /**
  * Atomically awards +1 learningScore and sets lastLearnDate to today's IST date
- * if the student has not already marked today's question as read.
- * Prevents duplicate increments on rapid repeated clicks or concurrent requests.
+ * in a SINGLE PostgreSQL statement (1 round-trip instead of 2).
+ * Prevents duplicate increments on rapid repeated clicks, concurrent requests, or multiple tabs.
+ * Returns null if the user record no longer exists.
  */
 export async function markDailyLearningAsRead(userId: string): Promise<{
   isReadToday: boolean;
   learningScore: number;
   awarded: boolean;
   todayDate: string;
-}> {
+} | null> {
   const todayStr = getTodayISTDateString();
 
-  const updated = await prisma.user.updateMany({
-    where: {
-      id: userId,
-      OR: [
-        { lastLearnDate: null },
-        { lastLearnDate: { not: todayStr } },
-      ],
-    },
-    data: {
-      learningScore: { increment: 1 },
-      lastLearnDate: todayStr,
-    },
-  });
+  const rows = await prisma.$queryRawUnsafe<
+    Array<{
+      learningScore: number;
+      lastLearnDate: string | null;
+      awarded: boolean;
+    }>
+  >(
+    `WITH upd AS (
+       UPDATE "users"
+       SET
+         "learningScore" = "learningScore" + 1,
+         "lastLearnDate" = $2
+       WHERE "id" = $1
+         AND ("lastLearnDate" IS NULL OR "lastLearnDate" <> $2)
+       RETURNING "learningScore", "lastLearnDate"
+     )
+     SELECT
+       COALESCE((SELECT "learningScore" FROM upd), u."learningScore")::int AS "learningScore",
+       COALESCE((SELECT "lastLearnDate" FROM upd), u."lastLearnDate") AS "lastLearnDate",
+       EXISTS(SELECT 1 FROM upd) AS "awarded"
+     FROM "users" u
+     WHERE u."id" = $1
+     LIMIT 1`,
+    userId,
+    todayStr
+  );
 
-  const userRecord = await prisma.user.findUnique({
-    where: { id: userId },
-    select: {
-      learningScore: true,
-      lastLearnDate: true,
-    },
-  });
+  if (!rows || rows.length === 0) {
+    return null;
+  }
+
+  const row = rows[0];
+
+  // Under true simultaneous lock contention in PostgreSQL READ COMMITTED, the losing
+  // request's outer SELECT sees its pre-commit statement snapshot (upd empty AND
+  // lastLearnDate still old). Re-read once on that rare path so we never return stale state.
+  if (!row.awarded && row.lastLearnDate !== todayStr) {
+    const fresh = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { learningScore: true, lastLearnDate: true },
+    });
+    if (!fresh) return null;
+    return {
+      isReadToday: Boolean(fresh.lastLearnDate === todayStr),
+      learningScore: fresh.learningScore ?? 0,
+      awarded: false,
+      todayDate: todayStr,
+    };
+  }
 
   return {
-    isReadToday: Boolean(userRecord?.lastLearnDate === todayStr || updated.count > 0),
-    learningScore: userRecord?.learningScore ?? 0,
-    awarded: updated.count > 0,
+    isReadToday: Boolean(row.lastLearnDate === todayStr || row.awarded),
+    learningScore: Number(row.learningScore) || 0,
+    awarded: Boolean(row.awarded),
     todayDate: todayStr,
   };
 }
