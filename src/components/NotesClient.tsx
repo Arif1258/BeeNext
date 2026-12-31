@@ -394,7 +394,7 @@ export default function NotesClient() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div className="space-y-1.5">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-              BEENEXT<span className="text-brand-red">&gt;</span> NOTES
+              BEE<span className="text-brand-red">NEXT&gt;</span> NOTES
             </h1>
             <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
               Curated technical study guides across DSA, core CS fundamentals, programming, databases, DevOps, and SQL interviews. Plus members can view all documents.
@@ -545,7 +545,7 @@ export default function NotesClient() {
             </div>
 
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-              Access to curated engineering notes, PDF guides, and topic breakdowns is available exclusively to <strong className="text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</strong> members.
+              Access to curated engineering notes, PDF guides, and topic breakdowns is available exclusively to <strong className="text-white">BEE<span className="text-brand-red">NEXT&gt;</span> Plus</strong> members.
             </p>
 
             <div className="space-y-2 rounded-xl bg-neutral-900 border border-neutral-800 p-3.5 text-xs text-neutral-300">

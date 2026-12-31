@@ -327,7 +327,7 @@ export default function MembershipClient({
             Simple, Transparent Pricing
           </p>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Choose Your BEENEXT<span className="text-brand-red">&gt;</span> Plan
+            Choose Your BEE<span className="text-brand-red">NEXT&gt;</span> Plan
           </h1>
           <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
             One-time payments with no automatic renewal. Upgrade anytime to unlock full coding

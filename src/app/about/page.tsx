@@ -308,7 +308,7 @@ export default async function AboutPage() {
                 Platform Overview
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                About BEENEXT<span className="text-brand-red">&gt;</span>
+                About BEE<span className="text-brand-red">NEXT&gt;</span>
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
@@ -351,7 +351,13 @@ export default async function AboutPage() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                      {feature.title}
+                      {feature.title === "BEENEXT> Plus" ? (
+                        <>
+                          BEE<span className="text-brand-red">NEXT&gt;</span> Plus
+                        </>
+                      ) : (
+                        feature.title
+                      )}
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                       {feature.description}
@@ -465,7 +471,7 @@ export default async function AboutPage() {
               Built for Consistency
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Why BEENEXT<span className="text-brand-red">&gt;</span>?
+              Why BEE<span className="text-brand-red">NEXT&gt;</span>?
             </h2>
           </div>
 
@@ -538,7 +544,7 @@ export default async function AboutPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
                 <div>
                   <div className="inline-flex items-center gap-1.5">
-                    <h3 className="text-lg font-bold text-white">BEENEXT<span className="text-brand-red">&gt;</span> Plus</h3>
+                    <h3 className="text-lg font-bold text-white">BEE<span className="text-brand-red">NEXT&gt;</span> Plus</h3>
                     <span className="rounded-md bg-brand-red/15 border border-brand-red/30 px-2 py-0.5 text-[10px] font-mono font-bold uppercase text-brand-redLight">
                       Plus
                     </span>
