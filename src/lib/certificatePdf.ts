@@ -1,5 +1,5 @@
 /**
- * BeeNext Certificate of Achievement — Premium Vector PDF Generator
+ * BEENEXT Certificate of Achievement — Premium Vector PDF Generator
  *
  * - A4 Landscape (842 × 595 pt), single-page print-ready vector PDF
  * - Palette: Crisp White, Obsidian Black, Signature BeeNext Red, Subtle Metallic Gold
