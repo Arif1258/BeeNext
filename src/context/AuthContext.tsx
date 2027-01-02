@@ -7,6 +7,9 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  username?: string | null;
+  isProfilePublic?: boolean;
+  totalPublishedProblems?: number;
   role: "USER" | "ADMIN";
   avatar?: string | null;
   createdAt?: string;

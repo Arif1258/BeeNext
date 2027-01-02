@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { isUserActivePlus } from "@/lib/membership";
 import NavbarStreak from "@/components/NavbarStreak";
 import UserAvatar from "@/components/UserAvatar";
+import ShareProfileModal from "@/components/ShareProfileModal";
 import {
   BookOpen,
   FileText,
@@ -25,6 +26,7 @@ import {
   Award,
   ChevronDown,
   ShoppingBag,
+  Share2,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -32,6 +34,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -141,6 +144,7 @@ export default function Navbar() {
   ];
 
   return (
+    <>
     <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-brand-black/80 backdrop-blur-xl supports-[backdrop-filter]:bg-brand-black/75">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between gap-3">
@@ -326,6 +330,18 @@ export default function Navbar() {
                         <ShoppingBag className="h-3.5 w-3.5 text-brand-red shrink-0" />
                         <span>My Orders</span>
                       </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileDropdownOpen(false);
+                          setShareModalOpen(true);
+                        }}
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/[0.05] transition-colors duration-150 text-left"
+                      >
+                        <Share2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                        <span>Share Profile</span>
+                      </button>
                     </div>
 
                     <div className="mt-1 pt-1 border-t border-white/[0.07]">
@@ -427,5 +443,11 @@ export default function Navbar() {
         </nav>
       )}
     </header>
+
+    <ShareProfileModal
+      open={shareModalOpen}
+      onClose={() => setShareModalOpen(false)}
+    />
+    </>
   );
 }

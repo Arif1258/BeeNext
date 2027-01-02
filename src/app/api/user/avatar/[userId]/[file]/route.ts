@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getTokenSession } from "@/lib/auth";
 import { getPrivateCloudObject } from "@/lib/cloudStorage";
+import prisma from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -24,14 +25,24 @@ export async function GET(
       return NextResponse.json({ error: "Invalid avatar path." }, { status: 400 });
     }
 
-    const session = await getCurrentUser(req);
-    if (!session) {
-      return NextResponse.json({ error: "Authentication required." }, { status: 401 });
-    }
+    const session = getTokenSession(req);
+    const isOwnerOrAdmin = Boolean(session && (session.id === userId || session.role === "ADMIN"));
+    let isPublicCurrentAvatar = false;
 
-    // Only the owning user or an administrator can read a private R2 avatar object
-    if (session.id !== userId && session.role !== "ADMIN") {
-      return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+    if (!isOwnerOrAdmin) {
+      // Allow anonymous viewing ONLY for the active avatar of a user who explicitly enabled public profile visibility
+      const owner = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { isProfilePublic: true, avatar: true },
+      });
+      const requestedPath = `/api/user/avatar/${userId}/${file}`;
+      if (!owner || !owner.isProfilePublic || owner.avatar !== requestedPath) {
+        return NextResponse.json(
+          { error: session ? "Forbidden." : "Authentication required." },
+          { status: session ? 403 : 401 }
+        );
+      }
+      isPublicCurrentAvatar = true;
     }
 
     const storageKey = `avatars/${userId}/${file}`;
@@ -44,7 +55,9 @@ export async function GET(
     const headers: Record<string, string> = {
       "Content-Type": CONTENT_TYPE_BY_EXT[ext] || obj.contentType || "application/octet-stream",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "private, max-age=86400, immutable",
+      "Cache-Control": isPublicCurrentAvatar
+        ? "public, max-age=300, s-maxage=300"
+        : "private, max-age=86400, immutable",
     };
     if (obj.contentLength !== undefined) {
       headers["Content-Length"] = String(obj.contentLength);

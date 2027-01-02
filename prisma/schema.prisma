@@ -80,6 +80,8 @@ model User {
   email        String         @unique
   passwordHash String
   role         Role           @default(USER)
+  username     String?        @unique
+  isProfilePublic Boolean     @default(false)
   avatar       String?
   googleId     String?        @unique
   createdAt    DateTime       @default(now())

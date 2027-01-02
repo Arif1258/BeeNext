@@ -30,6 +30,7 @@ interface CodingActivityHeatmapProps {
   user: any;
   categories?: TopicItem[];
   completedMap?: { [id: string]: boolean };
+  publicData?: Omit<ActivityData, "isAuthenticated">;
 }
 
 interface CellData {
@@ -55,16 +56,21 @@ export default function CodingActivityHeatmap({
   user,
   categories,
   completedMap,
+  publicData,
 }: CodingActivityHeatmapProps) {
   const { loading: authLoading } = useAuth();
-  const [data, setData] = useState<ActivityData>({
-    isAuthenticated: false,
-    activity: {},
-    totalActiveDays: 0,
-    maxStreak: 0,
-    totalSolved: 0,
-  });
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<ActivityData>(
+    publicData
+      ? { isAuthenticated: false, ...publicData }
+      : {
+          isAuthenticated: false,
+          activity: {},
+          totalActiveDays: 0,
+          maxStreak: 0,
+          totalSolved: 0,
+        }
+  );
+  const [loading, setLoading] = useState(!publicData);
   const [hoveredDiff, setHoveredDiff] = useState<"easy" | "medium" | "hard" | null>(null);
   const lastFetchedUserIdRef = useRef<string | null | undefined>(undefined);
 
@@ -96,6 +102,11 @@ export default function CodingActivityHeatmap({
   };
 
   useEffect(() => {
+    if (publicData) {
+      setData({ isAuthenticated: false, ...publicData });
+      setLoading(false);
+      return;
+    }
     if (authLoading) return;
 
     const currentUserId = user?.id ?? null;
@@ -117,7 +128,7 @@ export default function CodingActivityHeatmap({
     return () => {
       window.removeEventListener("beenext_daily_challenge_completed", handleChallengeCompleted);
     };
-  }, [user?.id, authLoading, categories]);
+  }, [user?.id, authLoading, categories, publicData]);
 
   // Today in IST
   const todayISTStr = useMemo(() => {

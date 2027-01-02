@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { verifyPassword, signToken } from "@/lib/auth";
 import { isUserActivePlus, isUserLifetimePlus, determineUserCurrentPlan } from "@/lib/membership";
 import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
+import { getCachedTotalPublishedProblems } from "@/lib/publicProfile";
 
 export async function POST(req: Request) {
   try {
@@ -88,6 +89,8 @@ export async function POST(req: Request) {
       id: user.id,
       name: user.name,
       email: user.email,
+      username: user.username,
+      isProfilePublic: user.isProfilePublic,
       role: user.role,
       avatar: user.avatar,
       createdAt: user.createdAt,
@@ -103,6 +106,7 @@ export async function POST(req: Request) {
       learningScore: user.learningScore ?? 0,
       isDailyLearningReadToday: Boolean(user.lastLearnDate && user.lastLearnDate === todayIST),
       dailyLearningDate: todayIST,
+      totalPublishedProblems: await getCachedTotalPublishedProblems().catch(() => 500),
       purchases: user.purchases,
       bookmarks: user.bookmarks,
       progress: user.progress,

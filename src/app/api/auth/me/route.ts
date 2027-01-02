@@ -4,6 +4,7 @@ import { verifyToken } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { isUserActivePlus, isUserLifetimePlus, determineUserCurrentPlan } from "@/lib/membership";
 import { calculateEffectiveStreak, getTodayISTDateString } from "@/lib/dailyChallenge";
+import { getCachedTotalPublishedProblems } from "@/lib/publicProfile";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,15 @@ export async function GET() {
     }
 
     // Run user row and related collections in parallel instead of sequential Prisma nested queries
-    const [user, latestMembershipOrder, purchases, bookmarks, progress] = await Promise.all([
+    const [user, latestMembershipOrder, purchases, bookmarks, progress, totalPublishedProblems] = await Promise.all([
       prisma.user.findUnique({
         where: { id: session.id },
         select: {
           id: true,
           name: true,
           email: true,
+          username: true,
+          isProfilePublic: true,
           role: true,
           avatar: true,
           dsaQualifiedAt: true,
@@ -78,6 +81,7 @@ export async function GET() {
         where: { userId: session.id },
         select: { problemId: true, status: true },
       }),
+      getCachedTotalPublishedProblems().catch(() => 500),
     ]);
 
     const membershipOrders = latestMembershipOrder ? [latestMembershipOrder] : [];
@@ -125,6 +129,7 @@ export async function GET() {
                 user.lastLearnDate && user.lastLearnDate === todayIST
               ),
               dailyLearningDate: todayIST,
+              totalPublishedProblems,
             }
           : null,
       },
