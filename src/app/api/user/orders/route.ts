@@ -14,8 +14,8 @@ export async function GET(req: Request) {
       );
     }
 
-    // Verify user existence and fetch orders in a single parallel roundtrip
-    const [dbUser, orders] = await Promise.all([
+    // Verify user existence and fetch both printed orders and membership orders in a single parallel roundtrip
+    const [dbUser, orders, membershipOrders] = await Promise.all([
       prisma.user.findUnique({
         where: { id: session.id },
         select: { id: true, email: true },
@@ -54,6 +54,22 @@ export async function GET(req: Request) {
           createdAt: true,
         },
       }),
+      prisma.membershipOrder.findMany({
+        where: { userId: session.id },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          plan: true,
+          amount: true,
+          currency: true,
+          status: true,
+          razorpayOrderId: true,
+          razorpayPaymentId: true,
+          startsAt: true,
+          expiresAt: true,
+          createdAt: true,
+        },
+      }),
     ]);
 
     if (!dbUser) {
@@ -64,7 +80,7 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json(
-      { orders },
+      { orders, membershipOrders },
       { headers: { "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0" } }
     );
   } catch (err) {

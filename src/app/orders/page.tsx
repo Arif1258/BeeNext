@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function MyOrdersPage() {
   const session = getTokenSession();
 
-  const [user, orders] = session
+  const [user, orders, membershipOrders] = session
     ? await Promise.all([
         prisma.user.findUnique({
           where: { id: session.id },
@@ -25,8 +25,24 @@ export default async function MyOrdersPage() {
           },
           orderBy: { createdAt: "desc" },
         }),
+        prisma.membershipOrder.findMany({
+          where: { userId: session.id },
+          orderBy: { createdAt: "desc" },
+          select: {
+            id: true,
+            plan: true,
+            amount: true,
+            currency: true,
+            status: true,
+            razorpayOrderId: true,
+            razorpayPaymentId: true,
+            startsAt: true,
+            expiresAt: true,
+            createdAt: true,
+          },
+        }),
       ])
-    : [null, []];
+    : [null, [], []];
 
   if (!user) {
     return (
@@ -41,7 +57,7 @@ export default async function MyOrdersPage() {
               My Orders
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400 font-mono">
-              Please sign in to your BEENEXT<span className="text-brand-red">&gt;</span> account to view your physical notes order history.
+              Please sign in to your BEENEXT<span className="text-brand-red">&gt;</span> account to view your order and membership history.
             </p>
           </div>
 
@@ -62,6 +78,8 @@ export default async function MyOrdersPage() {
   return (
     <OrdersClient
       initialOrders={JSON.parse(JSON.stringify(orders))}
+      initialMembershipOrders={JSON.parse(JSON.stringify(membershipOrders))}
+      serverRenderedAt={new Date().toISOString()}
       user={{
         id: user.id,
         name: user.name,
