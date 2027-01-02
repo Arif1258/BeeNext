@@ -24,6 +24,7 @@ import {
   Shield,
   Award,
   ChevronDown,
+  ShoppingBag,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -312,6 +313,19 @@ export default function Navbar() {
                           <span>Admin Dashboard</span>
                         </Link>
                       )}
+
+                      <Link
+                        href="/orders"
+                        onClick={() => setProfileDropdownOpen(false)}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors duration-150 ${
+                          isActive("/orders")
+                            ? "bg-white/[0.09] text-white font-medium"
+                            : "text-neutral-300 hover:text-white hover:bg-white/[0.05]"
+                        }`}
+                      >
+                        <ShoppingBag className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                        <span>My Orders</span>
+                      </Link>
                     </div>
 
                     <div className="mt-1 pt-1 border-t border-white/[0.07]">
