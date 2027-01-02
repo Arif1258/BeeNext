@@ -3,27 +3,18 @@ import Link from "next/link";
 import { getTokenSession } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import OrdersClient from "@/components/OrdersClient";
-import { Package, LogIn } from "lucide-react";
+import { Crown, LogIn } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function MyOrdersPage() {
   const session = getTokenSession();
 
-  const [user, orders, membershipOrders] = session
+  const [user, membershipOrders] = session
     ? await Promise.all([
         prisma.user.findUnique({
           where: { id: session.id },
           select: { id: true, name: true, email: true },
-        }),
-        prisma.printedOrder.findMany({
-          where: {
-            OR: [
-              { userId: session.id },
-              { customerEmail: session.email.toLowerCase() },
-            ],
-          },
-          orderBy: { createdAt: "desc" },
         }),
         prisma.membershipOrder.findMany({
           where: { userId: session.id },
@@ -42,14 +33,14 @@ export default async function MyOrdersPage() {
           },
         }),
       ])
-    : [null, [], []];
+    : [null, []];
 
   if (!user) {
     return (
       <div className="min-h-screen bg-brand-black text-white py-16 px-4 sm:px-6 lg:px-8 selection:bg-brand-red selection:text-white">
         <div className="mx-auto max-w-xl text-center space-y-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-900 border border-neutral-800 text-neutral-400">
-            <Package className="h-8 w-8" />
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-900 border border-neutral-800 text-brand-red">
+            <Crown className="h-8 w-8" />
           </div>
 
           <div className="space-y-2">
@@ -57,7 +48,7 @@ export default async function MyOrdersPage() {
               My Orders
             </h1>
             <p className="text-xs sm:text-sm text-neutral-400 font-mono">
-              Please sign in to your BEENEXT<span className="text-brand-red">&gt;</span> account to view your order and membership history.
+              Please sign in to your BEE<span className="text-brand-red">NEXT&gt;</span> account to view your membership purchases and payment history.
             </p>
           </div>
 
@@ -77,7 +68,6 @@ export default async function MyOrdersPage() {
 
   return (
     <OrdersClient
-      initialOrders={JSON.parse(JSON.stringify(orders))}
       initialMembershipOrders={JSON.parse(JSON.stringify(membershipOrders))}
       serverRenderedAt={new Date().toISOString()}
       user={{
