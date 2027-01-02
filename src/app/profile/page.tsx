@@ -40,6 +40,7 @@ import {
   Clock,
   Receipt,
   Download,
+  Globe,
 } from "lucide-react";
 
 interface ProfilePayload {
@@ -47,6 +48,8 @@ interface ProfilePayload {
     id: string;
     name: string;
     email: string;
+    username?: string | null;
+    isProfilePublic?: boolean;
     role: "USER" | "ADMIN";
     avatar: string | null;
     hasCustomAvatar: boolean;
@@ -114,6 +117,50 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [cropFile, setCropFile] = useState<File | null>(null);
   const [removingAvatar, setRemovingAvatar] = useState(false);
+  const [visibilityLoading, setVisibilityLoading] = useState(false);
+
+  const handleTogglePublicProfile = async () => {
+    if (!data || visibilityLoading) return;
+    setVisibilityLoading(true);
+    const nextValue = !Boolean(data.profile.isProfilePublic);
+    try {
+      const res = await fetch("/api/user/profile/share", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isProfilePublic: nextValue }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload.error || "Failed to update profile visibility.");
+      }
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              profile: {
+                ...prev.profile,
+                username: payload.username ?? prev.profile.username,
+                isProfilePublic: Boolean(payload.isProfilePublic),
+              },
+            }
+          : prev
+      );
+      updateUserLocal({
+        username: payload.username ?? data.profile.username,
+        isProfilePublic: Boolean(payload.isProfilePublic),
+      });
+      showNotice(
+        "success",
+        payload.isProfilePublic
+          ? "Public profile enabled. Your email address remains private."
+          : "Public profile disabled. Your profile is now private."
+      );
+    } catch (err: any) {
+      showNotice("error", err?.message || "Failed to update profile visibility.");
+    } finally {
+      setVisibilityLoading(false);
+    }
+  };
 
   // Personal info edit state
   const personalSectionRef = useRef<HTMLElement | null>(null);
@@ -160,6 +207,7 @@ export default function ProfilePage() {
       }
       setData(payload);
       setNameDraft(payload.profile.name);
+      setVisibilityLoading(false);
     } catch (err: any) {
       console.error("Failed to fetch profile:", err);
       setProfileFetchError(err?.message || "Unable to load profile details.");
@@ -1245,6 +1293,70 @@ export default function ProfilePage() {
 
             {/* Connected Authentication Methods & Session */}
             <div className="lg:col-span-5 space-y-4">
+              <div className="rounded-xl border border-brand-border bg-brand-black/60 p-4 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <span
+                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
+                        profile.isProfilePublic
+                          ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-400"
+                          : "border-neutral-700 bg-neutral-900 text-neutral-400"
+                      }`}
+                    >
+                      {profile.isProfilePublic ? (
+                        <Globe className="h-3.5 w-3.5" />
+                      ) : (
+                        <Lock className="h-3.5 w-3.5" />
+                      )}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-white leading-tight">
+                        Public Profile Privacy
+                      </h3>
+                      <p className="text-xs text-neutral-400 mt-0.5">
+                        {profile.isProfilePublic
+                          ? "Anyone with your profile link can view your stats. Email is never exposed."
+                          : "Private by default. Enable to share your public developer profile link."}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(profile.isProfilePublic)}
+                    aria-label="Toggle public profile visibility"
+                    disabled={visibilityLoading}
+                    onClick={handleTogglePublicProfile}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none disabled:opacity-50 ${
+                      profile.isProfilePublic
+                        ? "border-emerald-500/60 bg-emerald-600"
+                        : "border-white/[0.15] bg-neutral-800"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+                        profile.isProfilePublic ? "translate-x-6" : "translate-x-1"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {profile.isProfilePublic && profile.username && (
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs font-mono">
+                    <span className="text-neutral-400 truncate">/u/{profile.username}</span>
+                    <Link
+                      href={`/u/${profile.username}`}
+                      target="_blank"
+                      className="inline-flex items-center gap-1 text-brand-redLight hover:text-brand-red shrink-0 transition-colors"
+                    >
+                      <span>View</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
               <div className="rounded-xl border border-brand-border bg-brand-black/60 p-4 space-y-3">
                 <h3 className="text-sm font-bold text-white">Connected Sign-In Methods</h3>
 

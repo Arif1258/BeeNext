@@ -26,7 +26,7 @@ import {
   Award,
   ChevronDown,
   ShoppingBag,
-  Share2,
+  CreditCard,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -290,6 +290,18 @@ export default function Navbar() {
                         <span>My Profile</span>
                       </Link>
 
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileDropdownOpen(false);
+                          setShareModalOpen(true);
+                        }}
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/[0.05] transition-colors duration-150 text-left"
+                      >
+                        <CreditCard className="h-3.5 w-3.5 text-brand-red shrink-0" />
+                        <span>Developer Card</span>
+                      </button>
+
                       <Link
                         href="/certificate"
                         onClick={() => setProfileDropdownOpen(false)}
@@ -330,18 +342,6 @@ export default function Navbar() {
                         <ShoppingBag className="h-3.5 w-3.5 text-brand-red shrink-0" />
                         <span>My Orders</span>
                       </Link>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileDropdownOpen(false);
-                          setShareModalOpen(true);
-                        }}
-                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/[0.05] transition-colors duration-150 text-left"
-                      >
-                        <Share2 className="h-3.5 w-3.5 text-brand-red shrink-0" />
-                        <span>Share Profile</span>
-                      </button>
                     </div>
 
                     <div className="mt-1 pt-1 border-t border-white/[0.07]">
